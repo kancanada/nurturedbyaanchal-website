@@ -656,7 +656,7 @@ llms = f"""# Nurtured by Aanchal
 
 > Nurtured by Aanchal is the website of Aanchal Bathija, a working mom in Vancouver, BC, Canada, raising a toddler while working full time in home insurance. She writes about motherhood, family life, fitness, South Asian home cooking, and news that matters to parents in B.C. and across Canada.
 
-News stories are summaries in Aanchal's own words with every original source linked. Product picks are research-based (not personal testing) and use Amazon.ca affiliate links, disclosed on each page. Recipes are her family's weeknight Indian and South Asian dishes.
+News stories are summaries in Aanchal's own words with every original source linked. Product picks are research-based (not personal testing) and use Amazon.ca affiliate links, disclosed on each page. Recipes are quick South Asian weeknight and toddler-friendly dishes; recipes built from research rather than her own kitchen are labelled as researched.
 
 ## Key pages
 - [About Aanchal]({SITE}/about/): who she is, her story and background
