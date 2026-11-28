@@ -4,7 +4,7 @@ Run from the repo root:  python3 _tools/build.py
 Content (recipes, posts, shop picks) lives in _tools/content.py.
 Photos: drop them in /images with the names in PHOTOS below and rebuild; until then a placeholder shows.
 """
-import json, os, html, hashlib
+import json, os, html, hashlib, re
 from datetime import date
 
 SITE = "https://nurturedbyaanchal.com"
@@ -24,6 +24,11 @@ try:
     from content import RECIPES, POSTS, SHOP
 except ImportError:
     RECIPES, POSTS, SHOP = [], [], []
+try:
+    from drafts import DRAFT_POSTS
+except ImportError:
+    DRAFT_POSTS = []
+POSTS = [p for p in POSTS if not p.get("draft")]
 from photos import RECIPE_PHOTOS
 from picks import PICKS, DISCLOSURE as PICKS_DISCLOSURE
 for _r in RECIPES:
@@ -498,6 +503,19 @@ for p in POSTS:
     {render_blocks(p["blocks"])}
   </div></section>
 """ + DEALS_CTA + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
+
+# ================= DRAFT POSTS (preview only, waiting for Aanchal's approval) =================
+for p in DRAFT_POSTS:
+    extra = '<meta name="robots" content="noindex, nofollow">\n'
+    _h = re.sub(r'<meta name="robots" content="index[^"]*">\n?', '', head(p["title"], p["summary"], f'/blog/{p["slug"]}/', extra))
+    write(f'/blog/{p["slug"]}/', _h
+          + header("/blog/") + page_title(html.escape(p["title"]), html.escape(p["summary"])).replace('class="page-title"','class="page-title post-title"')
+          + f"""<section><div class="wrap prose post">
+    <p class="note"><strong>Draft for review.</strong> This page is not published or listed anywhere yet.</p>
+    <p class="meta-line">By Aanchal Bathija · {p.get("read","5 min read")}</p>
+    {render_blocks(p["blocks"])}
+  </div></section>
+""" + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
 
 # ================= NEWS =================
 from news import NEWS as NEWS_ITEMS
