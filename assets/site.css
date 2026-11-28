@@ -514,3 +514,7 @@ ul.sources li{margin:6px 0}
 .bl-code{margin:0 0 14px}
 .bl-card .btn{margin-top:auto}
 .bl-note{margin-top:32px}
+
+/* long emails, handles and URLs wrap instead of running off small phones */
+.prose a,.ask a:not(.btn),.note a,.bl-card p a,.news p a{overflow-wrap:anywhere}
+@media (max-width:600px){.ask{padding:24px 22px;border-radius:18px}.ask h3{font-size:1.3rem}}

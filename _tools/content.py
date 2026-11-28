@@ -548,9 +548,8 @@ POSTS = [
             ('p', 'Just pick one thing, and take it off your plate.'),
             ('ask',
              'Want an introduction to our cleaner?',
-             'If you\'re in the Lower Mainland and want an introduction to the cleaner we trust, DM me on Instagram <a href="https://www.instagram.com/nurturedbyaanchal/" '
-             'rel="noopener">@nurturedbyaanchal</a> or email me at <a href="mailto:aanchal@nurturedbyaanchal.com">aanchal@nurturedbyaanchal.com</a>. Happy to help. And if you\'ve handed something '
-             'off and felt the guilt too, tell me what helped you let it go.'),
+             'If you\'re in the Lower Mainland and want an introduction to the cleaner we trust, message me and I\'ll connect you. '
+             'And if you\'ve handed something off and felt the guilt too, tell me what helped you let it go.'),
             ('p', "<small>This is a personal recommendation. I'm not paid by the cleaner and I don't earn anything from referrals. These are my own experiences, not professional advice.</small>")],
  'published': '2026-11-28T12:31:00-08:00'},
     {'slug': 'touched-out-moms-mental-load-at-night',

@@ -475,7 +475,7 @@ def render_blocks(blocks):
         elif kind == "think":
             out.append(f'<div class="ask think"><h3>What I think</h3><p>{val}</p></div>')
         elif kind == "ask":
-            out.append(f'<div class="ask"><h3>{html.escape(val)}</h3><p>{b[2]}</p><p><a class="btn" href="{IG}" rel="noopener">Tell me on Instagram</a> <a class="btn btn-ghost-dark" href="mailto:{EMAIL}?subject={html.escape(val)}">Email me your take</a></p></div>')
+            out.append(f'<div class="ask"><h3>{html.escape(val)}</h3><p>{b[2]}</p><p><a class="btn" href="{IG}" rel="noopener">Message me on Instagram</a> <a class="btn btn-ghost-dark" href="mailto:{EMAIL}?subject={html.escape(val)}">Email me</a></p></div>')
     return "\n    ".join(out)
 
 for p in POSTS:
