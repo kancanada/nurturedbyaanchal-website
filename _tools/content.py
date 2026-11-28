@@ -358,9 +358,202 @@ RECIPES = [
             'Pour in the cooked dal and salt. Add hot water if it is too thick and simmer for 5 minutes.',
             'For the tadka, heat a little ghee in a small pan, fry the rest of the garlic until golden, turn off the heat, add the red chillies and chilli powder and pour over the dal. Finish with '
             'lemon.']},
+ {'slug': 'soft-roti-recipe-whole-wheat-chapati',
+ 'title': 'Soft roti recipe (whole wheat chapati)',
+ 'cat': 'Weeknight dinners',
+ 'summary': 'An easy roti recipe for soft, puffy whole wheat chapati with just atta, water and salt. The everyday Indian roti that goes with every dal and sabzi.',
+ 'prep': 25,
+ 'cook': 15,
+ 'servings': 4,
+ 'date': '2026-11-28',
+ 'colour': '#C8913A',
+ 'story': ["Roti is the thing that turns a pot of dal or sabzi into dinner. It's also one of those recipes that sounds intimidating until you've made it a few times, and then you can make it half "
+           'asleep.',
+           "This is a plain whole wheat chapati: atta, water, a pinch of salt and a little oil. Small, soft rotis torn into pieces are great for toddlers learning to feed themselves, and they're "
+           'easy to roll up with a little dal or ghee for a lunchbox.'],
+ 'ingredients': ['2 cups whole wheat flour (atta), plus extra for dusting', '¾ to 1 cup warm water (add slowly)', '½ tsp salt (optional)', '1 tsp oil', 'Ghee or butter for brushing (optional)'],
+ 'steps': ['Mix the atta and salt in a wide bowl. Add the warm water a little at a time, mixing with your fingers, until it comes together into a soft dough.',
+           'Add the oil and knead for 5 to 7 minutes until the dough is smooth and soft, and springs back slowly when pressed.',
+           'Cover and rest the dough for at least 15 to 20 minutes. This makes the rotis softer and easier to roll.',
+           'Divide the dough into 10 to 12 lemon-sized balls. Dust one ball in flour and roll it into a thin, even circle about 6 to 7 inches wide.',
+           'Heat a tawa or flat pan on medium-high. Place the roti on it and cook until small bubbles appear, about 20 to 30 seconds. Flip and cook the other side until light brown spots appear.',
+           'Flip again and press the edges gently with a folded cloth, or lift it with tongs over an open flame for a few seconds, until it puffs up. Brush with ghee if you like, and stack in a '
+           'cloth-lined container to keep warm.']},
+ {'slug': 'moong-dal-chilla-recipe-lunchbox',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Moonglet_chilla_with_curd_and_hot_tea.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Moonglet_chilla_with_curd_and_hot_tea.jpg" rel="noopener">RekhaY07</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+           'rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'title': 'Moong dal chilla recipe (lunchbox-friendly)',
+ 'cat': 'Lunchbox',
+ 'summary': 'Savoury moong dal chilla made from soaked yellow lentils, ginger and veggies. A high-protein Indian breakfast that packs well in a lunchbox.',
+ 'prep': 15,
+ 'cook': 20,
+ 'servings': 4,
+ 'date': '2026-11-28',
+ 'colour': '#D4A017',
+ 'story': ['Moong dal chilla is a savoury pancake made from soaked yellow lentils blended into a batter. No flour, no eggs, and it cooks in a couple of minutes per side once the batter is ready.',
+           'Soak the dal the night before and you can make these on a busy morning. For little ones, make them small and thick, skip the green chilli, and serve with yogurt. Leftovers roll up nicely '
+           'for a lunchbox.'],
+ 'ingredients': ['1 cup split yellow moong dal, rinsed',
+                 '1 inch ginger, roughly chopped',
+                 '1 green chilli (optional)',
+                 '½ tsp cumin seeds',
+                 '¼ tsp turmeric',
+                 '¾ tsp salt (adjust)',
+                 '¼ to ½ cup water, for blending',
+                 '1 small onion, finely chopped',
+                 '1 small tomato, finely chopped (optional)',
+                 '2 tbsp grated carrot or finely chopped spinach',
+                 '2 tbsp chopped coriander',
+                 'Pinch of hing (asafoetida)',
+                 'Oil or ghee for cooking'],
+ 'steps': ['Soak the moong dal in plenty of water for 3 to 4 hours, or overnight in the fridge. Drain well.',
+           'Blend the dal with ginger, green chilli, cumin, turmeric, salt and just enough water to make a smooth, thick batter, a little thicker than pancake batter.',
+           'Stir in the onion, tomato, carrot or spinach, coriander and hing.',
+           'Heat a non-stick pan or tawa on medium and brush it with a little oil. Pour a ladle of batter in the centre and spread it gently in circles.',
+           'Drizzle a few drops of oil around the edges. Cook for 2 to 3 minutes until the bottom is golden and the top looks set.',
+           'Flip and cook the other side for 1 to 2 minutes. Serve hot with green chutney, ketchup or yogurt, or cool and roll up for lunchboxes.']},
 ]
 
 POSTS = [
+    {'slug': 'why-are-women-always-expected-to-serve',
+ 'title': 'Why are women always expected to serve?',
+ 'summary': 'Guests arrive and somehow the woman gets up to make the tea. On society\'s "default setting" for women, and why keeping the peace still costs us something.',
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '6 min read',
+ 'image': '/images/aanchal-kitchen.jpg',
+ 'blocks': [('p',
+             "You know the moment. Guests come over, or an older relative asks for a glass of water, and before anyone has said a word, the room has already decided who's getting up. It's the woman. "
+             "It's almost always the woman."),
+            ('p', 'I made a Reel reacting to a short interview clip about exactly this, and the question I put on screen was simple: why are women always expected to serve?'),
+            ('ig', 'https://www.instagram.com/reel/Dek7s7TsLY4/', 'Watch the Reel on Instagram'),
+            ('h', 'The clip'),
+            ('p',
+             'In the clip, a woman describes a very ordinary scene. Some elderly people come over and ask for water, and in that second she realises she is the one expected to bring it, simply '
+             'because she is the woman in the room. She calls it a "default setting" in our society, and she points out that even when you live a modern life, the setting can quietly switch back '
+             'on.'),
+            ('p', 'That phrase stayed with me. A default setting is the thing that happens when nobody actively chooses anything else. Nobody has to say "you serve". It just happens.'),
+            ('h', 'It has nothing to do with how independent you are'),
+            ('p', "Here's what I wrote in my caption, and what I keep coming back to: household host duties land on women no matter how independent or well-travelled they are."),
+            ('p',
+             "You can have a full-time job, your own money, your own opinions, a passport full of stamps. I work full time in home insurance. I'm raising a two-year-old with my husband. And still, "
+             'the unspoken script in a lot of South Asian homes, and in plenty of others too, says that when guests walk in, the woman goes to the kitchen.'),
+            ('p', "The independence is real. It just doesn't seem to count once the doorbell rings."),
+            ('quote', "Serving the tea to keep the peace doesn't mean the expectation isn't there."),
+            ('h', 'Why most of us just make the tea'),
+            ('p', 'I want to be fair to every woman reading this, because I know exactly what most of us do in that moment. We make the tea. We bring the water. We put out the snacks.'),
+            ('p',
+             "Not because we've agreed with the rule, but because we're choosing our battles. A family gathering, a festival, a visit from elders: it rarely feels like the right time to start a "
+             'conversation about gender roles. So we serve to keep the peace and avoid an argument nobody has the energy for.'),
+            ('p', "I don't think that makes anyone weak or a hypocrite. Keeping the peace is a skill, and a lot of women are very, very good at it."),
+            ('p',
+             "But I also think we should be honest that keeping the peace isn't free. When you are the one who always gets up, you're also the one who misses half the conversation, eats last, and "
+             "goes home more tired than everyone else. And the expectation doesn't shrink just because nobody fights about it. If anything, the quieter it is, the more permanent it gets."),
+            ('h', "Hosting isn't the problem"),
+            ('p',
+             "I want to be clear about this part. I don't think serving guests is a bad thing. Hospitality is a beautiful part of our culture. Feeding people, making someone feel welcome, putting a "
+             "hot cup of chai in an elder's hands: there's love in that."),
+            ('p',
+             "The problem isn't the tea. The problem is that it's automatic. When a job lands on one person because of her gender, not because she offered, not because it's her turn, not because "
+             "she's the one who knows where things are, it stops being hospitality and starts being an assumption."),
+            ('p', 'There is a big difference between "I\'d love to make everyone chai" and "of course she\'ll make the chai".'),
+            ('h', "What I'd like our kids to see"),
+            ('p', "This is where being a mom changes how I think about it. My son is two. He's watching everything right now, even when it doesn't look like he is."),
+            ('p',
+             "If he grows up seeing that the women in the room always get up and the men always stay seated, he'll learn that as normal before he's old enough to question it. Not because anyone sat "
+             "him down and taught him, but because that's how default settings work. They get passed on by watching."),
+            ('p', "I'd much rather he grows up seeing that whoever is closest to the kitchen gets up. That hosting is a team job. That offering someone water is just good manners, for everyone."),
+            ('h', 'Small ways to change the setting'),
+            ('p', "I don't think this changes with one big family argument. I think it changes with lots of small, ordinary moments. A few ideas that feel realistic to me:"),
+            ('p',
+             '• <strong>Talk about it before guests arrive, not during.</strong> Deciding together who does drinks, who does food and who clears up is so much easier at home than in front of '
+             'relatives.<br>• <strong>Partners, get up first.</strong> The quickest way to break a default is for someone else to move before the woman does. Nobody needs to make a speech.<br>• '
+             '<strong>Make it a family job.</strong> Kids can carry napkins, hand out plates and offer water. Boys and girls both.<br>• <strong>Notice it out loud, gently.</strong> Sometimes just '
+             'saying "why don\'t you sit, I\'ve got this" to another woman in the room is enough.<br>• <strong>Let go of the guilt.</strong> If you choose to make the tea, make it because you want '
+             "to, not because you think you'll be judged if you don't."),
+            ('p', 'None of this means throwing out our traditions. It means keeping the warmth of them and dropping the part that says only one kind of person is responsible for it.'),
+            ('h', 'The real question'),
+            ('p',
+             "I asked in my Reel whether you've ever felt this unspoken expectation, and I'll ask it again here, because I think nearly every woman has a story. Maybe it was at a wedding, maybe at "
+             'Diwali, maybe the first time you visited your in-laws, maybe last weekend.'),
+            ('p', "The expectation might be unspoken, but that doesn't mean we have to stay quiet about it."),
+            ('ask',
+             'Have you felt the "default setting"?',
+             'Tell me about a time you were expected to serve just because you were the woman in the room, or a family that does it differently. Comment on my Instagram or email me at '
+             "aanchal@nurturedbyaanchal.com. With your permission, I'll share a few stories (anonymously if you like) in a follow-up post."),
+            ('p',
+             "<small>This post expands on my own Reel, which reacts to a short interview clip (credited on screen to Pinkvilla). The speaker's words are paraphrased; watch the original for full "
+             'context. These are my personal views.</small>')]},
+    {'slug': 'raising-a-child-starts-with-working-on-yourself',
+ 'title': 'Raising a child starts with working on yourself',
+ 'summary': 'So much of what we carry as adults was handed down by parents who never looked in the mirror. Why I think breaking the cycle starts with us, not our kids.',
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '6 min read',
+ 'image': '/images/album/newborn-forest.jpg',
+ 'blocks': [('p',
+             'Before I became a mom, I thought parenting was mostly about the child. Feeding them, teaching them, keeping them safe, getting them to sleep. All of that is true. But two years in, I '
+             'think the bigger job is something nobody really warns you about: parenting is also about you.'),
+            ('p', 'I made a Reel reacting to a podcast clip with the caption "every couple needs to hear this", and the question on screen was: is wrong parenting hurting the next generation?'),
+            ('ig', 'https://www.instagram.com/reel/DefyF2Zsts2/', 'Watch the Reel on Instagram'),
+            ('h', 'What I said'),
+            ('p',
+             'My caption was blunt, and I still stand by it: most emotional baggage in adults is inherited damage from parents who refused to look in the mirror. Raising a child requires fixing '
+             'yourself first.'),
+            ('p',
+             "The clip makes a similar point. If a parent never deals with what happened to them, it doesn't just disappear. It gets passed on to the child, and then that child passes it on again, "
+             'until someone in the chain decides it has to end.'),
+            ('quote', 'Raising a child requires fixing yourself first.'),
+            ('h', 'Inherited, not chosen'),
+            ('p',
+             "I want to be careful here, because I'm not saying our parents were bad people. In my post about whether Indian parents are toxic or just scared, I wrote that a lot of our parents acted "
+             'out of fear, and that they were doing their best with what they had. I still believe that.'),
+            ('p',
+             'But "doing their best" and "passing on their wounds" can both be true at the same time. A parent who was shouted at as a child might shout without even noticing. A parent who was never '
+             'allowed to say no might struggle to let their child say no. A parent who grew up worrying about money might turn every small expense into a crisis. Nobody chose these patterns. They '
+             'were handed down.'),
+            ('p',
+             "That's what I mean by inherited. Most of the things we carry, the anger that comes out too fast, the guilt, the need to please everyone, the fear of what people will say, didn't start "
+             "with us. And they won't stop with us either, unless we do something about them."),
+            ('h', 'The mirror part'),
+            ('p', 'The hardest phrase in my caption is "refused to look in the mirror". Looking in the mirror is uncomfortable. It means asking questions like:'),
+            ('p',
+             '• Why does this particular thing my child does make me so angry?<br>• Whose voice is it when I hear myself say that?<br>• Am I reacting to my son right now, or to something that '
+             'happened to me years ago?<br>• What do I want him to remember about how I spoke to him?'),
+            ('p',
+             "The answers aren't always comfortable. Every parent gets tired, and every parent reacts in ways they're not proud of sometimes. I don't think the goal is to never get it wrong. I think "
+             'the goal is to notice, own it, and do a little better the next time.'),
+            ('p', "And when I get it wrong, I want to be the kind of parent who can say sorry to her child. That's something a lot of us never heard growing up."),
+            ('h', 'Why it matters for couples, too'),
+            ('p',
+             "The clip was framed as something every couple needs to hear, and I think that's exactly right. When two people raise a child together, they each bring their own family's patterns into "
+             'the house. One of you might have grown up in a loud, expressive home and the other in a quiet one where nothing was ever discussed. One of you might think discipline means strictness, '
+             'the other might think it means talking things through.'),
+            ('p',
+             'If you never talk about where those instincts come from, you end up fighting about the surface: bedtime, screen time, what to say when the toddler throws food. But the real '
+             'conversation is underneath: what did each of us learn as kids, and which parts do we actually want to pass on?'),
+            ('p', "Those are not easy conversations. But I'd much rather have them now, while our son is small, than discover the patterns when he's a teenager."),
+            ('h', 'Working on yourself is not selfish'),
+            ('p',
+             'A lot of moms, especially in South Asian families, are taught that putting time into yourself is selfish. That a good mother gives everything to her child and keeps nothing for '
+             'herself.'),
+            ('p',
+             'I see it the other way around. Working on yourself is one of the most unselfish things you can do for your child. Whether that looks like reading, journaling, talking honestly with '
+             "your partner, setting boundaries with your own family, or speaking to a counsellor, it's all part of raising a child who doesn't have to carry your baggage on top of their own."),
+            ('p', "Your child doesn't need a perfect parent. They need one who is willing to look in the mirror."),
+            ('h', 'Breaking the cycle, one day at a time'),
+            ('p',
+             "I don't think anyone breaks a generational pattern in one dramatic moment. It happens in small choices: lowering your voice when you want to raise it, letting your child have big "
+             'feelings without shaming them, apologising when you mess up, and refusing to say the hurtful thing that was said to you.'),
+            ('p', "Every one of those small choices is a link in the chain that doesn't get passed on."),
+            ('ask',
+             'What pattern are you choosing not to pass on?',
+             "Is there something from your own childhood that you've decided ends with you? Or something you've realised you want to keep? Tell me in the comments on Instagram or email me at "
+             "aanchal@nurturedbyaanchal.com. With your permission, I'll share a few answers (anonymously if you like) in a follow-up post."),
+            ('p',
+             "<small>This post expands on my own Reel, which reacts to a short podcast clip. It's my personal opinion, not parenting or mental health advice. If old family patterns are weighing on "
+             'you, a counsellor or therapist can really help.</small>')]},
     {'slug': 'our-mothers-fought-for-stability-we-fought-for-identity',
      'title': 'Our mothers fought for stability. We fought for identity.',
      'summary': "My most watched Reel ever is about why modern women feel like they're failing. You're not. The rules didn't get replaced, they piled up.",

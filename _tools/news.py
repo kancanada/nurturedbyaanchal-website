@@ -3,6 +3,121 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+    {'slug': 'cadbury-oreo-treat-bars-noras-dessert-allergy-recall',
+ 'title': "Allergy recalls: Cadbury Oreo bars and Nora's desserts",
+ 'summary': "Cadbury Dairy Milk Oreo treat bars may contain pistachio and two Nora's non-dairy desserts contain peanut. Codes to check before you fill treat bags.",
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '4 min read',
+ 'image': 'https://images.unsplash.com/photo-1623660053975-cf75a8be0908?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'Squares of milk chocolate bars on a white table',
+ 'credit': 'Photo via Unsplash',
+ 'blocks': [('p',
+             'If you have a child with a nut or peanut allergy, two recalls from the Canadian Food Inspection Agency (CFIA) this month are worth a quick look in your pantry and freezer, especially '
+             'with holiday treat bags and stocking stuffers coming up.'),
+            ('p', "Both were posted on November 20, 2026 and both are Class 1, the CFIA's highest-risk category. Neither affects people without the allergy."),
+            ('p',
+             'Undeclared allergen recalls happen when an ingredient ends up in a product without being listed on the label, for example through a change in recipe, a mix-up in packaging or shared '
+             'equipment. The food itself is safe for most people. The risk is for anyone who relies on the ingredient list to avoid a specific allergen, which is exactly what allergy families are '
+             'taught to do.'),
+            ('h', 'Cadbury Dairy Milk Oreo treat-size bars: undeclared pistachio'),
+            ('p',
+             'According to the <a href="https://recalls-rappels.canada.ca/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio" rel="noopener">recall '
+             'notice</a>, Mondelez Canada is recalling Cadbury Dairy Milk Oreo treat-size bars because they may contain pistachio that is not listed on the label. Pistachio is a tree nut.'),
+            ('p', 'The recall covers the small treat-size bars on their own and two of the big Halloween-style multipacks that include them:'),
+            ('p',
+             '• <strong>Dairy Milk Oreo treat-size bar</strong> (about 14.5 g): codes 2026 JA 3 and 2026 JA 4.<br>• <strong>Favourites 45 Fun Treats</strong>, 498 g, UPC 0 61200 01984 1: codes '
+             'starting BV131 or BV132 listed on the notice, with a 2027 JA 03 or 2027 JA 04 date.<br>• <strong>Favourites 90 Fun Treats</strong>, 993 g, UPC 0 61200 01986 5: codes BV14926373, '
+             'BV14926375 and BV14826372.'),
+            ('p',
+             'The notice says the products were sold nationally and online, that the recall was triggered by a consumer complaint, and that one reaction has been reported. Check the notice for the '
+             'full list of multipack codes before you throw anything out.'),
+            ('h', "Nora's non-dairy frozen desserts: undeclared peanut"),
+            ('p',
+             'In a separate <a href="https://recalls-rappels.canada.ca/en/alert-recall/certain-nora-s-brand-non-dairy-frozen-desserts-recalled-due-undeclared-peanut" rel="noopener">recall '
+             "notice</a>, Nora's Non-Dairy Ltd. is recalling two 500 mL non-dairy frozen desserts because they contain peanut that is not on the label."),
+            ('p',
+             '• <strong>Strawberries &amp; Crème</strong>, 500 mL, UPC 6 27843 81420 7: codes AGRT1600/BF142T, TG-BF142T BBD:22MAY2028 and TG-BF224T BBD:12AUG2028.<br>• <strong>Vanilla '
+             'Bean</strong>, 500 mL, UPC 6 27843 81423 8: code TG-BF142T BBD:22MAY2028.'),
+            ('p',
+             'The CFIA says these were distributed in British Columbia and Ontario and possibly other provinces. The problem was found through CFIA testing, and no reactions had been reported when '
+             'the notice was posted.'),
+            ('p',
+             'This one is easy to miss, because a lot of families buy non-dairy desserts precisely because of a food allergy in the house. If your child has a dairy allergy and a peanut allergy, '
+             "it's worth checking the freezer today."),
+            ('h', 'What to do'),
+            ('p',
+             'For both recalls, the CFIA says not to eat, serve or sell the products, and to throw them out or return them to the store where you bought them. If someone has a reaction, the agency '
+             'advises contacting a health professional. You can find both notices, and every other current recall, on the <a href="https://recalls-rappels.canada.ca/en" rel="noopener">Government of '
+             'Canada recalls site</a>.'),
+            ('p', 'A couple of practical things that help me when recalls come out:'),
+            ('p',
+             "• Take a photo of the code on the package before you throw it out, in case the store asks for proof.<br>• If you've already split a multipack into treat bags or lunchboxes, check those "
+             'too.<br>• Let grandparents, babysitters and daycare know, since they often keep their own stash of treats.<br>• You can sign up for recall alerts from the Government of Canada so you '
+             'hear about the next one right away.'),
+            ('think',
+             "As a mom, I think allergy recalls are the scariest kind, because you've done everything right. You read the label, and the label was wrong. I'm glad these were caught. If your little "
+             'one has allergies, please share this with the people who buy treats for them over the holidays. Grandparents especially.')],
+ 'sources': [('Government of Canada: Cadbury brand Dairy Milk Oreo Candy (treat size bar) recalled due to undeclared pistachio, November 20, 2026',
+              'https://recalls-rappels.canada.ca/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio'),
+             ("Government of Canada: Certain Nora's brand Non-Dairy Frozen Desserts recalled due to undeclared peanut, November 20, 2026",
+              'https://recalls-rappels.canada.ca/en/alert-recall/certain-nora-s-brand-non-dairy-frozen-desserts-recalled-due-undeclared-peanut'),
+             ('Government of Canada: Recalls and safety alerts', 'https://recalls-rappels.canada.ca/en')]},
+    {'slug': 'surrey-civic-plaza-free-outdoor-skating-2026',
+ 'title': 'Free skating is back at Surrey Civic Plaza',
+ 'summary': "Surrey's free outdoor rink is open daily until February 15, with longer winter-break hours and holiday events. Hours, rentals and the helmet rule for kids.",
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '4 min read',
+ 'image': 'https://images.unsplash.com/photo-1749303933990-53f9c3256a51?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'People skating on an outdoor ice rink at night (not Surrey Civic Plaza)',
+ 'credit': 'Photo via Unsplash (illustrative, not Surrey Civic Plaza)',
+ 'blocks': [('p',
+             "If you're looking for something to do with the kids this winter that doesn't cost a fortune, the City of Surrey's free outdoor skating rink at Surrey Civic Plaza opened for the season "
+             'on November 26.'),
+            ('p',
+             'In a <a href="https://www.surrey.ca/news-events/news/more-free-outdoor-skating-coming-surrey-civic-plaza-winter" rel="noopener">news release</a> on November 17, the city said the rink '
+             'would return with expanded hours, special events and new activities this year. Mayor Doug McCallum said the city is expanding the program "so even more residents can come out."'),
+            ('h', 'When it is open'),
+            ('p',
+             'According to the city\'s <a href="https://www.surrey.ca/plazaskating" rel="noopener">Skating at the Plaza page</a>, the rink is open daily from November 26, 2026 to February 15, 2027. '
+             'Public skating is free and drop-in.'),
+            ('p',
+             '• <strong>Monday to Friday:</strong> public skating 3 pm to 9 pm (the tent opens at 2 pm).<br>• <strong>Saturday and Sunday:</strong> 12 pm to 9 pm (tent opens at 11 am).<br>• '
+             '<strong>Winter break, December 19 to January 3:</strong> 12 pm to 9 pm every day.<br>• <strong>Holiday hours</strong> on December 24, 25, 26 and 31 and January 1: 1 pm to 4 pm.'),
+            ('p',
+             'Skating runs in 40-minute sessions with 20 minutes of ice cleaning in between. You need a wristband to skate, which you pick up at the skate shop, and the city says to expect waits at '
+             'busy evening and weekend times.'),
+            ('h', 'What it costs'),
+            ('p',
+             "Skating itself is free. If you don't have skates, rentals are $5 a pair per time slot, debit or credit only. The city lists hockey and figure skates in youth sizes 7 to 13 and adult "
+             'sizes 1 to 15, in limited quantities, so if your little one has their own skates, bring them.'),
+            ('h', 'Rules parents should know'),
+            ('p', "A few rules on the city's page are worth knowing before you go with little ones:"),
+            ('p',
+             '• <strong>Helmets are required for kids 12 and under</strong>, and strongly recommended for everyone. Helmets are free to borrow in sizes XS to XL.<br>• Children must be supervised by '
+             "an adult.<br>• You can't carry children on the ice.<br>• Strollers aren't allowed on the ice. Wheelchair users are welcome and must wear an approved helmet.<br>• No food or drink on "
+             'the ice.'),
+            ('p',
+             "The city also notes that ice conditions change with the weather, and that closures for weather or repairs are posted on the rink's page. With this week's storm and flood warnings "
+             "around Metro Vancouver, it's worth checking that page before you head out."),
+            ('h', 'Holiday events'),
+            ('p',
+             'The city has a list of themed events at the plaza through December, including a <strong>Breakfast with Santa</strong> on December 5, which the news release says is new this year. Other '
+             "dates listed include Holiday Memories on December 4 and 5, a Sugar Plum Skate on December 11 and 12, and a free outdoor movie night showing <em>Elf</em> on December 18. Valentine's Day "
+             'and Family Day celebrations are planned for later in the season.'),
+            ('h', 'Getting there'),
+            ('p',
+             "Surrey Civic Plaza is at 13450 104 Avenue, right beside Surrey Central SkyTrain Station and bus loop, which makes it one of the easier family outings to reach without a car. There's "
+             'paid parking under the plaza at City Hall. Washrooms are inside City Hall.'),
+            ('p', "The tent and rink can also be booked for birthday parties and community groups outside public hours, for up to 99 guests. Pricing is by request through the city's page."),
+            ('think',
+             'With a two-year-old at home, I know free things to do in a Vancouver winter are gold, and this one is right on the SkyTrain. I love that the helmet rule for kids is clear and the '
+             'helmets are free. If you go, try a weekday afternoon right when it opens to skip the evening rush. And if your kids skate there this winter, tell me how it went!')],
+ 'sources': [('City of Surrey: More free outdoor skating coming to Surrey Civic Plaza this winter, November 17, 2026',
+              'https://www.surrey.ca/news-events/news/more-free-outdoor-skating-coming-surrey-civic-plaza-winter'),
+             ('City of Surrey: Skating at the Plaza', 'https://www.surrey.ca/plazaskating'),
+             ('Vancouver Rundown, November 26, 2026', 'https://vancouverrundown.substack.com/p/vancouver-rundown-thursday-november-df5')]},
     {'slug': 'bc-education-savings-grant-ending-2028',
      'title': "B.C.'s free $1,200 RESP grant is ending in 2028",
      'summary': 'B.C. is ending its $1,200 Training and Education Savings Grant in April 2028. Who can still get it, how to apply, and why families want more time.',
