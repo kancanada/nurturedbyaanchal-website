@@ -322,7 +322,10 @@ write("/shop/", head("Shop", "Aanchal's guides and the products she uses at home
 """ + NEWS + footer())
 
 # ================= DEALS =================
-from deals import DEALS, GROUPS
+DEALS_CTA = ('<section class="deals-cta"><div class="wrap"><p><strong>Deals for busy families:</strong> '
+             'my live codes and picks from Canadian brands, all in one place.</p>'
+             '<a class="btn btn-ghost-dark" href="/deals/">See current deals</a></div></section>\n')
+from deals import DEALS, GROUPS, LIVE
 def deal_card(d):
     name, grp, city, what, site, prog, deal = d
     badge = f'<span class="d-badge on">{html.escape(deal)}</span>' if deal else '<span class="d-badge">Deal coming</span>'
@@ -332,6 +335,11 @@ def deal_card(d):
 sections = "".join(
     f'<h2 class="d-group">{t}</h2><div class="deal-grid">' + "".join(deal_card(d) for d in DEALS if d[1] == g) + "</div>"
     for g, t in GROUPS if any(d[1] == g for d in DEALS))
+live_deals = ('<h2 class="d-group" id="live">Live now</h2><div class="deal-grid">' + "".join(
+    f'''<article class="deal deal-live"><div class="d-top"><span class="d-badge on">{html.escape(b)}</span><span class="d-city">{html.escape(c)}</span></div>
+      <h3>{html.escape(n)}</h3><p>{html.escape(w)}</p><p><strong>{html.escape(how)}</strong></p>
+      <a class="btn" href="{l}" rel="sponsored noopener" target="_blank">Shop {html.escape(n)}</a></article>''' for n, c, w, l, b, how in LIVE) + "</div>"
+    + '<h2 class="d-group">Coming soon</h2><p class="note">Brands I\'ve applied to or am talking with. Codes appear here as soon as they\'re real.</p>') if LIVE else ""
 picks_deals = ""
 if PICKS:
     picks_deals = ('<h2 class="d-group" id="amazon-picks">Product picks on Amazon.ca</h2>'
@@ -346,6 +354,7 @@ write("/deals/", head("Deals for busy families", "Discounts on Canadian brands f
     <div class="d-unlock"><div><h2>Unlock member deals</h2><p>Codes for these brands go to my email list first. Join free and I'll send them as each one goes live.</p></div>
       <a class="btn" href="mailto:{EMAIL}?subject=Subscribe%20-%20deals&amp;body=Hi%20Aanchal%2C%20please%20send%20me%20your%20member%20deals.">Unlock deals by email</a></div>
     <p class="note">How this works: I earn a small commission when you buy through some of these links, at no extra cost to you. Paid partnerships are always labelled. <a href="/disclosure/">Full disclosure</a>.</p>
+    {live_deals}
     {sections}
     {picks_deals}
   </div></section>
@@ -470,7 +479,7 @@ for p in POSTS:
     {byline(p, p.get("read","5 min read"))}
     {render_blocks(p["blocks"])}
   </div></section>
-""" + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
+""" + DEALS_CTA + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
 
 # ================= NEWS =================
 from news import NEWS as NEWS_ITEMS
@@ -623,7 +632,7 @@ for r in RECIPES:
     </div>
     <h2>More recipes you'll like</h2>
   </div><div class="wrap"><div class="r-grid">{related}</div></div></section>
-""" + NEWS + footer(IG_SCRIPT))
+""" + DEALS_CTA + NEWS + footer(IG_SCRIPT))
 
 # ================= SITEMAP =================
 paths = ["/", "/deals/", "/about/", "/recipes/", "/news/", "/blog/", "/shop/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]

@@ -484,3 +484,8 @@ ul.sources li{margin:6px 0}
 .pick-img img{max-height:340px;width:auto;max-width:100%;object-fit:contain;margin:0 auto}
 .picks-page .ask.think{margin:20px 0 16px;padding:22px}
 .foot-aff{font-size:.85rem;opacity:.8;margin-top:18px}
+
+.deals-cta{padding:28px 0;border-top:1px solid rgba(102,102,64,.15)}
+.deals-cta .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.deals-cta p{margin:0;max-width:60ch}
+.deal-live{border-color:#666640}

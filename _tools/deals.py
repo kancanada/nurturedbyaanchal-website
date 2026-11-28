@@ -3,7 +3,6 @@ Only brands with a creator/affiliate program. `deal` stays None until Aanchal ha
 `link` is the plain brand site until the affiliate link is connected."""
 DEALS = [
  # name, category group, city, what they make, site, program, deal
- ("Loulou Lollipop", "Toddler", "Richmond, BC", "Muslin swaddles, bibs and toddler essentials.", "https://louloulollipop.ca", "Ambassador program", "10% code coming"),
  ("mini mioche", "Toddler", "Toronto, ON", "GOTS organic cotton clothes for babies to adults, made in Canada.", "https://minimioche.com", "Fammbassador program", None),
  ("Mabel's Labels", "Toddler", "Hamilton, ON", "Waterproof name labels for daycare bottles, clothes and gear.", "https://mabelslabels.com", "Affiliate program", None),
  ("Aleva Naturals", "Toddler", "Ontario", "Natural, vegan skincare for babies and moms.", "https://www.alevanaturals.com", "Ambassador & affiliate program", None),
@@ -13,7 +12,6 @@ DEALS = [
  ("Blume", "Mom", "Vancouver, BC", "Clean skincare and mineral SPF.", "https://www.blume.com", "Blume Insiders", None),
  ("Elate", "Mom", "Victoria, BC", "Vegan, low-waste cosmetics.", "https://elatebeauty.com", "Affiliate program", None),
  ("Nudestix", "Mom", "Toronto, ON", "Multi-use makeup sticks for two-minute mornings.", "https://www.nudestix.ca", "Nude Squad", None),
- ("DivaCup", "Mom", "Kitchener, ON", "Reusable menstrual cups and discs.", "https://divacup.com", "DIVA Community", None),
  ("Aisle", "Mom", "Vancouver, BC", "Leakproof period underwear and reusable pads.", "https://periodaisle.com", "Ambassador program", None),
  ("Knix", "Mom", "Toronto, ON", "Leakproof underwear and activewear.", "https://knix.ca", "Ambassador program", None),
  ("DUER", "Mom", "Vancouver, BC", "Stretch performance jeans for commuting and everyday.", "https://duer.com/en-ca", "Affiliate program", None),
@@ -23,5 +21,14 @@ DEALS = [
  ("Organika", "Fitness", "Richmond, BC", "Collagen and natural health supplements.", "https://organika.com", "Live Healthy Crew", None),
  ("Vega", "Fitness", "Burnaby, BC", "Plant-based protein powders.", "https://myvega.com", "Affiliate program", None),
  ("WildBird", "Toddler", "US", "Baby carriers and ring slings.", "https://wildbird.co", "Affiliate program", None),
+]
+# Live deals: only brands where Aanchal has a real code or link (from the Deals feed in
+# "claude/Website Deals Page - Handoff.md"). Never add a code, discount or link she hasn't received.
+# name, city, what they make, link, badge, how-to line
+LIVE = [
+ ("Epicure", "Victoria, BC", "Spice blends and seasonings for quick, healthy family meals.", "https://epicure.com",
+  "Use code AANCHALBATHIJA", "Use my code AANCHALBATHIJA at checkout."),
+ ("Loulou Lollipop", "Richmond, BC", "Muslin swaddles, bibs and toddler essentials.", "https://lcshop.co/D6Ik6F",
+  "Shop my picks", "Shop the pieces I picked from their range."),
 ]
 GROUPS = [("Toddler", "For the little one"), ("Mom", "For mom"), ("Fitness", "Fitness & nutrition"), ("Home", "Home")]
