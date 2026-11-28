@@ -1,34 +1,32 @@
-"""Deals page data. Source: Prospecting Agent dashboard (Andy), 2026-11-24.
-Only brands with a creator/affiliate program. `deal` stays None until Aanchal has a real code;
-`link` is the plain brand site until the affiliate link is connected."""
-DEALS = [
- # name, category group, city, what they make, site, program, deal
- ("mini mioche", "Toddler", "Toronto, ON", "GOTS organic cotton clothes for babies to adults, made in Canada.", "https://minimioche.com", "Fammbassador program", None),
- ("Mabel's Labels", "Toddler", "Hamilton, ON", "Waterproof name labels for daycare bottles, clothes and gear.", "https://mabelslabels.com", "Affiliate program", None),
- ("Aleva Naturals", "Toddler", "Ontario", "Natural, vegan skincare for babies and moms.", "https://www.alevanaturals.com", "Ambassador & affiliate program", None),
- ("ATTITUDE", "Home", "Montreal, QC", "Vegan body care, laundry and cleaning for the whole family.", "https://attitudeliving.com", "Ambassador Club", None),
- ("Graydon", "Mom", "Toronto, ON", "Made-in-Canada natural skincare for sensitive skin.", "https://graydonskincare.ca", "Skin Squad", None),
- ("Three Ships", "Mom", "Toronto, ON", "Plant-based Canadian skincare.", "https://www.threeshipsbeauty.ca", "Influencer & affiliate program", None),
- ("Blume", "Mom", "Vancouver, BC", "Clean skincare and mineral SPF.", "https://www.blume.com", "Blume Insiders", None),
- ("Elate", "Mom", "Victoria, BC", "Vegan, low-waste cosmetics.", "https://elatebeauty.com", "Affiliate program", None),
- ("Nudestix", "Mom", "Toronto, ON", "Multi-use makeup sticks for two-minute mornings.", "https://www.nudestix.ca", "Nude Squad", None),
- ("Aisle", "Mom", "Vancouver, BC", "Leakproof period underwear and reusable pads.", "https://periodaisle.com", "Ambassador program", None),
- ("Knix", "Mom", "Toronto, ON", "Leakproof underwear and activewear.", "https://knix.ca", "Ambassador program", None),
- ("DUER", "Mom", "Vancouver, BC", "Stretch performance jeans for commuting and everyday.", "https://duer.com/en-ca", "Affiliate program", None),
- ("Encircled", "Mom", "Toronto, ON", "Versatile, Canadian-made travel and everyday clothing.", "https://encircled.ca", "Affiliate HQ", None),
- ("SweetLegs", "Fitness", "Kelowna, BC", "Leggings and apparel.", "https://www.sweetlegs.ca", "Ambassador program", None),
- ("Botanica", "Fitness", "Vancouver, BC", "Plant protein, greens and herbal supplements.", "https://botanicahealth.com", "Affiliate program", None),
- ("Organika", "Fitness", "Richmond, BC", "Collagen and natural health supplements.", "https://organika.com", "Live Healthy Crew", None),
- ("Vega", "Fitness", "Burnaby, BC", "Plant-based protein powders.", "https://myvega.com", "Affiliate program", None),
- ("WildBird", "Toddler", "US", "Baby carriers and ring slings.", "https://wildbird.co", "Affiliate program", None),
+"""Brands I love page (/brands/). Rebuilt 2026-11-28 at Anuj's request (was the Deals page).
+
+Only brands Aanchal has a real relationship with: brands she has been paid by, brands she
+personally uses (confirmed in the Creator Profile), and brands where she has a live affiliate
+code or link (from the Deals feed in "claude/Website Deals Page - Handoff.md").
+Never list a brand she has only applied to. Never write a "why I love it" line that isn't true:
+use only what she said in her own content or what Anuj/Aanchal confirmed. If there is no
+confirmed reason yet, leave `why` empty and the card shows what the brand makes instead.
+
+Fields: name, what they sell, why (her words, or ""), link, button label, tag, code (or "")
+tag is one of: "I use it", "Paid partnership", "Affiliate"
+"""
+BRANDS = [
+    {"name": "UPPAbaby", "what": "Strollers and car seats.",
+     "why": "We used the Cruz V2 stroller and the Mesa infant car seat from the day our son was born, and we loved both.",
+     "link": "https://uppababy.com/", "button": "Visit UPPAbaby", "tag": "I use it", "code": ""},
+    {"name": "Avee Health", "what": "Same-day online doctor visits for people in B.C.",
+     "why": "When my son and husband were sick, Avee got them seen by a doctor within hours, from home.",
+     "link": "https://www.avee.health/", "button": "Visit Avee Health", "tag": "Paid partnership", "code": ""},
+    {"name": "Sprout Moms", "what": "Sprouted ragi and date snacks for little kids.",
+     "why": "I swapped packaged biscuits for their sprouted ragi bites, and my two-year-old actually eats them.",
+     "link": "https://youtube.com/shorts/eVKeSiIo-pg", "button": "Watch my video", "tag": "Paid partnership", "code": ""},
+    {"name": "Upyogaa", "what": "Magnesium supplements.",
+     "why": "I picked their magnesium as a gift for my mom.",
+     "link": "https://www.instagram.com/upyogaa_official/", "button": "Visit Upyogaa", "tag": "Paid partnership", "code": ""},
+    {"name": "Epicure", "what": "Spice blends and seasonings for quick weeknight meals. Made in Victoria, B.C.",
+     "why": "",
+     "link": "https://epicure.com", "button": "Shop Epicure", "tag": "Affiliate", "code": "AANCHALBATHIJA"},
+    {"name": "Loulou Lollipop", "what": "Muslin swaddles, bibs and toddler essentials. Made in Richmond, B.C.",
+     "why": "",
+     "link": "https://lcshop.co/D6Ik6F", "button": "Shop my picks", "tag": "Affiliate", "code": ""},
 ]
-# Live deals: only brands where Aanchal has a real code or link (from the Deals feed in
-# "claude/Website Deals Page - Handoff.md"). Never add a code, discount or link she hasn't received.
-# name, city, what they make, link, badge, how-to line
-LIVE = [
- ("Epicure", "Victoria, BC", "Spice blends and seasonings for quick, healthy family meals.", "https://epicure.com",
-  "Use code AANCHALBATHIJA", "Use my code AANCHALBATHIJA at checkout."),
- ("Loulou Lollipop", "Richmond, BC", "Muslin swaddles, bibs and toddler essentials.", "https://lcshop.co/D6Ik6F",
-  "Shop my picks", "Shop the pieces I picked from their range."),
-]
-GROUPS = [("Toddler", "For the little one"), ("Mom", "For mom"), ("Fitness", "Fitness & nutrition"), ("Home", "Home")]
