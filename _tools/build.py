@@ -90,6 +90,7 @@ def head(title, desc, path, extra=""):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{path}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="p:domain_verify" content="e6897d2d2533594468cfc3d873342736">
 <meta property="og:title" content="{html.escape(full)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}{path}">
