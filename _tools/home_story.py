@@ -99,7 +99,7 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
     <div class="reveal">
       <h2>For brands</h2>
       <p>A real working mom with a highly engaged audience of women who argue in the comments, save, and share. I make UGC that brands run as ads, plus Reels, recipe posts and newsletter features.</p>
-      <p class="proof-line">Recent work: a paid UGC video for <a href="{AVEE}" rel="noopener">Avee Health</a>, which they ran as an ad.</p>
+      <p class="proof-line">Recent work: a paid UGC video for <a href="{AVEE}" rel="noopener">Avee Health</a>, which they ran as an ad, plus paid Reels for Upyogaa and Sprout Moms.</p>
       <a class="btn btn-light" href="/work-with-me/">Work with me</a>
     </div>
     <div class="brand-stats reveal">
@@ -108,6 +108,14 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
       <div><b data-count="42">42</b><span>Reels past 10K views</span></div>
       <div><b>YVR</b><span>Vancouver-based, working across Canada &amp; the US</span></div>
     </div>
+  </div>
+  <div class="wrap partner-row reveal">
+    <h3>Brands I've worked with</h3>
+    <ul class="partner-logos">
+      <li><a href="https://www.avee.health/" rel="noopener" target="_blank"><img src="/images/brands/avee-health.svg" alt="Avee Health" width="160" height="49" loading="lazy"></a></li>
+      <li><a href="https://www.instagram.com/upyogaa_official/" rel="noopener" target="_blank"><img src="/images/brands/upyogaa.png" alt="Upyogaa" width="170" height="25" loading="lazy"></a></li>
+      <li><a href="https://youtube.com/shorts/eVKeSiIo-pg" rel="noopener" target="_blank"><img src="/images/brands/sprout-moms.png" alt="Sprout Moms" width="78" height="69" loading="lazy"></a></li>
+    </ul>
   </div>
 </section>
 

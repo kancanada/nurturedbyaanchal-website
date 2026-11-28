@@ -489,3 +489,11 @@ ul.sources li{margin:6px 0}
 .deals-cta .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .deals-cta p{margin:0;max-width:60ch}
 .deal-live{border-color:#666640}
+
+.partner-row{margin-top:56px;padding-top:36px;border-top:1px solid rgba(255,255,255,.25);text-align:center}
+.partner-row h3{color:#fff;font-weight:500;font-size:1.05rem;margin:0 0 20px}
+.partner-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.partner-logos a{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:14px;width:220px;height:96px;padding:14px 22px;transition:transform .2s}
+.partner-logos a:hover,.partner-logos a:focus-visible{transform:translateY(-2px)}
+.partner-logos img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+@media (prefers-reduced-motion:reduce){.partner-logos a{transition:none}}
