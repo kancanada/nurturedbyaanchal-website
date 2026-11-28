@@ -492,7 +492,7 @@ POSTS = [
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '6 min read',
- 'image': '/images/aanchal-kitchen.jpg',
+ 'image': '/images/album/family-festive.jpg',
  'blocks': [('p',
              'It was a Sunday. My son was in the living room asking me to come and play, and I was on my knees scrubbing the bathroom floor, telling him "just five more minutes" for what felt like '
              'the fifth time.'),
@@ -558,7 +558,7 @@ POSTS = [
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '6 min read',
- 'image': '/images/album/maternity-white.jpg',
+ 'image': '/images/album/newborn-forest.jpg',
  'blocks': [('p',
              "There's a feeling I don't think anyone warned me about before I became a mom. It's evening. The day is finally winding down. And the person you love most in the world, the one you've "
              'been waiting all day to sit with, reaches for your hand or puts an arm around you. And something in you quietly says: please, not one more touch.'),
@@ -627,7 +627,7 @@ POSTS = [
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '5 min read',
- 'image': '/images/album/maternity-teal.jpg',
+ 'image': '/images/aanchal-hero.jpg',
  'blocks': [('p',
              "Somehow it's the end of November. Holiday music is playing in every store, the calendar is filling up with year-end everything, and I keep having this moment where I stop and think: "
              'wait, where did this year go?'),
@@ -700,7 +700,7 @@ POSTS = [
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '6 min read',
- 'image': '/images/aanchal-kitchen.jpg',
+ 'image': '/images/album/statue-of-liberty.jpg',
  'blocks': [('p',
              "You know the moment. Guests come over, or an older relative asks for a glass of water, and before anyone has said a word, the room has already decided who's getting up. It's the woman. "
              "It's almost always the woman."),
@@ -769,7 +769,7 @@ POSTS = [
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '6 min read',
- 'image': '/images/album/newborn-forest.jpg',
+ 'image': '/images/album/swing.jpg',
  'blocks': [('p',
              'Before I became a mom, I thought parenting was mostly about the child. Feeding them, teaching them, keeping them safe, getting them to sleep. All of that is true. But two years in, I '
              'think the bigger job is something nobody really warns you about: parenting is also about you.'),
@@ -838,7 +838,7 @@ POSTS = [
      'date': '2026-11-27',
      'date_label': 'November 27, 2026',
      'read': '6 min read',
-     'image': '/images/album/lunch.jpg',
+     'image': '/images/album/maternity-profile.jpg',
      'blocks': [('p', "I've posted a lot of Reels. None of them has travelled the way this one did. As I write this it has close to 800,000 views and more than 120 comments."),
                 ('p', 'So I want to slow down and say properly what I was reacting to, and why I think it hit so many of us.'),
                 ('ig', 'https://www.instagram.com/reel/DevO3AysJOF/', 'Watch the Reel on Instagram'),
@@ -906,7 +906,7 @@ POSTS = [
      'date': '2026-11-27',
      'date_label': 'November 27, 2026',
      'read': '6 min read',
-     'image': '/images/album/eat-pizza.jpg',
+     'image': '/images/album/cozy-sweater.jpg',
      'blocks': [('p', 'One of my Reels had a single line on screen: if emotional damage had an hourly rate, women would be rich.'),
                 ('p',
                  'I meant it as a joke, but only half. In the caption I wrote: your peace is expensive. Stop giving free passes to people who constantly drain you. I want to talk about that second half '
@@ -1123,7 +1123,7 @@ POSTS = [
      'date': '2026-11-26',
      'date_label': 'November 26, 2026',
      'read': '6 min read',
-     'image': '/images/aanchal-hero.jpg',
+     'image': '/images/album/lunch.jpg',
      'blocks': [('p', 'Every January, and honestly every Monday, a lot of us promise ourselves a whole new life. New routine, new body, new habits, new everything. And by Thursday, most of it is gone.'),
                 ('p', "I've been posting a few short Reels about this lately, and when I put them side by side I realised they're all saying the same thing. So here's the longer version, in one place."),
                 ('ig', 'https://www.instagram.com/reel/Df0wTrIsc07/', 'Watch the Reel on Instagram'),
@@ -1193,7 +1193,7 @@ POSTS = [
      'date': '2026-11-25',
      'date_label': 'November 25, 2026',
      'read': '6 min read',
-     'image': '/images/aanchal-hero.jpg',
+     'image': '/images/album/eat-pizza.jpg',
      'blocks': [('p',
                  'A couple of weeks ago I posted a Reel with one simple line on it: stop judging women by their appearance at work. It became one of my most watched Reels this month, which tells me this '
                  'is not a small thing for a lot of you.'),
@@ -1272,7 +1272,7 @@ POSTS = [
      'date': '2026-11-25',
      'date_label': 'November 25, 2026',
      'read': '6 min read',
-     'image': '/images/album/cozy-sweater.jpg',
+     'image': '/images/album/sunglasses-son.jpg',
      'blocks': [('p', 'There\'s one comment I hear more than almost any other: "You\'re so lucky you have time to go work out as a mom."'),
                 ('p', 'I know it\'s usually meant kindly. But I made a Reel about it, because the word "lucky" hides everything that happens around that one hour. Here\'s the longer version.'),
                 ('ig', 'https://www.instagram.com/reel/DfqdLTHsmZX/', 'Watch the Reel on Instagram'),
@@ -1336,7 +1336,7 @@ POSTS = [
         "title": "The motherhood trap: a working mom on why there's no \"right\" choice",
         "summary": "Palki Sharma told three stories of women judged for their motherhood choices. I've lived a version of every one of them.",
         "date": "2026-11-24", "date_label": "November 24, 2026", "read": "5 min read",
-        "image": "/images/album/newborn-forest.jpg",
+        "image": "/images/album/seattle-baby.jpg",
         "blocks": [
             ("p", "Palki Sharma did a short segment on her show about something every mom I know has felt and almost nobody says out loud: whatever you choose, someone will judge it."),
             ("yt", "U--v6SCU6KA", "\"The Motherhood Trap Women Can't Escape\", The Palki Sharma Show on India Global Review (YouTube)."),
@@ -1359,7 +1359,7 @@ POSTS = [
         "title": "Kiara Advani said nobody talks about postpartum. She's right.",
         "summary": "On Raj Shamani's podcast, Kiara Advani spoke about the identity shift after having a baby and giving yourself grace. A working mom's take.",
         "date": "2026-11-24", "date_label": "November 24, 2026", "read": "5 min read",
-        "image": "/images/aanchal-kitchen.jpg",
+        "image": "/images/album/maternity-white.jpg",
         "blocks": [
             ("p", "Kiara Advani talking about life six months after having her daughter has stayed with me all week."),
             ("yt", "DgIuV7rscMc", "\"Kiara Advani on the Emotional Reality of Motherhood\", Raj Shamani Clips (YouTube)."),
@@ -1381,7 +1381,7 @@ POSTS = [
         "title": "\"We gave you freedom\": are Indian parents toxic, or just scared?",
         "summary": "A psychiatrist on Raj Shamani's podcast explained why Indian parents interfere so much. My Short on this got 60K views, so let's go deeper.",
         "date": "2026-11-24", "date_label": "November 24, 2026", "read": "6 min read",
-        "image": "/images/album/family-festive.jpg",
+        "image": "/images/album/family-beach.jpg",
         "blocks": [
             ("p", "My YouTube Short asking whether Indian parents are toxic, or whether it's unintentional emotional guilt, crossed 60K views. Clearly a lot of you feel this. So when I found this clip, I had to write about it."),
             ("yt", "bTu1oVuyGX0", "\"Love, Control or Fear? Why Indian Parents Interfere\", a psychiatrist on Raj Shamani Clips (YouTube)."),
@@ -1403,7 +1403,7 @@ POSTS = [
         "title": "\"Nobody likes a successful woman\"? A working wife responds",
         "summary": "Sandeep Das told Raj Shamani that successful, independent women struggle to marry because of how we're 'wired'. Here's where I agree and where I don't.",
         "date": "2026-11-24", "date_label": "November 24, 2026", "read": "6 min read",
-        "image": "/images/album/couple-mountains.jpg",
+        "image": "/images/album/wedding-veil.jpg",
         "blocks": [
             ("p", "Sandeep Das is back in my feed, this time with another big claim on Raj Shamani's podcast: that in Indian society, nobody really likes a successful, independent woman, and that's why so many high-achieving women struggle to find a partner."),
             ("p", "You can find the conversation by searching \"Sandeep Das Raj Shamani successful women\" on YouTube."),
@@ -1426,7 +1426,7 @@ POSTS = [
         "title": "The \"patriarchal bargain\": why women keep the cycle going (and how to break it)",
         "summary": "On Raj Shamani's podcast, Saloni Khanna explained the patriarchal bargain and why so many women still hand over money decisions. A mom who works in insurance reacts.",
         "date": "2026-11-24", "date_label": "November 24, 2026", "read": "6 min read",
-        "image": "/images/album/pregnant-market.jpg",
+        "image": "/images/aanchal-kitchen.jpg",
         "blocks": [
             ("p", "This episode is older, but one idea from it has stuck with me for days: the <em>patriarchal bargain</em>."),
             ("yt", "KvbLepJMnb8", "\"Cheating Culture, Modern Dating, Patriarchy & Feminism\", Saloni Khanna on Figuring Out with Raj Shamani (YouTube). The patriarchy section is near the end."),
@@ -1451,7 +1451,7 @@ POSTS = [
         "date": "2026-11-24",
         "date_label": "November 24, 2026",
         "read": "6 min read",
-        "image": "/images/album/lunch.jpg",
+        "image": "/images/album/brooklyn-bridge.jpg",
         "blocks": [
             ("p", "A clip from Raj Shamani's <em>Figuring Out</em> podcast has been all over my feed. His guest, author and leadership coach Sandeep Das, says feminism may be coming to an end, and that a lot of women are quietly choosing the \"old\" life again: marriage, kids, a smaller job, home first."),
             ("p", "I'm a mom of a two-year-old. I work full time in home insurance. I go to the gym when I can squeeze it in. So this one hit close to home, and I had to sit down and write about it."),

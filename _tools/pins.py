@@ -21,17 +21,7 @@ APPROVED = ["/images/aanchal-hero.jpg", "/images/album/cozy-sweater.jpg", "/imag
             "/images/album/couple-mountains.jpg", "/images/album/lunch.jpg", "/images/album/eat-coconut.jpg",
             "/images/album/family-festive.jpg"]  # maternity/newborn photos only via PIN_PHOTO for those topics
 # topic-matched photos; anything not here rotates through APPROVED
-PIN_PHOTO = {
-    "kiara-advani-postpartum-identity-shift": "/images/album/maternity-white.jpg",
-    "our-mothers-fought-for-stability-we-fought-for-identity": "/images/album/maternity-profile.jpg",
-    "raising-a-child-starts-with-working-on-yourself": "/images/album/newborn-forest.jpg",
-    "successful-women-marriage-sandeep-das": "/images/album/couple-mountains.jpg",
-    "i-stopped-trying-to-do-it-all-starting-with-the-cleaning": "/images/album/family-festive.jpg",
-    "motherhood-trap-palki-sharma-working-moms": "/images/album/newborn-forest.jpg",
-    "touched-out-moms-mental-load-at-night": "/images/album/maternity-teal.jpg",
-    "vegetarian-indian-dinners-kids-enjoy-week-plan": "/images/aanchal-kitchen.jpg",
-    "year-end-reflection-how-far-youve-come": "/images/aanchal-hero.jpg",
-}
+PIN_PHOTO = {"vegetarian-indian-dinners-kids-enjoy-week-plan": "/images/album/couple-mountains.jpg"}  # optional per-post override; by default the pin uses the post's own photo
 FOCAL = json.load(open(os.path.join(ROOT, "_tools", "focal.json")))
 
 def crop_cover(path, w, h):
@@ -75,8 +65,8 @@ if __name__ == "__main__":
     rot, prev, nxt = 0, None, None
     for i, p in enumerate(POSTS):
         nxt = PIN_PHOTO.get(POSTS[i + 1]["slug"]) if i + 1 < len(POSTS) else None
-        photo = PIN_PHOTO.get(p["slug"])
-        while not photo or photo in (prev, nxt) and p["slug"] not in PIN_PHOTO:
+        photo = PIN_PHOTO.get(p["slug"]) or (p["image"] if p.get("image", "").startswith("/images/") else None)
+        while not photo or photo in (prev, nxt) and p["slug"] not in PIN_PHOTO and not p.get("image", "").startswith("/images/"):
             photo = APPROVED[rot % len(APPROVED)]
             rot += 1
         prev = photo
