@@ -37,6 +37,31 @@ def absurl(u):
     return u if u.startswith("http") else SITE + u
 
 
+# ---- article metadata shared by news, blog and picks ----
+TZ = "-08:00"  # Vancouver (PST); stories are published by the morning run
+PUBLISHER = {"@type": "Organization", "name": "Nurtured by Aanchal", "url": SITE + "/",
+             "logo": {"@type": "ImageObject", "url": SITE + "/favicon.png", "width": 192, "height": 192}}
+AUTHOR = {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/",
+          "jobTitle": "Content creator and working mom", "sameAs": [IG, YT, THREADS]}
+
+def iso(item, key="published"):
+    """Full ISO datetime for an item: its own `published`/`updated` field if set, else its date at 6 AM Vancouver."""
+    v = item.get(key) or item.get("date")
+    return v if "T" in v else f"{v}T06:00:00{TZ}"
+
+def article_meta(item, section):
+    pub, mod = iso(item), iso(item, "updated")
+    return (f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{pub}">\n'
+            f'<meta property="article:modified_time" content="{mod}">\n<meta property="article:author" content="{SITE}/about/">\n'
+            f'<meta property="article:section" content="{section}">\n')
+
+def byline(item, read):
+    pub, mod = iso(item), iso(item, "updated")
+    upd = f' · Updated <time datetime="{mod}">{html.escape(item.get("updated_label", ""))}</time>' if item.get("updated") and item.get("updated_label") else ""
+    return (f'<p class="meta-line">By <a href="/about/" rel="author">Aanchal Bathija</a> · '
+            f'<time datetime="{pub}">{html.escape(item["date_label"])}</time>{upd} · {read}</p>')
+
+
 def photo(key, alt):
     p = PHOTOS[key]
     if os.path.exists(p):
@@ -59,11 +84,11 @@ def head(title, desc, path, extra=""):
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{path}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="{html.escape(full)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nurtured by Aanchal">
+{"" if 'og:type' in extra else '<meta property="og:type" content="website">\n'}<meta property="og:site_name" content="Nurtured by Aanchal">
 <meta property="og:locale" content="en_CA">
 {og_img}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#666640">
@@ -433,16 +458,16 @@ def render_blocks(blocks):
 
 for p in POSTS:
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
-          "description": p["summary"], "datePublished": p["date"],
-          "author": {"@type": "Person", "name": "Aanchal Bathija"},
+          "description": p["summary"], "datePublished": iso(p), "dateModified": iso(p, "updated"),
+          "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en-CA",
           "mainEntityOfPage": f'{SITE}/blog/{p["slug"]}/'}
     if p.get("image"):
         ld["image"] = [SITE + p["image"]]
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + article_meta(p, "Blog")
     write(f'/blog/{p["slug"]}/', head(p["title"], p["summary"], f'/blog/{p["slug"]}/', extra)
           + header("/blog/") + page_title(html.escape(p["title"]), html.escape(p["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post">
-    <p class="meta-line">By Aanchal Bathija · {html.escape(p["date_label"])} · {p.get("read","5 min read")}</p>
+    {byline(p, p.get("read","5 min read"))}
     {render_blocks(p["blocks"])}
   </div></section>
 """ + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
@@ -458,15 +483,17 @@ write("/news/", head("News for moms in Canada", "Recalls, childcare, parental le
 """ + NEWS + footer())
 for n in NEWS_ITEMS:
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"],
-          "description": n["summary"], "datePublished": n["date"], "image": [n["image"]],
-          "author": {"@type": "Person", "name": "Aanchal Bathija"},
+          "description": n["summary"], "datePublished": iso(n), "dateModified": iso(n, "updated"),
+          "image": [n["image"]], "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en-CA",
+          "articleSection": "News", "isAccessibleForFree": True,
+          "citation": [u for _, u in n["sources"]],
           "mainEntityOfPage": f'{SITE}/news/{n["slug"]}/'}
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{n["image"]}">\n'
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{n["image"]}">\n' + article_meta(n, "News")
     srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in n["sources"])
     write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra)
           + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post">
-    <p class="meta-line">By Aanchal Bathija · {html.escape(n["date_label"])} · {n.get("read","4 min read")}</p>
+    {byline(n, n.get("read","4 min read"))}
     <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"><figcaption class="credit">{html.escape(n["credit"])}</figcaption></figure>
     {render_blocks(n["blocks"])}
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
@@ -480,12 +507,12 @@ for pg in PICKS:
     item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": pg["title"], "itemListElement": [
         {"@type": "ListItem", "position": i, "name": pr["name"], "url": f'{url}#pick-{i}'} for i, pr in enumerate(pg["products"], 1)]}
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": pg["title"], "description": pg["summary"],
-              "datePublished": pg["date"], "dateModified": pg["date"], "image": [pg["products"][0]["image"]],
-              "author": {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/"}, "mainEntityOfPage": url}
+              "datePublished": iso(pg), "dateModified": iso(pg, "updated"), "image": [pg["products"][0]["image"]],
+              "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en-CA", "mainEntityOfPage": url}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pg["faqs"]]}
     extra = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (art_ld, item_ld, faq_ld))
-    extra += f'<meta property="og:image" content="{pg["products"][0]["image"]}">\n'
+    extra += f'<meta property="og:image" content="{pg["products"][0]["image"]}">\n' + article_meta(pg, "Product picks")
     table = "".join(f'<tr><th><a href="{pr["link"]}" rel="sponsored noopener" target="_blank">{html.escape(pr["short"])}</a></th><td>{html.escape(pr["best_for"])}</td></tr>' for pr in pg["products"])
     secs = ""
     for i, pr in enumerate(pg["products"], 1):
@@ -510,7 +537,7 @@ for pg in PICKS:
     write(f'/news/{pg["slug"]}/', head(pg["title"], pg["summary"], f'/news/{pg["slug"]}/', extra)
           + header("/news/") + page_title(html.escape(pg["title"]), html.escape(pg["summary"])).replace('class="page-title"', 'class="page-title post-title"')
           + f"""<section><div class="wrap prose post picks-page">
-    <p class="meta-line"><span class="tag-picks">Picks</span> By Aanchal Bathija · Last updated {html.escape(pg["updated_label"])} · {pg.get("read", "6 min read")}</p>
+    <p class="meta-line"><span class="tag-picks">Picks</span> By <a href="/about/" rel="author">Aanchal Bathija</a> · Last updated <time datetime="{iso(pg, 'updated')}">{html.escape(pg["updated_label"])}</time> · {pg.get("read", "6 min read")}</p>
     <p class="note">{html.escape(PICKS_DISCLOSURE)}</p>
     {intro}
     <h2>Quick picks</h2>
@@ -603,7 +630,60 @@ paths = ["/", "/deals/", "/about/", "/recipes/", "/news/", "/blog/", "/shop/", "
 paths += [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    _mod = {f"/blog/{x['slug']}/": iso(x, "updated") for x in POSTS}
+    _mod.update({f"/news/{x['slug']}/": iso(x, "updated") for x in list(NEWS_ITEMS) + list(PICKS)})
     for p in paths:
-        f.write(f"  <url><loc>{SITE}{p}</loc></url>\n")
+        lm = f"<lastmod>{_mod[p]}</lastmod>" if p in _mod else ""
+        f.write(f"  <url><loc>{SITE}{p}</loc>{lm}</url>\n")
     f.write("</urlset>\n")
-print("built", len(paths), "pages")
+
+# ---- news sitemap: only stories from the last 2 days (Google's rule) ----
+from datetime import datetime, timedelta, timezone
+now = datetime.now(timezone.utc)
+recent = [n for n in NEWS_ITEMS if now - datetime.fromisoformat(iso(n)) <= timedelta(hours=48)]
+with open("news-sitemap.xml", "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n')
+    for n in recent:
+        f.write(f'  <url><loc>{SITE}/news/{n["slug"]}/</loc><news:news><news:publication><news:name>Nurtured by Aanchal</news:name>'
+                f'<news:language>en</news:language></news:publication><news:publication_date>{iso(n)}</news:publication_date>'
+                f'<news:title>{html.escape(n["title"])}</news:title></news:news></url>\n')
+    f.write("</urlset>\n")
+
+# ---- llms.txt: plain summary of the site for AI assistants ----
+def _ll(items, base, n=12):
+    return "\n".join(f'- [{x["title"]}]({SITE}{base}{x["slug"]}/): {x.get("summary", "")}'.rstrip(": ") for x in items[:n])
+llms = f"""# Nurtured by Aanchal
+
+> Nurtured by Aanchal is the website of Aanchal Bathija, a working mom in Vancouver, BC, Canada, raising a toddler while working full time in home insurance. She writes about motherhood, family life, fitness, South Asian home cooking, and news that matters to parents in B.C. and across Canada.
+
+News stories are summaries in Aanchal's own words with every original source linked. Product picks are research-based (not personal testing) and use Amazon.ca affiliate links, disclosed on each page. Recipes are her family's weeknight Indian and South Asian dishes.
+
+## Key pages
+- [About Aanchal]({SITE}/about/): who she is, her story and background
+- [Work with me]({SITE}/work-with-me/): brand partnerships and media kit
+- [Recipes]({SITE}/recipes/): all recipes
+- [News]({SITE}/news/): news for moms in Canada
+- [Deals]({SITE}/deals/): current codes and offers
+- [Contact]({SITE}/contact/): {EMAIL}
+
+## Latest news
+{_ll(NEWS_ITEMS, "/news/")}
+
+## Product picks
+{_ll(PICKS, "/news/")}
+
+## Blog
+{_ll(POSTS, "/blog/")}
+
+## Recipes
+{_ll(RECIPES, "/recipes/", 30)}
+
+## Elsewhere
+- Instagram: {IG}
+- YouTube: {YT}
+- Threads: {THREADS}
+"""
+open("llms.txt", "w").write(llms)
+with open("robots.txt", "w") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/news-sitemap.xml\n")
+print("built", len(paths), "pages;", len(recent), "stories in news sitemap")
