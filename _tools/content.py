@@ -413,9 +413,221 @@ RECIPES = [
            'Heat a non-stick pan or tawa on medium and brush it with a little oil. Pour a ladle of batter in the centre and spread it gently in circles.',
            'Drizzle a few drops of oil around the edges. Cook for 2 to 3 minutes until the bottom is golden and the top looks set.',
            'Flip and cook the other side for 1 to 2 minutes. Serve hot with green chutney, ketchup or yogurt, or cool and roll up for lunchboxes.']},
+ {'slug': 'palak-paneer-recipe-punjabi-style',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Palak_Paneer_(Cottage_cheese_in_spinach_gravy).jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Palak_Paneer_(Cottage_cheese_in_spinach_gravy).jpg" rel="noopener">DreamyFlutura11</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'title': 'Palak paneer recipe (Punjabi style)',
+ 'cat': 'Weeknight dinners',
+ 'summary': 'Punjabi-style palak paneer: soft paneer cubes in a smooth, garlicky spinach gravy. Ready in about 35 minutes and mild enough to tone down for kids.',
+ 'prep': 10,
+ 'cook': 25,
+ 'servings': 4,
+ 'date': '2026-11-28',
+ 'colour': '#4F7A3A',
+ 'story': ['Palak paneer is one of those restaurant favourites that is so much easier at home than people think. Blanch the spinach, blend it, cook a quick onion-tomato masala and fold in the '
+           "paneer. That's it.",
+           'This is the Punjabi style: plenty of garlic and ginger, a little kasuri methi and a spoon of cream or butter at the end. For little ones, skip the green chilli and serve it with rice or '
+           'soft roti. Leftovers make a great lunchbox wrap.'],
+ 'ingredients': ['1 large bunch spinach (about 300 g), washed, thick stems removed',
+                 '200 g paneer, cut into cubes',
+                 '2 tbsp oil or ghee',
+                 '1 tsp cumin seeds',
+                 '1 medium onion, finely chopped',
+                 '4 garlic cloves, finely chopped',
+                 '1 inch ginger, grated',
+                 '1 green chilli, slit (optional)',
+                 '1 medium tomato, finely chopped',
+                 '½ tsp turmeric',
+                 '1 tsp coriander powder',
+                 '½ tsp Kashmiri red chilli powder',
+                 '½ tsp garam masala',
+                 '1 tsp kasuri methi (dried fenugreek leaves), crushed',
+                 '¾ tsp salt (adjust)',
+                 '2 tbsp cream or 1 tbsp butter (optional)',
+                 '½ cup water, as needed'],
+ 'steps': ['Bring a pot of water to a boil. Add the spinach and cook for 2 minutes, just until wilted. Drain and plunge into cold water to keep the colour bright.',
+           'Squeeze out a little water and blend the spinach (with the green chilli, if using) to a smooth purée.',
+           'Heat the oil or ghee in a pan. Add the cumin seeds and let them sizzle, then add the onion and cook until golden, about 6 minutes.',
+           'Add the garlic and ginger and cook for 1 minute. Add the tomato, turmeric, coriander powder and chilli powder and cook until the tomato is soft and the oil starts to separate.',
+           'Pour in the spinach purée and about ½ cup water. Add the salt and simmer for 4 to 5 minutes, stirring now and then.',
+           'Add the paneer, garam masala and kasuri methi. Simmer for 2 to 3 minutes, then stir in the cream or butter. Serve hot with roti, naan or rice.']},
+ {'slug': 'indian-rice-pudding-recipe-kheer',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Kheer_or_Rice_Pudding.JPG?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Rice_Kheer_or_Rice_Pudding.JPG" rel="noopener">Mdsmds0</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+           'rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'title': 'Indian rice pudding recipe (easy rice kheer)',
+ 'cat': 'Weekend',
+ 'summary': 'Easy Indian rice pudding (rice kheer) made with basmati rice, milk, sugar and cardamom on the stovetop. Creamy, comforting and ready in about 45 minutes.',
+ 'prep': 5,
+ 'cook': 40,
+ 'servings': 6,
+ 'date': '2026-11-28',
+ 'colour': '#E8D9B5',
+ 'story': ['Kheer is the dessert of every Diwali, every puja and every "guests are coming" evening in a lot of South Asian homes. It\'s just rice slowly simmered in milk with sugar and cardamom, but '
+           'it tastes like a hug.',
+           "You don't need a special occasion. With a heavy pot and a little stirring, it comes together while you clean up after dinner. Serve it warm on a cold evening, or chilled the next day. "
+           'For toddlers, go easy on the sugar and skip the whole nuts.'],
+ 'ingredients': ['¼ cup basmati rice (or any short-grain rice)',
+                 '1 litre whole milk (4 cups)',
+                 '⅓ to ½ cup sugar (adjust)',
+                 '4 green cardamom pods, crushed, or ½ tsp cardamom powder',
+                 'Pinch of saffron (optional)',
+                 '1 tbsp ghee (optional)',
+                 '2 tbsp sliced almonds or pistachios',
+                 '1 tbsp raisins (optional)'],
+ 'steps': ['Rinse the rice 2 or 3 times and soak it in water for 15 minutes while the milk heats. Drain.',
+           'Bring the milk to a boil in a heavy-bottomed pot, stirring so it does not catch at the bottom.',
+           'Add the drained rice and lower the heat to medium-low. Simmer, stirring every few minutes and scraping the bottom, for 25 to 30 minutes until the rice is very soft and the milk has '
+           'thickened.',
+           'Stir in the sugar, cardamom and saffron and cook for another 5 minutes. The kheer will thicken more as it cools.',
+           'If you like, warm the ghee in a small pan and lightly toast the nuts and raisins, then stir them in, keeping some for the top.',
+           'Serve warm, or chill for a few hours. Loosen with a splash of milk if it gets too thick in the fridge.']},
 ]
 
 POSTS = [
+    {'slug': 'touched-out-moms-mental-load-at-night',
+ 'title': 'Touched out: when you love them but need your body back',
+ 'summary': 'By evening, so many moms want connection but can\'t bear one more touch. On being "touched out", the mental load behind it, and how couples can talk about it.',
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '6 min read',
+ 'image': '/images/album/maternity-white.jpg',
+ 'blocks': [('p',
+             "There's a feeling I don't think anyone warned me about before I became a mom. It's evening. The day is finally winding down. And the person you love most in the world, the one you've "
+             'been waiting all day to sit with, reaches for your hand or puts an arm around you. And something in you quietly says: please, not one more touch.'),
+            ('p', "It's not that you don't love them. It's not that you don't want closeness. You do, very much. It's just that your body has been on duty since the moment you woke up."),
+            ('p',
+             "I made a Reel about this, reacting to a podcast clip about the hidden emotional load every mother carries, and it reached far more moms than almost anything else I've posted. That told "
+             'me something: a lot of us are feeling this and not saying it out loud.'),
+            ('ig', 'https://www.instagram.com/reel/Dd7u_dvsmiN/', 'Watch the Reel on Instagram'),
+            ('h', 'What "touched out" means'),
+            ('p',
+             '"Touched out" is the phrase a lot of moms use for that feeling of being completely full of touch by the end of the day. You\'ve spent hours giving physical attention: carrying, '
+             "cuddling, feeding, holding a little hand, being climbed on, being pulled at. On top of that you've been giving emotional energy and managing a never-ending list of tasks."),
+            ('p',
+             'By evening you might crave real connection with your partner, and still find that the moment anyone touches you, everything inside you says "no more". The words people often pair with '
+             'it, "touch starvation" and being "touched out", sound like opposites. For a lot of mothers they show up in the same evening.'),
+            ('p',
+             "I want to be clear that I'm not a doctor or a therapist. I'm a mom describing something many of us live with. It isn't a diagnosis, and if the feeling is heavy or isn't lifting, please "
+             'talk to your doctor or a counsellor. You deserve support.'),
+            ('quote', 'You can want closeness and still need your body to be your own for a minute.'),
+            ('h', "It's not only the touch. It's the load."),
+            ('p', "What the podcast clip in my Reel focused on, and what I keep thinking about, is that this isn't really about hugs. It's about the emotional labour around everything."),
+            ('p',
+             "When you're the one tracking the nap, the snack, the daycare form, the grocery list, the birthday gift for someone else's child, the laundry and the doctor's appointment, your brain "
+             'never fully clocks out. Add a full-time job to that, and the day starts to feel like one long shift with no break in between.'),
+            ('p',
+             "I work full time in home insurance, and I come home to a two-year-old who, understandably, wants all of me. That's the best part of my day. It's also why, by 9 p.m., I sometimes have "
+             'nothing left to give, not even a cuddle on the couch.'),
+            ('h', 'Why so many moms go through it silently'),
+            ('p', 'I wrote in my caption that this is a tough phase so many mothers go through silently, and I think there are a few reasons we stay quiet.'),
+            ('p',
+             '• <strong>Guilt.</strong> Saying "I don\'t want to be touched" can feel like rejecting your partner, or like you\'re failing at something you\'re supposed to want.<br>• <strong>It\'s '
+             "hard to explain.</strong> It doesn't make logical sense to love someone and pull away at the same time, so we just don't bring it up.<br>• <strong>We think it's just us.</strong> When "
+             "nobody around you talks about it, you assume something is wrong with you specifically.<br>• <strong>We're too tired to have the conversation.</strong> Honestly, sometimes that's the "
+             'whole reason.'),
+            ('p', "If any of that sounds like you, I want you to know it's a very common experience, and it doesn't mean your relationship is broken."),
+            ('h', 'What partners can understand'),
+            ('p',
+             'This part is for the partners, and I say it with love. When a mom pulls away at night, it usually isn\'t about you. It\'s about a nervous system that has been "on" for twelve hours '
+             'straight.'),
+            ('p',
+             "The most helpful thing isn't trying harder to be close in that moment. It's taking something off her plate earlier in the day, so she has something left by evening. Doing bedtime. "
+             'Handling the dishes without being asked. Taking the toddler out for an hour on the weekend. Closeness often comes back when the load gets lighter.'),
+            ('h', 'Small things that might help'),
+            ('p', "I don't have a perfect fix, and I'm still figuring this out myself. But these are the kinds of things I think are worth trying:"),
+            ('p',
+             '• <strong>Name it.</strong> Just saying "I\'m touched out tonight, it\'s not about you" can save a lot of hurt feelings.<br>• <strong>Find a few minutes that are just yours.</strong> A '
+             "shower with the door closed, a short walk, ten minutes with a cup of chai and no one on your lap.<br>• <strong>Share the mental load, not just the tasks.</strong> It's one thing to "
+             "help when asked. It's another to own a whole job, like daycare forms or meal planning, from start to finish.<br>• <strong>Find other kinds of connection.</strong> Talking, laughing at "
+             "something together, sitting side by side. Closeness doesn't only have to be physical.<br>• <strong>Move your body for yourself.</strong> Time that is only about you, not about anyone "
+             'needing you, is a big part of why I make room for my workouts.'),
+            ('p', 'And if you feel overwhelmed most days, not just tired at the end of a long one, please reach out to a professional. Asking for help is a strength.'),
+            ('h', 'You are not a bad partner or a bad mom'),
+            ('p',
+             "If you've ever flinched at a hug at 9 p.m. and then felt terrible about it, I see you. You gave all day. Needing a little space doesn't take away from the love you have for your "
+             "family. It's a sign of how much you've already given."),
+            ('ask',
+             'Have you ever felt touched out?',
+             'Tell me what it looks like in your home, or what has helped you and your partner through it. Comment on my Instagram or email me at aanchal@nurturedbyaanchal.com. With your permission, '
+             "I'll share a few stories (anonymously if you like) in a follow-up post."),
+            ('p',
+             '<small>This post expands on my own Reel, which reacts to a short podcast clip about the emotional load mothers carry. The ideas in the clip are paraphrased; watch the original for full '
+             'context. These are my personal views and not medical advice.</small>')]},
+    {'slug': 'year-end-reflection-how-far-youve-come',
+ 'title': "Another year is almost over. Look how far you've come.",
+ 'summary': "Before the year ends, a gentle reminder to look back: the things that felt impossible, the boundaries you set and the peace you chose. Growth isn't always loud.",
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '5 min read',
+ 'image': '/images/album/maternity-teal.jpg',
+ 'blocks': [('p',
+             "Somehow it's the end of November. Holiday music is playing in every store, the calendar is filling up with year-end everything, and I keep having this moment where I stop and think: "
+             'wait, where did this year go?'),
+            ('p',
+             'I posted a short Reel about that exact feeling, and I want to sit with it a little longer here, because I think most of us rush right past it. We go straight from "this year was a lot" '
+             'to "next year I\'ll finally get it together", without ever looking back at what we actually did.'),
+            ('ig', 'https://www.instagram.com/reel/DfLjo_Usslj/', 'Watch the Reel on Instagram'),
+            ('h', 'You look back and realise how much has changed'),
+            ('p',
+             "That's the line I started with in my caption. Some things that felt impossible a year ago now feel manageable. Some situations that once broke you have taught you strength. And the "
+             "version of you from last year would probably be proud of the person you're becoming."),
+            ('p',
+             "As a mom, I think we're especially bad at noticing this. Our days are so full of small, repeated tasks that it feels like nothing moves. Same breakfast, same commute, same bedtime "
+             'routine. But zoom out to a whole year and the picture is different.'),
+            ('p',
+             "My son is two now, with opinions about everything. I've kept working full time, kept showing up for my workouts when I could, kept trying to be present for my family and for myself. "
+             'None of it was perfect. All of it counts.'),
+            ('quote', "Growth isn't always loud or visible."),
+            ('h', 'Growth hides in quiet places'),
+            ('p',
+             'This is the part I care about most. We tend to measure a year by the big, visible things: a promotion, a move, a number on a scale, a trip. Those are great. But some of the most '
+             "important growth doesn't look like anything from the outside."),
+            ('p',
+             'In my Reel I wrote that sometimes growth is in the peace you choose, the boundaries you set, the lessons you learn, and the way you no longer react to things that once hurt you. I '
+             'really believe that.'),
+            ('p',
+             '• Maybe this year you said no to something you would have said yes to out of guilt.<br>• Maybe you stopped explaining yourself to people who were never going to understand.<br>• Maybe '
+             'a comment that would have ruined your week last year barely registered this time.<br>• Maybe you finally asked for help, at home or at work, instead of doing it all and resenting '
+             'it.<br>• Maybe you simply got through a hard season, and getting through was the achievement.'),
+            ('p', 'None of those make it onto a highlight reel. All of them change your life.'),
+            ('h', 'A small year-end exercise'),
+            ('p', 'Before the year gets away from you, try this. It takes ten minutes, and you can do it in the notes app on your phone after the kids are asleep.'),
+            ('p',
+             '<strong>1. What felt impossible a year ago that feels manageable now?</strong> It can be tiny. Getting out the door on time. Cooking on a weeknight. Sleeping through the night '
+             "again.<br><strong>2. What hurt you this year that also taught you something?</strong> You don't have to be grateful for it. Just notice what you learned.<br><strong>3. Where did you "
+             "choose peace?</strong> A boundary, a conversation you didn't have, a habit you dropped.<br><strong>4. What would last year's you be proud of?</strong> Write it like you're telling a "
+             'friend.'),
+            ('p', 'Read it back. I think most of us will be surprised by how long that list gets.'),
+            ('h', 'Be kind to the version of you who struggled'),
+            ('p',
+             "When we look back, it's tempting to only count the wins and quietly skip over the months that were hard. The weeks you were running on no sleep. The days you snapped at someone you "
+             'love. The plans that fell apart. The workouts you missed, the meals that came from a box, the evenings you just sat on the couch and scrolled.'),
+            ('p',
+             "I'd gently push back on skipping those. That version of you was doing her best with what she had. She was carrying a lot, often without anyone noticing. The person you are today was "
+             'built by her, not in spite of her.'),
+            ('p',
+             "So if part of your reflection makes you wince, try speaking to yourself the way you'd speak to a friend who told you the same story. You wouldn't tell her she failed. You'd tell her "
+             'she was tired, she was stretched thin, and she still showed up. Give yourself that same grace.'),
+            ('h', 'Celebrate in a way that feels like you'),
+            ('p',
+             "Celebrating doesn't have to mean a party or a big purchase. It can be small and private. Write yourself a short note and tuck it somewhere you'll find it next December. Take yourself "
+             "out for a coffee alone. Tell your partner or a friend one thing you're proud of, out loud, and let them be happy for you without brushing it off."),
+            ('p',
+             "For moms especially, I think this matters. We spend so much of the year celebrating everyone else: birthdays, milestones, the first word, the first steps. It's okay to take one evening "
+             'to notice your own.'),
+            ('h', "Don't skip straight to resolutions"),
+            ('p', 'January will come with its own pressure: new goals, new routines, the "new year, new you" messaging everywhere. There\'s nothing wrong with goals.'),
+            ('p',
+             "But I think it's worth pausing in December to celebrate where you are before you decide where you're going. You're not where you used to be, and that's something worth celebrating. Not "
+             "because you've arrived, but because you kept going."),
+            ('p', "So here's to healing, growing, and becoming a little more ourselves every day. And to all the quiet wins nobody else saw."),
+            ('ask',
+             "What's one quiet win from your year?",
+             "I'd love to hear the thing you're proud of that nobody else noticed. Comment on my Instagram or email me at aanchal@nurturedbyaanchal.com. With your permission, I'll share a few "
+             '(anonymously if you like) before the year is out.'),
+            ('p', '<small>This post expands on my own Reel and caption. These are my personal reflections.</small>')]},
     {'slug': 'why-are-women-always-expected-to-serve',
  'title': 'Why are women always expected to serve?',
  'summary': 'Guests arrive and somehow the woman gets up to make the tea. On society\'s "default setting" for women, and why keeping the peace still costs us something.',

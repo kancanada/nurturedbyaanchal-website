@@ -3,6 +3,115 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+    {'slug': 'canada-child-benefit-december-11-2026-payment-early',
+ 'title': 'Canada Child Benefit: December payment lands early, Dec. 11',
+ 'summary': 'The December Canada Child Benefit payment arrives on December 11 instead of the 20th. What families can expect, who qualifies and how to check your amount.',
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '4 min read',
+ 'image': 'https://images.unsplash.com/photo-1443041630902-3ad09447e1a8?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'A hand holding two Canadian 20 dollar bills',
+ 'credit': 'Photo via Unsplash',
+ 'blocks': [('p',
+             'If you get the Canada Child Benefit (CCB), mark your calendar: the December payment is coming early this year. The Canada Revenue Agency (CRA) lists the December 2026 payment date as '
+             '<strong>Friday, December 11</strong>, more than a week before the usual 20th of the month.'),
+            ('p', 'For families planning holiday shopping, travel or just the extra grocery bills that December brings, that timing can make a real difference.'),
+            ('h', 'The dates'),
+            ('p',
+             'According to the <a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html" rel="noopener">CRA\'s benefit payment dates page</a>, the '
+             'CCB was paid on November 20, and the next payment is December 11, 2026. CCB payments normally go out on the 20th of each month, or the closest business day before it when the 20th '
+             'falls on a weekend or holiday. December is the usual exception, because of the holidays.'),
+            ('p', "The CRA says that if your payment hasn't arrived, you should wait five working days from the payment date before contacting it."),
+            ('h', 'How much families can get'),
+            ('p',
+             'The CCB is a tax-free monthly payment for families raising children under 18. The amount depends on your adjusted family net income from your last tax return, how many children you '
+             'have and how old they are. Families with lower incomes get the most, and many middle-income families still qualify for a partial amount.'),
+            ('p',
+             'For the benefit year that runs from July 2026 to June 2027, <a href="https://www.mtlblog.com/canada-child-benefit-november-2026" rel="noopener">MTL Blog reports</a> the maximum amounts '
+             'are up to $679.75 a month for each child under 6, and up to $573.58 a month for each child aged 6 to 17. Most families get less than the maximum, because the payment goes down '
+             'gradually as income rises.'),
+            ('p', 'Families caring for a child who qualifies for the disability tax credit may also get the Child Disability Benefit, which is usually paid together with the CCB.'),
+            ('h', 'B.C. families: check what is included'),
+            ('p',
+             'The CRA also runs some provincial and territorial family benefits, and it says some of them are combined with the CCB into a single monthly payment while others are paid separately. '
+             'B.C. is one of the provinces listed on the <a '
+             'href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-we-calculate-your-ccb.html" rel="noopener">CRA\'s "how '
+             'much you can get" page</a>, so it\'s worth logging in to CRA My Account to see exactly what is in your payment and when it arrives.'),
+            ('h', 'Who qualifies'),
+            ('p',
+             'To get the CCB, you need to live with a child under 18, be mainly responsible for their care, and be a resident of Canada for tax purposes. You or your spouse or partner also needs to '
+             'meet the status rules, such as being a Canadian citizen or permanent resident. Parents with shared custody usually each get half of what they would get with full custody.'),
+            ('p',
+             "Remember that the CCB is based on the previous year's tax return, so a change in income this year usually shows up in the payment amount starting the following July, when the benefit "
+             'year resets.'),
+            ('h', "Don't miss next year's payments"),
+            ('p',
+             'The most common reason payments stop or get delayed is a missing tax return. Both parents need to file every year, even if one of you had no income. New parents can usually apply when '
+             "they register the baby's birth, or through CRA My Account."),
+            ('p', "If you're not sure what you'll get, the CRA has a child and family benefits calculator, and your exact amount and date are in My Account."),
+            ('think',
+             "I know this sounds like a small thing, but in a month like December, knowing the money comes on the 11th instead of the 20th helps me plan. If you're a new mom, please make sure you've "
+             "actually applied. It's easy to miss in the newborn blur, and both of you filing taxes every year matters more than most people realise. Share this with a mom friend who might not know "
+             'the date changed.')],
+ 'sources': [('Canada Revenue Agency: payment dates for CRA administered benefits and credits', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html'),
+             ('Canada Revenue Agency: Canada child benefit, how much you can get',
+              'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-we-calculate-your-ccb.html'),
+             ('MTL Blog, November 5, 2026', 'https://www.mtlblog.com/canada-child-benefit-november-2026')]},
+    {'slug': 'lock-de-icer-recall-prestone-motomaster-turmeric-recall',
+ 'title': 'Recall: 416,000 lock de-icers, plus a turmeric powder',
+ 'summary': 'Prestone, MotoMaster, Kleen-Flo and Winter Proof lock de-icers recalled over leaks and fire risk, plus a Cold Grind turmeric powder in Ontario.',
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '4 min read',
+ 'image': 'https://images.unsplash.com/photo-1773473453353-12807efa6a3f?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'A car door handle covered in fresh snow',
+ 'credit': 'Photo via Unsplash',
+ 'blocks': [('p',
+             'Two recalls posted this week are worth a quick check before winter really settles in: small bottles of lock de-icer that a lot of us keep in the car, the bag or the kitchen drawer, and '
+             'a turmeric powder sold in Ontario.'),
+            ('h', 'Lock de-icers: about 416,000 bottles recalled'),
+            ('p',
+             'Health Canada <a href="https://recalls-rappels.canada.ca/en/alert-recall/winter-proof-kleen-flo-motomaster-and-prestone-lock-icers-recalled-due-potential" rel="noopener">posted a '
+             'recall</a> on November 26, 2026 for lock de-icers sold under four brand names. They come in 30 mL white plastic bottles with a flip-top cap and a small band that holds the cap on.'),
+            ('p',
+             'The recalled products are:<br>• <strong>Kleen-Flo Lock De-Icer</strong>, UPC 060733006519<br>• <strong>MotoMaster Lock Lube &amp; De-Icer</strong>, UPC 059934900238<br>• '
+             '<strong>Prestone Lock De-Icer</strong>, UPC 059934913412<br>• <strong>Winter Proof Lock De-Icer</strong>, UPC 056438910008'),
+            ('p',
+             "According to the notice, the bottles don't meet Canada's leakage requirements for consumer chemical products. The caps may become brittle or break, so the liquid could leak. Because "
+             'the de-icer contains flammable ethanol, Health Canada says a leak could mean unintentional exposure to the chemical and a fire hazard.'),
+            ('p',
+             'The importer, Recochem Inc. of Montreal, reported that 416,480 units were sold in Canada between September and October 2026. As of November 24, the company had four incident reports '
+             'from distributors, none from consumers, and no reports of injury in Canada.'),
+            ('h', 'How to check yours'),
+            ('p',
+             'Look for a small 30 mL white bottle with a flip-top cap and a plastic band attaching the cap to the bottle. Then match the brand and the UPC under the barcode to the list above. The '
+             "notice lists one UPC per brand, so if your bottle is one of these four brands, the barcode is the quickest way to confirm. If the label is worn off and you can't tell which brand it "
+             'is, the simplest choice is to dispose of it safely anyway. A replacement bottle costs a few dollars, and you can always ask the store whether its current stock is from a different '
+             'batch.'),
+            ('p',
+             "If you bought de-icer this fall at an auto parts store, a hardware store or the car aisle of a big-box store, it's worth checking, since the recalled bottles were sold in September and "
+             'October, right when many of us stock up.'),
+            ('h', 'What to do'),
+            ('p',
+             "Health Canada says to stop using the recalled de-icers right away and dispose of them according to your municipality's household hazardous waste rules, not in the regular garbage. "
+             "Recochem can be reached at 1-833-425-2377, Monday to Friday, 8 a.m. to 5 p.m. Eastern. It's also illegal to sell or give away recalled products in Canada, so don't pass them on."),
+            ('p',
+             "Small bottles like these tend to end up in coat pockets, glove boxes and diaper bags, which is exactly where little hands find things. Even outside a recall, it's a good reminder to "
+             'keep car chemicals up high and out of reach.'),
+            ('h', 'Cold Grind organic turmeric powder (Ontario)'),
+            ('p',
+             'Separately, the Canadian Food Inspection Agency <a href="https://recalls-rappels.canada.ca/en/alert-recall/cold-grind-brand-organic-turmeric-powder-recalled-due-non-permitted-colour" '
+             'rel="noopener">listed a recall</a> on November 27 for <strong>Cold Grind brand Organic Turmeric Powder</strong>, 50 g, UPC 6 28110 34220 1, because of a non-permitted colour. The '
+             'notice lists distribution in Ontario and says not to use, sell, serve or distribute the product.'),
+            ('p', "If you have family or friends in Ontario who cook with turmeric every day, like most South Asian households do, it's worth a quick message to check their spice drawer."),
+            ('think',
+             "I never would have thought to check a lock de-icer, and I bet I'm not the only one. These are the little things we toss in the car at the first frost and forget about. Take two minutes "
+             "this weekend, check the glove box and the bottom of the diaper bag, and share this in your mom group chat. And yes, I'll be checking the turmeric labels too. It's in almost everything "
+             'we cook.')],
+ 'sources': [('Health Canada recall: Winter Proof, Kleen-Flo, MotoMaster and Prestone lock de-icers, November 26, 2026',
+              'https://recalls-rappels.canada.ca/en/alert-recall/winter-proof-kleen-flo-motomaster-and-prestone-lock-icers-recalled-due-potential'),
+             ('CFIA recall: Cold Grind brand Organic Turmeric Powder, November 27, 2026',
+              'https://recalls-rappels.canada.ca/en/alert-recall/cold-grind-brand-organic-turmeric-powder-recalled-due-non-permitted-colour')]},
     {'slug': 'cadbury-oreo-treat-bars-noras-dessert-allergy-recall',
  'title': "Allergy recalls: Cadbury Oreo bars and Nora's desserts",
  'summary': "Cadbury Dairy Milk Oreo treat bars may contain pistachio and two Nora's non-dairy desserts contain peanut. Codes to check before you fill treat bags.",
