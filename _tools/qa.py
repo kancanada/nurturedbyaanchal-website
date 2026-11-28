@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
-WIDTHS = [360, 390, 1280]
+WIDTHS = [360, 390, 1024, 1280]
 PLACEHOLDERS = re.compile(r"\bTODO\b|lorem ipsum|\{\{|\[insert|>\s*(undefined|None)\s*<", re.I)
 CHROME = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
 

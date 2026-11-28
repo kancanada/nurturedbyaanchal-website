@@ -18,7 +18,7 @@ SHORT = "1Y15WDU7Q_k"
 PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jpg",
           "family": "images/aanchal-family.jpg"}
 
-NAV = [("Home", "/"), ("About", "/about/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("Brands", "/brands/"), ("Shop", "/shop/"), ("Contact", "/contact/")]
+NAV = [("Home", "/"), ("About", "/about/"), ("Blog", "/blog/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("Brands", "/brands/"), ("Contact", "/contact/")]
 
 try:
     from content import RECIPES, POSTS, SHOP
@@ -319,26 +319,13 @@ PARTNER_CARDS = '<div class="partner-cards">' + "".join(
       <h3>{html.escape(n)}</h3><p>{html.escape(d)}</p><p><a class="btn btn-ghost-dark" href="{work}" rel="noopener" target="_blank">Watch the video</a></p></article>'''
     for n, logo, site, d, work in PARTNERS) + "</div>"
 
-# ================= SHOP =================
-if SHOP:
-    favs = '<ul class="list-links">' + "\n".join(
-        f'<li><strong><a href="{html.escape(p["url"])}" rel="sponsored noopener">{html.escape(p["name"])}</a></strong>{html.escape(p["why"])}</li>'
-        for p in SHOP) + "</ul>"
-else:
-    favs = PARTNER_CARDS
-write("/shop/", head("Shop", "Aanchal's guides and the products she uses at home, at the gym and with her son.", "/shop/")
-      + header("/shop/") + page_title("Shop", "My own guides, and the things I actually use.")
-      + f"""<section style="padding:0"><div class="offers">
-    <article><h3>The Working Mom's Weeknight Dinner Plan</h3><p class="meta">Free PDF guide, 12 pages</p><p>One week of South Asian dinners that fit around a full-time job and a toddler: the plan, a shopping list and 8 recipes.</p><p><a class="btn" href="/guides/weeknight-dinner-plan.pdf" download>Download free</a></p></article>
-    <article><h3>Brands I love</h3><p class="meta">Our favourites</p><p>The things our family actually uses, and the brands I've worked with.</p><p><a class="btn" href="/brands/">See the brands</a></p></article>
-    <article><h3>Recipes</h3><p class="meta">Free</p><p>Weeknight dinners and toddler meals from our kitchen.</p><p><a class="btn" href="/recipes/">See recipes</a></p></article>
-  </div></section>
-<section id="favourites"><div class="wrap">
-    <h2 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:24px">Brands I've worked with</h2>
-    <p class="note">Paid partnerships are always labelled. <a href="/disclosure/">Read the full disclosure</a>.</p>
-    {favs}
-  </div></section>
-""" + NEWS + footer())
+# ================= SHOP (retired 2026-11-28: everything on it lives on /brands/ and in the newsletter box) =================
+def redirect(old, new, title):
+    os.makedirs(old.strip("/"), exist_ok=True)
+    open(old.strip("/") + "/index.html", "w").write(f'''<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>{title}</title>
+<link rel="canonical" href="{SITE}{new}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={new}"></head>
+<body><p>This page has moved to <a href="{new}">{title}</a>.</p></body></html>''')
+redirect("/shop/", "/brands/", "Brands I love")
 
 # ================= BRANDS I LOVE (was Deals) =================
 DEALS_CTA = ('<section class="deals-cta"><div class="wrap"><p><strong>Brands I love:</strong> '
@@ -661,7 +648,7 @@ for r in RECIPES:
 """ + DEALS_CTA + NEWS + footer(IG_SCRIPT))
 
 # ================= SITEMAP =================
-paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/shop/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
+paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
