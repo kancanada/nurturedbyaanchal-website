@@ -25,6 +25,7 @@ try:
 except ImportError:
     RECIPES, POSTS, SHOP = [], [], []
 from photos import RECIPE_PHOTOS
+from picks import PICKS, DISCLOSURE as PICKS_DISCLOSURE
 for _r in RECIPES:
     if RECIPE_PHOTOS.get(_r["slug"]) and not _r.get("image"):
         _r["image"] = RECIPE_PHOTOS[_r["slug"]] + "?w=1200&h=900&fit=crop&crop=entropy&q=80&auto=format"
@@ -133,6 +134,7 @@ def footer(scripts=""):
       <p>© {date.today().year} Aanchal Bathija</p>
     </div>
   </div>
+  <div class="wrap"><p class="foot-aff">As an Amazon Associate I earn from qualifying purchases.</p></div>
 </footer>
 {scripts}</body>
 </html>
@@ -305,6 +307,14 @@ def deal_card(d):
 sections = "".join(
     f'<h2 class="d-group">{t}</h2><div class="deal-grid">' + "".join(deal_card(d) for d in DEALS if d[1] == g) + "</div>"
     for g, t in GROUPS if any(d[1] == g for d in DEALS))
+picks_deals = ""
+if PICKS:
+    picks_deals = ('<h2 class="d-group" id="amazon-picks">Product picks on Amazon.ca</h2>'
+                   f'<p class="note">{html.escape(PICKS_DISCLOSURE)} Check the current price on Amazon.</p><div class="deal-grid">'
+                   + "".join(f'''<article class="deal"><div class="d-top"><span class="d-badge">Amazon pick</span><span class="d-city">{html.escape(pr["best_for"])}</span></div>
+      <h3>{html.escape(pr["short"])}</h3><p>From <a href="/news/{pg["slug"]}/">{html.escape(pg["title"])}</a>.</p>
+      <a class="btn btn-ghost-dark" href="{pr["link"]}" rel="sponsored noopener" target="_blank">Check it on Amazon</a></article>'''
+                             for pg in PICKS for pr in pg["products"]) + "</div>")
 write("/deals/", head("Deals for busy families", "Discounts on Canadian brands for moms, toddlers and busy families, curated by Aanchal Bathija.", "/deals/")
       + header("/deals/") + page_title("Deals", "Discounts on brands for moms, toddlers and busy weeks. Mostly Canadian, many local to BC.")
       + f"""<section><div class="wrap">
@@ -312,6 +322,7 @@ write("/deals/", head("Deals for busy families", "Discounts on Canadian brands f
       <a class="btn" href="mailto:{EMAIL}?subject=Subscribe%20-%20deals&amp;body=Hi%20Aanchal%2C%20please%20send%20me%20your%20member%20deals.">Unlock deals by email</a></div>
     <p class="note">How this works: I earn a small commission when you buy through some of these links, at no extra cost to you. Paid partnerships are always labelled. <a href="/disclosure/">Full disclosure</a>.</p>
     {sections}
+    {picks_deals}
   </div></section>
 """ + NEWS + footer())
 
@@ -374,6 +385,8 @@ write("/disclosure/", head("Disclosure", "How Nurtured by Aanchal handles affili
       + """<section><div class="wrap prose">
     <h2>Affiliate links</h2>
     <p>Some links on this site are affiliate links. If you click one and buy something, I may earn a small commission. It doesn't change the price you pay. Pages with affiliate links say so near the top.</p>
+    <h2>Amazon Associate</h2>
+    <p>As an Amazon Associate I earn from qualifying purchases. My product picks pages are based on research, product listings and customer reviews. I haven't personally tested every product on them, and they say so at the top. Prices and availability change, so always check the current details on Amazon.</p>
     <h2>Paid partnerships and gifted products</h2>
     <p>When a brand pays me or sends me a product, I say so clearly in that post or video. I only share products I've actually used, and my opinions are my own.</p>
     <h2>Not advice</h2>
@@ -436,10 +449,12 @@ for p in POSTS:
 
 # ================= NEWS =================
 from news import NEWS as NEWS_ITEMS
+picks_cards = ''.join(f'<a class="b-card" href="/news/{pg["slug"]}/"><img src="{pg["products"][0]["image"]}" alt="{html.escape(pg["products"][0]["image_alt"])}" loading="lazy" style="object-fit:contain;background:#fff"><h3><span class="tag-picks">Picks</span> {html.escape(pg["title"])}</h3><p>{html.escape(pg["date_label"])} · {html.escape(pg["summary"])}</p></a>' for pg in PICKS)
+picks_block = f'<h2 class="d-group" id="picks">Product picks</h2><p class="note">{html.escape(PICKS_DISCLOSURE)}</p><div class="b-grid">{picks_cards}</div>' if PICKS else ''
 news_body = ('<div class="b-grid">' + ''.join(f'<a class="b-card" href="/news/{n["slug"]}/"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}" loading="lazy"><h3>{html.escape(n["title"])}</h3><p>{html.escape(n["date_label"])} · {html.escape(n["summary"])}</p></a>' for n in NEWS_ITEMS) + '</div>') if NEWS_ITEMS else '<div class="soon"><h3>First stories coming soon</h3></div>'
 write("/news/", head("News for moms in Canada", "Recalls, childcare, parental leave and new launches for families in Vancouver and across Canada, in plain words.", "/news/")
       + header("/news/") + page_title("News", "What moms in B.C. and across Canada should know this week, with every source linked.")
-      + f"""<section><div class="wrap">{news_body}</div></section>
+      + f"""<section><div class="wrap">{news_body}{picks_block}</div></section>
 """ + NEWS + footer())
 for n in NEWS_ITEMS:
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"],
@@ -456,6 +471,58 @@ for n in NEWS_ITEMS:
     {render_blocks(n["blocks"])}
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
     <p><small>This is a summary in my own words of reporting by the outlets above. Check the original sources and official notices for full details. Nothing here is legal, financial or medical advice.</small></p>
+  </div></section>
+""" + NEWS + footer())
+
+# ================= PRODUCT PICKS PAGES =================
+for pg in PICKS:
+    url = f'{SITE}/news/{pg["slug"]}/'
+    item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": pg["title"], "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": pr["name"], "url": f'{url}#pick-{i}'} for i, pr in enumerate(pg["products"], 1)]}
+    art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": pg["title"], "description": pg["summary"],
+              "datePublished": pg["date"], "dateModified": pg["date"], "image": [pg["products"][0]["image"]],
+              "author": {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/"}, "mainEntityOfPage": url}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pg["faqs"]]}
+    extra = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (art_ld, item_ld, faq_ld))
+    extra += f'<meta property="og:image" content="{pg["products"][0]["image"]}">\n'
+    table = "".join(f'<tr><th><a href="{pr["link"]}" rel="sponsored noopener" target="_blank">{html.escape(pr["short"])}</a></th><td>{html.escape(pr["best_for"])}</td></tr>' for pr in pg["products"])
+    secs = ""
+    for i, pr in enumerate(pg["products"], 1):
+        secs += f"""<div class="pick" id="pick-{i}">
+    <h2>{i}. {html.escape(pr["name"])}</h2>
+    <figure class="pick-img"><a href="{pr["link"]}" rel="sponsored noopener" target="_blank"><img src="{pr["image"]}" alt="{html.escape(pr["image_alt"])}" loading="lazy"></a><figcaption class="credit">Product photo: Amazon.ca</figcaption></figure>
+    <p><strong>Best for:</strong> {html.escape(pr["best_for"])}</p>
+    <p><strong>What it is.</strong> {html.escape(pr["what"])}</p>
+    <p><strong>Who it suits.</strong> {html.escape(pr["who"])}</p>
+    <p><strong>What buyers like.</strong> {html.escape(pr["likes"])}</p>
+    <p><strong>Common complaints.</strong> {html.escape(pr["complaints"])}</p>
+    <p><strong>Tip.</strong> {html.escape(pr["tip"])}</p>
+    <div class="ask think"><h3>My take</h3><p>{html.escape(pr["take"])}</p></div>
+    <p><a class="btn" href="{pr["link"]}" rel="sponsored noopener" target="_blank">Check it on Amazon</a> <small>Check the current price on Amazon.</small></p>
+  </div>
+"""
+    intro = "".join(f"<p>{x}</p>" for x in pg["intro"])
+    choose = "".join(f"<p>{x}</p>" for x in pg["choose"])
+    faqs = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in pg["faqs"])
+    rel = "".join(f'<li><a href="{u}">{html.escape(l)}</a></li>' for l, u in pg["related"])
+    srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in pg.get("sources", []))
+    write(f'/news/{pg["slug"]}/', head(pg["title"], pg["summary"], f'/news/{pg["slug"]}/', extra)
+          + header("/news/") + page_title(html.escape(pg["title"]), html.escape(pg["summary"])).replace('class="page-title"', 'class="page-title post-title"')
+          + f"""<section><div class="wrap prose post picks-page">
+    <p class="meta-line"><span class="tag-picks">Picks</span> By Aanchal Bathija · Last updated {html.escape(pg["updated_label"])} · {pg.get("read", "6 min read")}</p>
+    <p class="note">{html.escape(PICKS_DISCLOSURE)}</p>
+    {intro}
+    <h2>Quick picks</h2>
+    <table class="subs"><thead><tr><th>Product</th><td><strong>Best for</strong></td></tr></thead><tbody>{table}</tbody></table>
+    {secs}
+    <h2>How to choose</h2>
+    {choose}
+    <h2>FAQs</h2><div class="faqs">{faqs}</div>
+    <h2>More from Nurtured by Aanchal</h2><ul>{rel}</ul>
+    <h2>Sources</h2><ul class="sources">{srcs}</ul>
+    <aside class="from-a"><img src="/images/aanchal-hero.jpg" alt="Aanchal Bathija"><div><strong>About me</strong><p>I'm Aanchal, a working mom in Vancouver with a full-time job in home insurance and a 2-year-old son. <a href="/about/">Read my story</a>.</p></div></aside>
+    <p><small>Product details come from the Amazon.ca listings and customer reviews as of the date above and can change. Prices are not shown; check the current price on Amazon.</small></p>
   </div></section>
 """ + NEWS + footer())
 
@@ -533,7 +600,7 @@ for r in RECIPES:
 
 # ================= SITEMAP =================
 paths = ["/", "/deals/", "/about/", "/recipes/", "/news/", "/blog/", "/shop/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
-paths += [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS]
+paths += [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in paths:
