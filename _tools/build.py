@@ -300,13 +300,27 @@ write("/blog/", head("Blog", "Working-mom routines, fitness and South Asian fami
       + f"""<section><div class="wrap">{blog_body}</div></section>
 """ + NEWS + footer())
 
+# ================= PARTNERS (paid collabs only; from the Creator Profile) =================
+PARTNERS = [
+    ("Avee Health", "/images/brands/avee-health.svg", "https://www.avee.health/",
+     "Paid UGC video for a BC virtual-care service. They ran it as an ad.", AVEE),
+    ("Upyogaa", "/images/brands/upyogaa.png", "https://www.instagram.com/upyogaa_official/",
+     "Paid #AD Reel: the magnesium I gifted my mom.", "https://www.instagram.com/reel/DYlRPyHMDeB/"),
+    ("Sprout Moms", "/images/brands/sprout-moms.png", "https://youtube.com/shorts/eVKeSiIo-pg",
+     "Paid #AD video on the toddler snack struggle.", "https://youtube.com/shorts/eVKeSiIo-pg"),
+]
+PARTNER_CARDS = '<div class="partner-cards">' + "".join(
+    f'''<article class="partner-card"><a class="pc-logo" href="{site}" rel="noopener" target="_blank"><img src="{logo}" alt="{html.escape(n)}" loading="lazy"></a>
+      <h3>{html.escape(n)}</h3><p>{html.escape(d)}</p><p><a class="btn btn-ghost-dark" href="{work}" rel="noopener" target="_blank">Watch the video</a></p></article>'''
+    for n, logo, site, d, work in PARTNERS) + "</div>"
+
 # ================= SHOP =================
 if SHOP:
     favs = '<ul class="list-links">' + "\n".join(
         f'<li><strong><a href="{html.escape(p["url"])}" rel="sponsored noopener">{html.escape(p["name"])}</a></strong>{html.escape(p["why"])}</li>'
         for p in SHOP) + "</ul>"
 else:
-    favs = f"""<div class="partner"><div><h3>Avee Health</h3><p>A paid partnership: I made a UGC video for Avee Health, and they ran it as an ad.</p><p><a class="btn" href="{AVEE}" rel="noopener">Watch the video</a></p></div></div>"""
+    favs = PARTNER_CARDS
 write("/shop/", head("Shop", "Aanchal's guides and the products she uses at home, at the gym and with her son.", "/shop/")
       + header("/shop/") + page_title("Shop", "My own guides, and the things I actually use.")
       + f"""<section style="padding:0"><div class="offers">
@@ -393,6 +407,10 @@ write("/work-with-me/", head("Work with me", "UGC videos, Reels and posts for br
       <p>A paid UGC video for Avee Health, a BC virtual-care service. They ran it as an ad.</p>
       {ig_embed(AVEE, "Watch the Avee Health video on Instagram")}
     </div>
+  </div></section>
+<section><div class="wrap">
+    <h2 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:24px">Brands I've worked with</h2>
+    {PARTNER_CARDS}
   </div></section>
 """ + footer(IG_SCRIPT))
 
