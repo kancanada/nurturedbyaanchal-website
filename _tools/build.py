@@ -445,6 +445,8 @@ write("/privacy/", head("Privacy policy", "What Nurtured by Aanchal collects whe
 """ + footer())
 
 # ================= BLOG POST PAGES =================
+FOLLOW_BOX = (f'<div class="ask"><h3>Want more like this?</h3><p>I share the real side of being a working mom every week on Instagram.</p>'
+              f'<p><a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a></p></div>')
 def render_blocks(blocks):
     out = []
     for b in blocks:
@@ -464,7 +466,7 @@ def render_blocks(blocks):
         elif kind == "think":
             out.append(f'<div class="ask think"><h3>What I think</h3><p>{val}</p></div>')
         elif kind == "ask":
-            out.append(f'<div class="ask"><h3>{html.escape(val)}</h3><p>{b[2]}</p><p><a class="btn" href="{IG}" rel="noopener">Message me on Instagram</a> <a class="btn btn-ghost-dark" href="mailto:{EMAIL}?subject={html.escape(val)}">Email me</a></p></div>')
+            out.append(f'<div class="ask"><h3>{html.escape(val)}</h3><p>{b[2]}</p><p class="follow-line">Follow me on Instagram for more like this, and tell me yours in a DM.</p><p><a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a> <a class="btn btn-ghost-dark" href="mailto:{EMAIL}?subject={html.escape(val)}">Email me</a></p></div>')
     return "\n    ".join(out)
 
 for p in POSTS:
@@ -480,6 +482,7 @@ for p in POSTS:
           + f"""<section><div class="wrap prose post">
     {byline(p, p.get("read","5 min read"))}
     {render_blocks(p["blocks"])}
+    {"" if any(b[0] == "ask" for b in p["blocks"]) else FOLLOW_BOX}
   </div></section>
 """ + DEALS_CTA + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
 
