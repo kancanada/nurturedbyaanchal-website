@@ -488,40 +488,44 @@ RECIPES = [
 POSTS = [
 {'slug': 'real-empowerment-self-worth-not-competing-with-men',
  'title': "Real empowerment isn't about competing with men",
- 'summary': 'A 25-second clip I shared passed 318K views and started a real debate. What she said, why I called it gold advice, and what you said back.',
+ 'summary': 'Homemaking is one of the toughest, most underrated jobs. Why real empowerment is about owning your self-worth, not competing with men.',
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '4 min read',
  'published': '2026-11-28T22:00:00-08:00',
  'image': '/images/album/couple-mountains.jpg',
  'blocks': [('p',
-             'On November 26 I posted a 25-second clip on YouTube. A woman speaking in Hindi, and me saying one line before her: "This is gold advice. Listen to this." It has now been watched more '
-             'than 318,000 times, and the comments turned into a full debate.'),
-            ('yt', '3g9X436Gblg', 'Real empowerment is about owning your self-worth'),
-            ('h', 'What she said'),
-            ('p',
-             "Her message was short. Forget the idea that feminism means a woman has to be equal to a man in everything; there's no need to believe all that. Become financially independent. Focus on "
-             "your work. If you're a homemaker, don't think of it as small, because it's a big job. Build your self-esteem, and don't make yourself small. And she ended plainly: we are not the "
-             'same.'),
-            ('h', 'Why I called it gold advice'),
-            ('p', "For me, real empowerment isn't about competing with men. It's about owning your self-worth."),
-            ('p',
-             "Whether you're building your own income or managing an entire household, stop letting society make you feel small. Being a homemaker is one of the toughest, most underrated roles out "
-             'there.'),
-            ('p', 'And financial independence is about freedom, not comparison. Know your value, build your self-esteem, and stop wasting energy on endless "equality" debates.'),
-            ('h', 'Then you all weighed in'),
-            ('p',
-             'A lot of you agreed, some in just a few words: 200 percent, 1000 percent true. One person wrote that this is what they always thought feminism meant. Another called it mature, and said '
-             "this is the real feminism. Someone else put it in Hindi: what she's saying <em>is</em> feminism."),
-            ('p',
-             "Others pushed back hard, and I want to share that too. One man wrote that in many parts of India girls are still stopped from studying, and that saying we don't need feminism ignores "
-             "that. To him, feminism is what fights those stereotypes, and patriarchy hurts men as well. Another said years of unpaid work at home haven't brought women equality. And one viewer felt "
-             'the woman in the clip had misunderstood feminism: people are different in many ways, they wrote, and can still live as equals.'),
-            ('p', "One comment disagreed with the homemaker part completely. Being a mother is tough, they said, but with today's machines, housework isn't the hard job it used to be."),
-            ('p', 'And then there was the simplest reply of all: everyone has their own view.'),
-            ('quote', "Real empowerment isn't about competing with men. It's about owning your self-worth."),
-            ('p', 'You can watch the full clip <a href="https://www.youtube.com/shorts/3g9X436Gblg" rel="noopener">on my YouTube</a>.'),
-            ('ask', 'Do you agree with her?', 'Tell me honestly where you stand.')]},
+  'Someone at a family function asks what you do. If you say "I work in a bank," the conversation keeps going. If you say "I\'m at home with my kids," you can watch it change. Sometimes you even say '
+  'it yourself: "Oh, I\'m just a housewife."'),
+ ('p', 'That word, <em>just</em>, is what this post is about.'),
+ ('p',
+  "I recently shared a clip with a message I called gold advice. Become financially independent. Focus on your work. If you're a homemaker, don't think of it as small, because it's a big job. Build "
+  "your self-esteem, and don't make yourself small."),
+ ('p', "For me, real empowerment isn't about competing with men. It's about owning your self-worth."),
+ ('yt', '3g9X436Gblg', 'Real empowerment is about owning your self-worth'),
+ ('h', 'The work nobody counts'),
+ ('p', "Being a homemaker is one of the toughest, most underrated roles out there. And it's underrated for a simple reason: nobody puts a number on it."),
+ ('p',
+  '<a href="https://www150.statcan.gc.ca/n1/pub/13-605-x/2022001/article/00001-eng.htm" rel="noopener">Statistics Canada</a> did. It estimated that the unpaid work done in Canadian homes was worth '
+  'between $516.9 billion and $860.2 billion in 2019, depending on how you measure it. Women did 60.1 percent of those hours. Even in homes without children, women averaged <a '
+  'href="https://www.statcan.gc.ca/o1/en/plus/727-national-no-housework-day" rel="noopener">820 hours of housework a year</a>, compared with 540 for men.'),
+ ('p',
+  'In India the gap is wider. The latest <a href="https://www.orfonline.org/expert-speak/underlining-the-work-that-women-do-findings-from-time-use-survey-2024" rel="noopener">national time-use '
+  'survey</a> found women spend 289 minutes a day on unpaid domestic work. Men spend 88.'),
+ ('p', 'That\'s not "just" anything. That\'s a full-time job that doesn\'t show up on a payslip.'),
+ ('h', 'Money is freedom, not a scoreboard'),
+ ('p',
+  "Financial independence matters. But I don't see it as a race with your husband or your brother over who earns more. It's about freedom: having your own money, your own choices, and not needing "
+  'permission.'),
+ ('p', "So whether you're building your own income or managing an entire household, stop letting society make you feel small. Both are real work. Both deserve respect, starting with your own."),
+ ('h', 'Know your value'),
+ ('p', 'This is the part I care about most. Know your value. Build your self-esteem. The way you describe what you do, to others and to yourself, is where that starts. Drop the "just."'),
+ ('h', 'About the "equality" debate'),
+ ('p',
+  'Not everyone agreed with the clip, and I want to be fair about that. Some of you wrote that in many parts of India girls are still stopped from studying, and that feminism is what fights that. '
+  "Others felt that unpaid work at home has never brought women equality. It's a fair debate."),
+ ('p', "My view is simpler. I'd rather spend my energy on knowing my value than on endless debates about who is equal to whom."),
+ ('ask', 'Do you agree?', 'Tell me honestly where you stand.')]},
 
     {'slug': 'i-stopped-trying-to-do-it-all-starting-with-the-cleaning',
  'title': 'I stopped trying to do it all, starting with the cleaning',
