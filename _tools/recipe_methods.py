@@ -14,7 +14,7 @@ METHODS = {
         "ingredients": [
             "6 organic free-run eggs",
             "4 cups water, for boiling the eggs",
-            "1 tsp white vinegar (optional)",
+            "1 tbsp white vinegar (optional)",
             "2 tbsp ghee",
             "1 tsp cumin seeds",
             "1 bay leaf (optional)",
@@ -33,7 +33,8 @@ METHODS = {
         ],
         "method": [
             ("Boil the eggs", [
-                "Bring {4 cups water} to a rolling boil in a medium pot. Add {1 tsp white vinegar} if you like: if a shell cracks, the white sets quickly instead of leaking out. Salt in the water doesn't make much difference, so skip it.",
+                "Bring {4 cups water} to a rolling boil in a medium pot.",
+                "Tip: at this stage you can add {1 tbsp white vinegar} to the water, so if an egg cracks it won't leak.",
                 "Lower {6 organic free-run eggs} into the water one at a time with a spoon, so they don't crack on the bottom.",
                 "Turn the heat down to medium so the water bubbles gently, and cook for 10 minutes for firm yolks.",
                 "Move the eggs into a bowl of cold water and leave them for 5 minutes. They peel much more easily once cooled.",

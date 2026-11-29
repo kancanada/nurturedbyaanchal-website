@@ -702,6 +702,17 @@ def step_html(text, base, target):
     return "".join(out)
 def step_plain(text, base, target):
     return re.sub(r"<[^>]+>", "", html.unescape(step_html(text, base, target)))
+def with_tips(sub):
+    """Sub-steps starting 'Tip:' attach to the step before them (not numbered, not a step)."""
+    out = []
+    for x in sub:
+        if x.startswith("Tip:") and out:
+            out[-1][1].append(x[4:].strip())
+        else:
+            out.append((x, []))
+    return out
+def tip_html(tips, base, target):
+    return "".join(f'<span class="step-tip"><strong>Tip:</strong> {step_html(t, base, target)}</span>' for t in tips)
 def method_of(r):
     """[(stage title, [sub-steps])]; old recipes without 'method' get one untitled stage."""
     return r.get("method") or [("", r["steps"])]
@@ -720,7 +731,7 @@ for r in RECIPES:
           "keywords": ", ".join(k for k in dict.fromkeys([EXTRAS.get(r["slug"], {}).get("name", r["title"]), r.get("cat", ""), "Indian recipe", "South Asian", "weeknight dinner", "toddler friendly", "working mom recipes"]) if k),
           "recipeInstructions": ([{"@type": "HowToSection", "name": t, "position": si, "itemListElement": [
                                       {"@type": "HowToStep", "position": i, "text": step_plain(x, r["servings"], 4), "url": f"{SITE}/recipes/{r['slug']}/#step-{si}-{i}"}
-                                      for i, x in enumerate(sub, 1)]} for si, (t, sub) in enumerate(r["method"], 1)] if r.get("method") else
+                                      for i, (x, _t) in enumerate(with_tips(sub), 1)]} for si, (t, sub) in enumerate(r["method"], 1)] if r.get("method") else
                                   [{"@type": "HowToStep", "position": i, "name": f"Step {i}", "text": s, "url": f"{SITE}/recipes/{r['slug']}/#recipe",
                                   **({"image": absurl(r["image"])} if r.get("image") else {})} for i, s in enumerate(r["steps"], 1)])}
     if r.get("image"):
@@ -732,7 +743,7 @@ for r in RECIPES:
     base_n = r["servings"]
     ing = "".join(f"<li>{ing_html(i, base_n, 4)}</li>" for i in r["ingredients"])
     if r.get("method"):
-        steps = "".join(f'<li><strong>{html.escape(t)}</strong><ol class="sub">' + "".join(f"<li>{step_html(x, r['servings'], 4)}</li>" for x in sub) + "</ol></li>" for t, sub in r["method"])
+        steps = "".join(f'<li><strong>{html.escape(t)}</strong><ol class="sub">' + "".join(f"<li>{step_html(x, r['servings'], 4)}{tip_html(tp, r['servings'], 4)}</li>" for x, tp in with_tips(sub)) + "</ol></li>" for t, sub in r["method"])
     else:
         steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
     story = "".join(f"<p>{html.escape(p)}</p>" for p in r.get("story", []))
@@ -748,7 +759,7 @@ for r in RECIPES:
     if r.get("method"):
         howto = "".join(
             f'<li class="stage"><h3><span class="hs-n">{si}</span>{html.escape(t)}</h3><ol class="sub">'
-            + "".join(f'<li id="step-{si}-{i}"><span class="sub-n">{si}.{i}</span><p>{step_html(x, r["servings"], 4)}</p></li>' for i, x in enumerate(sub, 1))
+            + "".join(f'<li id="step-{si}-{i}"><span class="sub-n">{si}.{i}</span><p>{step_html(x, r["servings"], 4)}{tip_html(tp, r["servings"], 4)}</p></li>' for i, (x, tp) in enumerate(with_tips(sub), 1))
             + "</ol></li>" for si, (t, sub) in enumerate(r["method"], 1))
     else:
         howto = "".join(f'<li><span class="hs-n">{i}</span><p>{html.escape(st)}</p></li>' for i, st in enumerate(r["steps"], 1))
