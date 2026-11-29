@@ -10,51 +10,50 @@ Entries here override the same keys on the recipe in content.py (ingredients, me
 """
 
 METHODS = {
+    # Egg curry: follows a traditional egg do pyaza method (eggs in a fried-onion gravy, cooked in ghee).
+    # Kept as written: amounts, order and method. Only changed what can't be followed today
+    # (old weights to spoons, "ground" spices to pastes and powders, Indian-size onions).
     "egg-curry-recipe-indian-weeknight": {
+        "title": "Indian egg curry with fried onions (egg do pyaza)",
+        "summary": "Hard-boiled eggs in a rich gravy of browned onions, cooked in ghee. A traditional Indian egg curry with no tomatoes, ready in about 45 minutes. Goes with rice or roti.",
+        "prep": 15,
+        "cook": 30,
+        "story": [
+            "This is egg curry the old way: a do pyaza, where the onions go in twice. Some are ground into the spice paste, and a big pile is fried in ghee until brown, then chopped and stirred back into the gravy.",
+            "There are no tomatoes in it. The colour comes from the browned onions and the turmeric and chilli fried in ghee, and the eggs only need to warm through at the end.",
+        ],
         "ingredients": [
             "6 organic free-run eggs",
             "4 cups water, for boiling the eggs",
             "1 tbsp white vinegar (optional)",
-            "2 tbsp ghee",
-            "1 tsp cumin seeds",
-            "1 bay leaf (optional)",
-            "2 medium onions, finely chopped",
-            "1 tbsp ginger-garlic paste",
-            "1 to 2 green chillies, slit (optional)",
-            "2 medium tomatoes, finely chopped",
-            "½ tsp turmeric",
-            "1½ tsp coriander powder",
-            "1 tsp Kashmiri chilli powder",
-            "1 tsp salt (adjust)",
-            "1 cup hot water, for the gravy",
-            "½ tsp garam masala",
-            "½ tsp kasuri methi (optional)",
-            "2 tbsp chopped coriander",
+            "6 tbsp ghee",
+            "12 small onions, sliced lengthways",
+            "4 tsp onion paste",
+            "1 tsp turmeric",
+            "1 tsp chilli powder",
+            "½ tsp ginger paste",
+            "¼ tsp garlic paste",
+            "½ tsp coriander powder (optional)",
+            "1½ tsp salt",
+            "½ cup water, for the gravy",
         ],
         "method": [
             ("Boil the eggs", [
                 "Bring {4 cups water} to a rolling boil in a medium pot.",
                 "Tip: at this stage you can add {1 tbsp white vinegar} to the water, so if an egg cracks it won't leak.",
-                "Lower {6 organic free-run eggs} into the water one at a time with a spoon, so they don't crack on the bottom.",
-                "Turn the heat down to medium so the water bubbles gently, and cook for 10 minutes for firm yolks.",
-                "Move the eggs into a bowl of cold water and leave them for 5 minutes. They peel much more easily once cooled.",
-                "Peel the eggs and make 2 or 3 shallow slits on each one with a knife, so the masala gets inside. Set aside.",
+                "Lower {6 organic free-run eggs} into the water and boil them hard, about 10 minutes.",
+                "Shell the eggs, cut them in halves and set them aside.",
             ]),
-            ("Make the masala", [
-                "Heat {2 tbsp ghee} in a wide pan on medium heat. Add {1 tsp cumin seeds} and the bay leaf, and let the cumin sizzle for about 30 seconds.",
-                "Add {2 medium onions} and cook for 8 to 10 minutes, stirring every minute or so, until they are deep golden. Don't rush this: browned onions are where the flavour comes from.",
-                "Add {1 tbsp ginger-garlic paste} and the green chillies. Stir for 1 minute, until the raw garlic smell is gone.",
-                "Add {2 medium tomatoes}, cover the pan and cook for 4 to 5 minutes until soft. Remove the lid and mash them into the onions with the back of the spoon.",
-                "Add {½ tsp turmeric}, {1½ tsp coriander powder}, {1 tsp Kashmiri chilli powder} and {1 tsp salt}. Cook for 4 to 5 minutes, stirring, until the masala thickens and the ghee shines at the edges. Add a splash of water if it starts to stick.",
+            ("Fry the onions", [
+                "Warm a heavy pot on low heat first, then melt {6 tbsp ghee} in it.",
+                "Fry {12 small onions} in the ghee until brown. Lift them out and set them aside, leaving the ghee in the pot.",
+                "Chop the fried onions.",
             ]),
-            ("Simmer the eggs", [
-                "Pour in {1 cup hot water}, stir and bring to a gentle simmer. Cook for 3 minutes.",
-                "For kids, spoon out their portion of gravy now, before it gets any spicier, and add a chopped egg to it.",
-                "Add the eggs and simmer for 5 minutes on low heat, spooning the gravy over them so they soak it up.",
-            ]),
-            ("Finish and serve", [
-                "Stir in {½ tsp garam masala} and {½ tsp kasuri methi}, crushed between your palms.",
-                "Turn off the heat and top with {2 tbsp chopped coriander}. Serve hot with rice or roti.",
+            ("Make the curry", [
+                "In the same ghee, fry {4 tsp onion paste}, {1 tsp turmeric}, {1 tsp chilli powder}, {½ tsp ginger paste}, {¼ tsp garlic paste} and {½ tsp coriander powder}, stirring, until brown.",
+                "Add {1½ tsp salt} and {½ cup water}, then stir in the chopped fried onions.",
+                "Simmer on a slow fire for about 10 minutes, stirring or shaking the pot now and then so it doesn't burn, until the gravy thickens.",
+                "Add the halved eggs and simmer for 2 to 3 minutes, until they are hot through.",
             ]),
         ],
     },

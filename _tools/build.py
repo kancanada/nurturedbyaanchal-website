@@ -643,6 +643,8 @@ def _fix_plural(rest, val):
         bare = re.sub(r"[(),]", "", w)
         if bare in table:
             parts[i] = w.replace(bare, table[bare]); break
+        if bare.lower() in ("tsp", "tbsp", "g", "ml", "inch"):
+            break  # "2 tsp onion paste": the amount belongs to the unit, the noun stays singular
         if bare.lower() not in _ADJ and bare.lower() not in _SKIP: break
     return "".join(parts)
 def ing_html(text, base, target):
@@ -679,7 +681,7 @@ var q=Math.max(Math.round(v*4)/4,.25),w=Math.floor(q),f=Math.round((q-w)*100)/10
 function num(t){var m=t.match(/\\d+(\\.\\d+)?/),v=m?parseFloat(m[0]):0,c=t.slice(-1),fr={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3};return v+(fr[c]||0)}
 function sing(rest,val){var T=val>1?PL:SG,parts=rest.split(/(\\s+)/),seen=0;
 for(var i=0;i<parts.length&&seen<4;i++){var w=parts[i];if(!w.trim())continue;seen++;var bare=w.replace(/[(),]/g,'');
-if(T[bare]){parts[i]=w.replace(bare,T[bare]);break}if(!ADJ.test(bare.toLowerCase())&&!/^(tsp|tbsp|cup|cups|g|ml|inch|garlic|cardamom|curry|kidney)$/.test(bare.toLowerCase()))break}
+if(T[bare]){parts[i]=w.replace(bare,T[bare]);break}if(/^(tsp|tbsp|g|ml|inch)$/i.test(bare))break;if(!ADJ.test(bare.toLowerCase())&&!/^(tsp|tbsp|cup|cups|g|ml|inch|garlic|cardamom|curry|kidney)$/.test(bare.toLowerCase()))break}
 return parts.join('')}
 document.querySelectorAll('.serve-toggle button').forEach(function(btn){btn.addEventListener('click',function(){
 var n=+btn.dataset.n,base=+document.querySelector('[data-base]').dataset.base,k=n/base;
