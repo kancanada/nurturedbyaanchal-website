@@ -486,6 +486,43 @@ RECIPES = [
 ]
 
 POSTS = [
+{'slug': 'real-empowerment-self-worth-not-competing-with-men',
+ 'title': "Real empowerment isn't about competing with men",
+ 'summary': 'A 25-second clip I shared passed 318K views and split the comments in two. What she said, why I called it gold advice, and what you said back.',
+ 'date': '2026-11-28',
+ 'date_label': 'November 28, 2026',
+ 'read': '4 min read',
+ 'published': '2026-11-28T22:00:00-08:00',
+ 'image': '/images/album/couple-mountains.jpg',
+ 'blocks': [('p',
+             'On November 26 I posted a 25-second clip on YouTube. A woman speaking in Hindi, and me saying one line before her: "This is gold advice. Listen to this." It has now been watched more '
+             'than 318,000 times, and the comments turned into a full debate.'),
+            ('yt', '3g9X436Gblg', 'Real empowerment is about owning your self-worth'),
+            ('h', 'What she said'),
+            ('p',
+             "Her message was short. Forget the idea that feminism means a woman has to be equal to a man in everything; there's no need to believe all that. Become financially independent. Focus on "
+             "your work. If you're a homemaker, don't think of it as small, because it's a big job. Build your self-esteem, and don't make yourself small. And she ended plainly: we are not the "
+             'same.'),
+            ('h', 'Why I called it gold advice'),
+            ('p', "For me, real empowerment isn't about competing with men. It's about owning your self-worth."),
+            ('p',
+             "Whether you're building your own income or managing an entire household, stop letting society make you feel small. Being a homemaker is one of the toughest, most underrated roles out "
+             'there.'),
+            ('p', 'And financial independence is about freedom, not comparison. Know your value, build your self-esteem, and stop wasting energy on endless "equality" debates.'),
+            ('h', 'Then you all weighed in'),
+            ('p',
+             'A lot of you agreed, some in just a few words: 200 percent, 1000 percent true. One person wrote that this is what they always thought feminism meant. Another called it mature, and said '
+             "this is the real feminism. Someone else put it in Hindi: what she's saying <em>is</em> feminism."),
+            ('p',
+             "Others pushed back hard, and I want to share that too. One man wrote that in many parts of India girls are still stopped from studying, and that saying we don't need feminism ignores "
+             "that. To him, feminism is what fights those stereotypes, and patriarchy hurts men as well. Another said years of unpaid work at home haven't brought women equality. And one viewer felt "
+             'the woman in the clip had misunderstood feminism: people are different in many ways, they wrote, and can still live as equals.'),
+            ('p', "One comment disagreed with the homemaker part completely. Being a mother is tough, they said, but with today's machines, housework isn't the hard job it used to be."),
+            ('p', 'And then there was the simplest reply of all: everyone has their own view.'),
+            ('quote', "Real empowerment isn't about competing with men. It's about owning your self-worth."),
+            ('p', 'You can watch the full clip <a href="https://www.youtube.com/shorts/3g9X436Gblg" rel="noopener">on my YouTube</a>.'),
+            ('ask', 'Do you agree with her?', 'Tell me honestly where you stand.')]},
+
     {'slug': 'i-stopped-trying-to-do-it-all-starting-with-the-cleaning',
  'title': 'I stopped trying to do it all, starting with the cleaning',
  'summary': "Why our family started having a cleaner come on weekends, the mental load behind that choice, and why handing one thing off isn't giving up.",
