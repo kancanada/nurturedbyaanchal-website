@@ -527,66 +527,6 @@ POSTS = [
  ('p', "My view is simpler. I'd rather spend my energy on knowing my value than on endless debates about who is equal to whom."),
  ('ask', 'Do you agree?', 'Tell me honestly where you stand.')]},
 
-    {'slug': 'i-stopped-trying-to-do-it-all-starting-with-the-cleaning',
- 'title': 'I stopped trying to do it all, starting with the cleaning',
- 'summary': "Why our family started having a cleaner come on weekends, the mental load behind that choice, and why handing one thing off isn't giving up.",
- 'date': '2026-11-28',
- 'date_label': 'November 28, 2026',
- 'read': '6 min read',
- 'image': '/images/album/family-festive.jpg',
- 'blocks': [('p',
-  "Ask any working mom what her weekend is for, and you'll hear two answers. The one she wants: time with her family. The one she gets: catching up on everything the week didn't leave room for."),
- ('p',
-  'I work full time in home insurance. Monday to Friday is work, dinners and bedtime. That leaves the weekend for everything else: laundry, groceries, meal prep and cleaning the house. And the '
-  'weekend is also the only real stretch of time we get together as a family.'),
- ('p', 'Something has to give. For us, it was the cleaning.'),
- ('img', '/images/aanchal-kitchen.jpg', 'Aanchal hugging her son among holiday lights'),
- ('h', 'It was never only the cleaning'),
- ('p', 'The cleaning itself is rarely the hardest part. The hardest part is carrying it in your head.'),
- ('p',
-  "Remembering that the bathroom needs doing. Noticing the floors. Planning when it fits between nap time and groceries. Feeling behind when it doesn't happen, and guilty when it does and you're not "
-  'with your kids.'),
- ('p',
-  "That's the mental load so many moms talk about. It isn't one big task. It's the hundred small things you're always tracking, planning and worrying about, even when your hands are busy with "
-  'something else.'),
- ('p',
-  "And that list never gets shorter on its own. Every time you add something, something else quietly gets dropped. Usually it's the things that don't shout. Rest. Play. A walk. Time for yourself."),
- ('h', '"I should be able to do this myself"'),
- ('p', 'For a lot of moms, the first reaction to getting a cleaner is guilt.'),
- ('p',
-  'In a lot of South Asian homes, a clean house is a point of pride, and the women of the house keep it that way themselves. Paying someone else to clean can feel like a luxury, or worse, like '
-  'admitting you can\'t manage your own home. And then there\'s the voice we all know: "Other moms manage. Why can\'t I?"'),
- ('p', "But being able to do something and needing to do it yourself are not the same thing. I can clean my house. I'd rather spend our only two free days with my son."),
- ('quote', "Taking one thing off your plate isn't giving up. It's choosing where your energy goes."),
- ('p',
-  "Asking for help isn't weakness. We hand things off all the time without guilt: daycare, the dentist, the mechanic, the person who does our taxes. Somehow cleaning feels different for women, as if "
-  "it's a test of how good we are at home. It isn't."),
- ('p', "And rest is not something you earn once the house is spotless. It's something you need to keep going."),
- ('h', 'What changed'),
- ('p', "We now have a cleaner come on weekends. It's become a real trend here in the Lower Mainland, and it's easy to see why. Handing off one big job frees up more than the hours it takes:"),
- ('p',
-  '• <strong>Time with your kids.</strong> The weekend goes back to being family time.<br>• <strong>Time for yourself.</strong> A workout, or just a coffee in peace.<br>• <strong>A calmer start to '
-  'the week.</strong> Monday is easier in a clean home.<br>• <strong>A shorter list in your head.</strong> One whole category of "things to remember" is gone.'),
- ('p', "It doesn't fix everything. Life with a toddler and a full-time job is still busy. But taking one big thing off your plate makes room for the things that matter more."),
- ('h', 'What made it work for us'),
- ('p', "If you're thinking about it, this is what mattered most to us:"),
- ('p',
-  "• <strong>Someone reliable and trustworthy.</strong> You're letting a person into your home, around your things and your family. Trust comes first, before price.<br>• <strong>The same person "
-  "every time.</strong> We didn't want a different stranger each week. The same cleaner knows our home and how we like things, so we don't have to explain it all again.<br>• <strong>Feeling "
-  "safe.</strong> We needed to feel comfortable having them there while we're home on the weekend. That peace of mind is a big part of why it works.<br>• <strong>Clear expectations.</strong> "
-  'Agreeing up front on what gets done each visit means no awkwardness and no surprises.'),
- ('h', "You don't have to do it all"),
- ('p', "If you're reading this on a Sunday night, tired after a weekend that somehow disappeared into chores, I see you."),
- ('p',
-  "You don't have to do it all to be a good mom. You don't have to prove anything by doing everything yourself. It doesn't have to be cleaning, either. It could be grocery delivery, a meal plan, a "
-  'shared calendar with your partner, or asking family for one afternoon a week.'),
- ('p', 'Just pick one thing, and take it off your plate.'),
- ('ask',
-  'Want an introduction to our cleaner?',
-  "If you're in the Lower Mainland and want an introduction to the cleaner we trust, message me and I'll connect you. And if you've handed something off and felt the guilt too, tell me what helped "
-  'you let it go.'),
- ('p', "<small>This is a personal recommendation. I'm not paid by the cleaner and I don't earn anything from referrals. These are my own experiences, not professional advice.</small>")],
- 'published': '2026-11-28T12:31:00-08:00'},
     {'slug': 'touched-out-moms-mental-load-at-night',
  'title': 'Touched out: when you love them but need your body back',
  'summary': 'By evening, so many moms want connection but can\'t bear one more touch. On being "touched out", the mental load behind it, and how couples can talk about it.',

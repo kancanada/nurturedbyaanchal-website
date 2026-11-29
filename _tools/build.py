@@ -328,6 +328,7 @@ def redirect(old, new, title):
 <link rel="canonical" href="{SITE}{new}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={new}"></head>
 <body><p>This page has moved to <a href="{new}">{title}</a>.</p></body></html>''')
 redirect("/shop/", "/brands/", "Brands I love")
+redirect("/blog/i-stopped-trying-to-do-it-all-starting-with-the-cleaning/", "/blog/", "Blog")
 
 # ================= BRANDS I LOVE (was Deals) =================
 DEALS_CTA = ('<section class="deals-cta"><div class="wrap"><p><strong>Brands I love:</strong> '
