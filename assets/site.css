@@ -518,3 +518,12 @@ ul.sources li{margin:6px 0}
 /* long emails, handles and URLs wrap instead of running off small phones */
 .prose a,.ask a:not(.btn),.note a,.bl-card p a,.news p a{overflow-wrap:anywhere}
 @media (max-width:600px){.ask{padding:24px 22px;border-radius:18px}.ask h3{font-size:1.3rem}}
+
+.serve-toggle{display:flex;align-items:center;gap:8px;margin:4px 0 14px}
+.serve-toggle span{font-weight:600;margin-right:4px}
+.serve-toggle button{font:inherit;min-width:44px;height:40px;border-radius:999px;border:1.5px solid #2b2b1f;background:transparent;cursor:pointer}
+.serve-toggle button[aria-pressed="true"]{background:#2b2b1f;color:#fff}
+.serve-toggle button:focus-visible{outline:3px solid #666640;outline-offset:2px}
+.ing .q{font-weight:600}
+.ing-main{margin-bottom:8px}
+@media print{.serve-toggle{display:none}}

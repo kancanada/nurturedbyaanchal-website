@@ -29,7 +29,7 @@ RECIPES = [
         "prep": 10, "cook": 30, "servings": 4, "date": "2026-11-24", "colour": "#B5651D",
         "story": ["Chana masala is my favourite kind of recipe for a busy week: make a big pot on Sunday and you've got lunches sorted. Using canned chickpeas cuts the time right down.",
                   "Pack leftovers with rice or a roti for an easy work lunch."],
-        "ingredients": ["2 cans (540 ml each) chickpeas, drained and rinsed", "2 tbsp oil", "1 tsp cumin seeds", "1 large onion, finely chopped", "1 tbsp ginger-garlic paste", "2 tomatoes, puréed (or 1 cup canned crushed tomatoes)", "1 tsp coriander powder", "½ tsp turmeric", "1 tsp Kashmiri chilli powder", "1½ tsp chana masala or garam masala", "1 tsp salt", "1 cup water", "1 tsp amchur (dry mango powder) or lemon juice", "Coriander and sliced onion to serve"],
+        "ingredients": ["2 cans (540 ml each) chickpeas, drained and rinsed", "2 tbsp oil", "1 tsp cumin seeds", "1 large onion, finely chopped", "1 tbsp ginger-garlic paste", "2 tomatoes, puréed", "1 tsp coriander powder", "½ tsp turmeric", "1 tsp Kashmiri chilli powder", "1½ tsp chana masala or garam masala", "1 tsp salt", "1 cup water", "1 tsp amchur (dry mango powder) or lemon juice", "Coriander and sliced onion to serve"],
         "steps": ["Heat oil in a pot (or Instant Pot on Sauté). Add cumin and let it sizzle.", "Add onion and cook for 8–10 minutes until golden. This is where the flavour comes from, so don't rush it.", "Add ginger-garlic paste and cook for 1 minute, then the tomato purée and dry spices. Cook until the oil separates, about 5 minutes.", "Add chickpeas, salt and water. Simmer for 15 minutes, mashing a few chickpeas to thicken the gravy (or pressure cook for 5 minutes).", "Stir in amchur or lemon. Serve topped with coriander and onion."],
     },
     {
@@ -74,8 +74,8 @@ RECIPES = [
         "prep": 15, "cook": 45, "servings": 5, "date": "2026-11-24", "colour": "#9B2226",
         "story": ["Rajma chawal is a Sunday tradition in a lot of Punjabi homes. It takes a little longer, but most of that time is hands-off simmering while you get on with the day.",
                   "Short on time? Canned kidney beans work. Just reduce the simmering to 15–20 minutes."],
-        "ingredients": ["1 cup dried rajma (kidney beans), soaked overnight, or 2 cans, drained", "2 tbsp oil or ghee", "1 bay leaf", "1 tsp cumin seeds", "2 onions, finely chopped", "1 tbsp ginger-garlic paste", "3 tomatoes, puréed", "1 tsp coriander powder", "½ tsp turmeric", "1 tsp Kashmiri chilli powder", "1 tsp garam masala", "1½ tsp salt", "3 cups water", "Coriander to serve", "Steamed basmati rice to serve"],
-        "steps": ["If using dried rajma, drain the soaked beans and pressure cook with fresh water for 6–7 whistles until completely soft. Kidney beans must be fully cooked.", "Heat oil, add bay leaf and cumin, then onions. Cook for 10–12 minutes until deep golden.", "Add ginger-garlic paste for 1 minute, then tomato purée and dry spices except garam masala. Cook until the oil separates.", "Add the cooked beans with their liquid (or canned beans and 2 cups water) and salt. Simmer for 20 minutes, mashing a few beans to thicken.", "Stir in garam masala and coriander. Serve over hot rice."],
+        "ingredients": ["1 cup dried rajma (kidney beans), soaked overnight", "2 tbsp oil or ghee", "1 bay leaf", "1 tsp cumin seeds", "2 onions, finely chopped", "1 tbsp ginger-garlic paste", "3 tomatoes, puréed", "1 tsp coriander powder", "½ tsp turmeric", "1 tsp Kashmiri chilli powder", "1 tsp garam masala", "1½ tsp salt", "3 cups water", "Coriander to serve", "Steamed basmati rice to serve"],
+        "steps": ["If using dried rajma, drain the soaked beans and pressure cook with fresh water for 6–7 whistles until completely soft. Kidney beans must be fully cooked.", "Heat oil, add bay leaf and cumin, then onions. Cook for 10–12 minutes until deep golden.", "Add ginger-garlic paste for 1 minute, then tomato purée and dry spices except garam masala. Cook until the oil separates.", "Add the cooked beans with their liquid and salt. Simmer for 20 minutes, mashing a few beans to thicken.", "Stir in garam masala and coriander. Serve over hot rice."],
     },
     {'slug': 'kanda-poha-15-minute-breakfast',
      'title': '15-minute kanda poha',
@@ -469,7 +469,7 @@ RECIPES = [
            "You don't need a special occasion. With a heavy pot and a little stirring, it comes together while you clean up after dinner. Serve it warm on a cold evening, or chilled the next day. "
            'For toddlers, go easy on the sugar and skip the whole nuts.'],
  'ingredients': ['¼ cup basmati rice (or any short-grain rice)',
-                 '1 litre whole milk (4 cups)',
+                 '4 cups whole milk',
                  '⅓ to ½ cup sugar (adjust)',
                  '4 green cardamom pods, crushed, or ½ tsp cardamom powder',
                  'Pinch of saffron (optional)',

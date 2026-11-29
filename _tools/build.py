@@ -582,12 +582,123 @@ from recipe_extras import EXTRAS
 def mins(n):
     return f"PT{n}M"
 
+
+# ---- recipe servings scaling (2 / 4 toggle) ----
+_FRAC = {"½": .5, "¼": .25, "¾": .75, "⅓": 1/3, "⅔": 2/3}
+_N = r"(?:\d+(?:\.\d+)?[½¼¾⅓⅔]?|[½¼¾⅓⅔])"
+_QTY = re.compile(rf"^\s*({_N})(?:\s*(?:[–-]|to)\s*({_N}))?(?=\s|$)")
+UNITS = {"litre", "litres", "liter", "liters", "tsp", "tbsp", "cup", "cups", "ml", "l", "g", "kg", "oz", "lb", "inch", "pinch", "can", "cans", "clove", "cloves", "sprig", "sprigs", "bunch", "handful"}
+SPOONS = {"tsp", "tbsp", "ml", "g", "kg", "oz", "lb", "inch", "pinch", "litre", "litres", "liter", "liters"}
+HALF_OK = {"onion", "onions", "tomato", "tomatoes", "lemon", "lemons", "potato", "potatoes", "lime", "limes", "cucumber", "carrot", "carrots"}
+SINGULAR = {"cups": "cup", "cans": "can", "cloves": "clove", "sprigs": "sprig", "onions": "onion", "tomatoes": "tomato",
+            "eggs": "egg", "chillies": "chilli", "potatoes": "potato", "carrots": "carrot", "leaves": "leaf",
+            "lemons": "lemon", "limes": "lime", "slices": "slice", "pieces": "piece", "cucumbers": "cucumber", "bananas": "banana"}
+def _num(t):
+    whole = re.match(r"\d+(?:\.\d+)?", t)
+    v = float(whole.group()) if whole else 0.0
+    if t and t[-1] in _FRAC: v += _FRAC[t[-1]]
+    return v
+def _kind(rest):
+    w = rest.strip().split()
+    first = w[0].lower().strip("(),") if w else ""
+    if first in SPOONS: return "spoon"
+    if first in ("cup", "cups"): return "cup"
+    if first in UNITS: return "unit"
+    noun = next((x.lower().strip("(),") for x in w if x.lower().strip("(),") not in ("small", "medium", "large", "big", "ripe", "fresh", "whole", "green", "red")), "")
+    return "half" if noun in HALF_OK else "count"
+def fmt_qty(v, kind="spoon", unit=""):
+    if kind == "count":
+        v = max(1.0, round(v))
+    elif kind == "half":
+        v = max(0.5, round(v) if v >= 3 else round(v * 2) / 2)
+    elif kind in ("spoon", "unit"):
+        if unit in ("g", "ml") and v >= 50:
+            v = round(v / 25) * 25
+        else:
+            v = round(v) if v >= 3 else (round(v * 2) / 2 if v >= 1 else v)
+    if v >= 10: return str(round(v))
+    if kind == "cup":
+        n = round(v * 3)
+        if abs(v * 3 - n) < 0.06 and n % 3:
+            w = n // 3; return (str(w) if w else "") + ("⅓" if n % 3 == 1 else "⅔")
+    q = max(round(v * 4) / 4, 0.25)
+    w, f = int(q), round(q - int(q), 2)
+    g = {0.25: "¼", 0.5: "½", 0.75: "¾"}.get(f, "")
+    return (str(w) if w else "") + g
+PLURAL = {v: k for k, v in SINGULAR.items()}
+SINGULAR.update({"pods": "pod", "sticks": "stick", "bay": "bay"})
+PLURAL.update({"pod": "pods", "stick": "sticks"})
+_ADJ = {"small", "medium", "large", "big", "ripe", "fresh", "whole", "green", "red", "dried", "dry"}
+_SKIP = {"tsp", "tbsp", "cup", "cups", "g", "ml", "inch", "garlic", "cardamom", "curry", "kidney"}
+def _fix_plural(rest, val):
+    table = SINGULAR if val <= 1 else PLURAL
+    parts = re.split(r"(\s+)", rest); seen = 0
+    for i, w in enumerate(parts):
+        if not w.strip(): continue
+        seen += 1
+        if seen > 4: break
+        bare = re.sub(r"[(),]", "", w)
+        if bare in table:
+            parts[i] = w.replace(bare, table[bare]); break
+        if bare.lower() not in _ADJ and bare.lower() not in _SKIP: break
+    return "".join(parts)
+def ing_html(text, base, target):
+    """Wrap the leading quantity in a span the servings toggle can rescale."""
+    m = _QTY.match(text)
+    if not m:
+        return html.escape(text)
+    a = _num(m.group(1)); b = _num(m.group(2)) if m.group(2) else None
+    sep = (" to " if " to " in m.group(0) else "–") if b is not None else ""
+    rest = text[m.end():]
+    kind = _kind(rest)
+    k = target / base
+    unit = rest.strip().split()[0].lower() if rest.strip() else ""
+    if unit == "tbsp" and a * k < 1 and (b is None or b * k < 1):
+        a, b, rest = a * 3, (b * 3 if b is not None else None), rest.replace("tbsp", "tsp", 1)
+        k_tsp = True
+    lo = fmt_qty(a * k, kind, unit); hi = fmt_qty(b * k, kind, unit) if b is not None else None
+    shown = lo + (sep + hi if hi is not None and hi != lo else "")
+    top = _num(re.split("–| to ", shown)[-1].strip()) if shown else 0
+    data = f'data-a="{a}" data-k="{kind}"' + (f' data-b="{b}" data-sep="{sep}"' if b is not None else "")
+    return (f'<span class="q" {data}>{shown}</span><span class="r" data-r="{html.escape(rest)}">'
+            f'{html.escape(_fix_plural(rest, top))}</span>')
+def ing_text(text, base, target):
+    return re.sub(r"<[^>]+>", "", html.unescape(ing_html(text, base, target)))
+SERVE_JS = """<script>
+(function(){
+var SG=""" + json.dumps(SINGULAR) + """,PL={};for(var x in SG)PL[SG[x]]=x;
+var ADJ=/^(small|medium|large|big|ripe|fresh|whole|green|red|dried|dry)$/;
+function F(v,k,u){if(k=='count')v=Math.max(1,Math.round(v));else if(k=='half')v=Math.max(.5,v>=3?Math.round(v):Math.round(v*2)/2);
+else if(k=='spoon'||k=='unit'){if((u=='g'||u=='ml')&&v>=50)v=Math.round(v/25)*25;else v=v>=3?Math.round(v):(v>=1?Math.round(v*2)/2:v)}
+if(v>=10)return String(Math.round(v));
+if(k=='cup'){var n=Math.round(v*3);if(Math.abs(v*3-n)<.06&&n%3){var w0=Math.floor(n/3);return (w0||'')+(n%3==1?'⅓':'⅔')}}
+var q=Math.max(Math.round(v*4)/4,.25),w=Math.floor(q),f=Math.round((q-w)*100)/100,g={0.25:'¼',0.5:'½',0.75:'¾'}[f]||'';return (w||'')+g}
+function num(t){var m=t.match(/\\d+(\\.\\d+)?/),v=m?parseFloat(m[0]):0,c=t.slice(-1),fr={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3};return v+(fr[c]||0)}
+function sing(rest,val){var T=val>1?PL:SG,parts=rest.split(/(\\s+)/),seen=0;
+for(var i=0;i<parts.length&&seen<4;i++){var w=parts[i];if(!w.trim())continue;seen++;var bare=w.replace(/[(),]/g,'');
+if(T[bare]){parts[i]=w.replace(bare,T[bare]);break}if(!ADJ.test(bare.toLowerCase())&&!/^(tsp|tbsp|cup|cups|g|ml|inch|garlic|cardamom|curry|kidney)$/.test(bare.toLowerCase()))break}
+return parts.join('')}
+document.querySelectorAll('.serve-toggle button').forEach(function(btn){btn.addEventListener('click',function(){
+var n=+btn.dataset.n,base=+document.querySelector('[data-base]').dataset.base,k=n/base;
+document.querySelectorAll('.serve-toggle button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.n==n)});
+document.querySelectorAll('.ing .q').forEach(function(s){var kd=s.dataset.k,r=s.nextElementSibling,rest=r?r.dataset.r:'',A=s.dataset.a*k,B=s.dataset.b?s.dataset.b*k:null;
+var unit=(rest.trim().split(/\\s+/)[0]||'').toLowerCase();
+if(unit=='tbsp'&&A<1&&(B===null||B<1)){A*=3;if(B!==null)B*=3;rest=rest.replace('tbsp','tsp');unit='tsp'}
+var t=F(A,kd,unit);if(B!==null){var h=F(B,kd,unit);if(h!=t)t+=s.dataset.sep+h}s.textContent=t;
+if(r){var ps=t.split(/–| to /);r.textContent=sing(rest,num(ps[ps.length-1]))}});
+document.querySelectorAll('.serves-n').forEach(function(e){e.textContent=n})})})})();
+</script>"""
+def serve_toggle():
+    return ('<div class="serve-toggle" role="group" aria-label="Servings"><span>Servings</span>'
+            '<button type="button" data-n="2" aria-pressed="false">2</button>'
+            '<button type="button" data-n="4" aria-pressed="true">4</button></div>')
+
 for r in RECIPES:
     ld = {"@context": "https://schema.org", "@type": "Recipe", "name": r["title"],
           "author": {"@type": "Person", "name": "Aanchal Bathija"}, "description": r["summary"],
           "recipeCuisine": "Indian", "prepTime": mins(r["prep"]), "cookTime": mins(r["cook"]),
-          "totalTime": mins(r["prep"] + r["cook"]), "recipeYield": f'{r["servings"]} servings',
-          "recipeIngredient": r["ingredients"],
+          "totalTime": mins(r["prep"] + r["cook"]), "recipeYield": "4 servings",
+          "recipeIngredient": [ing_text(i, r["servings"], 4) for i in r["ingredients"]],
           "recipeCategory": r.get("cat", "Main course"),
           "keywords": ", ".join(k for k in dict.fromkeys([EXTRAS.get(r["slug"], {}).get("name", r["title"]), r.get("cat", ""), "Indian recipe", "South Asian", "weeknight dinner", "toddler friendly", "working mom recipes"]) if k),
           "recipeInstructions": [{"@type": "HowToStep", "position": i, "name": f"Step {i}", "text": s, "url": f"{SITE}/recipes/{r['slug']}/#recipe",
@@ -598,7 +709,8 @@ for r in RECIPES:
         ld["video"] = {"@type": "VideoObject", "name": r["title"], "description": r["summary"], "embedUrl": r["reel"],
                        "contentUrl": r["reel"], "thumbnailUrl": [absurl(r["image"])] if r.get("image") else [], "uploadDate": r.get("date", "2026-11-24")}
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
-    ing = "".join(f"<li>{html.escape(i)}</li>" for i in r["ingredients"])
+    base_n = r["servings"]
+    ing = "".join(f"<li>{ing_html(i, base_n, 4)}</li>" for i in r["ingredients"])
     steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
     story = "".join(f"<p>{html.escape(p)}</p>" for p in r.get("story", []))
     reel = ig_embed(r["reel"], "Watch the Reel") if r.get("reel") else ""
@@ -616,20 +728,19 @@ for r in RECIPES:
     related = "".join(
         f'<a class="r-card" href="/recipes/{o["slug"]}/"><img src="{o["image"]}" alt="{html.escape(o["title"])}" loading="lazy"><span class="r-meta">{o["prep"] + o["cook"]} min</span><h3>{html.escape(o["title"])}</h3></a>'
         for o in [o for o in RECIPES if o["slug"] != r["slug"] and o.get("cat") == r.get("cat")][:3] or [o for o in RECIPES if o["slug"] != r["slug"]][:3])
-    toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in [("about", "What is it"), ("ingredients", "Ingredients &amp; substitutes"), ("how", "How to make it"), ("tips", "Expert tips"), ("faqs", "FAQs"), ("recipe", "Recipe card")])
+    toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in [("about", "What is it"), ("ingredients", "Ingredients"), ("how", "How to make it"), ("tips", "Expert tips"), ("faqs", "FAQs"), ("recipe", "Recipe card")])
     write(f'/recipes/{r["slug"]}/', head(r["title"], r["summary"], f'/recipes/{r["slug"]}/', extra + f'<meta property="og:image" content="{absurl(r["image"])}">\n')
           + header("/recipes/") + page_title(html.escape(r["title"]), html.escape(r["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post rp">
-    <p class="meta-line">By Aanchal Bathija · {html.escape(r.get("cat",""))} · {r["prep"] + r["cook"]} min · serves {r["servings"]}</p>
+    <p class="meta-line">By Aanchal Bathija · {html.escape(r.get("cat",""))} · {r["prep"] + r["cook"]} min · serves 2 or 4</p>
     <p class="jump"><a class="btn" href="#recipe">Jump to recipe</a> <button class="btn btn-ghost-dark" onclick="window.print()">Print recipe</button></p>
     <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(r["title"])}">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
     {aff}
     <nav class="rp-toc" aria-label="On this page"><strong>On this page</strong><ul>{toc}</ul></nav>
     <h2 id="about">What is {html.escape(x.get("name", r["title"]))}?</h2><p>{html.escape(x.get("about",""))}</p>
     <h2>About my recipe</h2>{story}{reel}
-    <h2 id="ingredients">Ingredients &amp; substitutes</h2>
-    <p>You'll need {ing_count} ingredients, most of them pantry staples. The full amounts are in the <a href="#recipe">recipe card</a>. If you're missing something, here's what I swap in:</p>
-    <table class="subs">{subs}</table>
+    <h2 id="ingredients">Ingredients</h2>
+    <div data-base="{base_n}">{serve_toggle()}<ul class="ing ing-main">{ing}</ul></div>
     <h2 id="how">How to make it</h2>
     <ol class="howto">{howto}</ol>
     <h2 id="tips">Expert tips</h2><ul class="tips">{tips}</ul>
@@ -638,15 +749,15 @@ for r in RECIPES:
     <div class="recipe-card" id="recipe">
       <h2>{html.escape(r["title"])}</h2>
       <p class="rc-sum">{html.escape(r["summary"])}</p>
-      <dl class="r-facts"><div><dt>Prep</dt><dd>{r["prep"]} min</dd></div><div><dt>Cook</dt><dd>{r["cook"]} min</dd></div><div><dt>Total</dt><dd>{r["prep"] + r["cook"]} min</dd></div><div><dt>Serves</dt><dd>{r["servings"]}</dd></div></dl>
-      <h3>Ingredients</h3><ul class="ing">{ing}</ul>
+      <dl class="r-facts"><div><dt>Prep</dt><dd>{r["prep"]} min</dd></div><div><dt>Cook</dt><dd>{r["cook"]} min</dd></div><div><dt>Total</dt><dd>{r["prep"] + r["cook"]} min</dd></div><div><dt>Serves</dt><dd class="serves-n">4</dd></div></dl>
+      <h3>Ingredients</h3>{serve_toggle()}<ul class="ing">{ing}</ul>
       <h3>Method</h3><ol class="method">{steps}</ol>
       <p class="r-note">Made this? Tag <a href="{IG}" rel="noopener">@nurturedbyaanchal</a> on Instagram, I'd love to see it.</p>
       <button class="btn btn-ghost-dark print-btn" onclick="window.print()">Print recipe</button>
     </div>
     <h2>More recipes you'll like</h2>
   </div><div class="wrap"><div class="r-grid">{related}</div></div></section>
-""" + DEALS_CTA + NEWS + footer(IG_SCRIPT))
+""" + DEALS_CTA + NEWS + footer(IG_SCRIPT + SERVE_JS))
 
 # ================= SITEMAP =================
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
