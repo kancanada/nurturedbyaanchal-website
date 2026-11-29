@@ -488,7 +488,7 @@ RECIPES = [
 POSTS = [
 {'slug': 'real-empowerment-self-worth-not-competing-with-men',
  'title': "Real empowerment isn't about competing with men",
- 'summary': 'A 25-second clip I shared passed 318K views and split the comments in two. What she said, why I called it gold advice, and what you said back.',
+ 'summary': 'A 25-second clip I shared passed 318K views and started a real debate. What she said, why I called it gold advice, and what you said back.',
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '4 min read',
