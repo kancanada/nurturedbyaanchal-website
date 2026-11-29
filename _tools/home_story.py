@@ -37,7 +37,7 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
         <div><b data-count="382">382</b><span>Reels posted</span></div>
         <div><b data-count="23">23</b><span>Reels past 100K</span></div>
       </div>
-      <p class="s-ctas"><a class="btn" href="#story">Read my story</a> <a class="btn btn-ghost-dark" href="/work-with-me/">Work with me</a></p>
+      <p class="s-ctas"><a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a> <a class="btn btn-ghost-dark" href="#story">Read my story</a></p>
     </div>
     <div class="s-hero-photo reveal">{photo("hero", "Aanchal Bathija in a red jacket under winter lights")}</div>
   </div>

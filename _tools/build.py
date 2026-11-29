@@ -120,7 +120,7 @@ def header(path):
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);document.body.classList.toggle('nav-open',!o)"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       {links}
-      <a class="btn" href="/work-with-me/">Work with me</a>
+      <a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me</a>
     </nav>
   </div>
 </header>
@@ -158,6 +158,7 @@ def footer(scripts=""):
       <p><a href="/privacy/">Privacy policy</a></p>
       <p><a href="/blog/">Blog</a></p>
       <p><a href="/news/">News</a></p>
+      <p><a href="/work-with-me/">Work with me (brands)</a></p>
     </div>
     <div>
       <h4><a href="/contact/">Contact</a></h4>
