@@ -578,6 +578,9 @@ for pg in PICKS:
 
 # ================= RECIPE PAGES (Google recipe rich results) =================
 from recipe_extras import EXTRAS
+from recipe_methods import METHODS
+for _r in RECIPES:
+    _r.update(METHODS.get(_r['slug'], {}))
 
 def mins(n):
     return f"PT{n}M"
@@ -681,13 +684,27 @@ return parts.join('')}
 document.querySelectorAll('.serve-toggle button').forEach(function(btn){btn.addEventListener('click',function(){
 var n=+btn.dataset.n,base=+document.querySelector('[data-base]').dataset.base,k=n/base;
 document.querySelectorAll('.serve-toggle button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.n==n)});
-document.querySelectorAll('.ing .q').forEach(function(s){var kd=s.dataset.k,r=s.nextElementSibling,rest=r?r.dataset.r:'',A=s.dataset.a*k,B=s.dataset.b?s.dataset.b*k:null;
+document.querySelectorAll('.q').forEach(function(s){var kd=s.dataset.k,r=s.nextElementSibling,rest=r?r.dataset.r:'',A=s.dataset.a*k,B=s.dataset.b?s.dataset.b*k:null;
 var unit=(rest.trim().split(/\\s+/)[0]||'').toLowerCase();
 if(unit=='tbsp'&&A<1&&(B===null||B<1)){A*=3;if(B!==null)B*=3;rest=rest.replace('tbsp','tsp');unit='tsp'}
 var t=F(A,kd,unit);if(B!==null){var h=F(B,kd,unit);if(h!=t)t+=s.dataset.sep+h}s.textContent=t;
 if(r){var ps=t.split(/–| to /);r.textContent=sing(rest,num(ps[ps.length-1]))}});
 document.querySelectorAll('.serves-n').forEach(function(e){e.textContent=n})})})})();
 </script>"""
+def step_html(text, base, target):
+    """Step text with {amount ingredient} markers that rescale with the servings switch."""
+    out, pos = [], 0
+    for m in re.finditer(r"\{([^}]+)\}", text):
+        out.append(html.escape(text[pos:m.start()]))
+        out.append(f'<span class="ing-in">{ing_html(m.group(1), base, target)}</span>')
+        pos = m.end()
+    out.append(html.escape(text[pos:]))
+    return "".join(out)
+def step_plain(text, base, target):
+    return re.sub(r"<[^>]+>", "", html.unescape(step_html(text, base, target)))
+def method_of(r):
+    """[(stage title, [sub-steps])]; old recipes without 'method' get one untitled stage."""
+    return r.get("method") or [("", r["steps"])]
 def serve_toggle():
     return ('<div class="serve-toggle" role="group" aria-label="Servings"><span>Servings</span>'
             '<button type="button" data-n="2" aria-pressed="false">2</button>'
@@ -701,8 +718,11 @@ for r in RECIPES:
           "recipeIngredient": [ing_text(i, r["servings"], 4) for i in r["ingredients"]],
           "recipeCategory": r.get("cat", "Main course"),
           "keywords": ", ".join(k for k in dict.fromkeys([EXTRAS.get(r["slug"], {}).get("name", r["title"]), r.get("cat", ""), "Indian recipe", "South Asian", "weeknight dinner", "toddler friendly", "working mom recipes"]) if k),
-          "recipeInstructions": [{"@type": "HowToStep", "position": i, "name": f"Step {i}", "text": s, "url": f"{SITE}/recipes/{r['slug']}/#recipe",
-                                  **({"image": absurl(r["image"])} if r.get("image") else {})} for i, s in enumerate(r["steps"], 1)]}
+          "recipeInstructions": ([{"@type": "HowToSection", "name": t, "position": si, "itemListElement": [
+                                      {"@type": "HowToStep", "position": i, "text": step_plain(x, r["servings"], 4), "url": f"{SITE}/recipes/{r['slug']}/#step-{si}-{i}"}
+                                      for i, x in enumerate(sub, 1)]} for si, (t, sub) in enumerate(r["method"], 1)] if r.get("method") else
+                                  [{"@type": "HowToStep", "position": i, "name": f"Step {i}", "text": s, "url": f"{SITE}/recipes/{r['slug']}/#recipe",
+                                  **({"image": absurl(r["image"])} if r.get("image") else {})} for i, s in enumerate(r["steps"], 1)])}
     if r.get("image"):
         ld["image"] = [absurl(r["image"])]
     if r.get("reel"):
@@ -711,7 +731,10 @@ for r in RECIPES:
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
     base_n = r["servings"]
     ing = "".join(f"<li>{ing_html(i, base_n, 4)}</li>" for i in r["ingredients"])
-    steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
+    if r.get("method"):
+        steps = "".join(f'<li><strong>{html.escape(t)}</strong><ol class="sub">' + "".join(f"<li>{step_html(x, r['servings'], 4)}</li>" for x in sub) + "</ol></li>" for t, sub in r["method"])
+    else:
+        steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
     story = "".join(f"<p>{html.escape(p)}</p>" for p in r.get("story", []))
     reel = ig_embed(r["reel"], "Watch the Reel") if r.get("reel") else ""
     aff = '<p class="note">This post has affiliate links. See the <a href="/disclosure/">disclosure</a>.</p>' if r.get("affiliate") else ""
@@ -722,7 +745,13 @@ for r in RECIPES:
     if x.get("faqs"):
         extra += f'<script type="application/ld+json">{json.dumps(faq_ld)}</script>\n'
     subs = "".join(f"<tr><th>{html.escape(a)}</th><td>{html.escape(b)}</td></tr>" for a, b in x.get("subs", []))
-    howto = "".join(f'<li><span class="hs-n">{i}</span><p>{html.escape(st)}</p></li>' for i, st in enumerate(r["steps"], 1))
+    if r.get("method"):
+        howto = "".join(
+            f'<li class="stage"><h3><span class="hs-n">{si}</span>{html.escape(t)}</h3><ol class="sub">'
+            + "".join(f'<li id="step-{si}-{i}"><span class="sub-n">{si}.{i}</span><p>{step_html(x, r["servings"], 4)}</p></li>' for i, x in enumerate(sub, 1))
+            + "</ol></li>" for si, (t, sub) in enumerate(r["method"], 1))
+    else:
+        howto = "".join(f'<li><span class="hs-n">{i}</span><p>{html.escape(st)}</p></li>' for i, st in enumerate(r["steps"], 1))
     tips = "".join(f"<li>{html.escape(t)}</li>" for t in x.get("tips", []))
     faqs = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in x.get("faqs", []))
     related = "".join(
@@ -742,7 +771,7 @@ for r in RECIPES:
     <h2 id="ingredients">Ingredients</h2>
     <div data-base="{base_n}">{serve_toggle()}<ul class="ing ing-main">{ing}</ul></div>
     <h2 id="how">How to make it</h2>
-    <ol class="howto">{howto}</ol>
+    <ol class="howto{' staged' if r.get('method') else ''}">{howto}</ol>
     <h2 id="tips">Expert tips</h2><ul class="tips">{tips}</ul>
     <h2 id="faqs">FAQs</h2><div class="faqs">{faqs}</div>
     <aside class="from-a"><img src="/images/aanchal-kitchen.jpg" alt="Aanchal with her son"><div><strong>A note from me</strong><p>I cook for a full-time job, a toddler and a husband who's always hungry, so everything here is tested on real weeknights. Make it your own, and tell me how it went.</p></div></aside>

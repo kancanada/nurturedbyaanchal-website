@@ -527,3 +527,13 @@ ul.sources li{margin:6px 0}
 .ing .q{font-weight:600}
 .ing-main{margin-bottom:8px}
 @media print{.serve-toggle{display:none}}
+
+.howto.staged>li.stage{display:block;padding:18px 20px}
+.howto.staged h3{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:1.15rem}
+.howto.staged .sub{list-style:none;padding:0;margin:0}
+.howto.staged .sub li{display:flex;gap:12px;align-items:flex-start;border:0;padding:8px 0;margin:0;border-top:1px solid #eef1f3;background:none;border-radius:0}
+.howto.staged .sub li:first-child{border-top:0}
+.howto.staged .sub p{margin:0}
+.sub-n{flex:0 0 auto;min-width:2.4em;font-weight:600;color:#666640;font-variant-numeric:tabular-nums}
+.ing-in .q{font-weight:600}
+.recipe-card .method .sub{margin:6px 0 10px;padding-left:1.2em}
