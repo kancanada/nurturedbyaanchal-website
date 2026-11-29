@@ -806,8 +806,39 @@ for r in RECIPES:
   </div><div class="wrap"><div class="r-grid">{related}</div></div></section>
 """ + DEALS_CTA + NEWS + footer(IG_SCRIPT + SERVE_JS))
 
+# ================= NEWSLETTER (weekly web issues, added 2026-11-29) =================
+from newsletter import ISSUES
+from deals import BRANDS as _NL_BRANDS
+def _nl_list(items, base):
+    return "".join(f'<li><a href="{base}{o["slug"]}/">{html.escape(o["title"])}</a><br><small>{html.escape(o["summary"])}</small></li>' for o in items)
+for iss in ISSUES:
+    _b = [p for s_ in iss["blogs"] for p in POSTS if p["slug"] == s_]
+    _n = [n for s_ in iss["news"] for n in NEWS_ITEMS if n["slug"] == s_]
+    _r = [r for s_ in iss["recipes"] for r in RECIPES if r["slug"] == s_]
+    _br = next((b for b in _NL_BRANDS if b["name"] == iss.get("brand")), None)
+    brand_html = (f'<h2>A brand I love: {html.escape(_br["name"])}</h2><p>{html.escape(_br["why"] or _br["what"])}</p>'
+                  f'<p><a class="btn btn-ghost-dark" href="/brands/">See all the brands I love</a></p>') if _br else ""
+    note = "".join(f"<p>{html.escape(x)}</p>" for x in iss["note"])
+    write(f'/newsletter/{iss["date"]}/', head(f'Weekly: {iss["date_label"]}', iss["summary"], f'/newsletter/{iss["date"]}/')
+          + header("/news/") + page_title(html.escape(f'Weekly: {iss["date_label"]}'), html.escape(iss["summary"])).replace('class="page-title"','class="page-title post-title"')
+          + f"""<section><div class="wrap prose post">
+    {note}
+    <h2>On the blog</h2><ul class="sources">{_nl_list(_b, "/blog/")}</ul>
+    <h2>News for moms in B.C.</h2><ul class="sources">{_nl_list(_n, "/news/")}</ul>
+    <h2>Two recipes to try</h2><ul class="sources">{_nl_list(_r, "/recipes/")}</ul>
+    {brand_html}
+  </div></section>
+""" + NEWS + footer())
+if ISSUES:
+    _idx = "".join(f'<li><a href="/newsletter/{i["date"]}/">{html.escape(i["title"])}</a><br><small>{html.escape(i["summary"])}</small></li>' for i in ISSUES)
+    write("/newsletter/", head("Weekly newsletter", "Every Sunday: the week's best posts, news for moms in B.C. and Canada, and two easy recipes from Nurtured by Aanchal.", "/newsletter/")
+          + header("/news/") + page_title("Weekly newsletter", "The week's best posts, news and recipes, every Sunday.")
+          + f"""<section><div class="wrap prose"><ul class="sources">{_idx}</ul></div></section>
+""" + NEWS + footer())
+
 # ================= SITEMAP =================
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
+paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

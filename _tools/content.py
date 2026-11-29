@@ -483,9 +483,164 @@ RECIPES = [
            'Stir in the sugar, cardamom and saffron and cook for another 5 minutes. The kheer will thicken more as it cools.',
            'If you like, warm the ghee in a small pan and lightly toast the nuts and raisins, then stir them in, keeping some for the top.',
            'Serve warm, or chill for a few hours. Loosen with a splash of milk if it gets too thick in the fridge.']},
+{'slug': 'vegetable-pakora-recipe-crispy',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Vegetable_Pakora_-_Kolkata_2014-01-27_7527.JPG?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_Pakora_-_Kolkata_2014-01-27_7527.JPG" rel="noopener">Biswarup Ganguly</a>, <a '
+           'href="https://creativecommons.org/licenses/by/3.0" rel="noopener license">CC BY 3.0</a>, via Wikimedia Commons',
+ 'title': 'Vegetable pakora recipe (crispy mixed veg pakoras)',
+ 'cat': 'Weekend',
+ 'source': 'researched',
+ 'summary': 'Crispy vegetable pakora with onion, potato, spinach and carrot in a thick besan batter. A researched mixed veg pakora recipe with the fixes for soggy or oily pakoras.',
+ 'prep': 15,
+ 'cook': 20,
+ 'servings': 4,
+ 'date': '2026-11-29',
+ 'colour': '#C8892B',
+ 'story': ['Pakoras are the rainy-evening snack of so many South Asian homes: thin-cut vegetables held together with a spiced gram flour (besan) batter and fried until crisp. With "pakora" rising in '
+           'Canadian recipe searches this week, we compared seven of the top-ranking recipes and about 130 reader comments to see what actually makes them crisp.',
+           "What we learned from the top versions: Indian Healthy Recipes (Swasthi) and Hebbar's Kitchen add almost no water and let the salted vegetables make the batter. Veg Recipes of India "
+           "(Dassana) and Tarla Dalal add a little water, while Manjula's Kitchen and RecipeTin Eats use a pourable batter. Four of the seven add rice flour for crunch. The ratio here sits in the "
+           'middle: about 1 part besan to 4 parts vegetables, a little rice flour, and water only a spoon at a time.',
+           'The most common complaints in the comments were pakoras that came out oily, soft or raw in the middle. Almost every time, the fix was the oil temperature and how thinly the vegetables '
+           'were cut.'],
+ 'ingredients': ['1 large onion, thinly sliced',
+                 '1 medium potato, peeled and grated',
+                 '1 cup spinach leaves, finely chopped',
+                 '1 small carrot, cut into thin matchsticks',
+                 '¾ cup besan (gram flour)',
+                 '3 tbsp rice flour',
+                 '1 inch ginger, grated',
+                 '1 green chilli, finely chopped (optional)',
+                 '2 tbsp chopped coriander',
+                 '½ tsp ajwain (carom seeds)',
+                 '½ tsp Kashmiri chilli powder',
+                 '¼ tsp turmeric',
+                 '¼ tsp garam masala',
+                 'Pinch of hing',
+                 '¾ tsp salt',
+                 '2 to 4 tbsp water, as needed',
+                 '2 cups ghee, for frying'],
+ 'steps': ['Toss the sliced onion, grated potato, spinach and carrot with the salt and leave for 10 minutes so they release some water.',
+           'Add the besan, rice flour, ginger, green chilli, coriander, ajwain, chilli powder, turmeric, garam masala and hing. Mix with your hand until the vegetables are coated in a thick batter, '
+           'adding water a spoon at a time only if it stays dry.',
+           'Heat the ghee in a deep pan to about 180°C (350 to 360°F). Drop in a small piece of batter: it should sizzle and rise to the top within a few seconds.',
+           'Drop small, loose spoonfuls of the mix into the ghee, without crowding the pan. Leave them alone for 1 to 2 minutes, then turn and fry for 3 to 4 minutes in total, until deep golden and '
+           'crisp.',
+           'Lift out with a slotted spoon and drain on a rack. Serve hot with green chutney or ketchup.']},
+{'slug': 'butternut-squash-sabzi-kaddu-ki-sabzi',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Pumpkin_Curry_(Kaddu_Ki_Sabzi).JPG?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Pumpkin_Curry_(Kaddu_Ki_Sabzi).JPG" rel="noopener">Mdsmds0</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+           'rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons (shown made with pumpkin)',
+ 'title': 'Butternut squash sabzi (kaddu ki sabzi)',
+ 'cat': 'Weeknight dinners',
+ 'source': 'researched',
+ 'summary': 'Indian butternut squash sabzi, the sweet and tangy kaddu ki sabzi made with butternut squash. A dry stir-fry ready in about 30 minutes, with roti or dal and rice.',
+ 'prep': 10,
+ 'cook': 20,
+ 'servings': 4,
+ 'date': '2026-11-29',
+ 'colour': '#D9822B',
+ 'story': ['Kaddu ki sabzi is a North Indian dry curry of pumpkin, cooked with a handful of whole spices until soft, then balanced with something tangy and a little sweetness. Butternut squash, '
+           'which is easy to find in Canadian grocery stores all winter, works the same way. "Butternut squash" was a breakout search in Indian recipes in Canada this week.',
+           "What we learned from the top versions: Manjula's Kitchen and Dishoom cook it dry with whole spices and no tomato. My Cooking Journey adds onion and tomato, Anjum Anand's Bengali version "
+           'uses panch phoron, and Indian Healthy Recipes and Holy Cow Vegan turn it into a coconut-milk gravy. This version follows the dry style: cumin, methi and fennel in ghee, a little ginger '
+           'and onion, then amchur and an optional pinch of jaggery at the end.',
+           'Across about 165 comments we read, the two big problems were squash that turned to mush and squash that was too sweet. Even cubes, gentle stirring and a sour finish fix both.'],
+ 'ingredients': ['700 g butternut squash, peeled and cut into 1 inch cubes',
+                 '2 tbsp ghee',
+                 'Pinch of hing',
+                 '1 tsp cumin seeds',
+                 '½ tsp methi seeds (fenugreek seeds)',
+                 '1 tsp fennel seeds, coarsely crushed',
+                 '1 small onion, finely chopped',
+                 '1 tbsp grated ginger',
+                 '1 to 2 green chillies, slit (optional)',
+                 '½ tsp turmeric',
+                 '1 tsp coriander powder',
+                 '½ tsp Kashmiri chilli powder',
+                 '¾ tsp salt',
+                 '¼ cup water',
+                 '1 tsp amchur (dry mango powder)',
+                 '½ tsp grated jaggery (optional)',
+                 '2 tbsp chopped coriander'],
+ 'steps': ['Heat the ghee in a wide pan on medium heat. Add the hing, cumin, methi and fennel and let them sizzle for about 30 seconds.',
+           'Add the onion and cook for 4 to 5 minutes until soft and light golden. Stir in the ginger and green chillies for 30 seconds.',
+           'Add the squash, turmeric, coriander powder, chilli powder and salt and stir gently to coat.',
+           'Sprinkle in the water, cover and cook on low-medium for 10 to 12 minutes, stirring gently every 3 to 4 minutes, until a knife slides in but the cubes still hold their shape.',
+           'Uncover, sprinkle in the amchur and jaggery, and cook for 1 more minute. Finish with coriander and serve with roti, or with dal and rice.']}
 ]
 
 POSTS = [
+{'slug': 'is-marriage-patriarchal-name-change-after-wedding',
+ 'title': 'Is marriage patriarchal? Start with your last name',
+ 'summary': 'Did you change your name after your wedding? A podcast clip on names, Mr. and Mrs. and who eats first, what B.C. law says, and both sides of the debate.',
+ 'date': '2026-11-29',
+ 'date_label': 'November 29, 2026',
+ 'read': '6 min read',
+ 'published': '2026-11-29T17:30:00-08:00',
+ 'image': '/images/album/family-festive.jpg',
+ 'blocks': [('p',
+             'You\'re filling in a form at the bank or the doctor\'s office, and you reach the line that says "last name." For a lot of married women, that one line has a whole story behind it. Did '
+             'you change it? Did you keep it? Did you join both with a hyphen? Did anyone even ask you what you wanted, or was it just assumed?'),
+            ('p', "It looks like a small admin question. It isn't, and that's why I wanted to talk about it."),
+            ('p',
+             'I opened one of my Reels with a simple question: did you change your name after your wedding? Then I shared a podcast clip where a husband explains why he started to feel that '
+             'marriage, the way we usually do it, is pretty patriarchal.'),
+            ('ig', 'https://www.instagram.com/reel/DfyLe-Rslii/', 'Watch the Reel on Instagram'),
+            ('p', 'As I wrote in the caption, the clip got me thinking. Everyone has a different view, and both sides had points worth hearing.'),
+            ('h', 'What the clip points out'),
+            ('p', 'The husband in the clip goes through the everyday traditions that made him feel marriage is patriarchal. In my own words, his points were:'),
+            ('p',
+             '• <strong>The name.</strong> His wife didn\'t change her surname after marriage, and he sees that as her individuality.<br>• <strong>Mr. and Mrs.</strong> A man is "Mr." his whole '
+             'life. A woman goes from "Miss" to "Mrs." the day she marries. Only one of the two titles changes.<br>• <strong>Waiting to eat.</strong> The idea, repeated by a priest at a ceremony, '
+             "that a wife shouldn't eat until her husband has come home and eaten.<br>• <strong>Who sits first.</strong> At some family functions the men are served first and the women eat after. "
+             'His answer: just sit down and eat together.'),
+            ('p',
+             "He also mentions that he and his wife wrote their own light-hearted promises to each other when they married. You don't have to agree with every point to see what he's getting at. A "
+             'lot of what we call "tradition" quietly puts the man in the centre and asks the woman to adjust.'),
+            ('h', 'The name question, in numbers'),
+            ('p',
+             'In the United States, the <a href="https://www.pewresearch.org/short-reads/2023/09/07/about-eight-in-ten-women-in-opposite-sex-marriages-say-they-took-their-husbands-last-name/" '
+             'rel="noopener">Pew Research Center</a> asked married people what they did. Among women in opposite-sex marriages, 79 percent took their husband\'s last name, 14 percent kept their own '
+             "and 5 percent hyphenated. Among men, 92 percent kept theirs. Only 5 percent took their wife's name."),
+            ('p',
+             'The picture is shifting with age. Pew found that 20 percent of married women aged 18 to 49 kept their name, compared with 9 percent of those 50 and older. Women with a postgraduate '
+             "degree were the most likely to keep it, at 26 percent. And among women who have never married, only a third said they would take their spouse's name. The rest were split between "
+             'keeping it, hyphenating and not being sure.'),
+            ('p', 'So the "default" is still very strong. But for a lot of younger women it has turned into a real decision, not an automatic one.'),
+            ('h', 'What B.C. law actually says'),
+            ('p',
+             "Here is something many couples in British Columbia don't know. According to the <a "
+             'href="https://www2.gov.bc.ca/gov/content/life-events/legal-changes-of-name/change-your-name-after-marriage-or-divorce" rel="noopener">B.C. government</a>, after a marriage you don\'t '
+             'need a legal change of name to use your spouse\'s surname. You can "assume" it, and update your ID to show it.'),
+            ('p',
+             "The options are wider than most people think. You can use your spouse's surname, keep your birth surname, or combine the two in any order, with a hyphen or a space. Assuming a name "
+             "doesn't change the name on your birth record, and the province says you can switch back to your birth surname at any time. It also works both ways: either spouse can take the other's "
+             'surname, or a combination of both.'),
+            ('p', "In other words, the law in B.C. doesn't ask the woman to change anything. The expectation comes from family, culture and habit. Which is exactly the point the clip was making."),
+            ('p',
+             "If you're getting married soon, it's worth reading the province's page before you start updating your driver's licence, bank accounts and other ID, so you know every option you have."),
+            ('h', 'The other side'),
+            ('p', 'Now, the other side, because I meant it when I said both sides had points worth hearing.'),
+            ('p',
+             "For many women, taking their husband's name is a choice they make happily. It can feel like starting a new family together, or making life simpler when the kids come and everyone "
+             'shares one surname at school and at the airport. Some traditions that look unfair from the outside are, for the people inside them, about love, faith and belonging, not about who '
+             'matters more.'),
+            ('p',
+             "That's the honest tension. The same act can be a free choice for one woman and a quiet pressure for another. Changing your name doesn't make you less independent, and keeping it "
+             "doesn't make you less committed. What matters is whether you actually got to choose."),
+            ('quote', "Changing your name doesn't make you less independent, and keeping it doesn't make you less committed."),
+            ('h', 'Why this conversation matters for our kids'),
+            ('p',
+             "Small things like names, titles and who eats first are what children see every day. They don't read articles about equality. They watch who gets served first at a family dinner, and "
+             "they notice whose life changes after a wedding and whose doesn't."),
+            ('p',
+             'I don\'t think there\'s one right answer for every couple. But I do think every couple should have the conversation out loud, instead of letting "this is how it\'s done" decide for '
+             'them.'),
+            ('ask',
+             'Agree or disagree?',
+             "Is marriage patriarchal? Did you change your name, keep it, or combine both, and how did you decide? Tell me where you stand in the comments or by email. I'd love to hear both sides.")]},
+
 {'slug': 'real-empowerment-self-worth-not-competing-with-men',
  'title': "Real empowerment isn't about competing with men",
  'summary': 'Homemaking is one of the toughest, most underrated jobs. Why real empowerment is about owning your self-worth, not competing with men.',

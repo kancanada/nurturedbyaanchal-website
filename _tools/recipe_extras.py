@@ -289,4 +289,40 @@ EXTRAS = {
           ('Can I make kheer in an Instant Pot?', 'Yes. Use the Porridge or Pressure Cook setting for about 15 minutes with natural release, then stir in the sugar and cardamom on Sauté.'),
           ('Should kheer be served hot or cold?', 'Both. Warm kheer is comforting on a cold evening, and chilled kheer is a classic summer and festival dessert.'),
           ('How long does kheer keep?', 'Up to 3 days in the fridge in a covered container. Loosen with a little warm milk before serving.')]},
+'vegetable-pakora-recipe-crispy': {'name': 'vegetable pakora',
+ 'about': 'Pakora (also called pakoda or bhajia) is a South Asian fritter: vegetables coated in a spiced gram flour (besan) batter and deep-fried until crisp. Mixed vegetable pakoras usually combine '
+          'onion, potato and leafy greens, and are served hot as a tea-time or rainy-day snack with green chutney.',
+ 'subs': [],
+ 'tips': ['Slice the onion thin and grate the potato. Thick, uneven pieces are the main reason pakoras stay raw inside.',
+          'Let the salted vegetables sit for 10 minutes before adding flour, so they make most of the batter themselves.',
+          'Test the ghee with a small drop of batter before every batch. Too cool and they soak up fat; too hot and they brown before the middle cooks.',
+          'Fry in small batches and drain on a rack rather than paper, so the bottoms stay crisp.'],
+ 'faqs': [('Why are my pakoras soggy or oily?',
+           'Usually the frying fat is not hot enough, or the batter has too much water. Recipes we compared agree: get it to about 180°C (350 to 360°F), fry in small batches, and add water only a '
+           'spoon at a time.'),
+          ('Why are my pakoras brown outside but raw inside?',
+           'The fat is too hot, or the vegetables are cut too thick. Lower the heat a little and slice or grate the vegetables thinly. One recipe author suggests parboiling potato sticks if you '
+           'prefer them that way.'),
+          ('Can I make vegetable pakoras in an air fryer?',
+           'The recipe writers we read are split. Some say the batter needs hot fat to set and they come out dense; others air fry a thick batter at about 180°C for 11 to 13 minutes, sprayed with a '
+           'little fat and flipped once. An air fryer works well for reheating leftovers.'),
+          ('Are pakoras gluten-free?', 'Besan and rice flour are naturally gluten-free, but some brands of hing are mixed with wheat flour. Check the label, or leave the hing out.'),
+          ('Are pakoras OK for toddlers?',
+           'One family-recipe site we read does not recommend deep-fried, salted foods like pakoras for babies and toddlers. For older kids, keep a portion of batter without chilli, make the pakoras '
+           'small, and let them cool before serving.')]},
+'butternut-squash-sabzi-kaddu-ki-sabzi': {'name': 'kaddu ki sabzi',
+ 'about': 'Kaddu ki sabzi is a North Indian dry curry of pumpkin (kaddu) cooked with whole spices such as cumin, fenugreek and fennel, and finished with a sour note like dry mango powder and a '
+          'little sweetness. Butternut squash has a similar sweet, firm flesh, so it is a common swap outside South Asia.',
+ 'subs': [],
+ 'tips': ['Cut the squash into even 1 inch cubes so they all cook at the same speed.',
+          'Fold the squash gently with a flat spatula instead of stirring hard. Stirring too often is the main reason it breaks into mush.',
+          'Taste before adding jaggery. Butternut squash is already sweet, and many cooks leave the sweetener out.',
+          'If the cubes are still firm after 12 minutes, add a splash of hot water, cover and give them 2 to 3 more minutes.'],
+ 'faqs': [('Can I use pumpkin instead of butternut squash?',
+           'Yes. Yellow pumpkin is the traditional choice for kaddu ki sabzi. Acorn squash also works. Cooking time may change a little, so check the cubes with a knife.'),
+          ('Can I use frozen butternut squash?',
+           'Yes. A reader on one of the top recipes we read said frozen squash worked well. Frozen cubes soften faster, so start checking them with a knife after 5 minutes.'),
+          ('How do I keep the squash from turning mushy?', 'Use even cubes, a little water, and fold gently only every few minutes. Take it off the heat as soon as a knife slides in.'),
+          ('What can I use instead of amchur?', 'A squeeze of lemon juice at the end gives the same tangy balance.'),
+          ('Is kaddu ki sabzi good for toddlers?', 'It is soft and naturally sweet. Take out a portion before the green chillies go in and mash it lightly for little ones.')]},
 }

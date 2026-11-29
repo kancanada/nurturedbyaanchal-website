@@ -3,6 +3,69 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'bc-child-care-mandate-letter-10-a-day-plan-2026',
+ 'title': "New B.C. child care plan: what the minister's letter says",
+ 'summary': "B.C.'s new education and child care minister has five child care orders, from fewer regulations to 24-hour care. What it could mean for $10-a-day spaces.",
+ 'date': '2026-11-29',
+ 'date_label': 'November 29, 2026',
+ 'read': '5 min read',
+ 'published': '2026-11-29T17:35:00-08:00',
+ 'image': 'https://images.unsplash.com/photo-1779772045164-f72b28e28833?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'The B.C. Parliament Buildings in Victoria at sunset, seen from the harbour',
+ 'credit': 'Photo via Unsplash',
+ 'blocks': [('p',
+             "If you're a parent in B.C. still waiting on a daycare list, this week's news is worth a read. On November 24, Premier Lorne Doerkson released <a "
+             'href="https://news.gov.bc.ca/releases/2026PREM0072-001146" rel="noopener">mandate letters</a> for every minister in the new government that was sworn in on November 20. Each letter '
+             'lists the jobs the premier expects that minister to deliver.'),
+            ('p',
+             'The letter to Lynne Block, the new <a href="https://www2.gov.bc.ca/gov/content/governments/organizational-structure/cabinet/cabinet-ministers" rel="noopener">Minister of Education and '
+             'Child Care</a>, has a short child care section. It is the first official look at how the new government plans to handle daycare, including the $10-a-day program.'),
+            ('h', 'The five child care priorities'),
+            ('p', 'In plain words, the letter asks the minister to:'),
+            ('p',
+             '• <strong>Cut regulations</strong> that the government says stop new child care spaces from opening where families need them.<br>• <strong>Let independent providers into '
+             '$10-a-day</strong> on an equal footing as the program expands.<br>• <strong>Put families with the greatest need first</strong> for new $10-a-day spaces, especially those with the '
+             'fewest other options.<br>• <strong>Expand 24-hour child care</strong> for shift workers and first responders, including near hospitals and other workplaces.<br>• <strong>Make it easier '
+             'to work as an early childhood educator assistant</strong> by simplifying how the qualifications of educators, teachers and social workers are recognized, including during summer.'),
+            ('p',
+             'The letter also tells every minister to set out plans, timelines and ways to measure results, and to report on progress regularly. There are no dates or space targets in the child care '
+             'section itself.'),
+            ('h', 'Why this matters in B.C.'),
+            ('p',
+             'B.C. families pay some of the highest child care fees in the country. The Canadian Centre for Policy Alternatives (CCPA) <a '
+             'href="https://www.policyalternatives.ca/news-research/the-10-a-day-divide-child-care-fees-in-canada-in-2026/" rel="noopener">2026 fee report</a> found median infant fees in B.C. cities '
+             'range from $28 a day in Kelowna to $52 a day in Richmond. In six provinces and territories, parents pay $10 a day or less.'),
+            ('p',
+             'The same report counted about 12,400 full-time $10-a-day spaces for children not yet in school in B.C., around 12 percent of those spaces. Access depends heavily on where you live. '
+             "About 45 percent of Vancouver's preschool-age spaces cost $10 a day, but the share is 10 percent or less in Richmond and Surrey, and about 3 percent in the Fraser Valley, according to "
+             'the CCPA.'),
+            ('p',
+             'Expansion of the program was already on hold. In August, <a href="https://www.cbc.ca/news/canada/british-columbia/bc-lagging-10-dollars-a-day-child-care-report-9.7313308" '
+             'rel="noopener">CBC News reported</a> that the previous government had paused the expansion of $10-a-day child care with no timeline, and that the minister at the time was concerned the '
+             'program worked like a lottery rather than being based on need.'),
+            ('h', 'What could change for families'),
+            ('p',
+             'A few things stand out in the new letter. Prioritizing "greatest need" suggests new $10-a-day spaces would be targeted rather than handed out first come, first served, though the '
+             'letter does not define who would qualify. Opening the program to independent providers could matter a lot in cities like Richmond and Burnaby, where the CCPA found most spaces are run '
+             'by for-profit centres that charge more.'),
+            ('p', '24-hour care is a big one for nurses, paramedics, police and anyone working nights or early shifts, the groups the letter names.'),
+            ('p', 'The staffing change could also help. If more people who already work with children can qualify as assistants, centres that are short on staff may be able to open more rooms.'),
+            ('h', 'What to do now'),
+            ('p',
+             'Nothing changes for your current spot or fees today. The letter is a list of priorities, not a new program. If you are looking for care, keep your name on waitlists, and check the <a '
+             'href="https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children" rel="noopener">ChildCareBC pages</a> for the programs that can lower what you pay. The '
+             'details of any new rules should come as the ministry sets out its plans and timelines.'),
+            ('think',
+             'For working moms, a reliable daycare spot is everything, and the search is stressful for so many families here. I like seeing 24-hour care and help for families with the fewest options '
+             "on the list. Now I want dates and real numbers, because B.C. parents have waited long enough. Are you on a waitlist right now? Tell me how long you've been waiting.")],
+ 'sources': [('BC Gov News: Premier Doerkson sets priorities for new government in mandate letters, November 24, 2026', 'https://news.gov.bc.ca/releases/2026PREM0072-001146'),
+             ('Province of B.C.: Cabinet ministers and mandate letters (Minister of Education and Child Care)',
+              'https://www2.gov.bc.ca/gov/content/governments/organizational-structure/cabinet/cabinet-ministers'),
+             ('Canadian Centre for Policy Alternatives: The $10-a-day divide, child care fees in Canada in 2026',
+              'https://www.policyalternatives.ca/news-research/the-10-a-day-divide-child-care-fees-in-canada-in-2026/'),
+             ('CBC News, August 19, 2026: Once a leader in $10-a-day child care, B.C. now lags behind',
+              'https://www.cbc.ca/news/canada/british-columbia/bc-lagging-10-dollars-a-day-child-care-report-9.7313308')]},
+
     {'slug': 'canada-child-benefit-december-11-2026-payment-early',
  'title': 'Canada Child Benefit: December payment lands early, Dec. 11',
  'summary': 'The December Canada Child Benefit payment arrives on December 11 instead of the 20th. What families can expect, who qualifies and how to check your amount.',
