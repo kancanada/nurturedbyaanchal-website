@@ -464,6 +464,12 @@ def render_blocks(blocks):
             out.append(f'<figure class="post-img"><img src="{val}" alt="{html.escape(b[2])}" loading="lazy"></figure>')
         elif kind == "ig":
             out.append(ig_embed(val, html.escape(b[2])))
+        elif kind == "table":
+            th = "".join(f"<th scope=\"col\">{html.escape(c)}</th>" for c in val)
+            rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in b[2])
+            out.append(f'<div class="tbl-scroll" role="region" aria-label="{html.escape(b[3] if len(b) > 3 else "Table")}" tabindex="0"><table class="glance"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>')
+        elif kind == "faq":
+            out.append('<div class="faqs">' + "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in val) + '</div>')
         elif kind == "think":
             out.append(f'<div class="ask think"><h3>What I think</h3><p>{val}</p></div>')
         elif kind == "ask":
@@ -517,6 +523,10 @@ for n in NEWS_ITEMS:
           "citation": [u for _, u in n["sources"]],
           "mainEntityOfPage": f'{SITE}/news/{n["slug"]}/'}
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{n["image"]}">\n' + article_meta(n, "News")
+    _faq = [q for b in n["blocks"] if b[0] == "faq" for q in b[1]]
+    if _faq:
+        extra += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in _faq]}) + '</script>\n'
     srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in n["sources"])
     write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra)
           + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"')

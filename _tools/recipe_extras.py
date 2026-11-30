@@ -325,4 +325,22 @@ EXTRAS = {
           ('How do I keep the squash from turning mushy?', 'Use even cubes, a little water, and fold gently only every few minutes. Take it off the heat as soon as a knife slides in.'),
           ('What can I use instead of amchur?', 'A squeeze of lemon juice at the end gives the same tangy balance.'),
           ('Is kaddu ki sabzi good for toddlers?', 'It is soft and naturally sweet. Take out a portion before the green chillies go in and mash it lightly for little ones.')]},
+'veg-fried-rice-indian-style-lunchbox': {'name': 'veg fried rice',
+ 'about': 'Veg fried rice, sometimes called Indian style Chinese fried rice, is a staple of Indo-Chinese cooking: cooked rice stir-fried on high heat with garlic, finely chopped vegetables, soy '
+          'sauce and black pepper. It is lighter and less saucy than many restaurant versions when made at home, and it is a popular way to use up leftover rice.',
+ 'subs': [],
+ 'tips': ['Cook the rice separately and let it cool completely. Warm, freshly cooked rice turns sticky and mushy in the pan.',
+          "Use your widest pan and the highest heat, and don't crowd it. If your pan is small, stir-fry in two batches.",
+          'Cut all the vegetables small and about the same size, so they cook in the same 4 minutes and stay crunchy.',
+          'Add sauces around the hot edges of the pan rather than on the rice, so they sizzle and coat evenly instead of making wet patches.'],
+ 'faqs': [('Why is my fried rice mushy or sticky?',
+           'Usually the rice was overcooked or still warm. The top recipes we compared boil it until just al dente, drain it and cool it fully, or use rice cooked the day before.'),
+          ('Can I make fried rice without soy sauce?',
+           "Yes. Raks Kitchen's version uses only black pepper, spring onion and a pinch of sugar, and readers who skipped the soy sauce still liked it. Add a little extra salt to make up for it."),
+          ("Is veg fried rice good for a kids' lunchbox?",
+           'It packs well. Take out a portion before the chilli goes in, cool it quickly in a shallow container, keep it in the fridge overnight, and pack it with an ice pack. It is also nice at '
+           'room temperature.'),
+          ('How long does veg fried rice keep?', 'Up to 2 days in a covered container in the fridge. Cool and refrigerate it within an hour or two of cooking, and reheat until steaming hot.'),
+          ('Can I add paneer or eggs?',
+           'Yes. Toss in small cubes of paneer with the vegetables, or scramble 2 organic free-run eggs in a little ghee, set them aside and fold them in with the rice.')]},
 }

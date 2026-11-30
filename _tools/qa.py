@@ -51,7 +51,7 @@ CHECK_JS = """() => {
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
-    if (el.closest('[aria-hidden="true"], .nav-panel, nav, iframe, .instagram-media, .reel-strip, .scroller')) continue;
+    if (el.closest('[aria-hidden="true"], .nav-panel, nav, iframe, .instagram-media, .reel-strip, .scroller, .tbl-scroll')) continue;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
     const p = el.parentElement; if (!p) continue;

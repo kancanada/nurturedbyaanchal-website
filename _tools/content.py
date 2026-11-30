@@ -567,7 +567,48 @@ RECIPES = [
            'Add the onion and cook for 4 to 5 minutes until soft and light golden. Stir in the ginger and green chillies for 30 seconds.',
            'Add the squash, turmeric, coriander powder, chilli powder and salt and stir gently to coat.',
            'Sprinkle in the water, cover and cook on low-medium for 10 to 12 minutes, stirring gently every 3 to 4 minutes, until a knife slides in but the cubes still hold their shape.',
-           'Uncover, sprinkle in the amchur and jaggery, and cook for 1 more minute. Finish with coriander and serve with roti, or with dal and rice.']}
+           'Uncover, sprinkle in the amchur and jaggery, and cook for 1 more minute. Finish with coriander and serve with roti, or with dal and rice.']},
+{'slug': 'veg-fried-rice-indian-style-lunchbox',
+ 'title': 'Indian style veg fried rice (lunchbox friendly)',
+ 'cat': 'Lunchbox',
+ 'source': 'researched',
+ 'summary': 'Indian style veg fried rice with carrots, beans, peas and corn, tossed in ghee, garlic, soy sauce and black pepper. Ready in 30 minutes and great in a lunchbox.',
+ 'prep': 15,
+ 'cook': 15,
+ 'servings': 4,
+ 'date': '2026-11-30',
+ 'colour': '#D9A441',
+ 'story': ['Veg fried rice is the Indo-Chinese restaurant favourite that so many South Asian families also make at home: grainy rice tossed on high heat with garlic, crunchy vegetables, a little soy '
+           'sauce and plenty of black pepper. "Indian fried rice" was a breakout search in Indian recipes in Canada this week.',
+           'What we learned from the top versions: Indian Healthy Recipes (Swasthi) boils the rice like pasta until just al dente, cools it completely, then stir-fries it with soy sauce, a splash of '
+           'vinegar and crushed pepper. Raks Kitchen skips the sauces and relies on black pepper, spring onion and a pinch of sugar. Tarla Dalal steams the rice first, then tosses it in a wok with '
+           'the vegetables and sauces. All three agree on the two things that matter most: rice that is cooked separately and fully cooled, and vegetables that stay crunchy.',
+           'We also read the 79 reader comments on the Raks Kitchen recipe. The most common notes were about the sauce: a few cooks added soy sauce or other sauces to the pepper-only version, and '
+           'one made it with no soy sauce at all and was happy with it. Several readers make it to use up leftover rice. So this version keeps the soy sauce light and lets the pepper and garlic do '
+           'the work.'],
+ 'ingredients': ['1½ cups basmati rice',
+                 '8 cups water, for boiling the rice',
+                 '1 tsp salt, for the rice water',
+                 '¼ tsp salt',
+                 '3 tbsp ghee',
+                 '1 tbsp garlic, finely chopped',
+                 '4 spring onions, whites and greens chopped separately',
+                 '1 medium carrot, finely diced',
+                 '12 green beans, finely chopped',
+                 '1 small green bell pepper (capsicum), finely diced',
+                 '1 cup finely shredded cabbage',
+                 '½ cup frozen peas',
+                 '½ cup sweet corn kernels',
+                 '1 green chilli, slit (optional)',
+                 '1½ tbsp soy sauce',
+                 '1 tsp rice vinegar or apple cider vinegar',
+                 '¾ tsp freshly crushed black pepper',
+                 '½ tsp sugar (optional)'],
+ 'steps': ['Rinse the rice until the water runs clear, soak for 15 minutes, then boil it in plenty of salted water until just cooked with a little bite. Drain, spread out and cool completely.',
+           'Heat the ghee in a wok or wide pan on high heat and fry the garlic and spring onion whites for 30 seconds.',
+           'Add the carrot and beans and stir-fry for 2 minutes, then the bell pepper, cabbage, peas and corn for 2 more minutes, so they stay crunchy.',
+           'Add the cooled rice, soy sauce, vinegar, black pepper and sugar, and toss on high heat for 2 to 3 minutes until hot and evenly coloured.',
+           'Finish with the spring onion greens and serve hot, or cool and pack for lunch.']}
 ]
 
 POSTS = [

@@ -3,6 +3,108 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'pacific-blue-cross-cyber-incident-what-bc-families-should-do',
+ 'title': 'Pacific Blue Cross cyber incident: what B.C. families can do',
+ 'summary': "Pacific Blue Cross, B.C.'s largest health benefits provider, is partly offline after a cyber incident. What it means for claims, receipts and scam calls.",
+ 'date': '2026-11-30',
+ 'date_label': 'November 30, 2026',
+ 'read': '4 min read',
+ 'published': '2026-11-30T06:30:00-08:00',
+ 'image': 'https://images.unsplash.com/photo-1789108978116-2763682414a4?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'A brightly lit pharmacy aisle with shelves of health and beauty products',
+ 'credit': 'Photo via Unsplash (stock photo, not a Pacific Blue Cross location)',
+ 'blocks': [('p',
+             "If your family's dental, prescription or physio coverage is through Pacific Blue Cross, you may have already noticed something is off. The Burnaby-based insurer, which <a "
+             'href="https://www.cbc.ca/news/canada/british-columbia/pacific-blue-cross-outage-9.7441242" rel="noopener">CBC News reports</a> serves about 1.7 million British Columbians, has had '
+             'parts of its systems offline since last week because of a cyber incident.'),
+            ('p',
+             "For parents, this lands in the middle of a busy season: kids' dental cleanings, cold and flu prescriptions, and the year-end rush to use up benefits before December 31. Here is what "
+             'the company has said so far, and what you can do in the meantime.'),
+            ('h', 'What happened'),
+            ('p',
+             'According to CBC News, Pacific Blue Cross says it first became aware of a disruption early on Wednesday, November 25. Its website has been replaced by a notice. In that <a '
+             'href="https://www.pac.bluecross.ca/" rel="noopener">notice</a>, last updated on November 28, the company says it has taken steps to contain the incident, is working with outside '
+             'specialists to investigate how far it reached, and is working to restore services securely. It has not given a date for when everything will be back.'),
+            ('p',
+             'Because direct billing is down, some clinics cannot bill the insurer for you at the counter. CBC spoke with a massage therapy clinic in Abbotsford that has stopped taking new clients '
+             'and is waiting to be reimbursed for regular ones, and with a member who is holding off on filling some prescriptions until coverage is back.'),
+            ('h', 'Your coverage has not changed'),
+            ('p', "This is the most important line in the company's notice for families. Pacific Blue Cross says member coverage has not changed. During the disruption, it is asking members to:"),
+            ('p',
+             '• <strong>Hold on to claims and receipts</strong>, and any plan paperwork, until normal service resumes. They will be processed then.<br>• <strong>Keep expecting disability '
+             'payments.</strong> The company says short-term and long-term disability benefits will continue.<br>• <strong>Call Medi-Assist for travel emergencies.</strong> If you are travelling and '
+             'have an emergency, the notice says to call Medi-Assist at 1-888-699-9333 within Canada and the U.S.'),
+            ('p', 'The contact centre is open Monday to Friday, 8 a.m. to 4:30 p.m. Pacific time, at 604-419-2000 in the Lower Mainland or 1-877-722-2583 toll-free.'),
+            ('h', 'Watch out for scam calls and texts'),
+            ('p',
+             'Scammers often follow big cyber incidents with fake messages. Pacific Blue Cross says it will never ask for your password, banking details or personal information by phone, text, email '
+             "or social media, including messages about this incident. Don't click links or open files you weren't expecting."),
+            ('p',
+             'A security expert told CBC that health insurers are a common target, usually for extortion, and that shutting systems down quickly is often a cautious first step. Pacific Blue Cross '
+             'has not said whether any personal information was accessed. If that changes, the company would be expected to tell affected members.'),
+            ('h', 'A practical checklist for parents'),
+            ('p',
+             '• Take a photo of every receipt as soon as you get it, and keep the paper copies in one envelope.<br>• Before an appointment, call the clinic or pharmacy and ask whether you need to '
+             "pay up front this week.<br>• If you can, move non-urgent appointments by a week or two, but don't skip care your child needs.<br>• If benefits through your work are involved, ask your "
+             'HR or benefits contact whether your employer has any extra instructions.<br>• Ignore any message about this incident that asks for a password or bank details, and call the number above '
+             'instead.'),
+            ('think',
+             'I work in insurance, so I know how much people count on their coverage working when they need it. Paying out of pocket, even for a week, is hard on a family budget, especially in '
+             "December. Keep your receipts safe, don't share your details with anyone who calls or texts you about this, and check the official notice for updates. Has the outage affected you or "
+             'your clinic? Tell me in the comments.')],
+ 'sources': [('Pacific Blue Cross: website notice about the cyber incident, last updated November 28, 2026', 'https://www.pac.bluecross.ca/'),
+             ('CBC News, November 29, 2026: Pacific Blue Cross outage leaves patients, health-care providers without services',
+              'https://www.cbc.ca/news/canada/british-columbia/pacific-blue-cross-outage-9.7441242')]},
+{'slug': 'langley-christmas-village-free-family-market-2026',
+ 'title': 'Langley Christmas Village: free family market open to Dec. 24',
+ 'summary': "Langley City's first Christmas Village is open daily until December 24, free to enter, with Santa visits and a kids' colouring contest. Hours and details.",
+ 'date': '2026-11-30',
+ 'date_label': 'November 30, 2026',
+ 'read': '3 min read',
+ 'published': '2026-11-30T06:35:00-08:00',
+ 'image': 'https://images.unsplash.com/photo-1765044203136-fa42c59771ff?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'People browsing wooden stalls decorated with lights and garlands at a Christmas market in the evening',
+ 'credit': 'Photo via Unsplash (a European Christmas market, not the Langley event)',
+ 'blocks': [('p',
+             'Looking for a free holiday outing with the kids this December? Langley City has a brand-new one. The first <a '
+             'href="https://www.langleycity.ca/community-culture/arts-culture/events-calendar/langley-christmas-village" rel="noopener">Langley Christmas Village</a> opened on November 26 and runs '
+             'every day until December 24.'),
+            ('p', 'It is hosted by Parfait Productions, the team behind the Shipyards Christmas Market in North Vancouver, and is modelled on a traditional European Christmas market.'),
+            ('h', 'What families can expect'),
+            ('p',
+             'When the City first announced the market in a <a href="https://www.langleycity.ca/news/langley-citys-community-day-brings-residents-together-and-sets-stage-new-christmas-market" '
+             'rel="noopener">June news release</a>, it said there would be more than 100 vendor stalls, including rotating spots for smaller businesses, free entry, daily entertainment and '
+             'family-friendly programming.'),
+            ('p',
+             '<a href="https://dailyhive.com/vancouver/langley-christmas-village" rel="noopener">Daily Hive</a>, in a community partnership piece, describes timber chalets selling handmade gifts '
+             'like ceramics, wooden toys and candles, food vendors, live music, a 36-foot Christmas tree, visits with Santa and Mrs. Claus, a virtual reality sleigh ride and a pop-up curling rink '
+             'you can rent. Some of those extras may cost money even though entry is free, so check before you go.'),
+            ('h', 'Dates, hours and location'),
+            ('p',
+             '• <strong>Where:</strong> 20340 Fraser Highway, Langley City<br>• <strong>When:</strong> daily, November 26 to December 24, 2026<br>• <strong>Sunday to Thursday:</strong> 11 a.m. to 9 '
+             'p.m.<br>• <strong>Friday and Saturday:</strong> 11 a.m. to 10 p.m.<br>• <strong>December 21 to 23:</strong> 11 a.m. to 10 p.m.<br>• <strong>December 24:</strong> 11 a.m. to 8 p.m.<br>• '
+             '<strong>Cost:</strong> free entry'),
+            ('p', 'These hours are from the Langley City events page. Other listings show slightly different times, so it is worth checking the City page on the day.'),
+            ('h', 'A colouring contest for kids 2 to 12'),
+            ('p',
+             'Langley City is also running a Christmas colouring contest inspired by the market, open to children aged 2 to 12. You can pick up a sheet at Timms Community Centre (20399 Douglas '
+             "Crescent) or Douglas Recreation and Child Care Centre (20550 Douglas Crescent), or download and print it from the City's page."),
+            ('p',
+             'Completed sheets have to be dropped off in person at Timms Community Centre by <strong>December 6, 2026</strong>. Email entries are not accepted, and each child can enter once. Three '
+             "entries will be drawn for prize packs from the market, the Downtown Langley Business Association and the City. Only the child's first name and age are shared publicly."),
+            ('h', 'Tips for going with little ones'),
+            ('p',
+             '• Weekday afternoons are likely to be quieter than Friday and Saturday evenings.<br>• It is an outdoor market in a B.C. December, so pack rain gear and warm layers.<br>• If a Santa '
+             'visit is the main event for your kids, ask on arrival about times and lines.'),
+            ('think',
+             'I love anything that gives families a free reason to get out of the house together in December, especially when the toddler energy is high and the days are short. A market that also '
+             'makes room for small local businesses is a nice bonus. If you go, tell me what your kids liked most.')],
+ 'sources': [('Langley City: Langley Christmas Village event page (hours and colouring contest)',
+              'https://www.langleycity.ca/community-culture/arts-culture/events-calendar/langley-christmas-village'),
+             ('Langley City news release, June 15, 2026: Community Day sets stage for new Christmas market',
+              'https://www.langleycity.ca/news/langley-citys-community-day-brings-residents-together-and-sets-stage-new-christmas-market'),
+             ('Daily Hive (community partnership content), November 18, 2026: New free Christmas market opening in Metro Vancouver', 'https://dailyhive.com/vancouver/langley-christmas-village')]},
+
 {'slug': 'bc-child-care-mandate-letter-10-a-day-plan-2026',
  'title': "New B.C. child care plan: what the minister's letter says",
  'summary': "B.C.'s new education and child care minister has five child care orders, from fewer regulations to 24-hour care. What it could mean for $10-a-day spaces.",
@@ -589,3 +691,201 @@ NEWS = [
         ],
     },
 ]
+
+# Special holiday guide (2026-11-30, requested by Anuj). Kept first in the list.
+_L = lambda url, text: f'<a href="{url}" rel="noopener" target="_blank">{text}</a>'
+_VCM, _VCM_T = 'https://www.vancouverchristmasmarket.com/plan-your-visit/', 'https://tickets.vancouverchristmasmarket.com/'
+_SHIP = 'https://shipyardschristmasmarket.com/'
+_LCV, _LCV_CITY = 'https://langleychristmasvillage.com/', 'https://www.langleycity.ca/community-culture/arts-culture/events-calendar/langley-christmas-village'
+_BVM = 'https://burnaby.ca/recreation-and-arts/events/heritage-christmas'
+_GI = 'https://granvilleisland.com/festiville'
+_MAKE = 'https://makeitshow.ca/vancouver/'
+_NWFM = 'https://newwestfarmers.ca/holiday-market2026/'
+_VDF = 'https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-nov-2026.aspx'
+_NOEL, _NOEL_T = 'https://www.noelfestival.com/', 'https://noelfestival.admitone.com/'
+_LAF = 'https://www.coquitlam.ca/lights'
+_CAP, _CAP_T = 'https://www.capbridge.com/explore/canyon-lights/', 'https://www.capbridge.com/tickets-and-hours/'
+_GROUSE = 'https://www.grousemountain.com/peak-of-christmas'
+_GLOW = 'https://langley.glowgardens.com/'
+_POCO = 'https://www.portcoquitlam.ca/paradeoflights'
+_CPKC = 'https://dailyhive.com/vancouver/cpkc-holiday-train-bc-headliner-2026'
+_FVHR = 'https://fvhrs.org/electric-express/'
+_WCRA = 'https://www.wcra.org/north-pole-express/'
+_LOUG = 'https://thecityoflougheed.com/events/santa-photos'
+_METRO = 'https://www.metropolisatmetrotown.com/events/photos-with-santa-at-metropolis-at-metrotown/'
+_STEV = 'https://www.visitrichmondbc.com/events/winter-in-the-village/ongoing-events/'
+_SURREY = 'https://www.surrey.ca/news-events/events/holiday-activities-surrey'
+_BRIGHT = 'https://vancouver.ca/brightnights'
+_CPLACE = 'https://www.canadaplace.ca/events/christmas/'
+
+def _ev(name, url, lines):
+    return ('p', f'<strong>{_L(url, name)}</strong><br>' + '<br>'.join(lines))
+
+NEWS.insert(0, {
+ 'slug': 'christmas-markets-vancouver-2026-lower-mainland-guide',
+ 'title': 'Christmas markets Vancouver 2026 and holiday lights guide',
+ 'summary': 'Christmas markets in Vancouver for 2026, plus Lower Mainland light shows, Santa visits, parades and free family events, with dates, prices and ticket links.',
+ 'date': '2026-11-30',
+ 'date_label': 'November 30, 2026',
+ 'read': '12 min read',
+ 'published': '2026-11-30T07:45:00-08:00',
+ 'image': 'https://images.unsplash.com/photo-1544212415-85fec3f52087?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'A glowing carousel wrapped in string lights at a busy outdoor Christmas market at night',
+ 'credit': 'Photo via Unsplash (the Frankfurt Christmas Market in Germany, not a B.C. event)',
+ 'blocks': [
+  ('p', 'The lights are up, the mulled cider is warming and the Christmas markets in Vancouver for 2026 are open. If you are planning a cozy night out with the kids this December, this is my one-page list of the best Christmas markets, light shows, Santa visits, parades and free family events across Metro Vancouver and the Lower Mainland, with dates, hours, prices and the official ticket link for each one.'),
+  ('p', 'Every date and price below comes from the event\'s own website or the city\'s page, checked on November 30, 2026, and linked so you can book straight from here. Where an organizer hasn\'t published a price or a time, I\'ve said "check the site" rather than guess. Timed tickets for the big ones do sell out on December weekends, so book ahead if your heart is set on a date.'),
+  ('h', 'At a glance: Christmas events in the Lower Mainland, December 2026'),
+  ('table', ['Event', 'Where', 'Dates', 'Price'], [
+    [_L(_VCM_T, 'Vancouver Christmas Market'), 'Downtown Vancouver', 'Nov 16 to Dec 24', 'Timed tickets from $7.99; 6 and under free'],
+    [_L(_SHIP, 'Shipyards Christmas Market'), 'North Vancouver', 'Nov 27 to Dec 24', 'Free'],
+    [_L(_LCV, 'Langley Christmas Village'), 'Langley City', 'Nov 26 to Dec 24', 'Free'],
+    [_L(_BVM, 'Festive Village, Burnaby Village Museum'), 'Burnaby', 'Nov 25 to Jan 3', 'Free entry; carousel $2.86 + tax'],
+    [_L(_GI, 'Festiville and Made in BC market'), 'Granville Island', 'Nov 12 to Jan 3', 'Free'],
+    [_L(_MAKE, 'Make It Vancouver'), 'PNE Forum, Vancouver', 'Dec 10 to 13', '$15 at the door; 12 and under free'],
+    [_L(_NWFM, 'New West Farmers Market winter market'), 'New Westminster', 'Dec 12 and 13', 'By donation (suggested $5)'],
+    [_L(_VDF, 'VanDusen Festival of Lights'), 'Vancouver', 'Nov 27 to Jan 3', 'Adult $29, child $12, 4 and under free'],
+    [_L(_NOEL, 'Noel Surrey with Bright Nights'), 'Cloverdale, Surrey', 'Nov 27 to Dec 29', 'Adult from $24, youth from $18, 6 and under free'],
+    [_L(_LAF, 'Lights at Lafarge'), 'Coquitlam', 'To Feb 16, 2027', 'Free'],
+    [_L(_CAP, 'Canyon Lights, Capilano Suspension Bridge Park'), 'North Vancouver', 'Nov 20 to Jan 10', 'Included with admission (check the site); 0 to 5 free'],
+    [_L(_GROUSE, 'Peak of Christmas, Grouse Mountain'), 'North Vancouver', 'Nov 20 to Dec 24', 'Family day ticket $99 to $169 by date'],
+    [_L(_GLOW, 'Glow Langley'), 'Langley', 'Nov 19 to Jan 2', 'Adult $19.99, youth $14.99, family $69.99 (plus fees)'],
+    [_L(_POCO, 'Port Coquitlam Parade of Lights'), 'Port Coquitlam', 'Dec 5, 5 p.m.', 'Free'],
+    [_L(_CPKC, 'CPKC Holiday Train'), 'Maple Ridge, Pitt Meadows, Port Moody, Port Coquitlam', 'Dec 19 and 20', 'Free (food bank donations welcome)'],
+    [_L(_WCRA, 'North Pole Express'), 'Squamish', 'Weekends Dec 5 to 20, plus Dec 21', '$48.76 to $75.26 per seat'],
+    [_L(_STEV, 'Winter in the Village'), 'Steveston, Richmond', 'To Dec 31', 'Free and low-cost'],
+  ], 'Christmas events at a glance'),
+  ('p', '<small>Prices are before tax and booking fees unless noted. Scroll the table sideways on a phone.</small>'),
+
+  ('h', 'Christmas markets in Vancouver and the Lower Mainland'),
+  _ev('Vancouver Christmas Market (downtown Vancouver)', _VCM, [
+    'The big German-style market at Jack Poole Plaza, 1055 Canada Place, with wooden huts, a carousel, Santa\'s Workshop and a snow shower every 30 minutes.',
+    '<strong>Dates and hours:</strong> November 16 to December 24. Until December 4: weekdays 4 to 9:30 p.m., weekends 11:30 a.m. to 9:30 p.m. December 5 to 18: Sunday to Thursday 11:30 a.m. to 9:30 p.m., Friday and Saturday to 10 p.m. December 19 to 23: 10 a.m. to 10 p.m. December 24: 10 a.m. to 6 p.m.',
+    '<strong>Price:</strong> single-day timed tickets from $7.99, and prices go up on the day, so book ahead. Kids 6 and under are free and don\'t need a ticket. Season pass $35.99, or a family season pass for 2 adults and 2 youth (7 to 14) at $84.99 (regular prices; the market runs sales, so check). Breakfast with Santa and other special events from $29.99.',
+    '<strong>Book:</strong> ' + _L(_VCM_T, 'Vancouver Christmas Market tickets') + '. You pick a 30-minute arrival window and can stay as long as you like. The market says some time slots are close to selling out.',
+    '<strong>With little ones:</strong> it\'s outdoors on the waterfront, so dress warm. Weekday openings are 4 p.m. until December 4, so weekend daytime slots are easiest for toddler bedtimes. Stroller parking and accessibility details are in the market\'s FAQ; check the site.']),
+  _ev('Shipyards Christmas Market (North Vancouver)', _SHIP, [
+    'A free European-style market at The Shipyards, 125 Victory Ship Way, two minutes from the SeaBus, with 120+ vendors, a free outdoor rink and free Santa photos.',
+    '<strong>Dates and hours:</strong> November 27 to December 24. Until December 17: Sunday to Thursday 11 a.m. to 9 p.m., Friday and Saturday 11 a.m. to 10 p.m. December 18 to 23: 11 a.m. to 10 p.m. December 24: 11 a.m. to 8 p.m.',
+    '<strong>Price:</strong> free entry, no tickets or time slots. The skating rink is free (12 to 8 p.m.; bring skates or rent a pair). An optional Foodie Tour is $90 per person.',
+    '<strong>Santa:</strong> free photos with Santa and Mrs. Claus, no booking. Weekdays 4:30 to 8 p.m., weekends 12 to 3 p.m. and 5 to 8 p.m.',
+    '<strong>With little ones:</strong> stroller parking at Santa, accessible entry and sensory-friendly kits, per the market. It\'s outdoors, and the SeaBus ride there is half the fun for toddlers.']),
+  _ev('Langley Christmas Village (Langley City)', _LCV, [
+    'New this year, from the team behind the Shipyards market, in downtown Langley City at 20340 Fraser Highway. I wrote about it <a href="/news/langley-christmas-village-free-family-market-2026/">here</a>.',
+    '<strong>Dates and hours:</strong> November 26 to December 24. Sunday to Thursday 11 a.m. to 9 p.m., Friday and Saturday 11 a.m. to 10 p.m., December 24 11 a.m. to 8 p.m. Late 10 p.m. closings in the last week start December 18 on the event site and December 21 on the ' + _L(_LCV_CITY, 'City page') + ', so check before a late visit.',
+    '<strong>Price:</strong> free, no ticket needed. Free pop-up curling and free photos with Mr. and Mrs. Claus at Santa\'s Chalet (times: check the site). Private curling sheets from $90.',
+    '<strong>With little ones:</strong> free parking after 5 p.m. on Douglas Crescent. The City\'s colouring contest for ages 2 to 12 closes December 6.']),
+  _ev('Festive Village at Burnaby Village Museum (Burnaby)', _BVM, [
+    'The heritage village at Burnaby Village Museum, 6501 Deer Lake Avenue, lit up for the season, with its carousel running.',
+    '<strong>Dates and hours:</strong> 2 to 9 p.m. Wednesday to Sunday from November 25 to December 13, then daily from December 16 to January 3. Closed December 24 and 25.',
+    '<strong>Price:</strong> free entry, no timed tickets (entry may be limited when it\'s busy). Carousel rides are $2.86 plus tax, or 13 rides for $34.32 plus tax.',
+    '<strong>With little ones:</strong> the museum says nearly every facility is wheelchair accessible and stroller friendly, on paved paths. It\'s outdoors, and parking is limited, so transit helps.']),
+  _ev('Festiville and the Made in BC Christmas market (Granville Island)', _GI, [
+    'Granville Island\'s holiday season, with a Made in BC market in the Public Market, free holiday lights and free visits with Santa.',
+    '<strong>Dates and hours:</strong> runs November 12 to January 3. Public Market daily 9 a.m. to 6 p.m. (5 p.m. on December 24 and 31; closed December 25, 26 and January 1). The holiday lights are on 3 to 11 p.m. from November 16.',
+    '<strong>Price:</strong> free to enter. Free Santa visits at the Kids Market until December 24 (weekdays 11 a.m. to 3 p.m., weekends 11:30 a.m. to 4 p.m.). A free Winter Solstice Lantern Festival is on December 21 at 6 p.m.',
+    '<strong>With little ones:</strong> the Public Market and Kids Market are indoors, which is a lifesaver on a rainy Vancouver day.']),
+  _ev('Make It Vancouver (PNE Forum)', _MAKE, [
+    'A big indoor maker show for handmade gifts, with a kids zone and Santa photos.',
+    '<strong>Dates and hours:</strong> December 10 to 13. Thursday 5 to 9 p.m., Friday 11 a.m. to 9 p.m., Saturday 10 a.m. to 6 p.m., Sunday 11 a.m. to 5 p.m.',
+    '<strong>Price:</strong> $15 at the door, kids 12 and under free.']),
+  _ev('New West Farmers Market winter market (New Westminster)', _NWFM, [
+    'An outdoor holiday farmers market in front of New Westminster City Hall, rain or shine.',
+    '<strong>Dates and hours:</strong> Saturday December 12 and Sunday December 13, 10 a.m. to 4 p.m.',
+    '<strong>Price:</strong> by donation, suggested $5. Free kids\' crafts at the Sprout Club tent.']),
+
+  ('h', 'Christmas lights in Vancouver and the Lower Mainland'),
+  _ev('VanDusen Festival of Lights (Vancouver)', _VDF, [
+    'Over a million lights across 15 acres of the botanical garden, with the Dancing Lights show on Livingstone Lake. This is its 42nd season.',
+    '<strong>Dates and hours:</strong> November 27 to January 3, 4 to 10 p.m. daily, last entry around 8:30 to 9 p.m. Closed December 25.',
+    '<strong>Price:</strong> adult $29, youth (13 to 18) and senior $19, child (5 to 12) $12. Kids 4 and under are free but still need a reserved ticket. Fees and GST extra. Family pricing: check the site.',
+    '<strong>Book:</strong> timed tickets, sold through Showpass; the ' + _L(_VDF, 'City\'s festival release') + ' has the booking details.',
+    '<strong>With little ones:</strong> a sensory-friendly night on December 1 has half capacity, lower sound and no flashing lights. Parking at VanDusen is free this season, but spaces are limited.']),
+  _ev('Noel Surrey with Bright Nights (Cloverdale, Surrey)', _NOEL, [
+    'Bright Nights has moved from Stanley Park, where the ' + _L(_BRIGHT, 'park train is still offline') + ', to this light festival at the Cloverdale Fairgrounds (17905 62 Avenue), with an indoor market in the heated Santa\'s Snow Barn.',
+    '<strong>Dates and hours:</strong> November 27 to December 29, 3 to 9:30 p.m. Closed November 30, December 7, 24 and 25.',
+    '<strong>Price:</strong> adult from $24, youth (7 to 18) and senior from $18, kids 6 and under free. Prices vary by day; tax and fees extra. Santa photos and Ferris wheel rides are included.',
+    '<strong>Book:</strong> ' + _L(_NOEL_T, 'Noel tickets') + ', by date and time. Part of each ticket goes to the BC Professional Fire Fighters\' Burn Fund.',
+    '<strong>With little ones:</strong> free parking, a ride-on reindeer for ages 2 to 6, and the festival describes its light walk as accessible.']),
+  _ev('Lights at Lafarge (Coquitlam)', _LAF, [
+    'Free, glowing, and close to home for us in the Tri-Cities: a 1.6 km lit loop around Lafarge Lake in Town Centre Park, in its 10th year.',
+    '<strong>Dates and hours:</strong> nightly 4 to 11 p.m. until February 16, 2027.',
+    '<strong>Price:</strong> free, no tickets.',
+    '<strong>With little ones:</strong> the City says the loop is accessible for strollers and mobility devices (one short stretch is packed gravel), with accessible washrooms. Quietest on weekdays, before 6 p.m. or after 8 p.m. Parking is tight, so take the SkyTrain to Lafarge Lake-Douglas or use the City Hall lots.']),
+  _ev('Canyon Lights at Capilano Suspension Bridge Park (North Vancouver)', _CAP, [
+    'The suspension bridge and rainforest lit up for the holidays at 3735 Capilano Road.',
+    '<strong>Dates and hours:</strong> November 20 to January 10, 11 a.m. to 10 p.m., last entry 9 p.m. Closed December 25.',
+    '<strong>Price:</strong> included with general admission; adult and youth prices are in the booking tool, so check the site. Ages 0 to 5 are free. Buying a day ticket as a B.C. resident gets you the BC Residents Annual Pass.',
+    '<strong>Book:</strong> ' + _L(_CAP_T, 'timed entry online') + ', in one-hour arrival windows.',
+    '<strong>With little ones:</strong> the bridge, Treetops and Cliffwalk are not wheelchair accessible, so check the park\'s guidance on strollers before you go. A free shuttle runs from downtown on peak nights.']),
+  _ev('Peak of Christmas at Grouse Mountain (North Vancouver)', _GROUSE, [
+    'Christmas on top of the mountain: a light walk around Blue Grouse Lake, skating, and Santa\'s Workshop.',
+    '<strong>Dates and hours:</strong> November 20 to December 24. Santa\'s Workshop December 12 to 23, 11 a.m. to 8 p.m., and December 24, 10 a.m. to 4 p.m.',
+    '<strong>Price:</strong> a Peak of Christmas family day ticket (2 adults and 2 children) is $99 until December 4, $149 from December 5 to 11 and $169 from December 12 to 25. Regular mountain admission is listed separately, with lower prices for Lower Mainland residents. Santa photos are $5 each.',
+    '<strong>Book:</strong> tickets are for a set date, and seeing Santa needs a separate booking.']),
+  _ev('Glow Langley (Langley)', _GLOW, [
+    'A walk-through light show at Milner Village Garden Centre, 6690 216 Street, in its 10th season, with heated and covered areas and indoor play zones.',
+    '<strong>Dates and hours:</strong> November 19 to January 2, closing at 9 or 10 p.m. depending on the day. Closed Sundays. Opening times: check the calendar on the site.',
+    '<strong>Price:</strong> adult $19.99, senior and youth (4 to 15) $14.99, family (2 adults and 3 kids) $69.99, plus booking fees and tax. Kids 3 and under free.',
+    '<strong>With little ones:</strong> flat paved or hard-packed gravel paths, free parking, and open in rain or snow. There is no stroller parking, but you can leave strollers at the base of the Ice Palace ramp.']),
+
+  ('h', 'Santa visits, parades and Christmas trains'),
+  _ev('Port Coquitlam Parade of Lights', _POCO, [
+    '<strong>When:</strong> Saturday December 5, parade at 5 p.m., downtown Port Coquitlam. A Holiday Hub runs from 1 to 5 p.m. at Leigh Square and Veterans Park with Santa photos, games and free hot cocoa.',
+    '<strong>Price:</strong> free; donations to SHARE Society welcome.',
+    '<strong>With little ones:</strong> the Wilson Avenue and Mary Hill Road stretch is a sensory-friendly zone with lower float noise, and free earplugs are handed out. The 2026 route isn\'t posted yet, so check the City page.']),
+  _ev('CPKC Holiday Train', _CPKC, [
+    'The lit-up holiday train with free trackside concerts. This is from Daily Hive\'s report of the 2026 schedule, as the city pages aren\'t posted yet.',
+    '<strong>When:</strong> Saturday December 19 in Maple Ridge (8 to 8:30 p.m.) and Pitt Meadows (from 9:05 p.m.). Sunday December 20 in Port Moody, 300 Ioco Road (5:15 to 5:45 p.m.) and Port Coquitlam, Kingsway Avenue (6:45 to 7:15 p.m.).',
+    '<strong>Price:</strong> free; bring a food bank donation.']),
+  _ev('Christmas trains for kids', _WCRA, [
+    'The <strong>North Pole Express</strong> at the West Coast Railway Heritage Park in Squamish (a scenic drive, outside Metro Vancouver) runs December 5 and 6, 12 and 13, 19 and 20, and 21, with seats from $48.76 to $75.26 including cookies, hot chocolate and a family photo with Santa. Book ahead; some coaches are sold out.',
+    'The ' + _L(_FVHR, 'Electric Express') + ' Santa train in Cloverdale on December 5 and 6 is already sold out for 2026.']),
+  _ev('Santa photos at the malls', _LOUG, [
+    _L(_LOUG, 'The City of Lougheed') + ' in Burnaby has Santa until December 24, with reservations recommended and walk-ins welcome. ' + _L(_METRO, 'Metropolis at Metrotown') + ' has photos with Santa until December 24 and storytime with Santa December 6 to 13. Prices: check the sites.',
+    'Free Santa photos are also at the Shipyards and Langley markets and Granville Island\'s Kids Market (above).']),
+  ('p', '<strong>Not happening this year:</strong> I couldn\'t find a downtown Vancouver Santa Claus Parade for 2026. ' + _L(_CPLACE, 'Christmas at Canada Place') + ' is taking a year off for construction, and Bright Nights is in Surrey (above), not Stanley Park. For the Carol Ships, I couldn\'t find an official 2026 sailing schedule, so please check before you head to the seawall.'),
+
+  ('h', 'Free Christmas events in Vancouver for families'),
+  ('p', 'Some of the coziest evenings cost nothing at all:<br>• ' + _L(_LAF, 'Lights at Lafarge') + ' in Coquitlam, every night.<br>• ' + _L(_SHIP, 'Shipyards Christmas Market') + ', with free skating and Santa photos.<br>• ' + _L(_LCV, 'Langley Christmas Village') + ', with free curling and Santa photos.<br>• ' + _L(_BVM, 'Festive Village at Burnaby Village Museum') + ' (only the carousel costs extra).<br>• ' + _L(_GI, 'Granville Island') + '\'s lights, Santa visits and the December 21 Winter Solstice Lantern Festival.<br>• ' + _L(_STEV, 'Winter in the Village') + ' in Steveston, with the heritage Winter Tram (Tuesday to Sunday, December 1 to 31, 10 a.m. to 5 p.m.), crafts at Britannia Shipyards and letters to Santa until December 9.<br>• ' + _L(_SURREY, 'Surrey\'s holiday activities') + ', including skating at Surrey Civic Plaza (skate rental $5) and a free family movie night on December 18 at Clayton Community Centre.<br>• The ' + _L(_POCO, 'PoCo Parade of Lights') + ' and the ' + _L(_CPKC, 'CPKC Holiday Train') + '.'),
+
+  ('h', 'Tips for going with toddlers and little kids'),
+  ('p', '• <strong>Go early.</strong> Most light shows switch on around 4 p.m. and it\'s dark by then in December, so you can see the lights and still be home for bedtime.<br>• <strong>Book weekends now.</strong> VanDusen, the Vancouver Christmas Market, Noel and Capilano use timed tickets, and December weekends go first.<br>• <strong>Dress for B.C. rain.</strong> Almost everything here is outdoors. Waterproof layers, a hat and a rain cover for the stroller make or break the night.<br>• <strong>Check stroller rules first.</strong> Paths at Lafarge and Burnaby Village Museum are stroller friendly; at busier spots a carrier can be easier.<br>• <strong>Use transit where you can.</strong> Parking is limited at Lafarge, Burnaby Village Museum, VanDusen and Capilano. The SeaBus to the Shipyards is a treat in itself.<br>• <strong>Pack snacks and a plan B.</strong> Indoor options like Granville Island\'s Kids Market or the Noel Snow Barn help when little legs are done.'),
+
+  ('h', 'FAQ'),
+  ('faq', [
+    ('What Christmas markets are in Vancouver in 2026?', 'The main ones are the Vancouver Christmas Market at Jack Poole Plaza (November 16 to December 24), the Shipyards Christmas Market in North Vancouver (November 27 to December 24), Langley Christmas Village (November 26 to December 24), Festive Village at Burnaby Village Museum and the Made in BC market on Granville Island.'),
+    ('Is there a free Christmas market in Vancouver?', 'Yes. The Shipyards Christmas Market in North Vancouver and Langley Christmas Village are both free to enter with no tickets, and Burnaby Village Museum\'s Festive Village and Granville Island are free too.'),
+    ('How much are Vancouver Christmas Market tickets?', 'Single-day timed tickets start at $7.99 and go up on the day of your visit. Kids 6 and under are free without a ticket. A season pass is $35.99 and a family season pass is $84.99 at regular price.'),
+    ('Where can I see free Christmas lights in Vancouver?', 'Lights at Lafarge in Coquitlam is free every night from 4 to 11 p.m. Granville Island, Burnaby Village Museum, the Shipyards and Steveston also have free holiday lights.'),
+    ('Is there a Santa Claus parade in Vancouver in 2026?', 'We could not find a downtown Vancouver Santa Claus Parade for 2026. The Port Coquitlam Parade of Lights is on December 5 at 5 p.m., and the CPKC Holiday Train stops in Port Moody and Port Coquitlam on December 20.'),
+    ('What Christmas events are open on Christmas Day in Vancouver?', 'Many close on December 25, including VanDusen, Capilano, Burnaby Village Museum, Noel and the Granville Island Public Market. Lights at Lafarge lists nightly hours, and Grouse Mountain lists Elf HQ hours on December 25. Check each site before you go.'),
+  ]),
+  ('think', 'I love that so many of the best Christmas evenings around here are free. You don\'t need a big ticket to make a memory: a walk around Lafarge Lake, a hot chocolate and a toddler pointing at every light is pure magic. If you do want one splurge, book the timed tickets early, go right after the lights come on, and keep the evening short and sweet for the little ones.'),
+  ('ask', 'Which one is your family\'s favourite?', 'Tell me which market or light show your family goes back to every year, or the hidden gem you think should be on this list, and I\'ll add the best ones.'),
+ ],
+ 'sources': [
+  ('Vancouver Christmas Market: plan your visit and tickets', _VCM),
+  ('Shipyards Christmas Market (official site)', _SHIP),
+  ('Langley Christmas Village (official site) and Langley City event page', _LCV),
+  ('City of Burnaby: Festive Village at Burnaby Village Museum', _BVM),
+  ('Granville Island: Festiville', _GI),
+  ('Make It Vancouver', _MAKE),
+  ('New West Farmers Market: holiday market 2026', _NWFM),
+  ('City of Vancouver news release: VanDusen Festival of Lights returns', _VDF),
+  ('Noel Holiday Light Festival with Bright Nights', _NOEL),
+  ('City of Vancouver: Stanley Park Bright Nights update', _BRIGHT),
+  ('City of Coquitlam: Lights at Lafarge', _LAF),
+  ('Capilano Suspension Bridge Park: Canyon Lights', _CAP),
+  ('Grouse Mountain: Peak of Christmas', _GROUSE),
+  ('Glow Langley', _GLOW),
+  ('City of Port Coquitlam: Parade of Lights', _POCO),
+  ('Daily Hive, October 20, 2026: CPKC Holiday Train B.C. schedule (news source; city pages not yet posted)', _CPKC),
+  ('West Coast Railway Association: North Pole Express', _WCRA),
+  ('Fraser Valley Heritage Railway: Electric Express', _FVHR),
+  ('The City of Lougheed: Santa photos', _LOUG),
+  ('Metropolis at Metrotown: photos with Santa', _METRO),
+  ('Tourism Richmond: Winter in the Village', _STEV),
+  ('City of Surrey: holiday activities', _SURREY),
+  ('Canada Place: Christmas at Canada Place', _CPLACE),
+ ]})
