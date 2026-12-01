@@ -597,3 +597,5 @@ ul.sources li{margin:6px 0}
 .g-faq details{border-bottom:1px solid #e3e0d8;padding:10px 0}
 .g-faq summary{cursor:pointer;font-weight:600}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.guide .g-photo.g-ig{aspect-ratio:auto;max-height:none;background:#fff;overflow:visible}
+.guide .g-photo.g-ig .instagram-media{margin:0!important;min-width:0!important;width:100%!important}

@@ -522,7 +522,7 @@ def guide_html(n):
     def card(e):
         free = ' is-free' if e["badge"] == "Free" else ''
         return f"""<article class="g-card{free}" data-free="{'1' if e['badge']=='Free' else '0'}" id="ev-{e['id']}">
-      <div class="g-photo"><img src="{e['photo'][0]}" alt="{html.escape(e['name'])}" loading="lazy"><span class="g-badge">{e['badge']}</span></div>
+      {('<div class="g-photo g-ig">' + ig_embed(e['photo'][0][3:], e['name']) + f'<span class="g-badge">{e["badge"]}</span></div>') if e['photo'][0].startswith('ig:') else f'<div class="g-photo"><img src="{e["photo"][0]}" alt="{html.escape(e["name"])}" loading="lazy" referrerpolicy="no-referrer"><span class="g-badge">{e["badge"]}</span></div>'}
       <div class="g-body">
         <h3>{html.escape(e['name'])}</h3>
         <p class="g-meta">{html.escape(e['city'])} &middot; {html.escape(e['dates'])}</p>
@@ -537,7 +537,7 @@ def guide_html(n):
     secs = "".join(f'<section class="g-sec" id="sec-{k}"><h2>{t}</h2><div class="g-grid">' + "".join(card(e) for e in G.EVENTS if e["sec"] == k) + '</div></section>' for k, t in G.SECTIONS)
     tips = "".join(f"<li>{html.escape(t)}</li>" for t in G.TIPS)
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in G.FAQ)
-    return f"""<div class="guide">
+    return IG_SCRIPT + f"""<div class="guide">
   <header class="g-hero"><img src="{n['image']}" alt="{html.escape(n['image_alt'])}"><div class="g-hero-txt">
     <p class="g-kicker">December 2026 &middot; Metro Vancouver</p><h1>{html.escape(n['title'])}</h1>
     <p class="g-by">By <a href="/about/">Aanchal Bathija</a> &middot; {n['date_label']}</p></div>
