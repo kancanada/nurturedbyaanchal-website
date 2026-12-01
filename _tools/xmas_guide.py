@@ -135,3 +135,16 @@ FAQ = [
  ('Where can I see free Christmas lights near Vancouver?', 'Lights at Lafarge in Coquitlam is free every night from 4 to 11 p.m., and Granville Island, Burnaby Village Museum and the Shipyards have free lights too.'),
  ('Is there a Santa Claus parade in Vancouver in 2026?', 'None has been announced downtown. The Port Coquitlam Parade of Lights is Dec 5 at 5 p.m., and the CPKC Holiday Train stops in Port Moody and Port Coquitlam on Dec 20.'),
 ]
+
+# ISO dates and venue for Event schema (start, end, venue/address locality)
+EVENT_LD = {
+ 'vcm': ('2026-11-16','2026-12-24','Jack Poole Plaza, Vancouver'), 'ship': ('2026-11-27','2026-12-24','The Shipyards, North Vancouver'),
+ 'lcv': ('2026-11-26','2026-12-24','20340 Fraser Highway, Langley City'), 'bvm': ('2026-11-25','2027-01-03','Burnaby Village Museum, Burnaby'),
+ 'gi': ('2026-11-12','2027-01-03','Granville Island, Vancouver'), 'make': ('2026-12-10','2026-12-13','PNE Forum, Vancouver'),
+ 'nw': ('2026-12-12','2026-12-13','New Westminster City Hall, New Westminster'), 'laf': ('2026-11-28','2027-02-16','Lafarge Lake, Coquitlam'),
+ 'vdf': ('2026-11-27','2027-01-03','VanDusen Botanical Garden, Vancouver'), 'noel': ('2026-11-27','2026-12-29','Cloverdale Fairgrounds, Surrey'),
+ 'cap': ('2026-11-20','2027-01-10','Capilano Suspension Bridge Park, North Vancouver'), 'grouse': ('2026-11-20','2026-12-24','Grouse Mountain, North Vancouver'),
+ 'glow': ('2026-11-19','2027-01-02','Milner Village Garden Centre, Langley'), 'poco': ('2026-12-05','2026-12-05','Downtown Port Coquitlam'),
+ 'cpkc': ('2026-12-19','2026-12-20','Port Moody and Port Coquitlam'), 'npe': ('2026-12-05','2026-12-21','West Coast Railway Heritage Park, Squamish'),
+ 'stev': ('2026-12-01','2026-12-31','Steveston Village, Richmond'),
+}

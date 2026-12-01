@@ -570,6 +570,15 @@ for n in NEWS_ITEMS:
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in _faq]}) + '</script>\n'
     srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in n["sources"])
     if n.get("layout") == "guide":
+        import xmas_guide as _G
+        _evld = {"@context": "https://schema.org", "@type": "ItemList", "name": n["title"], "itemListElement": [
+            {"@type": "ListItem", "position": i, "item": {"@type": "Event", "name": e["name"], "url": e["url"],
+             "startDate": _G.EVENT_LD[e["id"]][0], "endDate": _G.EVENT_LD[e["id"]][1],
+             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
+             "location": {"@type": "Place", "name": _G.EVENT_LD[e["id"]][2], "address": {"@type": "PostalAddress", "addressLocality": e["city"], "addressRegion": "BC", "addressCountry": "CA"}},
+             "image": e["photo"][0], "description": e["why"], "isAccessibleForFree": e["badge"] == "Free"}}
+            for i, e in enumerate(_G.EVENTS, 1)]}
+        extra += f'<script type="application/ld+json">{json.dumps(_evld)}</script>\n'
         write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra) + header("/news/")
               + guide_html(n) + f'<section><div class="wrap prose"><h2>Sources</h2><ul class="sources">{srcs}</ul></div></section>' + NEWS + footer())
         continue
