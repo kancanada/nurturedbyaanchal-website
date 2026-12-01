@@ -516,8 +516,22 @@ write("/news/", head("News for moms in Canada", "Recalls, childcare, parental le
       + f"""<section><div class="wrap">{news_body}{picks_block}</div></section>
 """ + NEWS + footer())
 # ================= GUIDE LAYOUT (card-based holiday guide) =================
+GUIDE_LABELS = {  # defaults = the Christmas guide's wording; a guide module overrides any of these in LABELS
+    "kicker": "December 2026 &middot; Metro Vancouver", "picks_h": "My top 5 for families",
+    "more": "Hours, details and toddler tips", "kids": "With little ones:", "free_toggle": "Free only",
+    "note_h": "Not happening this year:", "tips_h": "Tips for going with toddlers", "faq_h": "Questions parents ask",
+    "ask_h": "Which one is your family's favourite?",
+    "ask_p": "Tell me the market or light show you go back to every year, or a hidden gem I missed, and I'll add the best ones.",
+    "fine": "Prices are before tax and fees unless noted, checked on organizers' sites on {date}. Plans change, so check the event's page before you go.",
+}
+def guide_mod(n):
+    import importlib
+    return importlib.import_module(n.get("guide", "xmas_guide"))
 def guide_html(n):
-    import xmas_guide as G
+    G = guide_mod(n)
+    L = {**GUIDE_LABELS, **getattr(G, "LABELS", {})}
+    LD = getattr(G, "EVENT_LD", {})
+    has_free = any(e["badge"] == "Free" for e in G.EVENTS)
     ev = {e["id"]: e for e in G.EVENTS}
     def card(e):
         free = ' is-free' if e["badge"] == "Free" else ''
@@ -525,11 +539,11 @@ def guide_html(n):
       {('<div class="g-photo g-ig">' + ig_embed(e['photo'][0][3:], e['name']) + f'<span class="g-badge">{e["badge"]}</span></div>') if e['photo'][0].startswith('ig:') else f'<div class="g-photo"><img src="{e["photo"][0]}" alt="{html.escape(e["name"])}" loading="lazy" referrerpolicy="no-referrer"><span class="g-badge">{e["badge"]}</span></div>'}
       <div class="g-body">
         <h3>{html.escape(e['name'])}</h3>
-        <p class="g-meta"><span class="g-where">{html.escape(G.EVENT_LD.get(e['id'],(0,0,e['city']))[2])}</span><br>{html.escape(e['dates'])}</p>
+        <p class="g-meta"><span class="g-where">{html.escape(LD.get(e['id'],(0,0,e['city']))[2])}</span><br>{html.escape(e['dates'])}</p>
         <p class="g-price">{html.escape(e['price'])}</p>
         <p>{html.escape(e['why'])}</p>
         <a class="btn g-cta" href="{e['url']}" target="_blank" rel="noopener">{e['cta']}</a>
-        <details class="g-more"><summary>Hours, details and toddler tips</summary><p><strong>With little ones:</strong> {html.escape(e['kids'])}</p><p>{e['more']}</p></details>
+        <details class="g-more"><summary>{L['more']}</summary>{f'<p><strong>{L["kids"]}</strong> {html.escape(e["kids"])}</p>' if e.get('kids') else ''}<p>{e['more']}</p></details>
         <p class="g-credit">{e['photo'][1]}</p>
       </div></article>"""
     picks = "".join(f'<li><a href="#ev-{i}"><span class="g-pick-name">{html.escape(ev[i]["name"])}</span><span class="g-pick-badge">{ev[i]["badge"]}</span><span class="g-pick-why">{html.escape(why)}</span></a></li>' for i, why in G.PICKS)
@@ -539,20 +553,20 @@ def guide_html(n):
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in G.FAQ)
     return IG_SCRIPT + f"""<div class="guide">
   <header class="g-hero"><img src="{n['image']}" alt="{html.escape(n['image_alt'])}"><div class="g-hero-txt">
-    <p class="g-kicker">December 2026 &middot; Metro Vancouver</p><h1>{html.escape(n['title'])}</h1>
+    <p class="g-kicker">{L['kicker']}</p><h1>{html.escape(n['title'])}</h1>
     <p class="g-by">By <a href="/about/">Aanchal Bathija</a> &middot; Updated {n['date_label']} &middot; {n.get('read','')}</p></div>
     <p class="g-hero-credit">{n['credit']}</p></header>
   <div class="wrap g-wrap">
     <p class="g-intro">{html.escape(G.INTRO)}</p>
-    <div class="g-picks"><h2>My top 5 for families</h2><ol>{picks}</ol></div>
-    <nav class="g-chips" aria-label="Jump to">{chips}<button type="button" class="g-free-toggle" aria-pressed="false">Free only</button></nav>
+    <div class="g-picks"><h2>{L['picks_h']}</h2><ol>{picks}</ol></div>
+    <nav class="g-chips" aria-label="Jump to">{chips}{f'<button type="button" class="g-free-toggle" aria-pressed="false">{L["free_toggle"]}</button>' if has_free else ''}</nav>
     {secs}
-    <p class="g-note"><strong>Not happening this year:</strong> {html.escape(G.NOT_THIS_YEAR)}</p>
-    <div class="g-tips"><h2>Tips for going with toddlers</h2><ul>{tips}</ul></div>
-    <div class="g-faq"><h2>Questions parents ask</h2>{faq}</div>
-    <div class="ask"><h3>Which one is your family's favourite?</h3><p>Tell me the market or light show you go back to every year, or a hidden gem I missed, and I'll add the best ones.</p>
+    {f'<p class="g-note"><strong>{L["note_h"]}</strong> {html.escape(G.NOT_THIS_YEAR)}</p>' if getattr(G, 'NOT_THIS_YEAR', '') else ''}
+    <div class="g-tips"><h2>{L['tips_h']}</h2><ul>{tips}</ul></div>
+    <div class="g-faq"><h2>{L['faq_h']}</h2>{faq}</div>
+    <div class="ask"><h3>{L['ask_h']}</h3><p>{L['ask_p']}</p>
       <p><a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a></p></div>
-    <p><small>Prices are before tax and fees unless noted, checked on organizers' sites on {n['date_label']}. Plans change, so check the event's page before you go.</small></p>
+    <p><small>{L['fine'].format(date=n['date_label'])}</small></p>
   </div></div>
 <script>(function(){{var b=document.querySelector('.g-free-toggle');if(!b)return;b.addEventListener('click',function(){{var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelectorAll('.g-card').forEach(function(c){{c.hidden=on&&c.dataset.free!=='1';}});}});}})();</script>"""
 
@@ -570,14 +584,22 @@ for n in NEWS_ITEMS:
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in _faq]}) + '</script>\n'
     srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in n["sources"])
     if n.get("layout") == "guide":
-        import xmas_guide as _G
+        _G = guide_mod(n)
+        _LD, _type = getattr(_G, "EVENT_LD", {}), getattr(_G, "SCHEMA", "Event")
+        def _item(e):
+            addr = {"@type": "PostalAddress", "addressLocality": e["city"], "addressRegion": "BC", "addressCountry": "CA"}
+            if _type == "Event":
+                return {"@type": "Event", "name": e["name"], "url": e["url"],
+                 "startDate": _LD[e["id"]][0], "endDate": _LD[e["id"]][1],
+                 "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
+                 "location": {"@type": "Place", "name": _LD[e["id"]][2], "address": addr},
+                 "image": e["photo"][0], "description": e["why"], "isAccessibleForFree": e["badge"] == "Free"}
+            it = {"@type": _type, "name": e["name"], "url": e["url"], "description": e["why"]}
+            if not e["photo"][0].startswith("ig:"): it["image"] = e["photo"][0]
+            if _type != "Movie": it["address"] = addr
+            return it
         _evld = {"@context": "https://schema.org", "@type": "ItemList", "name": n["title"], "itemListElement": [
-            {"@type": "ListItem", "position": i, "item": {"@type": "Event", "name": e["name"], "url": e["url"],
-             "startDate": _G.EVENT_LD[e["id"]][0], "endDate": _G.EVENT_LD[e["id"]][1],
-             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
-             "location": {"@type": "Place", "name": _G.EVENT_LD[e["id"]][2], "address": {"@type": "PostalAddress", "addressLocality": e["city"], "addressRegion": "BC", "addressCountry": "CA"}},
-             "image": e["photo"][0], "description": e["why"], "isAccessibleForFree": e["badge"] == "Free"}}
-            for i, e in enumerate(_G.EVENTS, 1)]}
+            {"@type": "ListItem", "position": i, "item": _item(e)} for i, e in enumerate(_G.EVENTS, 1)]}
         extra += f'<script type="application/ld+json">{json.dumps(_evld)}</script>\n'
         write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra) + header("/news/")
               + guide_html(n) + f'<section><div class="wrap prose"><h2>Sources</h2><ul class="sources">{srcs}</ul></div></section>' + NEWS + footer())
