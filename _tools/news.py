@@ -3,6 +3,147 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'robson-square-ice-rink-free-skating-2026',
+ 'title': 'Robson Square ice rink opens: free skating until Feb. 28',
+ 'summary': "Vancouver's outdoor rink at Robson Square is open daily, free with your own skates. Hours, the $5 rental, holiday hours and the helmet rule for kids.",
+ 'date': '2026-12-01',
+ 'date_label': 'December 1, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-01T06:30:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Robson_Square_Ice_Rink_(15899473047).jpg?width=1200',
+ 'image_alt': 'Skaters on the Robson Square ice rink under its glass dome, with lit Christmas trees in front',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Robson_Square_Ice_Rink_(15899473047).jpg" rel="noopener">Mike from Vancouver</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>, via Wikimedia Commons (December 2014)',
+ 'blocks': [('p',
+             'Free skating is back in downtown Vancouver. The Robson Square ice rink, under the glass dome beside the Vancouver Art Gallery, opened for the season on November 30, and it stays open '
+             'every day until February 28, 2027, weather permitting.'),
+            ('p',
+             "If you're looking for a winter outing with the kids that doesn't need a ticket or a booking, this is one of the easiest in the city. Here's what the Province and the rink have posted "
+             'about hours, costs and the rules worth knowing before you take little ones.'),
+            ('h', 'What was announced'),
+            ('p',
+             'In a <a href="https://news.gov.bc.ca/releases/2026CITZ0011-001154" rel="noopener">news release on November 30</a>, the Province called the rink a holiday tradition for Vancouver '
+             "families and said it welcomes more than 100,000 skaters a year. It first opened in 1982, and the release describes it as Vancouver's only outdoor public skating rink."),
+            ('p',
+             'This season adds theme nights in January and February 2027. The schedule for those is on the <a href="https://www.robsonsquare.com/" rel="noopener">rink\'s website</a>, which is also '
+             'where closures and changes are posted.'),
+            ('h', 'Hours'),
+            ('p',
+             '• <strong>Every day:</strong> 9 a.m. to 9 p.m., until February 28, 2027.<br>• <strong>Christmas Eve:</strong> 9 a.m. to 5 p.m.<br>• <strong>Christmas Day:</strong> noon to 5 p.m.<br>• '
+             "<strong>Boxing Day, New Year's Eve and New Year's Day:</strong> 9 a.m. to 9 p.m."),
+            ('p',
+             'Skate rentals stop 30 minutes before closing, so if you need rentals, aim to arrive by 8:30 p.m. at the latest. The rink notes that warm weather means warm ice, and it may have to '
+             'close at short notice. Its hotline for closures and schedule changes is 604-646-3554.'),
+            ('h', 'What it costs'),
+            ('p', "Skating is free if you bring your own skates. If you don't, the rink lists these prices, tax included:"),
+            ('p',
+             '• <strong>Skate rental:</strong> $5, and a helmet comes free with it.<br>• <strong>Ice cleat rental:</strong> $3, for a grown-up who wants to walk on the ice with a child instead of '
+             'skating.<br>• <strong>Skate sharpening:</strong> $5, when available.'),
+            ('p',
+             'Payment is by Visa, Mastercard, Amex or debit. Hot chocolate and snacks are sold at the concession stand. On Family Day, February 15, 2027, skate rentals are free for everyone, '
+             'according to the Province.'),
+            ('h', 'Rules parents should know'),
+            ('p', "The rink's posted rules have a few that matter most with young kids:"),
+            ('p',
+             '• <strong>Helmets are mandatory for everyone 12 and under.</strong> The rink strongly recommends a CSA-approved helmet for all skaters, and helmets are free with a rental.<br>• '
+             "<strong>Children must be supervised by an adult.</strong><br>• <strong>You can't carry children or babies on the ice.</strong><br>• <strong>Children in strollers must wear a "
+             'helmet</strong>, and the adult pushing must wear skates or grips. The same applies to people using wheelchairs.<br>• Only skates or grips on the ice. No food, drinks, umbrellas or '
+             'pets, and no phones or earphones while skating.<br>• Forward skating only, with the flow of traffic. No hockey or figure skating.'),
+            ('p',
+             'The stroller rule is a nice surprise for families with a toddler who is too small to skate but wants to be part of it, as long as the person pushing is in skates or rented cleats.'),
+            ('h', 'A free program for school kids'),
+            ('p',
+             'The Robson Square School Skate Program gives students in grades 4 to 7 from Lower Mainland schools free skating, including rentals and lessons. The Province says 6,200 students from 82 '
+             "schools took part in 2025-26. If your older child's class hasn't gone, it may be worth mentioning to their teacher."),
+            ('h', 'Getting there'),
+            ('p',
+             'Robson Square is in the heart of downtown, a short walk from Vancouver City Centre Station on the Canada Line and from Burrard Station. Taking transit saves you the hunt for downtown '
+             'parking. If you\'re making an evening of it, the <a href="/news/christmas-markets-vancouver-2026-lower-mainland-guide/" rel="noopener">Vancouver Christmas Market and holiday lights</a> '
+             'are a SkyTrain ride away, and Surrey families have their own <a href="/news/surrey-civic-plaza-free-outdoor-skating-2026/" rel="noopener">free rink at Surrey Civic Plaza</a>.'),
+            ('think',
+             "I love that this one is free and right in the middle of the city. With little ones, I'd go on a weekday morning when it's quieter, bring their own helmet if you have one, and keep it "
+             'short and sweet. Even 20 minutes on the ice, or watching from the side with a hot chocolate, makes a winter day feel special.'),
+            ('ask', 'Are you going this winter?', "Tell me if your family skates at Robson Square, or which rink near you is your favourite, and I'll share the best tips.")],
+ 'sources': [('Government of B.C. news release, November 30, 2026: Robson Square ice rink opens for the season', 'https://news.gov.bc.ca/releases/2026CITZ0011-001154'),
+             ('Robson Square Ice Rink: hours, rentals and rules', 'https://www.robsonsquare.com/')]},
+{'slug': 'bc-earthquakes-weekend-family-emergency-kit-plan',
+ 'title': 'Weekend quakes: how B.C. families can get earthquake-ready',
+ 'summary': 'A weekend of Pacific Coast earthquakes and a false tsunami siren in White Rock. What experts say, and a simple family plan and kit checklist.',
+ 'date': '2026-12-01',
+ 'date_label': 'December 1, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-01T06:40:00-08:00',
+ 'image': 'https://images.unsplash.com/photo-1624638760852-8ede1666ab07?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'An open red emergency bag packed with first-aid and emergency supplies',
+ 'credit': 'Photo via Unsplash',
+ 'blocks': [('p',
+             "If your phone lit up with earthquake headlines this weekend, you weren't imagining it. Between Saturday and Monday, earthquakes hit parts of northern B.C., the Los Angeles area, Alaska "
+             'and southern Mexico, and on Sunday night some families in White Rock heard tsunami sirens.'),
+            ('p',
+             'No one was told to evacuate in B.C., and experts say the cluster is not a sign that the "Big One" is about to hit. But it is a good nudge, especially for parents, to sit down this week '
+             'and sort out a family plan and an emergency kit. Here is what happened, and what official guidance says to do.'),
+            ('h', 'What happened this weekend'),
+            ('p',
+             'According to <a href="https://www.cbc.ca/news/canada/british-columbia/earthquake-pacific-coast-preparation-9.7442057" rel="noopener">CBC News</a>, the quakes ranged from magnitude 4.9 '
+             'to 7.4, with the 7.4 in Alaska among the largest. It was assessed as no threat to the B.C. coast.'),
+            ('p',
+             'Brett Gilley, an associate professor of earth, ocean and atmospheric sciences at UBC, told CBC the timing was mostly coincidence. The Pacific is part of the "Ring of Fire," where about '
+             "80 per cent of the world's earthquakes happen, and he said this kind of activity is expected there. Worldwide, he said, thousands of quakes around magnitude 5 happen each year, and "
+             'about 20 around magnitude 7.'),
+            ('h', 'Why some White Rock families heard sirens'),
+            ('p',
+             'After the Alaska quake on Sunday night, sirens sounded in Blaine, Washington, just across the border, and many White Rock residents heard them. <a '
+             'href="https://www.cbc.ca/news/canada/british-columbia/why-some-white-rock-residents-heard-tsunami-sirens-after-alaska-earthquake-9.7442708" rel="noopener">CBC reports</a> that '
+             'Washington State activated coastal sirens under state instructions and later called it a false alarm, apologizing for the worry it caused.'),
+            ('p',
+             "White Rock's fire chief told CBC the city doesn't have tsunami sirens. It sends emergency alerts through the Alertable app, social media and news releases instead. If you live near the "
+             "water in White Rock or Surrey, it's worth checking that you get your own city's alerts, so a siren from across the border isn't your only signal."),
+            ('h', 'Is the "Big One" closer?'),
+            ('p',
+             'Not because of this weekend, according to Gilley. The concern is a very large earthquake on the Cascadia subduction zone, about 300 kilometres off the coast, where the Pacific plate is '
+             "pushing under the North American plate. Scientists can't predict when it will happen. Gilley told CBC that the gaps between big Cascadia quakes have ranged from about 300 years to more "
+             'than 1,000, and that it has been roughly 300 years since the last one.'),
+            ('p', 'He also pointed to a second risk: a smaller, magnitude 7 earthquake closer to Vancouver. His advice was to prepare, not panic.'),
+            ('h', 'Make a family plan'),
+            ('p',
+             'The federal <a href="https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/make-plan.html" rel="noopener">Get Prepared</a> guidance and Gilley\'s advice cover '
+             'a few basics every household can sort out:'),
+            ('p',
+             '• <strong>Pick a meeting spot</strong> where your family will find each other if you get separated.<br>• <strong>Choose an out-of-area contact</strong>, someone outside the '
+             'Lower Mainland everyone can call for information, as Gilley suggested.<br>• <strong>Talk through school and daycare.</strong> The federal guidance says to make sure children know '
+             'what to do if an emergency happens at school.<br>• <strong>Practise it.</strong> The federal guidance says to go over the plan with kids regularly so it '
+             'feels familiar, not scary.'),
+            ('h', 'Build a 72-hour kit'),
+            ('p',
+             'The <a href="https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-kits.html" rel="noopener">Government of Canada</a> says to be ready to look '
+             'after your household for at least 72 hours, possibly without power or tap water. Keep the kit in a backpack or wheeled bag somewhere easy to reach, like a front hall closet, and make '
+             'sure everyone knows where it is.'),
+            ('p', "The items Gilley and the province's preparedness advice list, as reported by CBC, include:"),
+            ('p',
+             '• Water and non-perishable food<br>• A phone charger and a charged power bank<br>• A first-aid kit<br>• A battery-powered or wind-up radio<br>• A flashlight that you can find in the '
+             'dark<br>• Personal toiletries'),
+            ('p',
+             'Gilley noted that much of it can be put together from what you already have at home. The federal guidance also suggests a separate grab-and-go backpack for each person, which '
+             'makes it easy to pack what a baby or toddler uses every day.'),
+            ('h', 'Getting kids ready without scaring them'),
+            ('p',
+             'The federal <a href="https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-planning-resources/children.html" rel="noopener">guidance for '
+             'parents</a> suggests involving kids in making the plan and packing the kit, so they understand what is in it and where it lives. It also suggests:'),
+            ('p',
+             '• Packing a favourite toy or book in the kit for comfort.<br>• Using simple words, books or videos to explain emergencies.<br>• Teaching older kids how to call 9-1-1: give the address, '
+             'explain what happened and stay on the line.<br>• Helping them memorize your home address and an important phone number.'),
+            ('think',
+             "News like this can make any parent's stomach drop, especially with a little one at home. I'd rather spend one evening this week packing a bag and agreeing on a meeting spot than worry "
+             'about it. Let the kids help pack, add their favourite snack and a small toy, and call it done.'),
+            ('ask', 'Is your family kit ready?', "Tell me the one thing you've packed that other parents might forget, and I'll add the best ideas to this list.")],
+ 'sources': [('CBC News, November 30, 2026: A weekend of earthquakes rattled the Pacific Coast. Does that mean the "Big One" is closer?',
+              'https://www.cbc.ca/news/canada/british-columbia/earthquake-pacific-coast-preparation-9.7442057'),
+             ('CBC News, November 30, 2026: Why some White Rock residents heard tsunami sirens after Alaska earthquake',
+              'https://www.cbc.ca/news/canada/british-columbia/why-some-white-rock-residents-heard-tsunami-sirens-after-alaska-earthquake-9.7442708'),
+             ('Government of Canada, Get Prepared: Emergency kits', 'https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-kits.html'),
+             ('Government of Canada, Get Prepared: Make an emergency plan', 'https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/make-plan.html'),
+             ('Government of Canada: Prepare children for emergencies, tips for parents and caregivers',
+              'https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-planning-resources/children.html')]},
 {'slug': 'pacific-blue-cross-cyber-incident-what-bc-families-should-do',
  'title': 'Pacific Blue Cross cyber incident: what B.C. families can do',
  'summary': "Pacific Blue Cross, B.C.'s largest health benefits provider, is partly offline after a cyber incident. What it means for claims, receipts and scam calls.",

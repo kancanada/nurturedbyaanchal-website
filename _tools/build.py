@@ -608,7 +608,7 @@ for n in NEWS_ITEMS:
           + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post">
     {byline(n, n.get("read","4 min read"))}
-    <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"><figcaption class="credit">{html.escape(n["credit"])}</figcaption></figure>
+    <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"><figcaption class="credit">{n["credit"]}</figcaption></figure>
     {render_blocks(n["blocks"])}
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
     <p><small>This is a summary in my own words of reporting by the outlets above. Check the original sources and official notices for full details. Nothing here is legal, financial or medical advice.</small></p>

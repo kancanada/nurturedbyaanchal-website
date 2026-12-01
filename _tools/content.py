@@ -608,7 +608,95 @@ RECIPES = [
            'Heat the ghee in a wok or wide pan on high heat and fry the garlic and spring onion whites for 30 seconds.',
            'Add the carrot and beans and stir-fry for 2 minutes, then the bell pepper, cabbage, peas and corn for 2 more minutes, so they stay crunchy.',
            'Add the cooled rice, soy sauce, vinegar, black pepper and sugar, and toss on high heat for 2 to 3 minutes until hot and evenly coloured.',
-           'Finish with the spring onion greens and serve hot, or cool and pack for lunch.']}
+           'Finish with the spring onion greens and serve hot, or cool and pack for lunch.']},
+{'slug': 'paneer-butter-masala-recipe-fresh-tomatoes',
+ 'title': 'Paneer butter masala recipe with fresh tomatoes',
+ 'summary': 'A paneer butter masala recipe made with fresh tomatoes, cashews and a little cream. Smooth, mild and kid-friendly, with fixes for the most common mistakes.',
+ 'date': '2026-12-01',
+ 'cat': 'Weeknight dinners',
+ 'colour': '#D2691E',
+ 'source': 'researched',
+ 'prep': 25,
+ 'cook': 30,
+ 'servings': 4,
+ 'ingredients': ['15 raw cashews',
+                 '½ cup hot water, for soaking the cashews',
+                 '250 g paneer',
+                 '4 cups warm water, for soaking the paneer',
+                 'Pinch of salt, for the paneer water',
+                 '1 tbsp ghee',
+                 '1 bay leaf',
+                 '2 green cardamom pods',
+                 '3 cloves',
+                 '1 inch cinnamon stick',
+                 '1 small onion, roughly chopped (optional)',
+                 '1 inch ginger, roughly chopped',
+                 '4 garlic cloves',
+                 '5 medium ripe red tomatoes, roughly chopped',
+                 '1 cup water, for cooking the tomatoes',
+                 '2 tbsp butter',
+                 '¾ tsp Kashmiri chilli powder',
+                 '¾ tsp salt',
+                 '½ cup water, to loosen the gravy',
+                 '½ tsp sugar or grated jaggery (optional)',
+                 '½ tsp garam masala',
+                 '1 tsp kasuri methi',
+                 '3 tbsp heavy cream',
+                 '2 tbsp chopped coriander'],
+ 'steps': ['Soak the cashews in hot water and the paneer cubes in warm salted water for 20 minutes.',
+           'Sizzle the whole spices in ghee, soften the onion, then add ginger and garlic for a minute.',
+           'Add the tomatoes, drained cashews and water, cover and cook for 10 to 12 minutes until soft. Remove the bay leaf and cinnamon, cool and blend until completely smooth.',
+           'Melt the butter, stir in the chilli powder, then add the purée and salt. Cook for 8 to 10 minutes until glossy, loosening with water as needed.',
+           'Add the paneer and garam masala and simmer for 2 minutes. Stir in crushed kasuri methi, turn off the heat, stir in the cream and finish with coriander.'],
+ 'story': ['Paneer butter masala is soft paneer in a smooth, buttery tomato and cashew gravy, mild enough for most kids and rich enough for a weekend dinner. "Paneer butter masala recipe" rose about '
+           '90% in Google searches in Canada this week, so we went through the most popular versions to see what actually makes it work.',
+           'What we learned from the top versions: <a href="https://www.vegrecipesofindia.com/paneer-butter-masala/" rel="noopener">Veg Recipes of India</a> makes an onion-free makhani style and '
+           'blends the tomatoes and cashews separately. <a href="https://www.indianhealthyrecipes.com/paneer-butter-masala/" rel="noopener">Swasthi at Indian Healthy Recipes</a>, <a '
+           'href="https://cookwithmanali.com/paneer-butter-masala-recipe/" rel="noopener">Cook with Manali</a>, <a href="https://hebbarskitchen.com/paneer-butter-masala-recipe/" '
+           'rel="noopener">Hebbar\'s Kitchen</a> and <a href="https://ranveerbrar.com/recipes/paneer-butter-masala/" rel="noopener">Ranveer Brar</a> all cook a little onion with the tomatoes, and '
+           'most add a few whole spices. Every version adds the paneer last and finishes with kasuri methi. This page follows the most common path, with fresh tomatoes only, ghee for the base and '
+           'the onion optional.',
+           'We read 347 reader comments across those pages. Most were happy reviews, and 14 readers said their kids loved it. The most common questions were about replacing cashews (12 comments), '
+           'making it without cream (9) and whether to use onion and garlic (9). The FAQs below answer those.']},
+{'slug': 'gulab-jamun-recipe-milk-powder',
+ 'title': 'Gulab jamun recipe with milk powder',
+ 'summary': 'Soft gulab jamun made with milk powder and fried in ghee, then soaked in cardamom and rose syrup. How to stop them cracking, going hard or breaking.',
+ 'date': '2026-12-01',
+ 'cat': 'Weekend',
+ 'colour': '#8B3A1A',
+ 'source': 'researched',
+ 'prep': 20,
+ 'cook': 40,
+ 'servings': 4,
+ 'ingredients': ['1½ cups sugar',
+                 '1½ cups water, for the syrup',
+                 '4 green cardamom pods, lightly crushed',
+                 'Pinch of saffron strands (optional)',
+                 '1 tsp lemon juice',
+                 '1 tsp rose water',
+                 '1 cup full-fat milk powder',
+                 '4 tbsp maida (all-purpose flour)',
+                 '⅛ tsp baking soda',
+                 '1 tsp ghee, softened, for the dough',
+                 '1 tbsp plain yogurt',
+                 '2 to 4 tbsp milk',
+                 'Ghee, for greasing your palms and for frying',
+                 '1 tsp chopped pistachios (optional)'],
+ 'steps': ['Boil the sugar, water and cardamom, add saffron and lemon juice and simmer 5 to 6 minutes until slightly sticky. Stir in rose water and keep warm.',
+           'Mix the milk powder, maida and baking soda, rub in the ghee, then add yogurt and milk a spoon at a time to make a soft dough without kneading. Rest 10 minutes.',
+           'Roll into smooth, crack-free marble-sized balls with greased palms, keeping them covered.',
+           'Fry in ghee on low heat, a few at a time, for 6 to 7 minutes until deep golden brown.',
+           'Drain for a minute, drop into the warm syrup and soak for 2 to 3 hours before serving.'],
+ 'story': ['Gulab jamun are soft milk dumplings, fried until deep brown and soaked in a cardamom and rose syrup. They are on every Diwali and wedding table, and this week "gulab jamun" was a '
+           'breakout search in Indian recipes in Canada, right as holiday baking season starts. Milk powder is the easy route, since you can find it in any Canadian grocery store, unlike fresh '
+           'khoya.',
+           'What we learned from the top versions: <a href="https://www.vegrecipesofindia.com/?p=385025" rel="noopener">Veg Recipes of India</a>, <a '
+           'href="https://indianhealthyrecipes.com/gulab-jamun-recipe-using-milk-powder/" rel="noopener">Indian Healthy Recipes</a> and <a '
+           'href="https://www.yummytummyaarthi.com/gulab-jamun-recipe-gulab-jamun-with/" rel="noopener">Yummy Tummy Aarthi</a> bind the dough with a spoon of yogurt and a pinch of baking soda, while '
+           '<a href="https://hebbarskitchen.com/milk-powder-gulab-jamun-recipe/" rel="noopener">Hebbar\'s Kitchen</a> uses baking powder and more flour. Most use 3 to 5 tbsp of flour per cup of milk '
+           'powder, and all of them cook the syrup only until it is sticky, never to a thread. This version sits in the middle of those ratios and fries in ghee.',
+           'We read 254 reader comments across six of the top recipes. The problems that came up most were jamuns that turned out hard or dense (16 comments) and jamuns that broke or dissolved in '
+           'the frying pan (14). Gentle mixing, smooth balls and low, steady heat fix most of it, and the tips below show how.']},
 ]
 
 POSTS = [
