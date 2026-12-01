@@ -545,3 +545,55 @@ ul.sources li{margin:6px 0}
 .glance thead th{background:#F3F3F1;color:#666640;font-weight:600}
 .glance tbody tr:last-child td{border-bottom:0}
 .event{margin:0 0 8px}
+/* ===== Holiday guide (card layout) ===== */
+.guide{--pine:#1F4D3A;--berry:#A3263A;--gold:#E8B44A;--snow:#FBF8F3}
+.g-hero{position:relative;margin:0;min-height:62vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--pine)}
+.g-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.g-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,35,27,.05) 30%,rgba(15,35,27,.85))}
+.g-hero-txt{position:relative;z-index:1;color:#fff;padding:28px 22px 40px;max-width:820px}
+.g-hero h1{color:#fff;font-size:clamp(2rem,7vw,3.4rem);line-height:1.05;margin:.2em 0 .3em}
+.g-kicker{color:var(--gold);font-weight:600;margin:0}
+.g-by,.g-by a{color:#fff;font-size:.95rem}
+.g-hero-credit{position:absolute;right:10px;bottom:6px;z-index:1;margin:0;font-size:.7rem;color:rgba(255,255,255,.75)}
+.g-hero-credit a{color:inherit}
+.g-wrap{max-width:1080px}
+.g-intro{font-size:1.15rem;line-height:1.6;margin:26px 0 18px;max-width:68ch}
+.g-picks{background:var(--pine);color:#fff;border-radius:16px;padding:22px 20px;margin:8px 0 22px}
+.g-picks h2{color:var(--gold);margin:0 0 10px;font-size:1.3rem}
+.g-picks ol{margin:0;padding-left:1.3em}
+.g-picks li{margin:0 0 12px}
+.g-picks a{color:#fff;text-decoration:none;display:block}
+.g-pick-name{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.g-pick-badge{display:inline-block;margin-left:8px;font-size:.75rem;font-weight:700;background:var(--gold);color:var(--pine);border-radius:99px;padding:1px 8px;vertical-align:2px}
+.g-pick-why{display:block;opacity:.9;font-size:.95rem;margin-top:2px}
+.g-chips{position:sticky;top:70px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:#fff;margin-bottom:10px}
+.g-chips a,.g-free-toggle{flex:none;border:1.5px solid var(--pine);color:var(--pine);border-radius:99px;padding:7px 14px;font-size:.92rem;text-decoration:none;background:#fff;font:inherit;cursor:pointer}
+.g-free-toggle[aria-pressed="true"]{background:var(--berry);border-color:var(--berry);color:#fff}
+.g-chips a:focus-visible,.g-free-toggle:focus-visible,.g-cta:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.g-sec h2{color:var(--berry);font-size:1.6rem;margin:28px 0 12px;scroll-margin-top:140px}
+.g-grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.g-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.g-grid{grid-template-columns:1fr 1fr 1fr}}
+.g-card{background:var(--snow);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:140px}
+.g-card[hidden]{display:none}
+.g-photo{position:relative;aspect-ratio:16/9;background:var(--pine)}
+.g-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.g-badge{position:absolute;top:10px;left:10px;background:#fff;color:var(--pine);font-weight:700;border-radius:99px;padding:3px 12px;font-size:.85rem}
+.g-card.is-free .g-badge{background:var(--berry);color:#fff}
+.g-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.g-body h3{margin:0 0 2px;font-size:1.2rem;color:var(--pine)}
+.g-meta{margin:0;color:#555;font-size:.92rem}
+.g-price{margin:6px 0 8px;font-weight:700;color:var(--berry)}
+.g-body p{margin:0 0 8px}
+.g-kids{font-size:.93rem}
+.g-cta{align-self:flex-start;margin:6px 0 10px;background:var(--pine);border-color:var(--pine)}
+.g-more summary{cursor:pointer;color:var(--pine);font-weight:600;font-size:.92rem}
+.g-more p{font-size:.9rem;margin-top:6px}
+.g-credit{font-size:.72rem;color:#777;margin-top:auto !important;padding-top:8px}
+.g-credit a{color:inherit}
+.g-note{background:#fff6e6;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;margin:26px 0}
+.g-tips{margin:10px 0}
+.g-tips h2,.g-faq h2{color:var(--pine)}
+.g-faq details{border-bottom:1px solid #e3e0d8;padding:10px 0}
+.g-faq summary{cursor:pointer;font-weight:600}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

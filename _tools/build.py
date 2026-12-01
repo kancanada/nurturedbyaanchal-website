@@ -515,6 +515,47 @@ write("/news/", head("News for moms in Canada", "Recalls, childcare, parental le
       + header("/news/") + page_title("News", "What moms in B.C. and across Canada should know this week, with every source linked.")
       + f"""<section><div class="wrap">{news_body}{picks_block}</div></section>
 """ + NEWS + footer())
+# ================= GUIDE LAYOUT (card-based holiday guide) =================
+def guide_html(n):
+    import xmas_guide as G
+    ev = {e["id"]: e for e in G.EVENTS}
+    def card(e):
+        free = ' is-free' if e["badge"] == "Free" else ''
+        return f"""<article class="g-card{free}" data-free="{'1' if e['badge']=='Free' else '0'}" id="ev-{e['id']}">
+      <div class="g-photo"><img src="{e['photo'][0]}" alt="{html.escape(e['name'])}" loading="lazy"><span class="g-badge">{e['badge']}</span></div>
+      <div class="g-body">
+        <h3>{html.escape(e['name'])}</h3>
+        <p class="g-meta">{html.escape(e['city'])} &middot; {html.escape(e['dates'])}</p>
+        <p class="g-price">{html.escape(e['price'])}</p>
+        <p>{html.escape(e['why'])}</p>
+        <a class="btn g-cta" href="{e['url']}" target="_blank" rel="noopener">{e['cta']}</a>
+        <details class="g-more"><summary>Hours, details and toddler tips</summary><p><strong>With little ones:</strong> {html.escape(e['kids'])}</p><p>{e['more']}</p></details>
+        <p class="g-credit">{e['photo'][1]}</p>
+      </div></article>"""
+    picks = "".join(f'<li><a href="#ev-{i}"><span class="g-pick-name">{html.escape(ev[i]["name"])}</span><span class="g-pick-badge">{ev[i]["badge"]}</span><span class="g-pick-why">{html.escape(why)}</span></a></li>' for i, why in G.PICKS)
+    chips = "".join(f'<a href="#sec-{k}">{t}</a>' for k, t in G.SECTIONS)
+    secs = "".join(f'<section class="g-sec" id="sec-{k}"><h2>{t}</h2><div class="g-grid">' + "".join(card(e) for e in G.EVENTS if e["sec"] == k) + '</div></section>' for k, t in G.SECTIONS)
+    tips = "".join(f"<li>{html.escape(t)}</li>" for t in G.TIPS)
+    faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in G.FAQ)
+    return f"""<div class="guide">
+  <header class="g-hero"><img src="{n['image']}" alt="{html.escape(n['image_alt'])}"><div class="g-hero-txt">
+    <p class="g-kicker">December 2026 &middot; Metro Vancouver</p><h1>{html.escape(n['title'])}</h1>
+    <p class="g-by">By <a href="/about/">Aanchal Bathija</a> &middot; {n['date_label']}</p></div>
+    <p class="g-hero-credit">{n['credit']}</p></header>
+  <div class="wrap g-wrap">
+    <p class="g-intro">{html.escape(G.INTRO)}</p>
+    <div class="g-picks"><h2>My top 5 for families</h2><ol>{picks}</ol></div>
+    <nav class="g-chips" aria-label="Jump to">{chips}<button type="button" class="g-free-toggle" aria-pressed="false">Free only</button></nav>
+    {secs}
+    <p class="g-note"><strong>Not happening this year:</strong> {html.escape(G.NOT_THIS_YEAR)}</p>
+    <div class="g-tips"><h2>Tips for going with toddlers</h2><ul>{tips}</ul></div>
+    <div class="g-faq"><h2>Questions parents ask</h2>{faq}</div>
+    <div class="ask"><h3>Which one is your family's favourite?</h3><p>Tell me the market or light show you go back to every year, or a hidden gem I missed, and I'll add the best ones.</p>
+      <p><a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a></p></div>
+    <p><small>Prices are before tax and fees unless noted, checked on organizers' sites on {n['date_label']}. Plans change, so check the event's page before you go.</small></p>
+  </div></div>
+<script>(function(){{var b=document.querySelector('.g-free-toggle');if(!b)return;b.addEventListener('click',function(){{var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelectorAll('.g-card').forEach(function(c){{c.hidden=on&&c.dataset.free!=='1';}});}});}})();</script>"""
+
 for n in NEWS_ITEMS:
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"],
           "description": n["summary"], "datePublished": iso(n), "dateModified": iso(n, "updated"),
@@ -528,6 +569,10 @@ for n in NEWS_ITEMS:
         extra += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in _faq]}) + '</script>\n'
     srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in n["sources"])
+    if n.get("layout") == "guide":
+        write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra) + header("/news/")
+              + guide_html(n) + f'<section><div class="wrap prose"><h2>Sources</h2><ul class="sources">{srcs}</ul></div></section>' + NEWS + footer())
+        continue
     write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra)
           + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post">

@@ -889,3 +889,16 @@ NEWS.insert(0, {
   ('City of Surrey: holiday activities', _SURREY),
   ('Canada Place: Christmas at Canada Place', _CPLACE),
  ]})
+
+# 2026-11-30 rebuild: the Christmas guide renders as a card layout from xmas_guide.py (see build.py guide_html).
+import xmas_guide as _XG
+NEWS[0].update({
+ 'layout': 'guide',
+ 'title': 'Best Christmas markets and lights near Vancouver (2026)',
+ 'summary': 'Christmas markets in Vancouver for 2026, plus Lower Mainland light shows, Santa visits and parades, with prices, dates and ticket links. Free picks included.',
+ 'read': '6 min read',
+ 'image': _XG.HERO[0],
+ 'image_alt': 'Holiday lights reflected in Lafarge Lake at night, Coquitlam',
+ 'credit': _XG.HERO[1],
+ 'blocks': [('faq', _XG.FAQ)],
+})
