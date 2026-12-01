@@ -599,3 +599,8 @@ ul.sources li{margin:6px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .guide .g-photo.g-ig{aspect-ratio:auto;max-height:none;background:#fff;overflow:visible}
 .guide .g-photo.g-ig .instagram-media{margin:0!important;min-width:0!important;width:100%!important}
+.g-photo{overflow:hidden}
+.g-photo img{position:absolute;inset:0}
+.guide .g-photo.g-ig{max-height:460px;overflow:hidden}
+.g-chips{scrollbar-width:none}.g-chips::-webkit-scrollbar{display:none}
+.g-where{font-weight:600;color:#333}

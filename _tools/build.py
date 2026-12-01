@@ -525,7 +525,7 @@ def guide_html(n):
       {('<div class="g-photo g-ig">' + ig_embed(e['photo'][0][3:], e['name']) + f'<span class="g-badge">{e["badge"]}</span></div>') if e['photo'][0].startswith('ig:') else f'<div class="g-photo"><img src="{e["photo"][0]}" alt="{html.escape(e["name"])}" loading="lazy" referrerpolicy="no-referrer"><span class="g-badge">{e["badge"]}</span></div>'}
       <div class="g-body">
         <h3>{html.escape(e['name'])}</h3>
-        <p class="g-meta">{html.escape(e['city'])} &middot; {html.escape(e['dates'])}</p>
+        <p class="g-meta"><span class="g-where">{html.escape(G.EVENT_LD.get(e['id'],(0,0,e['city']))[2])}</span><br>{html.escape(e['dates'])}</p>
         <p class="g-price">{html.escape(e['price'])}</p>
         <p>{html.escape(e['why'])}</p>
         <a class="btn g-cta" href="{e['url']}" target="_blank" rel="noopener">{e['cta']}</a>
@@ -540,7 +540,7 @@ def guide_html(n):
     return IG_SCRIPT + f"""<div class="guide">
   <header class="g-hero"><img src="{n['image']}" alt="{html.escape(n['image_alt'])}"><div class="g-hero-txt">
     <p class="g-kicker">December 2026 &middot; Metro Vancouver</p><h1>{html.escape(n['title'])}</h1>
-    <p class="g-by">By <a href="/about/">Aanchal Bathija</a> &middot; {n['date_label']}</p></div>
+    <p class="g-by">By <a href="/about/">Aanchal Bathija</a> &middot; Updated {n['date_label']} &middot; {n.get('read','')}</p></div>
     <p class="g-hero-credit">{n['credit']}</p></header>
   <div class="wrap g-wrap">
     <p class="g-intro">{html.escape(G.INTRO)}</p>
