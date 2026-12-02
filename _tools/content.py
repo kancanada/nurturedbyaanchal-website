@@ -697,9 +697,222 @@ RECIPES = [
            'powder, and all of them cook the syrup only until it is sticky, never to a thread. This version sits in the middle of those ratios and fries in ghee.',
            'We read 254 reader comments across six of the top recipes. The problems that came up most were jamuns that turned out hard or dense (16 comments) and jamuns that broke or dissolved in '
            'the frying pan (14). Gentle mixing, smooth balls and low, steady heat fix most of it, and the tips below show how.']},
+{'slug': 'puri-recipe-soft-puffy-whole-wheat-poori',
+ 'title': 'Puri recipe: soft, puffy whole wheat poori',
+ 'summary': 'Whole wheat puri that puffs up every time, fried in ghee. The stiff dough, rolling and oil-temperature tricks from the top recipes, plus why pooris go flat or oily.',
+ 'date': '2026-12-02',
+ 'cat': 'Weekend',
+ 'colour': '#C8862F',
+ 'source': 'researched',
+ 'prep': 20,
+ 'cook': 20,
+ 'servings': 4,
+ 'ingredients': ['2 cups whole wheat flour (atta)',
+                 '2 tsp fine semolina (rava), optional',
+                 '½ tsp salt',
+                 '2 tsp ghee, melted, for the dough',
+                 '¾ cup water, plus 1 to 2 tbsp if needed',
+                 'Ghee, for greasing and deep frying'],
+ 'steps': ['Mix the atta, semolina, salt and melted ghee, then add water a little at a time and knead a stiff, smooth dough, firmer than roti dough.',
+           'Cover and rest for 5 to 10 minutes, then divide into 16 small balls and keep them covered.',
+           'Grease each ball with a little ghee and roll into an even 4 inch circle, not too thin.',
+           'Heat the ghee for frying on medium-high until a small piece of dough rises at once without browning.',
+           'Slide in one puri, press gently with a slotted spoon until it puffs, flip, fry until light golden and drain. Serve hot.'],
+ 'story': ['Puri (also spelled poori) is the golden, puffed-up whole wheat bread that turns any meal into a celebration: aloo sabzi on a Sunday morning, chole at a party, or halwa on a festival '
+           'day. This week "puri" was a breakout topic under Indian recipe searches in Canada on Google Trends, so we looked at how the most popular recipes get them to puff every time.',
+           'What we learned from the top versions: <a href="https://www.vegrecipesofindia.com/poori-a-kind-of-fried-indian-bread/" rel="noopener">Veg Recipes of India</a> (Dassana) makes a stiff, '
+           'tight dough and greases the dough balls instead of dusting them with flour, so the frying fat stays clean. <a href="https://www.indianhealthyrecipes.com/poori-recipe-puri-recipe/" '
+           'rel="noopener">Indian Healthy Recipes</a> (Swasthi) adds a little fine rava for crispness and warns against resting the dough for more than a few minutes, so the puris stay puffed and '
+           'don\'t turn oily. <a href="https://www.whiskaffair.com/poori/" rel="noopener">Whisk Affair</a> also uses semolina, adds a pinch of sugar for colour, and rests the dough for 15 minutes. '
+           'All three agree on the one thing that matters most: a firm dough, rolled evenly, fried in fat that is hot enough.',
+           'We read the 46 reader comments on the Veg Recipes of India page. 13 of them were about puffing, from puris that stayed flat or turned hard to questions about how to get them to rise. '
+           'The fixes that came up again and again were the same three: a drier dough, even rolling, and hot fat. This version uses a short 5 to 10 minute rest, in between the two approaches, and '
+           'fries in ghee.']},
+{'slug': 'tomato-shorba-recipe-indian-tomato-soup',
+ 'title': 'Tomato shorba: Indian tomato soup with fresh tomatoes',
+ 'summary': 'Tomato shorba is a thin, peppery Indian tomato soup made with fresh tomatoes, ginger, garlic and whole spices, finished with a cumin and curry leaf tadka in ghee.',
+ 'date': '2026-12-02',
+ 'cat': 'Weeknight dinners',
+ 'colour': '#B83A26',
+ 'source': 'researched',
+ 'prep': 10,
+ 'cook': 35,
+ 'servings': 4,
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Tomato_Shorba.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Tomato_Shorba.jpg" rel="noopener">Kabirsabri</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'ingredients': ['6 medium tomatoes, roughly chopped',
+                 '2 tbsp ghee, divided',
+                 '1½ tsp cumin seeds, divided',
+                 '1 bay leaf',
+                 '1 small cinnamon stick',
+                 '1 tsp ginger, finely chopped',
+                 '2 cloves garlic, finely chopped',
+                 '1 green chilli, slit (optional)',
+                 '3 cups water, divided',
+                 '¾ tsp salt',
+                 '½ tsp freshly crushed black pepper',
+                 '1 tsp jaggery or sugar (optional)',
+                 'Pinch of hing (asafoetida)',
+                 '8 curry leaves',
+                 '2 tbsp chopped coriander'],
+ 'steps': ['Fry cumin, bay leaf and cinnamon in ghee, then add ginger, garlic, chilli and the tomatoes and cook for 3 minutes.',
+           'Add 1 cup water with the salt and pepper, cover and simmer on low for 20 minutes until the tomatoes collapse.',
+           'Cool for 10 minutes, remove the whole spices, blend until smooth and strain back into the pot.',
+           'Add the remaining water, bring to a boil, taste and balance with jaggery if it is too sour.',
+           'Make a tadka of ghee, cumin, hing and curry leaves, pour it over the shorba and finish with coriander.'],
+ 'story': ['Tamatar shorba is the thin, spiced Indian cousin of tomato soup: no cream, no flour, just fresh tomatoes simmered with ginger, garlic and whole spices, strained until silky and finished '
+           'with a sizzling tadka. It is a staple starter in Indian restaurants and an easy, warming weeknight soup at home. "Tomato soup" was a breakout topic under Indian recipe searches in '
+           'Canada on Google Trends this week, right as the cold, rainy season sets in.',
+           'What we learned from the top versions: <a href="https://www.vegrecipesofindia.com/tomato-shorba-recipe-tomato-soup/" rel="noopener">Veg Recipes of India</a> blends the raw tomatoes '
+           'first, then simmers the purée with cumin, ginger-garlic and ground spices, and does not strain it. <a href="https://www.whiskaffair.com/tomato-shorba-recipe/" rel="noopener">Whisk '
+           'Affair</a> does the opposite: it cooks chopped tomatoes with whole spices for 20 to 25 minutes, blends, strains, then pours a ghee tadka of cumin, hing and curry leaves on top. Both '
+           'thin the soup with water rather than cream, and both suggest a little sugar or jaggery if the tomatoes are very sour.',
+           'We read the 18 comments and replies on the Veg Recipes of India page. Most were simple thank-yous; the questions that did come up were about sourness and how thick or thin it should '
+           'be. This version follows the cook-then-strain method for the smoothest texture, uses ghee, and keeps the jaggery optional.']}
 ]
 
 POSTS = [
+{'slug': 'working-mom-vs-stay-at-home-mom-guilt',
+ 'title': "Working mom or stay-at-home mom, the guilt is the same",
+ 'summary': "A working mom feels guilty about time with her kids. A stay-at-home mom feels guilty about money. Is the problem the choice, or society's scorecard?",
+ 'date': '2026-12-02',
+ 'date_label': 'December 2, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-02T06:00:00-08:00',
+ 'image': '/images/album/seattle-baby.jpg',
+ 'blocks': [('p',
+  "You drop your child at daycare, wave through the window, and walk to the car already doing the math. How many hours until pickup. How many of their awake hours you'll actually see today. "
+  "Across town, another mom is home with her toddler, wiping the same counter for the fourth time, wondering when she last earned a paycheque and whether anyone thinks she's \"doing enough\"."),
+ ('p', 'Two different mornings. The same knot in the stomach.'),
+ ('p',
+  'I made a short video about this, because I keep seeing it everywhere. A working mom feels guilty that she isn\'t giving time to her kids. A stay-at-home mom feels guilty that she isn\'t '
+  'contributing anything. Both feel guilty. Both are exhausted.'),
+ ('p', "So I asked the question that I think matters more than which path you pick: is the problem in the choice, or in society's scorecard?"),
+ ('yt', 'hcxU1rE80CQ', 'Stop explaining. Start owning it. Mom guilt, working mom vs stay-at-home mom'),
+ ('h', 'Two paths, one scorecard'),
+ ('p',
+  'Here is the strange part. The two choices are opposites, but the guilt sounds identical. That tells me the guilt is not really about what either mom is doing. It is about who is keeping score.'),
+ ('p',
+  'The working mom gets judged on time. The stay-at-home mom gets judged on money. Nobody hands out points for the other column. So whichever path you choose, there is always a box you '
+  "didn't tick, and someone ready to point at it."),
+ ('p',
+  'As I wrote in the caption: no matter which path you choose, society will find a reason to question it.'),
+ ('h', 'The working mom side'),
+ ('p',
+  'Working moms are not a small group anymore. In Canada, the <a href="https://www.statcan.gc.ca/o1/en/plus/5722-labour-profile-working-parents-young-children" rel="noopener">employment rate of '
+  'mothers aged 25 to 54 with children under 6</a> went from 32% in 1976 to 72% in 2019 and 2021, according to Statistics Canada. In 2021, 61.3% of couple families with young children had two '
+  'earners.'),
+ ('p',
+  'So most moms of little kids in this country are doing some version of what I do: a full-time job, then a second shift at home. And the pull between the two is real. In a 2026 <a '
+  'href="https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/" rel="noopener">Pew Research Center survey</a> of U.S. '
+  'parents, 52% of full-time working parents said their job makes it harder to be a good parent, and 62% of full-time working moms said balancing work and family is difficult, compared with 47% '
+  'of dads.'),
+ ('p',
+  'Read that again. More than half of working parents feel their job makes them a worse parent. That is the guilt, measured.'),
+ ('h', 'The stay-at-home mom side'),
+ ('p',
+  'Now flip it. If you are at home, nobody asks whether you see your kids enough. They ask what you <em>do</em> all day. The work is constant, but because it does not come with a salary, it is '
+  'treated like it is not work at all. That is where the "I\'m not contributing anything" feeling comes from.'),
+ ('p',
+  'It is not true. Raising a child, running a home and holding a family together is contribution. It just does not show up on a payslip, and our scorecard only counts what shows up on a payslip.'),
+ ('h', 'Where the scorecard comes from'),
+ ('p',
+  "Some of the judgment comes from strangers on the internet. A lot of it comes from much closer to home. In <a href=\"https://www.pewresearch.org/social-trends/2023/01/24/gender-and-parenting/\" "
+  "rel=\"noopener\">Pew's 2023 survey on parenting</a>, 47% of mothers said they feel judged at least sometimes by their own parents for how they parent, and 45% said they feel judged by their "
+  "partner's parents. Fathers reported less of both."),
+ ('p',
+  'In a lot of South Asian families, that hits hard. The aunty who asks why you went back to work so soon. The relative who asks when you will "start working again". Same family, same dinner, '
+  'opposite questions. That is the scorecard in action, and it is why no answer ever feels like enough.'),
+ ('h', "Stop explaining. Start owning it."),
+ ('p',
+  'This is the line I want every mom to keep. You do not owe anyone a long explanation for the path you chose. Not your relatives, not other moms, not the voice in your own head that '
+  'sounds a lot like them.'),
+ ('p',
+  'Owning it looks different on each path. If you work, own it: you are building something, and your child is loved and cared for. If you are at home, own it: you are doing real, full-time work. '
+  'If you are somewhere in between, part-time or on leave or figuring it out, own that too. The guilt shrinks when you stop trying to win points in the other column.'),
+ ('h', 'The fair pushback'),
+ ('p',
+  'Some people would say a little guilt is useful, that it is how we notice when something needs to change. That can be true. If you feel a nudge that your family needs something different, '
+  'listen to it. But that is a nudge about your own family. The guilt I am talking about is the kind that shows up no matter what you choose, because it was never about your choice. It was '
+  'about the scorecard.'),
+ ('p', "So I'll ask you what I asked in the video: is the problem in the choice, or in society's scorecard?"),
+ ('ask', 'Which mom are you?', 'Working, at home, or somewhere in between: tell me which guilt you carry, and what helped you put it down.')]},
+
+{'slug': 'pause-persist-pivot-3-ps-busy-moms',
+ 'title': "Pause, persist or pivot: the 3 P's of getting it right",
+ 'summary': "Really successful people know when to pause, when to persist and when to pivot. What each one looks like for a busy working mom, and how to tell them apart.",
+ 'date': '2026-12-02',
+ 'date_label': 'December 2, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-02T06:05:00-08:00',
+ 'image': '/images/album/brooklyn-bridge.jpg',
+ 'blocks': [('p',
+  "It's 9 p.m. The kids are finally asleep, your laptop is open, and you're staring at a goal you set for yourself months ago. A course you started. A fitness plan. A side project. A promotion "
+  "you've been chasing. And you honestly can't tell anymore: do you push through, take a break, or let it go and try something else?"),
+ ('p', 'That question is what this post is about.'),
+ ('p',
+  "In one of my videos I said that really successful people, in my opinion, know how to master the three P's. The first is knowing when to pause. The second is knowing when to persist. And the "
+  'third is knowing when to pivot.'),
+ ('yt', 'bx8nZ4reUc4', "The 3 P's: pausing, persisting and pivoting"),
+ ('p',
+  "Notice the word I used: <em>knowing</em>. It's not about doing all three. It's about reading the moment and picking the right one. Most of us are good at one of them and struggle with the "
+  'other two.'),
+ ('h', "Why this matters so much for moms"),
+ ('p',
+  "When you're juggling a job, a home and little kids, every choice costs something. There is no spare energy to waste on the wrong move."),
+ ('p',
+  'The numbers back that up. In a 2023 <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/230619/dq230619c-eng.htm" rel="noopener">Statistics Canada release</a>, 21.2% of employed '
+  'people in Canada reported high or very high work-related stress, and women (22.7%) were more likely than men (19.7%) to say so. The most common causes were a heavy workload and balancing work '
+  'with personal life.'),
+ ('p',
+  'And for parents, the two worlds overlap all day long. In a 2026 <a '
+  'href="https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/" rel="noopener">Pew Research Center survey</a> of U.S. '
+  'working parents, 70% said they handle parenting tasks while they are working, and 59% said they handle work tasks while they are with their kids.'),
+ ('p',
+  'When everything bleeds into everything else, it is very easy to just keep going on autopilot. That is exactly when the 3 P\'s help.'),
+ ('h', 'P1: Knowing when to pause'),
+ ('p',
+  "Pausing is not quitting. It's stepping back long enough to see clearly. For a lot of women, this is the hardest P, because we were raised to believe that slowing down means falling behind."),
+ ('p', 'Some signs a pause might be the right call:'),
+ ('p',
+  '• You are working harder on something but getting less out of it.<br>• You can\'t remember why you started.<br>• Everyone around you is getting your leftovers: short temper, '
+  'half attention.<br>• You are making choices just to get through the day, not because they move you forward.'),
+ ('p',
+  'A pause can be small. A weekend without the side project. A week where the workout is a walk instead of the gym. A month where you say no to new commitments. The point is to come back '
+  'with a clearer head, not to disappear.'),
+ ('h', 'P2: Knowing when to persist'),
+ ('p',
+  "Persisting is the one we celebrate the most, and for good reason. Almost everything worth having gets boring or hard in the middle. The first few weeks of a new routine feel exciting. Week six "
+  "feels like a chore. That's normal, and it's not a sign you're on the wrong path."),
+ ('p', 'Some signs it\'s time to keep going:'),
+ ('p',
+  "• It's hard, but you're still moving, even slowly.<br>• You still want the result. You're just tired of the process.<br>• The doubt is coming from outside (\"why are you even doing this?\"), "
+  "not from inside.<br>• You can point to small proof that it is working."),
+ ('p',
+  "If those are true, the answer usually isn't a break or a new plan. It's showing up again tomorrow."),
+ ('h', 'P3: Knowing when to pivot'),
+ ('p',
+  "Pivoting means changing direction on purpose. Not giving up on the goal, but changing the route. Sometimes the plan made sense before you had a toddler, or before your job changed, and it "
+  "just doesn't fit your life now."),
+ ('p', 'Some signs a pivot might be smarter than pushing on:'),
+ ('p',
+  "• You've given it a real, honest try and the results aren't coming.<br>• The goal still matters, but the way you're chasing it doesn't fit your current life.<br>• You keep pausing and "
+  "restarting the same thing, and you dread restarting it.<br>• Something new has shown up that fits who you are now."),
+ ('p',
+  'Pivoting takes courage, especially when people around you have opinions. But changing the plan is not failing. Staying stuck in a plan that no longer fits is the bigger cost.'),
+ ('h', 'How to tell them apart'),
+ ('p',
+  "The tricky part is that all three can feel the same in the moment: tired, frustrated, unsure. One simple way to sort it out is to ask yourself three questions:"),
+ ('p',
+  '• <strong>Do I need rest, or do I need a new route?</strong> If rest would fix it, pause. If rest would just delay the same problem, think about pivoting.<br>• <strong>Is it hard, or is it '
+  'wrong?</strong> Hard means persist. Wrong means pivot.<br>• <strong>Whose voice is this?</strong> If the urge to quit is coming from someone else\'s judgment, that\'s not a reason to stop.'),
+ ('h', 'The fair pushback'),
+ ('p',
+  "Some people will say this is too simple, that real life doesn't come with neat labels. That's true. You will get it wrong sometimes. You'll pause when you should have pushed, or push when you "
+  "should have changed course. That's part of it. The goal isn't to be perfect at the 3 P's. It's to stop running on autopilot and make the choice on purpose."),
+ ('p', "So, which of the 3 P's do you struggle with the most: pausing, persisting or pivoting?"),
+ ('ask', 'Which P is hardest for you?', 'Pausing, persisting or pivoting? Tell me which one you find hardest, and what you are working on right now.')]},
+
 {'slug': 'is-marriage-patriarchal-name-change-after-wedding',
  'title': 'Is marriage patriarchal? Start with your last name',
  'summary': 'Did you change your name after your wedding? A podcast clip on names, Mr. and Mrs. and who eats first, what B.C. law says, and both sides of the debate.',

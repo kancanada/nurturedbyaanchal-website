@@ -3,6 +3,66 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'bc-hunger-report-2026-food-banks-make-the-season-kind',
+ 'title': 'B.C. Hunger Report 2026: 1 in 3 food bank clients are children',
+ 'summary': "Food Banks BC's 2026 Hunger Report says visits have doubled since 2019. What it found, and how families can help at CBC's Make the Season Kind on Dec. 4.",
+ 'date': '2026-12-02',
+ 'date_label': 'December 2, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-02T06:10:00-08:00',
+ 'image': 'https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'Volunteers in gloves sorting canned food and bread on a long table',
+ 'credit': 'Photo via Unsplash (stock photo, not a B.C. food bank)',
+ 'blocks': [('p',
+             'If you have been packing lunch boxes and doing the weekly grocery run with one eye on the bill, you are not imagining it. A new report from <a '
+             'href="https://foodbanksbc.com/hunger-reports/" rel="noopener">Food Banks BC</a> says food bank visits in B.C. have doubled since 2019, and that one in three people helped by a B.C. food '
+             'bank is a child.'),
+            ('p',
+             'The 2026 BC Hunger Report was in the news on Giving Tuesday, December 1, when <a href="https://www.cbc.ca/player/play/video/9.7444375" rel="noopener">CBC News</a> covered the '
+             'sharp rise in food bank use across the province. Here is what the report found, and what families can do this week.'),
+            ('h', 'What the report found'),
+            ('p', 'Food Banks BC uses data from the national HungerCount survey, which counts food bank use every March. Its key findings for B.C.:'),
+            ('p',
+             '• <strong>Visits have doubled.</strong> B.C. food banks had 250,505 visits in March 2026, twice the 2019 level.<br>• <strong>A record number of people.</strong> For the second year in a '
+             'row, more than 113,000 British Columbians used a food bank in a single month.<br>• <strong>Kids are a big share.</strong> About 1 in 3 clients are children aged 0 to 17. Single-parent and '
+             'two-parent families together make up a third of food bank households.<br>• <strong>People are coming back more often.</strong> Clients averaged 2.21 visits a month, the highest the '
+             'report has recorded.<br>• <strong>Food banks are running short.</strong> In the past 12 months, 28% of B.C. food banks ran out of food before they could meet demand.'),
+            ('p',
+             'The report also says about 1.3 million British Columbians had trouble getting enough food in 2025, and that the share of people in B.C. using a food bank grew from roughly 1 in 72 in '
+             '2019 to 1 in 50 in 2026.'),
+            ('h', 'Why families are turning to food banks'),
+            ('p',
+             'The most common reason clients gave was the cost of food, cited by 34.5% of clients in 2026, up 10.7 percentage points from the year before. Housing costs, wages that do not cover '
+             'the bills, and social assistance rates were the next biggest reasons.'),
+            ('p',
+             'One detail stands out for working parents: households with a job are now the largest group of B.C. food bank clients, at 21.4%. In other words, a lot of the families needing help are '
+             'families with someone working.'),
+            ('p',
+             'The report ends with recommendations to the new provincial government, including raising income and disability assistance to the poverty line, reforming Employment Insurance, and '
+             'changing the Canada Child Benefit so the lowest-income families reach the poverty line.'),
+            ('h', 'How to help: Make the Season Kind on December 4'),
+            ('p',
+             'If you want to do something this week, CBC B.C.\'s yearly food bank fundraiser, <a href="https://www.cbc.ca/kind/bc" rel="noopener">Make the Season Kind</a>, is on Friday, December 4. '
+             'For the first time, CBC stations in Vancouver, Victoria, Kelowna, Kamloops and Prince Rupert are holding events on the same day, all in support of Food Banks BC. CBC says the '
+             'fundraiser has raised more than $27 million for B.C. food banks since 1986.'),
+            ('p',
+             'In Vancouver, the <a href="https://www.cbc.ca/kind/vancouver/whats-happening-at-cbc-vancouver" rel="noopener">event at CBC Vancouver</a> runs from 6 a.m. to 6 p.m. on the outdoor plaza '
+             'at 700 Hamilton St. CBC lists a 5 km Kindness Run at 6 a.m., live entertainment, free hot chocolate, food trucks, a photo ornament station and a 360 video booth, plus a Food Banks BC '
+             'donation booth. Everyone is welcome, and donations are encouraged.'),
+            ('p', 'Can\'t make it downtown? You can donate online through the Make the Season Kind page, or drop food at your local food bank or a grocery store donation bin.'),
+            ('h', 'Ways to help with kids'),
+            ('p',
+             '• Let your kids pick one or two items for the donation bin at the grocery store.<br>• Check your local food bank\'s website for its most-needed list before you shop.<br>• If you go '
+             'to the CBC event with little ones, the free hot chocolate and photo ornament station make for a short, easy visit.'),
+            ('think',
+             "The number I can't stop thinking about is one in three. One in three people being helped at a B.C. food bank is a child. As a mom, that hits differently in December, when so much of "
+             "our time goes into gifts and treats. If your family can give a little this week, even one bag of groceries or a small donation, it matters. Will you be at Make the Season Kind? Tell me "
+             "in the comments.")],
+ 'sources': [('Food Banks BC: Filling the Gap, Hunger Report 2026', 'https://foodbanksbc.com/hunger-reports/'),
+             ('CBC News, December 1, 2026: Annual hunger report shows dramatic increase in food-bank use across B.C. (video)', 'https://www.cbc.ca/player/play/video/9.7444375'),
+             ('CBC B.C.: Make the Season Kind, December 4, 2026', 'https://www.cbc.ca/kind/bc'),
+             ('CBC: What\'s happening at CBC Vancouver on December 4', 'https://www.cbc.ca/kind/vancouver/whats-happening-at-cbc-vancouver')]},
+
 {'slug': 'robson-square-ice-rink-free-skating-2026',
  'title': 'Robson Square ice rink opens: free skating until Feb. 28',
  'summary': "Vancouver's outdoor rink at Robson Square is open daily, free with your own skates. Hours, the $5 rental, holiday hours and the helmet rule for kids.",

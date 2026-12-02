@@ -13,6 +13,7 @@ News stories are summaries in Aanchal's own words with every original source lin
 - [Contact](https://nurturedbyaanchal.com/contact/): aanchal@nurturedbyaanchal.com
 
 ## Latest news
+- [B.C. Hunger Report 2026: 1 in 3 food bank clients are children](https://nurturedbyaanchal.com/news/bc-hunger-report-2026-food-banks-make-the-season-kind/): Food Banks BC's 2026 Hunger Report says visits have doubled since 2019. What it found, and how families can help at CBC's Make the Season Kind on Dec. 4.
 - [Where to take kids outdoors in Vancouver and the Lower Mainland](https://nurturedbyaanchal.com/news/outdoor-activities-for-kids-vancouver/): Toddler-friendly parks, playgrounds, easy nature walks, beaches and farms across Metro Vancouver, with hours, prices and winter notes.
 - [Weekend quakes: how B.C. families can get earthquake-ready](https://nurturedbyaanchal.com/news/bc-earthquakes-weekend-family-emergency-kit-plan/): A weekend of Pacific Coast earthquakes and a false tsunami siren in White Rock. What experts say, and a simple family plan and kit checklist.
 - [Robson Square ice rink opens: free skating until Feb. 28](https://nurturedbyaanchal.com/news/robson-square-ice-rink-free-skating-2026/): Vancouver's outdoor rink at Robson Square is open daily, free with your own skates. Hours, the $5 rental, holiday hours and the helmet rule for kids.
@@ -24,12 +25,13 @@ News stories are summaries in Aanchal's own words with every original source lin
 - [Recall: 416,000 lock de-icers, plus a turmeric powder](https://nurturedbyaanchal.com/news/lock-de-icer-recall-prestone-motomaster-turmeric-recall/): Prestone, MotoMaster, Kleen-Flo and Winter Proof lock de-icers recalled over leaks and fire risk, plus a Cold Grind turmeric powder in Ontario.
 - [Allergy recalls: Cadbury Oreo bars and Nora's desserts](https://nurturedbyaanchal.com/news/cadbury-oreo-treat-bars-noras-dessert-allergy-recall/): Cadbury Dairy Milk Oreo treat bars may contain pistachio and two Nora's non-dairy desserts contain peanut. Codes to check before you fill treat bags.
 - [Free skating is back at Surrey Civic Plaza](https://nurturedbyaanchal.com/news/surrey-civic-plaza-free-outdoor-skating-2026/): Surrey's free outdoor rink is open daily until February 15, with longer winter-break hours and holiday events. Hours, rentals and the helmet rule for kids.
-- [B.C.'s free $1,200 RESP grant is ending in 2028](https://nurturedbyaanchal.com/news/bc-education-savings-grant-ending-2028/): B.C. is ending its $1,200 Training and Education Savings Grant in April 2028. Who can still get it, how to apply, and why families want more time.
 
 ## Product picks
 - [Best toddler winter boots in Canada: 4 picks](https://nurturedbyaanchal.com/news/best-toddler-winter-boots-canada/): The best toddler winter boots in Canada for slush, snow and daycare mornings: 4 research-based picks, what parents like, common complaints and how to choose.
 
 ## Blog
+- [Working mom or stay-at-home mom, the guilt is the same](https://nurturedbyaanchal.com/blog/working-mom-vs-stay-at-home-mom-guilt/): A working mom feels guilty about time with her kids. A stay-at-home mom feels guilty about money. Is the problem the choice, or society's scorecard?
+- [Pause, persist or pivot: the 3 P's of getting it right](https://nurturedbyaanchal.com/blog/pause-persist-pivot-3-ps-busy-moms/): Really successful people know when to pause, when to persist and when to pivot. What each one looks like for a busy working mom, and how to tell them apart.
 - [Is marriage patriarchal? Start with your last name](https://nurturedbyaanchal.com/blog/is-marriage-patriarchal-name-change-after-wedding/): Did you change your name after your wedding? A podcast clip on names, Mr. and Mrs. and who eats first, what B.C. law says, and both sides of the debate.
 - [Real empowerment isn't about competing with men](https://nurturedbyaanchal.com/blog/real-empowerment-self-worth-not-competing-with-men/): Homemaking is one of the toughest, most underrated jobs. Why real empowerment is about owning your self-worth, not competing with men.
 - [Touched out: when you love them but need your body back](https://nurturedbyaanchal.com/blog/touched-out-moms-mental-load-at-night/): By evening, so many moms want connection but can't bear one more touch. On being "touched out", the mental load behind it, and how couples can talk about it.
@@ -40,8 +42,6 @@ News stories are summaries in Aanchal's own words with every original source lin
 - [Your peace is expensive. Stop giving out free passes.](https://nurturedbyaanchal.com/blog/your-peace-is-expensive-protect-it/): If emotional damage had an hourly rate, women would be rich. Why I think moms especially need to stop handing out free access to their peace.
 - [A week of vegetarian Indian dinners kids can enjoy](https://nurturedbyaanchal.com/blog/vegetarian-indian-dinners-kids-enjoy-week-plan/): Seven mild, family-friendly vegetarian Indian dinners for the week, with how to make each one work for kids and grown-ups from the same pot.
 - ["Log kya kahenge": the most expensive excuse we have](https://nurturedbyaanchal.com/blog/log-kya-kahenge-stop-letting-it-decide-for-women/): Why I think "what will people say" holds women back more than almost anything else, and what real support for a woman's ambition looks like.
-- [Forget changing your life. Just win your next choice.](https://nurturedbyaanchal.com/blog/win-your-next-choice-habits-for-busy-moms/): Three of my Reels say the same thing in different ways: stop waiting for a big reset, believe you deserve more, and keep small promises to yourself.
-- [Stop judging women at work by how they look](https://nurturedbyaanchal.com/blog/skills-over-looks-women-at-work/): Hair colour, clothes, a mom bun: none of it tells you if a woman is good at her job. Why I want us to stop confusing appearance with capability.
 
 ## Recipes
 - [30-minute moong dal tadka](https://nurturedbyaanchal.com/recipes/weeknight-moong-dal-tadka/): The dal I make when it's 6pm, everyone is hungry and I have nothing planned. Yellow moong cooks fast and needs no soaking.
@@ -69,6 +69,8 @@ News stories are summaries in Aanchal's own words with every original source lin
 - [Indian style veg fried rice (lunchbox friendly)](https://nurturedbyaanchal.com/recipes/veg-fried-rice-indian-style-lunchbox/): Indian style veg fried rice with carrots, beans, peas and corn, tossed in ghee, garlic, soy sauce and black pepper. Ready in 30 minutes and great in a lunchbox.
 - [Paneer butter masala recipe with fresh tomatoes](https://nurturedbyaanchal.com/recipes/paneer-butter-masala-recipe-fresh-tomatoes/): A paneer butter masala recipe made with fresh tomatoes, cashews and a little cream. Smooth, mild and kid-friendly, with fixes for the most common mistakes.
 - [Gulab jamun recipe with milk powder](https://nurturedbyaanchal.com/recipes/gulab-jamun-recipe-milk-powder/): Soft gulab jamun made with milk powder and fried in ghee, then soaked in cardamom and rose syrup. How to stop them cracking, going hard or breaking.
+- [Puri recipe: soft, puffy whole wheat poori](https://nurturedbyaanchal.com/recipes/puri-recipe-soft-puffy-whole-wheat-poori/): Whole wheat puri that puffs up every time, fried in ghee. The stiff dough, rolling and oil-temperature tricks from the top recipes, plus why pooris go flat or oily.
+- [Tomato shorba: Indian tomato soup with fresh tomatoes](https://nurturedbyaanchal.com/recipes/tomato-shorba-recipe-indian-tomato-soup/): Tomato shorba is a thin, peppery Indian tomato soup made with fresh tomatoes, ginger, garlic and whole spices, finished with a cumin and curry leaf tadka in ghee.
 
 ## Elsewhere
 - Instagram: https://www.instagram.com/nurturedbyaanchal/
