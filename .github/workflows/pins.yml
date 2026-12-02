@@ -1,0 +1,22 @@
+name: Make Pinterest pin images
+on:
+  push:
+    branches: [main]
+    paths: ['_tools/news.py', '_tools/content.py', '_tools/photos.py', '_tools/pins_remote.py', '_tools/guide_*.py', '_tools/xmas_guide.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
+      - run: python3 _tools/pins_remote.py
+      - run: |
+          git config user.name "Anuj Soni"
+          git config user.email "noreply@kancanada.com"
+          git add images/pins
+          git diff --cached --quiet || (git commit -m "Add Pinterest pin images" && git push)
