@@ -1051,7 +1051,7 @@ NEWS.append({
  'summary': 'Toddler-friendly parks, playgrounds, easy nature walks, beaches and farms across Metro Vancouver, with hours, prices and winter notes.',
  'date': '2026-12-01', 'date_label': 'December 1, 2026', 'published': '2026-12-01T11:30:00-08:00', 'read': '6 min read',
  'layout': 'guide', 'guide': 'guide_outdoor_kids',
- 'image': _OK.HERO[0], 'image_alt': 'The Stanley Park seawall at Second Beach, Vancouver', 'credit': _OK.HERO[1],
+ 'image': _OK.HERO[0], 'image_alt': 'The Lynn Canyon suspension bridge over a forested canyon, North Vancouver', 'credit': _OK.HERO[1],
  'sources': [(e['name'], e['url']) for e in _OK.EVENTS],
  'blocks': [('faq', _OK.FAQ)],
 })

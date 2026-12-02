@@ -29,7 +29,8 @@ LABELS = {
     'fine': "Prices and hours were taken from each park's or attraction's official page and listed as of {date}. Seasonal hours, closures and repairs change, so check the official page before you go.",
 }
 
-HERO = cm('Vancouver BC Stanley Park Sea Wall at Second Beach June 2015.jpg', 'Accuruss', 'CC BY-SA 4.0')
+HERO = (cm('Lynn Canyon Park Suspension Bridge 2016.jpg', 'kallerna', 'CC BY-SA 4.0')[0].replace('width=900','width=1600'), cm('Lynn Canyon Park Suspension Bridge 2016.jpg', 'kallerna', 'CC BY-SA 4.0')[1])
+P_STANLEY = cm('Vancouver BC Stanley Park Sea Wall at Second Beach June 2015.jpg', 'Accuruss', 'CC BY-SA 4.0')
 
 INTRO = ("Where do Vancouver moms take their kids outside? Here are 13 easy, toddler-friendly parks, nature walks, beaches and farms "
          "across Metro Vancouver and the Lower Mainland, with address, hours, price and a toddler tip for each. "
@@ -51,7 +52,7 @@ EVENTS = [
          why='A playground with a vintage fire engine to climb, next to Second Beach and the flat, stroller-friendly seawall.',
          kids='In winter the Ceperley washrooms are closed; use the Second Beach washrooms, which stay open year-round.',
          url='https://vancouver.ca/parks-recreation-culture/stanley-park-playgrounds.aspx', cta='Plan your visit',
-         photo=HERO,
+         photo=P_STANLEY,
          more='Second Beach area, Stanley Park, Vancouver. The seawall is flat and paved, so it works for strollers and balance bikes.'),
     dict(id='terra', sec='play', name='Terra Nova Adventure Play Environment', city='Richmond',
          dates='Open daylight hours', badge='Free', price='Free',
