@@ -91,6 +91,8 @@ def head(title, desc, path, extra=""):
 <link rel="canonical" href="{SITE}{path}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="p:domain_verify" content="e6897d2d2533594468cfc3d873342736">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WCXZNB4X"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date());</script>
 <meta property="og:title" content="{html.escape(full)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}{path}">
@@ -437,7 +439,7 @@ write("/privacy/", head("Privacy policy", "What Nurtured by Aanchal collects whe
       + f"""<section><div class="wrap prose">
     <p>Last updated: {date.today().strftime('%B %-d, %Y')}</p>
     <h2>What I collect</h2>
-    <p>This site doesn't set cookies of its own. Embedded videos from YouTube and Instagram may set their own cookies under their own privacy policies.</p>
+    <p>This site uses Google Analytics to count visits and see which pages people read, how long they stay and where they come from. Google Analytics sets cookies and collects anonymous usage data such as pages viewed, approximate location and device type; it doesn't tell us who you are. You can opt out with Google's <a href=\"https://tools.google.com/dlpage/gaoptout\">browser add-on</a>. Embedded videos from YouTube and Instagram may also set their own cookies under their own privacy policies.</p>
     <p>When the newsletter launches, you'll be able to sign up with your email address. I'll only email you once you confirm your sign-up, every email will have an unsubscribe link, and I'll never sell or share your address.</p>
     <p>If you email me, I keep your message so I can reply.</p>
     <h2>Questions or removal</h2>
