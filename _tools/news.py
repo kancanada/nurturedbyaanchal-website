@@ -3,6 +3,119 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'relx-alpha-1-vape-pod-recall-child-resistant-packaging',
+ 'title': 'Recall: RELX ALPHA-1 vape pods lack child-resistant packaging',
+ 'summary': 'Health Canada has recalled RELX ALPHA-1 vape kits and refill pods sold without child-resistant packaging. Which products, what to do, and how to keep vapes away from kids.',
+ 'date': '2026-12-03',
+ 'date_label': 'December 3, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-03T06:10:00-08:00',
+ 'image': 'https://recalls-rappels.canada.ca/sites/default/files/styles/x_large/public/alert/recall/83030/relx-recall-final---en-image3.jpeg?itok=AE0dNnqV',
+ 'image_alt': 'Front of the recalled RELX ALPHA-1 device kit box',
+ 'credit': 'Photo: <a href="https://recalls-rappels.canada.ca/en/alert-recall/relx-alpha-1-refill-pod-and-device-kit-recalled-due-lack-child-resistant-packaging" rel="noopener">Health Canada</a>',
+ 'blocks': [('p',
+             'If anyone in your home vapes, this recall is worth a quick look. On December 2, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/relx-alpha-1-refill-pod-and-device-kit-recalled-due-lack-child-resistant-packaging" rel="noopener">Health Canada</a> recalled '
+             "RELX ALPHA-1 vape device kits and refill pods because their packaging does not meet Canada's child-resistant packaging rules for vaping products."),
+            ('p',
+             'For parents of toddlers, the concern is simple: little hands find things, and nicotine vape liquid is a poisoning risk if a child swallows it. Here is what was recalled and what to '
+             'do.'),
+            ('h', 'Which products are recalled'),
+            ('p', 'Health Canada lists three products:'),
+            ('table',
+             ['Product', 'What it contains', 'UPC'],
+             [['RELX ALPHA-1 Device Kit (black)', '1 black device and 2 refill pods (0.6 ohm and 1.0 ohm, 2 mL each)', '6975318698192'],
+              ['RELX ALPHA-1 Device Kit (champagne)', '1 champagne device and 2 refill pods (0.6 ohm and 1.0 ohm, 2 mL each)', '6975318698185'],
+              ['RELX ALPHA-1 Refill Pod Pack', '3 refill pods, 2 mL, 0.6 ohm', '6975318698765']],
+             'Recalled RELX ALPHA-1 products'),
+            ('p', 'Both device kits carry the model number BBM-HMT-Z58. The pods hold 2 mL and come in 0.6 ohm or 1.0 ohm resistance.'),
+            ('h', 'Why it was recalled'),
+            ('p',
+             'According to the recall notice, the products do not meet the Vaping Products Labelling and Packaging Regulations under the Canada Consumer Product Safety Act. Health Canada warns that '
+             'vaping liquids with nicotine are a poisoning risk if swallowed, and that packaging without child-resistant closures can lead to accidental exposure and serious illness or injury, '
+             'including death.'),
+            ('p', 'The company told Health Canada it had received no reports of incidents or injuries in Canada as of November 25, 2026.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             "• <strong>Stop using it right away.</strong><br>• <strong>Dispose of it as household hazardous waste</strong>, following your city's rules. In Metro Vancouver, that usually means a "
+             'depot or a take-back program, not the regular garbage.<br>• <strong>Contact the company</strong> with questions: Health Canada lists KNG Trading Inc. at kngtrading.intl@gmail.com.<br>• '
+             "<strong>Don't pass it on.</strong> It is illegal to sell, give away or redistribute recalled products in Canada."),
+            ('h', 'Why parents of little ones should care'),
+            ('p',
+             'This is not a rare worry. The <a href="https://www.bccdc.ca/about/news-stories/stories/2026/dpic-data-dashboard" rel="noopener">BC Centre for Disease Control</a> said in March that '
+             'nearly 40% of the cases handled by the BC Drug and Poison Information Centre (DPIC) involve children aged five and under. Cigarettes, nicotine and vape liquid are on its list of common '
+             'causes of poisoning in young children, alongside medicines, cannabis edibles and cleaning products.'),
+            ('p', "BCCDC's tips for keeping kids safe include:"),
+            ('p',
+             '• Store vapes, pods and e-liquid up high, out of sight and out of reach, ideally in a locked box or cabinet.<br>• Keep products in their original containers.<br>• Get down to your '
+             "child's height and look around the room the way they see it.<br>• Save the DPIC number in your phone and put it on the fridge: 1-800-567-8911 (or 604-682-5050 in the Lower Mainland). "
+             'It is answered 24/7.'),
+            ('p',
+             'BCCDC says that if someone is unconscious, having a seizure, struggling to breathe or has chest pain, call 9-1-1 right away. For anything else you are worried a child may have '
+             'swallowed, call DPIC.'),
+            ('think',
+             'Toddlers put almost everything they find in their mouths, and vape pods are small, colourful and easy to leave in a coat pocket or on a counter. If someone in your home or your family '
+             'vapes, this recall is a good reminder to check the box and find a high, locked spot for all of it. Save the poison centre number today, before you ever need it.')],
+ 'sources': [('Health Canada, December 2, 2026: RELX ALPHA-1 Refill Pod and Device Kit recalled due to lack of child-resistant packaging',
+              'https://recalls-rappels.canada.ca/en/alert-recall/relx-alpha-1-refill-pod-and-device-kit-recalled-due-lack-child-resistant-packaging'),
+             ('BC Centre for Disease Control, March 16, 2026: New public dashboard highlights call trends to the BC Drug and Poison Information Centre',
+              'https://www.bccdc.ca/about/news-stories/stories/2026/dpic-data-dashboard')]},
+
+{'slug': 'obounce-indoor-playground-park-royal-west-vancouver',
+ 'title': "O'Bounce indoor playground opens at Park Royal",
+ 'summary': "O'Bounce, a new indoor playground with slides, a ball pit and a pretend kitchen, is open at Park Royal in West Vancouver. Prices, hours and the holiday 2-hour limit.",
+ 'date': '2026-12-03',
+ 'date_label': 'December 3, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-03T06:15:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Park_Royal_Shopping_Centre_North_Wing_2025.JPG?width=1200',
+ 'image_alt': "The entrance to Park Royal Shopping Centre's north wing in West Vancouver at dusk",
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Park_Royal_Shopping_Centre_North_Wing_2025.JPG" rel="noopener">Canmenwalker</a>, <a '
+           'href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, via Wikimedia Commons (Park Royal North, where O\'Bounce is)',
+ 'blocks': [('p',
+             "Rainy season is here, and so is a new place to let little ones run. O'Bounce, an indoor playground at Park Royal in West Vancouver, opened its doors with a soft opening on Tuesday, "
+             'November 24, according to the <a href="https://www.instagram.com/obounceparkroyal/" rel="noopener">O\'Bounce Instagram account</a>. <a '
+             'href="https://parkroyal.ca/store/obounce-coming-soon" rel="noopener">Park Royal\'s store directory</a> now lists it as open in Park Royal North.'),
+            ('h', "What's inside"),
+            ('p',
+             "O'Bounce describes itself as a colourful indoor playground where kids can climb, explore and play. Based on its own posts and a write-up by <a "
+             'href="https://604now.com/obounce-park-royal-shopping-centre-west-vancouver/" rel="noopener">604 Now</a>, the space includes:'),
+            ('p',
+             '• An interactive play structure with slides and a ball pit<br>• A treetop-style climbing course<br>• An arcade zone<br>• A pretend kitchen and a dress-up corner<br>• Party rooms for '
+             'birthdays'),
+            ('ig', 'https://www.instagram.com/reel/Dgaj5GhMODp/', "O'Bounce Park Royal on Instagram"),
+            ('h', 'Prices'),
+            ('p', "These are the prices O'Bounce posted on November 24. All prices are before tax, and the company says all sales are final."),
+            ('table',
+             ['Ticket', 'Price'],
+             [['General admission (1 adult + 1 child, per visit)', '$32.99'],
+              ['Extra adult', '$7.99 (as reported by 604 Now)'],
+              ['Monthly membership (1 adult + 1 child)', '$139'],
+              ['12-admission pass', '$329'],
+              ['Annual membership', '$599'],
+              ['Birthday party, 8 kids + 8 adults', '$560 (2 hours), $680 (3 hours), $830 (4 hours)']],
+             "O'Bounce prices"),
+            ('p',
+             'Monday to Thursday, general admission is unlimited play until closing. 604 Now reports that Friday to Sunday and on holidays, admission covers two hours, with extra time at $5 per 30 '
+             'minutes.'),
+            ('h', 'Hours and location'),
+            ('p',
+             '• <strong>Monday to Thursday:</strong> 10 a.m. to 7 p.m.<br>• <strong>Friday and Saturday:</strong> 10 a.m. to 9 p.m.<br>• <strong>Sunday:</strong> 11 a.m. to 7 p.m.<br>• '
+             '<strong>Where:</strong> 755 Park Royal N, West Vancouver (Park Royal North)<br>• <strong>Phone:</strong> 778-279-7888'),
+            ('h', 'Heads-up for the holidays'),
+            ('p', "If you're planning a winter-break visit, O'Bounce says play will be limited to 2 hours per visit from December 18, 2026 to January 3, 2027, so every child gets a turn."),
+            ('h', 'Tips if you go with a toddler'),
+            ('p',
+             '• Go on a weekday if you can, when admission is unlimited play.<br>• Check the play rules on their Instagram before you leave.<br>• If you have a membership in mind, try one visit '
+             "first to see how your little one likes it.<br>• Prices and rules for a new business can change, so check O'Bounce's Instagram before you go."),
+            ('think',
+             "Every B.C. mom knows the November to March struggle: it's raining, the playground is soaked, and your toddler has energy for three kids. New indoor spaces on the North Shore are good "
+             "news. At $32.99 for one adult and one child it's a treat, not an every-week thing for most families, so the weekday unlimited play is the better deal. Have you been yet? Tell me what "
+             'your kids thought.')],
+ 'sources': [("O'Bounce Park Royal on Instagram: pricing (November 24, 2026), hours, and holiday 2-hour limit (November 30, 2026)", 'https://www.instagram.com/obounceparkroyal/'),
+             ("Park Royal: O'bounce store listing", 'https://parkroyal.ca/store/obounce-coming-soon'),
+             ('604 Now: Vancouver just got a brand-new colourful indoor playground', 'https://604now.com/obounce-park-royal-shopping-centre-west-vancouver/')]},
+
 {'slug': 'bc-hunger-report-2026-food-banks-make-the-season-kind',
  'title': 'B.C. Hunger Report 2026: 1 in 3 food bank clients are children',
  'summary': "Food Banks BC's 2026 Hunger Report says visits have doubled since 2019. What it found, and how families can help at CBC's Make the Season Kind on Dec. 4.",
@@ -205,8 +318,10 @@ NEWS = [
              ('Government of Canada: Prepare children for emergencies, tips for parents and caregivers',
               'https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-planning-resources/children.html')]},
 {'slug': 'pacific-blue-cross-cyber-incident-what-bc-families-should-do',
- 'title': 'Pacific Blue Cross cyber incident: what B.C. families can do',
- 'summary': "Pacific Blue Cross, B.C.'s largest health benefits provider, is partly offline after a cyber incident. What it means for claims, receipts and scam calls.",
+ 'title': 'Pacific Blue Cross down: cyber incident update for B.C. families',
+ 'summary': "Is Pacific Blue Cross still down? Dental direct billing resumed Dec. 2, but other claims are on hold. What it means for receipts, appointments and scam calls.",
+ 'updated': '2026-12-03T06:20:00-08:00',
+ 'updated_label': 'December 3, 2026',
  'date': '2026-11-30',
  'date_label': 'November 30, 2026',
  'read': '4 min read',
@@ -221,11 +336,29 @@ NEWS = [
             ('p',
              "For parents, this lands in the middle of a busy season: kids' dental cleanings, cold and flu prescriptions, and the year-end rush to use up benefits before December 31. Here is what "
              'the company has said so far, and what you can do in the meantime.'),
+            ('h', 'Is Pacific Blue Cross still down? (Update, December 3)'),
+            ('p',
+             'Partly. In its <a href="https://www.pac.bluecross.ca/" rel="noopener">latest notice</a>, last updated December 2 at 5:45 p.m., Pacific Blue Cross says its website is still '
+             'unavailable, but <strong>direct billing has resumed for dental offices as of December 2</strong>. Dentists can once again send claims to Pacific Blue Cross electronically. The '
+             'company says claims that need a manual review may be delayed, and that claim payments will be processed once normal services resume.'),
+            ('p',
+             'For other providers, such as pharmacies, physiotherapists and massage therapists, Pacific Blue Cross says it is working to restore services as quickly as possible and has not '
+             'given a date.'),
+            ('h', 'How long will Pacific Blue Cross be down?'),
+            ('p',
+             'There is no official end date yet. Pacific Blue Cross says restoring services is a complex process, and that it will share updates as more information becomes available. '
+             'Dental direct billing is the first service it has said is back since the disruption began on November 25.'),
+            ('p', "Answers from the company's updated FAQ that matter most for families:"),
+            ('p',
+             '• <strong>Can I still go to my appointment?</strong> Yes. Your coverage has not changed. Your provider may ask you to pay up front, or hold the claim and submit it later. Keep the '
+             'receipt either way.<br>• <strong>Will I miss a claim deadline?</strong> If the outage stops you from claiming before a deadline, submit once services resume. The company says it will '
+             'pay claims that are otherwise eligible based on the date of service.<br>• <strong>When will I get paid back?</strong> Once normal services resume.<br>• <strong>Was personal information '
+             'taken?</strong> The company says it is still investigating with outside specialists.'),
             ('h', 'What happened'),
             ('p',
              'According to CBC News, Pacific Blue Cross says it first became aware of a disruption early on Wednesday, November 25. Its website has been replaced by a notice. In that <a '
-             'href="https://www.pac.bluecross.ca/" rel="noopener">notice</a>, last updated on November 28, the company says it has taken steps to contain the incident, is working with outside '
-             'specialists to investigate how far it reached, and is working to restore services securely. It has not given a date for when everything will be back.'),
+             'href="https://www.pac.bluecross.ca/" rel="noopener">notice</a>, as of November 28, the company said it had taken steps to contain the incident, was working with outside '
+             'specialists to investigate how far it reached, and was working to restore services securely.'),
             ('p',
              'Because direct billing is down, some clinics cannot bill the insurer for you at the counter. CBC spoke with a massage therapy clinic in Abbotsford that has stopped taking new clients '
              'and is waiting to be reimbursed for regular ones, and with a member who is holding off on filling some prescriptions until coverage is back.'),
@@ -253,7 +386,7 @@ NEWS = [
              'I work in insurance, so I know how much people count on their coverage working when they need it. Paying out of pocket, even for a week, is hard on a family budget, especially in '
              "December. Keep your receipts safe, don't share your details with anyone who calls or texts you about this, and check the official notice for updates. Has the outage affected you or "
              'your clinic? Tell me in the comments.')],
- 'sources': [('Pacific Blue Cross: website notice about the cyber incident, last updated November 28, 2026', 'https://www.pac.bluecross.ca/'),
+ 'sources': [('Pacific Blue Cross: website notice and member FAQ about the cyber incident, last updated December 2, 2026', 'https://www.pac.bluecross.ca/'),
              ('CBC News, November 29, 2026: Pacific Blue Cross outage leaves patients, health-care providers without services',
               'https://www.cbc.ca/news/canada/british-columbia/pacific-blue-cross-outage-9.7441242')]},
 {'slug': 'langley-christmas-village-free-family-market-2026',

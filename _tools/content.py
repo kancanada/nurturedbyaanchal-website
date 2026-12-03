@@ -769,9 +769,231 @@ RECIPES = [
            'thin the soup with water rather than cream, and both suggest a little sugar or jaggery if the tomatoes are very sour.',
            'We read the 18 comments and replies on the Veg Recipes of India page. Most were simple thank-yous; the questions that did come up were about sourness and how thick or thin it should '
            'be. This version follows the cook-then-strain method for the smoothest texture, uses ghee, and keeps the jaggery optional.']}
+,
+{'slug': 'aloo-paratha-recipe-toddlers-lunchbox',
+ 'title': 'Aloo paratha for toddlers and the lunchbox',
+ 'summary': 'Soft, potato-stuffed whole wheat paratha cooked in ghee, with a mild toddler version and the tricks from the top recipes for stuffing that never bursts out.',
+ 'date': '2026-12-03',
+ 'cat': 'Toddler meals',
+ 'colour': '#C8862F',
+ 'source': 'researched',
+ 'prep': 30,
+ 'cook': 30,
+ 'servings': 4,
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Aloo_paratha_served_with_daal,_curd_and_achar.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aloo_paratha_served_with_daal,_curd_and_achar.jpg" rel="noopener">AjayDas</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'ingredients': ['2 cups whole wheat flour (atta)',
+                 '½ tsp salt, for the dough',
+                 '2 tsp ghee, melted, for the dough',
+                 '¾ cup water, plus 1 to 2 tbsp if needed',
+                 '4 medium potatoes',
+                 '1 tsp ginger, finely grated',
+                 '2 tbsp coriander leaves, very finely chopped',
+                 '½ tsp salt, for the filling',
+                 '½ tsp cumin powder',
+                 '½ tsp coriander powder',
+                 '¼ tsp garam masala',
+                 '½ tsp amchur (dry mango powder)',
+                 '¼ tsp ajwain (carom seeds), optional',
+                 '1 green chilli, very finely chopped (optional)',
+                 '¼ tsp Kashmiri red chilli powder (optional)',
+                 '4 tbsp ghee, for cooking',
+                 'Plain yogurt, to serve'],
+ 'steps': ['Knead a soft atta dough with salt, ghee and water, cover and rest for 20 minutes.',
+           'Boil the potatoes until just tender, peel, then grate or mash until there are no lumps at all.',
+           'Mix in ginger, coriander, salt and the ground spices, set aside a plain portion for toddlers, then add chilli for the grown-ups.',
+           'Roll a dough ball into a small circle, fill with potato, pinch it closed, flatten and roll out gently.',
+           'Cook on a hot tawa, flipping once, then brush with ghee on both sides and press until golden spots appear.'],
+ 'story': ['Aloo paratha is the potato-stuffed flatbread that North Indian families make for weekend breakfasts and pack in tiffins. A soft whole wheat dough wraps a spiced potato filling, and the '
+           'whole thing is cooked on a hot tawa with ghee until it has golden spots on both sides. For toddlers it is one of the easiest ways to get a filling, hand-held meal: cut into strips, it is '
+           'soft, mild and easy to hold.',
+           'What we learned from the top versions: <a href="https://www.indianhealthyrecipes.com/aloo-paratha/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) boils the potatoes only until fork '
+           'tender, not mushy, and insists on grating or mashing until no lumps are left, because hard bits of potato tear the paratha. It also warns against over-mashing, which turns the filling '
+           'pasty and sticky, and says the tawa must be hot or the parathas turn hard. <a href="https://www.cookwithmanali.com/aloo-paratha/" rel="noopener">Cook With Manali</a> rests the dough for '
+           '15 to 20 minutes and flavours the filling with amchur, cumin and ajwain. Both agree that a soft dough and a dry, smooth filling are what keep the stuffing inside.',
+           'This version cooks in ghee, keeps the chilli optional, and has you scoop out a plain, mild portion of filling for little ones before any heat goes in.']},
+{'slug': 'rava-idli-recipe-toddlers-instant',
+ 'title': 'Rava idli for toddlers: soft, quick, no fermenting',
+ 'summary': 'Instant rava idli made with roasted semolina and yogurt, steamed soft in about 40 minutes with no grinding or fermenting. Includes a mild toddler version for small hands.',
+ 'date': '2026-12-03',
+ 'cat': 'Toddler meals',
+ 'colour': '#D9B44A',
+ 'source': 'researched',
+ 'prep': 30,
+ 'cook': 15,
+ 'servings': 4,
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Rava_Idli_(6005561226).jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Rava_Idli_(6005561226).jpg" rel="noopener">Upendra Kanda</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener '
+           'license">CC BY 2.0</a>, via Wikimedia Commons',
+ 'ingredients': ['1 cup fine rava (semolina, sooji)',
+                 '2 tbsp ghee, plus a little for greasing',
+                 '½ tsp mustard seeds',
+                 '½ tsp cumin seeds',
+                 '1 tsp chana dal',
+                 '10 curry leaves, finely chopped',
+                 'Pinch of hing (asafoetida)',
+                 '1 tsp ginger, finely chopped',
+                 '1 green chilli, finely chopped (optional)',
+                 '2 tbsp carrot, finely grated',
+                 '2 tbsp coriander leaves, finely chopped',
+                 '½ tsp salt',
+                 '¾ cup plain yogurt',
+                 '½ cup water, plus 2 to 4 tbsp',
+                 '¼ tsp baking soda',
+                 '8 cashews, halved (optional, for the grown-ups)'],
+ 'steps': ['Temper mustard, cumin, chana dal, curry leaves, hing and ginger in ghee, then roast the rava on low heat until fragrant.',
+           'Cool the rava, then stir in carrot, coriander, salt, yogurt and water to a thick pouring batter. Rest for 20 minutes.',
+           'Grease the idli moulds and bring water to a boil in a steamer or large pot.',
+           'Loosen the batter with a little water if needed, mix in the baking soda and fill the moulds.',
+           'Steam for 10 to 12 minutes until a skewer comes out clean, rest 3 minutes, then unmould.'],
+ 'story': ['Rava idli is the quick cousin of the classic rice and lentil idli. Instead of soaking, grinding and fermenting overnight, roasted semolina is mixed with yogurt, rested for 20 minutes and '
+           'steamed. The idlis come out soft and a little crumbly, flecked with carrot and curry leaves. It is a famous breakfast in Karnataka, and a handy weeknight or lunchbox option when you '
+           'forgot to soak anything.',
+           'For toddlers, steamed idli is a popular finger food because it is soft, mild and easy to hold. This version keeps the chilli optional and leaves the cashews off the toddler idlis.',
+           'What we learned from the top versions: <a href="https://www.vegrecipesofindia.com/rava-idli-recipe/" rel="noopener">Veg Recipes of India</a> (Dassana) roasts the rava in ghee with the '
+           'tempering for 5 to 7 minutes until aromatic but not browned, rests the batter for 20 minutes, adds a little more water if it thickens, and steams for 10 to 12 minutes. It notes that '
+           'thick yogurt needs more water and runny yogurt less. <a href="https://www.cookwithmanali.com/rava-idli/" rel="noopener">Cook With Manali</a> uses a little more yogurt for the same amount '
+           'of rava and fries the cashews first to press into each idli. Both use a quick leavening agent at the end; this version uses a small amount of baking soda, mixed in just before steaming.']}
 ]
 
 POSTS = [
+{'slug': 'stop-saying-just-a-housewife-homemaker-worth',
+ 'title': 'Stop saying "just a housewife." Her work runs the house.',
+ 'summary': 'A homemaker manages a budget, a schedule, a kitchen, emotions and homework, unpaid and unseen. What Statistics Canada says that work is worth, and why it deserves respect.',
+ 'date': '2026-12-03',
+ 'date_label': 'December 3, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-03T06:00:00-08:00',
+ 'image': '/images/aanchal-kitchen.jpg',
+ 'blocks': [('p',
+             'Someone at a family dinner asks what she does. She says she stays home with the kids, and the reply comes back with a little shrug: "Oh, so you\'re just a housewife." Nobody at that '
+             "table saw her morning. The lunch boxes, the doctor's appointment she booked, the bill she caught before it went overdue, the meltdown she calmed at the door, the homework she checked, "
+             "the grocery list she planned around a budget that doesn't stretch as far as it used to."),
+            ('p', 'All of that disappears inside one small word: <em>just</em>.'),
+            ('p',
+             'I made a short video about this because I wanted to say it plainly. Stop saying "just a housewife." She manages a budget, a schedule, a kitchen, emotions and homework. She is unpaid, '
+             'unthanked and unseen.'),
+            ('yt', 'S4-70ChYdOw', 'Stop saying "just a housewife": respect the woman who runs your home'),
+            ('h', 'Running a home is not "doing nothing"'),
+            ('p',
+             "As I wrote in the caption, running a home isn't doing nothing. It's doing everything, every single day. Think about the jobs hidden inside it: crisis manager, financial planner, cook, "
+             "nurse, tutor, driver, scheduler, and the person who remembers everyone's everything. Homemakers hold the whole family together, and they never clock out."),
+            ('p',
+             'The reason it gets called "nothing" is simple. There is no payslip. Our culture tends to measure work by what it pays, so work that pays nothing gets treated like it is worth nothing.'),
+            ('h', 'What the numbers say it is worth'),
+            ('p',
+             'In my video I said that if this work had to be paid for, it would cost lakhs. In Canada we can actually put a number on it. Statistics Canada <a '
+             'href="https://www150.statcan.gc.ca/n1/daily-quotidien/220317/dq220317b-eng.htm" rel="noopener">estimated the value of unpaid household work</a> such as cooking, cleaning and caring for '
+             "children. If every household had to hire people at market rates to do that work, it would have cost $581.6 billion in 2019, or 25.2% of the country's GDP. That works out to about "
+             '$23,240 for every person in Canada.'),
+            ('p',
+             'Using a second method, which counts what people could have earned in paid work instead, Statistics Canada put the value even higher: $860.2 billion, or 37.2% of GDP. By that measure, '
+             'unpaid household work was worth more than the manufacturing, wholesale and retail industries put together.'),
+            ('p', 'So when someone says a homemaker "doesn\'t contribute", the honest answer is that she contributes something the economy would struggle to pay for. '
+             'I wrote about the guilt on both sides of this choice in <a href="/blog/working-mom-vs-stay-at-home-mom-guilt/">working mom or stay-at-home mom, the guilt is the same</a>.'),
+            ('h', 'And most of it is done by women'),
+            ('p',
+             'The same Statistics Canada study found that once children arrive, the gap grows. In households with two partners, women without children did an average of 57.4% of the hours of unpaid '
+             'household work. Women with children did 60.5%.'),
+            ('p',
+             'A later <a href="https://www150.statcan.gc.ca/n1/pub/36-28-0001/2023002/article/00001-eng.htm" rel="noopener">Statistics Canada report</a> on women\'s contribution to the economy noted '
+             'that women do about 60.1% of the hours of unpaid household work. Their share of its dollar value comes out a little lower, between 56.7% and 57.9%, because the jobs women usually do at '
+             'home, like cleaning and caregiving, are also the ones that are paid less in the market. Even when we try to value it, her work gets valued less.'),
+            ('h', 'A paycheque is not the only measure of worth'),
+            ('p', 'This is the line I keep coming back to. A paycheque is one way to measure work. It is not the only one, and it was never the right one for the work that keeps a family running.'),
+            ('p',
+             'Her work holds up the entire house. When she is sick for two days, everyone feels it. The fridge empties, the schedule falls apart, the kids feel unsettled. That is what it looks like '
+             "when something essential stops. We just don't notice it while it is working."),
+            ('p',
+             'In a lot of South Asian families, this was the work of our mothers and grandmothers, usually done without anyone saying thank you. Respecting homemakers today is a small way of '
+             'respecting them too.'),
+            ('h', 'Respect her like the woman in the boardroom'),
+            ('p',
+             'I work full time and I run a home, and I am not saying one choice is better than the other. I am saying they deserve the same respect. Respect the woman who runs the house exactly like '
+             'the one who runs the boardroom.'),
+            ('p', 'What that can look like in real life:'),
+            ('p',
+             '• Drop the word "just". "She runs our home" is more accurate.<br>• Notice the invisible work out loud: the appointment booked, the form filled, the fight avoided.<br>• Share the load '
+             'instead of "helping". In a home, everyone who lives there is part of the team.<br>• Say thank you, specifically. "Thank you for sorting out the school forms" lands better than a '
+             'general one.'),
+            ('h', 'The fair pushback'),
+            ('p',
+             "Some people will say that putting a dollar value on care makes it sound like a transaction, and that a mother's love can't be priced. That is true. The point of the numbers is not to "
+             'turn family into a business. It is to show, in the language our society takes seriously, that this work is real and that it matters.'),
+            ('p', 'Others will say plenty of men run homes too. Absolutely, and they deserve the same respect. The data just tells us that, in most homes, it is still women carrying more of it.'),
+            ('p', 'So, as I said in the video: tag a homemaker who deserves some flowers today.'),
+            ('ask', 'Who runs your home?', 'Tell me about the homemaker in your life, your mom, your mother-in-law, or you, and one thing she does that nobody sees.')]},
+
+{'slug': 'stop-copying-men-in-the-gym-womens-fitness',
+ 'title': 'Ladies, stop copying men in the gym',
+ 'summary': "Your body isn't a smaller version of a man's. What the research says about women and training, protein and the menstrual cycle, and why one-size-fits-all fitness rules fall short.",
+ 'date': '2026-12-03',
+ 'date_label': 'December 3, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-03T06:05:00-08:00',
+ 'image': '/images/album/family-beach.jpg',
+ 'blocks': [('p',
+             'You finally get an hour to yourself, so you head to the gym with a plan you found online. Same sets, same reps, same protein shake, same supplements as the guy who wrote it. A few '
+             "weeks in, you're tired, sore in ways that don't feel right, and wondering why it isn't working for you the way it worked for him."),
+            ('p', "Maybe it's because that plan was never written for your body."),
+            ('p', "That's what I said in one of my videos: stop copying men in the gym. Ladies, your body is not a smaller version of a man's body. So why are you copying everything he does?"),
+            ('yt', 'xrrJcc8Kv3c', 'Stop copying men in the gym: train smarter and stop following rules never designed around you'),
+            ('p',
+             "As I wrote in the caption, your body isn't a copy-paste project. Fitness is not a one-size-fits-all formula. Here is what I meant, point by point, and what the research says. I'm a mom "
+             'who talks about postpartum fitness, not a doctor or a dietitian, so treat this as a starting point for your own questions, not medical advice.'),
+            ('h', 'Many fitness "rules" were built on men'),
+            ('p',
+             'There is a real reason so much fitness advice feels like it was written for someone else. A study called <a '
+             'href="https://researchportal.northumbria.ac.uk/en/publications/invisible-sportswomen-the-sex-data-gap-in-sport-and-exercise-scie/" rel="noopener">"Invisible Sportswomen"</a> looked at '
+             '5,261 sport and exercise science papers published between 2014 and 2020. Only 6% studied women only, while 31% studied men only. Across all of those papers, 66% of the participants '
+             'were men and 34% were women.'),
+            ('p',
+             'The authors concluded that many findings in sport and exercise science might only apply to one sex. So when I say "stop following rules that were never designed around you", that is '
+             'not just a feeling. A lot of the rules really were tested mostly on men.'),
+            ('h', "You don't automatically need what he needs"),
+            ('p',
+             "In the video I said you don't automatically need the same calories, the same supplements or the same training as a man. Your nutrition should reflect your body, your activity and your "
+             'goals. Not his body, not his goals, and not whatever is trending this week.'),
+            ('p',
+             'For a busy mom, "your activity" is a big one. Your day might include a full-time job, carrying a toddler, a school run and a workout squeezed in before everyone wakes up. That is a '
+             'very different day from the person who wrote the program. If finding the time is the hard part, I shared how moms <a href="/blog/moms-dont-find-time-to-work-out-we-steal-it/">steal '
+             'time to work out</a>.'),
+            ('h', "No, women don't universally need less protein"),
+            ('p',
+             'This one surprises a lot of women. Many of us grew up thinking protein is a "guy thing", or that women need much less of it. The official numbers tell a different story. In Health '
+             'Canada\'s <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html" '
+             'rel="noopener">Dietary Reference Intakes</a>, the recommended protein intake for adults aged 19 to 50 is the same for men and women: 0.80 grams per kilogram of body weight per day.'),
+            ('p',
+             'The table does list a lower total in grams for women, but that is because it uses a lighter reference body weight, not a different rule. Per kilo, it is the same. How much you '
+             'personally need depends on your body, how active you are and your stage of life, which is exactly why a registered dietitian or your doctor is the right person to ask for your number.'),
+            ('h', 'You may not have to change everything when your hormones change'),
+            ('p',
+             'The opposite mistake is also out there: the idea that you have to rebuild your whole workout every week of your cycle. In my video I said you may not have to change your workout every '
+             'time your hormones change, and the research is closer to that than social media suggests.'),
+            ('p',
+             'A 2020 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7497427/" rel="noopener">review in Sports Medicine</a> looked at 78 studies on the menstrual cycle and exercise performance. It '
+             'found that performance might be only trivially lower in the early part of the cycle. Because the effect was so small and the studies varied so much, the authors said general rules '
+             "can't be made. Instead, they recommended a personal approach based on how each woman actually responds."),
+            ('p',
+             'That matches what I meant: your workouts need to account for recovery, any symptoms you have, and your lifestyle. If you feel flat on certain days, adjust. If you feel strong, train. '
+             'Listen to your own body instead of a rigid calendar.'),
+            ('h', 'Train smarter, fuel better'),
+            ('p', 'Putting my points together, here is what "learn what works for your body" can look like:'),
+            ('p',
+             "• <strong>Pick goals that are yours.</strong> Strength to carry your toddler, energy for your workday, feeling good in your body. Not someone else's numbers.<br>• <strong>Plan around "
+             'your real week.</strong> Recovery matters, and broken sleep is part of mom life.<br>• <strong>Notice your symptoms.</strong> Keep a simple note of how you feel in workouts, and adjust '
+             'on the days you need to.<br>• <strong>Ask a professional for your numbers.</strong> Calories, protein and supplements are personal questions for a dietitian or doctor, not a forum.'),
+            ('h', 'The fair pushback'),
+            ('p',
+             'Some people will say good training is good training, and the basics like lifting, walking and sleeping well work for everyone. That is fair. The basics are shared. My point is about '
+             'the details: the calories, the supplements, the plans and the "rules" that get copied without asking whether they fit.'),
+            ('p',
+             'Others go the other way and say women need a completely different, cycle-synced program. The research above suggests it is more personal than that too. Neither extreme is the answer. '
+             'You are.'),
+            ('p', 'So stop following fitness rules blindly, and learn what actually works for your body.'),
+            ('ask', 'Which fitness rule did you stop following?', 'Tell me one gym or diet "rule" you copied that didn\'t work for your body, and what you do now instead.')]},
+
 {'slug': 'working-mom-vs-stay-at-home-mom-guilt',
  'title': "Working mom or stay-at-home mom, the guilt is the same",
  'summary': "A working mom feels guilty about time with her kids. A stay-at-home mom feels guilty about money. Is the problem the choice, or society's scorecard?",
