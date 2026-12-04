@@ -728,3 +728,4 @@ ul.sources li{margin:6px 0}
 .sr-simple td,.sr-simple th{padding:9px 8px}
 .sr-score small{font-size:.66rem}
 .sp-stats b small{font-size:.5em;color:var(--muted);font-weight:400}
+@media (min-width:901px) and (max-width:1200px){.site-nav{gap:14px}.site-nav a{font-size:.92rem}.site-nav .btn{padding:11px 16px}.site-header .wrap{padding:0 24px}}
