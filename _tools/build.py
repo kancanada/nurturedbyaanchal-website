@@ -20,7 +20,7 @@ PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jp
 
 # Google AdSense: put the publisher ID here (e.g. "ca-pub-1234567890123456") once Google approves the site.
 # When set, the AdSense script goes on news and school ranking pages, and ads.txt is written.
-ADSENSE = ""
+ADSENSE = "ca-pub-9184005560609133"
 
 NAV = [("Home", "/"), ("About", "/about/"), ("Blog", "/blog/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("School rankings", "/schools/"), ("Brands", "/brands/"), ("Contact", "/contact/")]
 
@@ -444,6 +444,7 @@ write("/privacy/", head("Privacy policy", "What Nurtured by Aanchal collects whe
     <p>Last updated: {date.today().strftime('%B %-d, %Y')}</p>
     <h2>What I collect</h2>
     <p>This site uses Google Analytics to count visits and see which pages people read, how long they stay and where they come from. Google Analytics sets cookies and collects anonymous usage data such as pages viewed, approximate location and device type; it doesn't tell us who you are. You can opt out with Google's <a href=\"https://tools.google.com/dlpage/gaoptout\">browser add-on</a>. Embedded videos from YouTube and Instagram may also set their own cookies under their own privacy policies.</p>
+    <p>News articles and school ranking pages show ads from Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other sites. You can turn off personalised ads in <a href=\"https://www.google.com/settings/ads\">Google's Ads Settings</a>, and learn more at <a href=\"https://policies.google.com/technologies/ads\">how Google uses data from sites that use its services</a>.</p>
     <p>When the newsletter launches, you'll be able to sign up with your email address. I'll only email you once you confirm your sign-up, every email will have an unsubscribe link, and I'll never sell or share your address.</p>
     <p>If you email me, I keep your message so I can reply.</p>
     <h2>Questions or removal</h2>
