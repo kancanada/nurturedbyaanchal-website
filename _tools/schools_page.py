@@ -22,21 +22,28 @@ def pub_label(s):
     return "Independent" if s["t"] == "I" else "Public"
 
 
-def row(s, rank_key="cr"):
-    flags = []
-    if s["fi"]: flags.append("French immersion")
-    if s["full"]: flags.append("Full for 2026-27 kindergarten")
-    if s["ex"] < 20: flags.append(f'Small: {s["ex"]} tested')
-    f = f'<span class="sr-flags">{" · ".join(flags)}</span>' if flags else ""
-    return (f'<tr><td class="sr-rk">{s[rank_key]}</td><td><a href="/schools/{s["slug"]}/" data-open="{s["id"]}">{html.escape(s["n"])}</a>'
-            f'<span class="sr-sub">{pub_label(s)}{" · " + html.escape(s["c"]) if rank_key == "r" else ""}</span>{f}</td>'
-            f'<td class="sr-num">{sgn(s["s"])}</td><td class="sr-num">Top {s["pct"]}%</td></tr>')
+def rt(s):
+    return f'{s["rt"]:.1f}'
 
 
-def table(rows, rank_key="cr", cap=""):
-    return (f'<div class="sr-table-wrap"><table class="sr-table"><caption class="sr-cap">{cap}</caption>'
-            f'<thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col">vs B.C.</th><th scope="col">In B.C.</th></tr></thead>'
-            f'<tbody>{"".join(row(s, rank_key) for s in rows)}</tbody></table></div>')
+def name_cell(s, sub=""):
+    return (f'<td><a href="/schools/{s["slug"]}/" data-open="{s["id"]}">{html.escape(s["n"])}</a>'
+            f'<span class="sr-sub">{pub_label(s)}{sub}</span></td>')
+
+
+def top_metro(n=20):
+    lst = [s for s in SCHOOLS if s["c"] in METRO][:n]
+    rows = "".join(f'<tr><td class="sr-rk">{i}</td>{name_cell(s)}<td>{html.escape(s["c"])}</td><td class="sr-num"><b>{rt(s)}</b></td></tr>'
+                   for i, s in enumerate(lst, 1))
+    return (f'<div class="sr-table-wrap"><table class="sr-table sr-simple"><thead><tr><th scope="col">Rank</th><th scope="col">School</th>'
+            f'<th scope="col">City</th><th scope="col">Rating</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def city_table(lst, n=None):
+    rows = "".join(f'<tr><td class="sr-rk">{s["cr"]}</td>{name_cell(s, " · French immersion" if s["fi"] else "")}'
+                   f'<td class="sr-num">{s["r"]}/{META["n"]:,}</td><td class="sr-num"><b>{rt(s)}</b></td></tr>' for s in (lst[:n] if n else lst))
+    return (f'<div class="sr-table-wrap"><table class="sr-table sr-simple"><thead><tr><th scope="col">Rank</th><th scope="col">School</th>'
+            f'<th scope="col">Rank in B.C.</th><th scope="col">Rating</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
 def city_lists():
@@ -45,27 +52,9 @@ def city_lists():
         lst = [s for s in SCHOOLS if s["c"] == c]
         if not lst:
             continue
-        pub = [s for s in lst if s["t"] == "P"][:10]
-        ind = [s for s in lst if s["t"] == "I"][:5]
-        body = table(pub, cap=f"Top public elementary schools in {c}, by FSA results vs the B.C. average")
-        if ind:
-            body += table(ind, cap=f"Top independent elementary schools in {c}")
-        body += f'<p class="sr-all"><a href="/schools/{slug(c)}/">All {len(lst)} elementary schools in {c}, ranked</a></p>'
-        out.append(f'<details class="sr-city" {"open" if c == "Vancouver" else ""}><summary><h3>Best elementary schools in {c} {NEXT}</h3>'
-                   f'<span>{len(lst)} schools ranked</span></summary>{body}</details>')
+        out.append(f'<h3 class="sr-cityh" id="city-{slug(c)}">{c}</h3>' + city_table(lst, 15)
+                   + f'<p class="sr-all"><a href="/schools/{slug(c)}/">See all {len(lst)} {c} schools</a></p>')
     return "".join(out)
-
-
-def improved():
-    lst = [s for s in SCHOOLS if s["c"] in METRO and s["imp"] is not None and s["ex"] >= 20]
-    lst.sort(key=lambda s: -s["imp"])
-    rows = "".join(f'<tr><td class="sr-rk">{i}</td><td><a href="/schools/{s["slug"]}/" data-open="{s["id"]}">{html.escape(s["n"])}</a>'
-                   f'<span class="sr-sub">{pub_label(s)} · {html.escape(s["c"])}</span></td>'
-                   f'<td class="sr-num">{sgn(s["tr"][META["years"][0]])}</td><td class="sr-num">{sgn(s["tr"][META["years"][-1]])}</td></tr>'
-                   for i, s in enumerate(lst[:10], 1))
-    return (f'<div class="sr-table-wrap"><table class="sr-table"><caption class="sr-cap">Biggest gains in Metro Vancouver, {META["years"][0]}-{int(META["years"][0][2:]) + 1} to {META["last"]}</caption>'
-            f'<thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col">{META["years"][0]}</th><th scope="col">{META["years"][-1]}</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table></div>')
 
 
 def counts():
@@ -111,14 +100,23 @@ def page(n):
   <p class="sr-by">By <a href="/about/" rel="author">Aanchal Bathija</a> · Updated {n['date_label']} · Data: B.C. Ministry of Education, {META['last']}</p></div>
   <p class="sr-credit">{n['credit']}</p></header>
 <div class="wrap sr-wrap">
-<p class="sr-lede"><strong>Short answer:</strong> the school ranking most Vancouver parents talk about is the Fraser Institute's, and it covers all of B.C., not just Vancouver. It's built from the province's Grade 4 and 7 Foundation Skills Assessment (FSA). We took the latest government results ({META['last']}, the newest available in 2026) for {total:,} B.C. elementary schools, including {van} in Vancouver and {metro} across Metro Vancouver, and built a tool you can search, filter by city or French immersion, sort by distance from you, and compare side by side.</p>
+<p class="sr-lede">Every B.C. elementary school, ranked, with a <strong>rating out of 10</strong>. The ratings come from the province's own Grade 4 and 7 reading and math tests (the FSA), averaged over the last three school years, {META['rankyears'][0][:4]} to {META['last'][5:]}. 10 is the best in B.C.</p>
+<p class="sr-jump">Jump to: {" · ".join(f'<a href="#city-{slug(c)}">{c}</a>' for c in LIST_CITIES)} · <a href="#tool">Search any school</a></p>
 
+<h2 id="top">Top 20 elementary schools in Greater Vancouver, {yr}</h2>
+{top_metro()}
+
+<h2 id="cities">Rankings by city</h2>
+{city_lists()}
+
+<h2 id="search">Search any school in B.C.</h2>
+<p>Type a school's name, or filter by city, public or private, and French immersion. "Near me" shows the schools closest to you.</p>
 <section class="sr-tool" id="tool" aria-label="Compare B.C. elementary schools">
   <div class="sr-controls">
     <label class="sr-search"><span class="sr-vh">Search schools</span><input id="srQ" type="search" placeholder="Search a school name" autocomplete="off"></label>
     <div class="sr-row">
       <label><span class="sr-vh">City</span><select id="srCity"><option value="">All of B.C.</option><option value="metro">All Metro Vancouver</option>{cities}</select></label>
-      <label><span class="sr-vh">Sort</span><select id="srSort"><option value="s">Best results</option><option value="imp">Most improved</option><option value="near" disabled>Nearest to me</option><option value="n">A to Z</option></select></label>
+      <label><span class="sr-vh">Sort</span><select id="srSort"><option value="s">Highest rating</option><option value="near" disabled>Nearest to me</option><option value="n">A to Z</option></select></label>
     </div>
     <div class="sr-chips" role="group" aria-label="Filters">
       <button type="button" class="sr-chip" data-f="P" aria-pressed="false">Public</button>
@@ -137,19 +135,8 @@ def page(n):
   <dialog class="sr-dlg" id="srDlg" aria-label="Compare schools"><div id="srDlgBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
 </section>
 
-<h2 id="how">How to read the numbers</h2>
-<p>Each school's number is how far its students' average FSA score sat above (+) or below (−) the B.C. average, averaged across the four tests (Grade 4 and Grade 7, literacy and numeracy) over the last three school years ({META['rankyears'][0]} to {META['last']}). Three years smooths out one unusual class. For scale, the B.C. average in {META['last']} was {prov['L4']} in Grade 4 literacy and {prov['N4']} in Grade 4 numeracy.</p>
-<p>"Top 5% in B.C." means the school ranked in the top 5% of the {total:,} schools we could rank. Tap any school to see its four test results against the B.C. average, its five-year trend, and how many students wrote the test.</p>
-<p>Students write the FSA in the fall of Grade 4 and Grade 7, so the {META['last']} results come from tests written in {TESTED}. Results don't count toward report card marks.</p>
-
-<h2 id="cities">Best elementary schools by city, {yr}</h2>
-<p>Public and independent schools are listed separately, because many independent schools set their own admission requirements, while public schools enrol the children in their catchment first.</p>
-{city_lists()}
-
-<h2 id="improved">Most improved schools in Metro Vancouver</h2>
-<p>These schools moved furthest up against the B.C. average between {META['years'][0]}-{int(META['years'][0][2:]) + 1} and {META['last']}. Schools with fewer than 20 students tested are left out, since one class can swing the result.</p>
-{improved()}
-
+<h2 id="how">How the rating works</h2>
+<p>Every year, Grade 4 and Grade 7 students in B.C. write the province's Foundation Skills Assessment (FSA) in reading and math. We compared each school's average score with the B.C. average over the last three years, ranked all {total:,} schools, and turned the rank into a rating: 10 is the top school in B.C., 5 is the middle, 0 is the bottom. Tap any school to see its actual test scores.</p>
 <h2 id="limits">What test scores can't tell you</h2>
 <p>The FSA measures reading, writing and math in two grades. It doesn't measure teaching quality, kindness, play, arts, sports or how a school supports kids who need extra help. Schools serving families with fewer resources, or many students learning English, can be doing great work that a single average won't show. Use these numbers as a starting point, then visit the school, talk to parents there, and ask how they support kids like yours.</p>
 
@@ -276,8 +263,8 @@ def school_page(s):
 <h1>{html.escape(s["n"])} ranking {RY}: FSA results</h1>
 <p class="sp-sub">{"Independent" if s["t"] == "I" else "Public"} elementary school in {html.escape(s["c"])}{", " + html.escape(dist) if dist else ""}. {" ".join(tags)}</p>
 <div class="sp-stats">
-  <div><b>{sgn(s["s"])}</b><span>points vs the B.C. average, last 3 years</span></div>
-  <div><b>#{s["r"]}</b><span>of {META["n"]:,} in B.C. (top {s["pct"]}%)</span></div>
+  <div><b>{rt(s)}<small>/10</small></b><span>rating</span></div>
+  <div><b>#{s["r"]}</b><span>of {META["n"]:,} in B.C.</span></div>
   {f'<div><b>#{s["cr"]}</b><span>of {s["cn"]} in {html.escape(s["c"])}</span></div>' if s.get("cn", 0) > 1 else ''}
 </div>
 <p>{html.escape(s["n"])} is a {kind} elementary school at {html.escape(s["a"])} in {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by Grade 4 and Grade 7 students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 literacy and {s["cl"].get("N4", "n/a")} in Grade 4 numeracy, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
@@ -313,9 +300,6 @@ def school_page(s):
 
 def city_page(c):
     lst = BYCITY[c]
-    rows = "".join(f'<tr><td class="sr-rk">{s["cr"]}</td><td><a href="{surl(s)}">{html.escape(s["n"])}</a><span class="sr-sub">{pub_label(s)}'
-                   f'{" · French immersion" if s["fi"] else ""}{" · Full 2026-27 (VSB)" if s["full"] else ""}{(" · " + str(s["ex"]) + " tested") if s["ex"] < 20 else ""}</span></td>'
-                   f'<td class="sr-num">{sgn(s["s"])}</td><td class="sr-num">Top {s["pct"]}%</td></tr>' for s in lst)
     pub = [s for s in lst if s["t"] == "P"]; ind = [s for s in lst if s["t"] == "I"]; fi = [s for s in lst if s["fi"]]
     best_pub = pub[0] if pub else None
     imp = sorted([s for s in lst if s["imp"] is not None and s["ex"] >= 20], key=lambda s: -s["imp"])[:3]
@@ -323,9 +307,8 @@ def city_page(c):
              f'{f", and {len(fi)} offer French immersion" if fi else ""}. ')
     if best_pub:
         intro += (f'The top public school by FSA results is <a href="{surl(best_pub)}">{html.escape(best_pub["n"])}</a>, '
-                  f'{abs(round(best_pub["s"]))} points {"above" if best_pub["s"] >= 0 else "below"} the B.C. average over the last three years. ')
-    if imp:
-        intro += "Most improved since " + META["years"][0] + "-" + str(int(META["years"][0]) + 1)[2:] + ": " + ", ".join(f'<a href="{surl(s)}">{html.escape(s["n"])}</a> ({sgn(s["imp"])})' for s in imp) + "."
+                  f'with a rating of {rt(best_pub)} out of 10. ')
+
     cr_html, cr_ld = crumbs([("School rankings", "/schools/"), (c, "")])
     others = " · ".join(f'<a href="/schools/{CSLUG[x]}/">{html.escape(x)}</a>' for x in CITY_PAGES if x != c)
     body = f"""<section class="sp-sec"><div class="wrap sp">
@@ -334,10 +317,9 @@ def city_page(c):
 <p class="sp-sub">Every {html.escape(c)} elementary school ranked by {SY} FSA results, public and independent. Updated {DATE_LABEL}.</p>
 <p>{intro}</p>
 <p><a class="btn" href="{TOOL}?city={html.escape(c).replace(" ", "+")}">Filter, map and compare {html.escape(c)} schools</a></p>
-<div class="sr-table-wrap"><table class="sr-table"><caption class="sr-cap">{html.escape(c)} elementary schools ranked by FSA results vs the B.C. average, {META["rankyears"][0]} to {META["last"]}</caption>
-<thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col">Vs B.C.</th><th scope="col">In B.C.</th></tr></thead><tbody>{rows}</tbody></table></div>
+{city_table(lst)}
 <h2>How these rankings work</h2>
-<p>Each number is how far a school's average score on the province's Grade 4 and 7 Foundation Skills Assessment sat above (+) or below (−) the B.C. average, averaged over the four tests and the last three school years. Independent schools can set admission requirements, while public schools enrol children in their catchment first, so compare like with like. <a href="{TOOL}#how">Read the full method and what test scores can't tell you</a>.</p>
+<p>Ratings run from 0 to 10, where 10 is the top school in B.C. They come from each school's average score on the province's Grade 4 and 7 reading and math tests (FSA) over the last three years, compared with the B.C. average.</p>
 <h2>Other cities</h2><p class="sp-cities">{others}</p>
 <p><small>Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. Not affiliated with the Fraser Institute.</small></p>
 </div></section>

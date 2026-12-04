@@ -56,6 +56,7 @@ for o in out:
 N = len(out)
 for o in out:
     o["pct"] = max(1, round(100 * o["r"] / N))
+    o["rt"] = round(10 * (N - o["r"]) / (N - 1), 1)  # rating out of 10 from B.C. rank
 import re
 seen = set()
 for o in out:

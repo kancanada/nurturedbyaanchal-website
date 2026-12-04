@@ -723,3 +723,8 @@ ul.sources li{margin:6px 0}
 @media (min-width:820px){.sr-band-in{grid-template-columns:1.6fr 1fr}.sr-band-cta{justify-content:flex-end}.sp-trend{grid-template-columns:1fr 1fr;align-items:center}}
 @media (max-width:480px){.sp{padding-left:18px;padding-right:18px}.sp-citylist{columns:1}}
 .sp-sec{padding-top:0!important}
+.sr-jump{font-size:.92rem;line-height:1.9}
+.sr-cityh{font-size:1.25rem;margin:28px 0 4px}
+.sr-simple td,.sr-simple th{padding:9px 8px}
+.sr-score small{font-size:.66rem}
+.sp-stats b small{font-size:.5em;color:var(--muted);font-weight:400}

@@ -18,6 +18,10 @@ SHORT = "1Y15WDU7Q_k"
 PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jpg",
           "family": "images/aanchal-family.jpg"}
 
+# Google AdSense: put the publisher ID here (e.g. "ca-pub-1234567890123456") once Google approves the site.
+# When set, the AdSense script goes on news and school ranking pages, and ads.txt is written.
+ADSENSE = ""
+
 NAV = [("Home", "/"), ("About", "/about/"), ("Blog", "/blog/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("School rankings", "/schools/"), ("Brands", "/brands/"), ("Contact", "/contact/")]
 
 try:
@@ -107,7 +111,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={CSSV}">
-{extra}</head>
+{(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>\n' if ADSENSE and path.startswith(("/news/", "/schools/")) else "")}{extra}</head>
 <body>
 """
 
@@ -936,6 +940,8 @@ paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-wit
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
 paths += [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
+if ADSENSE:
+    open("ads.txt", "w").write(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     _mod = {f"/blog/{x['slug']}/": iso(x, "updated") for x in POSTS}

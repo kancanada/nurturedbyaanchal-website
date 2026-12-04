@@ -12,7 +12,7 @@
   function km(a, b) { var R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r;
     var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
     return 2 * R * Math.asin(Math.sqrt(x)); }
-  function tone(v) { return v >= 40 ? 'hi' : v >= 10 ? 'up' : v > -10 ? 'mid' : 'lo'; }
+  function tone(r) { return r >= 8 ? 'hi' : r >= 6 ? 'up' : r >= 4 ? 'mid' : 'lo'; }
 
   function spark(tr) {
     var ys = D.meta.years, pts = ys.map(function (y) { return tr[y]; });
@@ -56,12 +56,12 @@
     if (s.p != null && s.p < 70) flags.push('<span class="sr-tag">' + s.p + '% wrote</span>');
     var dist = me && s.lat != null ? ' · ' + s._d.toFixed(1) + ' km' : '';
     var where = s.cr && s.cn > 1 ? '#' + s.cr + ' of ' + s.cn + ' in ' + esc(s.c) : esc(s.c);
-    return '<li class="sr-card t-' + tone(s.s) + (open === s.id ? ' is-open' : '') + '" id="school-' + s.id + '">' +
+    return '<li class="sr-card t-' + tone(s.rt) + (open === s.id ? ' is-open' : '') + '" id="school-' + s.id + '">' +
       '<button type="button" class="sr-head" aria-expanded="' + (open === s.id) + '" data-id="' + s.id + '">' +
-      '<span class="sr-score"><b>' + sg(s.s) + '</b><small>vs B.C.</small></span>' +
+      '<span class="sr-score"><b>' + s.rt.toFixed(1) + '</b><small>out of 10</small></span>' +
       '<span class="sr-main"><span class="sr-name">' + esc(s.n) + '</span>' +
       '<span class="sr-meta">' + (s.t === 'I' ? 'Independent' : 'Public') + ' · ' + where + dist + '</span>' +
-      '<span class="sr-meta2">Top ' + s.pct + '% in B.C.' + (flags.length ? ' ' + flags.join('') : '') + '</span></span>' +
+      '<span class="sr-meta2">#' + s.r + ' of ' + D.meta.n.toLocaleString() + ' in B.C.' + (flags.length ? ' ' + flags.join('') : '') + '</span></span>' +
       '<span class="sr-chev" aria-hidden="true"></span></button>' + (open === s.id ? detail(s) : '') + '</li>';
   }
 
@@ -107,8 +107,8 @@
   function compare() {
     var rows = cmp.map(function (id) { return byId[id]; }), p = D.meta.prov;
     var h = '<h2>Compare schools</h2><div class="sr-table-wrap"><table class="sr-ctable"><thead><tr><th></th>' + rows.map(function (s) { return '<th scope="col">' + esc(s.n) + '</th>'; }).join('') + '</tr></thead><tbody>';
-    h += '<tr><th scope="row">Vs B.C. average (3 years)</th>' + rows.map(function (s) { return '<td><b>' + sg(s.s) + '</b></td>'; }).join('') + '</tr>';
-    h += '<tr><th scope="row">Rank in B.C.</th>' + rows.map(function (s) { return '<td>#' + s.r + ' (top ' + s.pct + '%)</td>'; }).join('') + '</tr>';
+    h += '<tr><th scope="row">Rating</th>' + rows.map(function (s) { return '<td><b>' + s.rt.toFixed(1) + '</b>/10</td>'; }).join('') + '</tr>';
+    h += '<tr><th scope="row">Rank in B.C.</th>' + rows.map(function (s) { return '<td>#' + s.r + '</td>'; }).join('') + '</tr>';
     TESTS.forEach(function (t) { h += '<tr><th scope="row">' + t[1] + ' <small>(B.C. ' + p[t[0]] + ')</small></th>' + rows.map(function (s) { return '<td>' + (s.cl[t[0]] == null ? 'n/a' : s.cl[t[0]]) + '</td>'; }).join('') + '</tr>'; });
     h += '<tr><th scope="row">Five-year trend</th>' + rows.map(function (s) { return '<td>' + spark(s.tr) + '</td>'; }).join('') + '</tr>';
     h += '<tr><th scope="row">Wrote the FSA</th>' + rows.map(function (s) { return '<td>' + (s.p == null ? 'n/a' : s.p + '%') + '</td>'; }).join('') + '</tr>';
@@ -122,7 +122,7 @@
     layer.clearLayers();
     var pts = [];
     list.filter(function (s) { return s.lat != null; }).slice(0, 400).forEach(function (s) {
-      var m = L.circleMarker([s.lat, s.lng], {radius: 6, weight: 1, color: '#fff', fillOpacity: .9, fillColor: s.s >= 40 ? '#4C6474' : s.s >= 10 ? '#5F7A8B' : s.s > -10 ? '#9DAFBB' : '#C9A227'});
+      var m = L.circleMarker([s.lat, s.lng], {radius: 6, weight: 1, color: '#fff', fillOpacity: .9, fillColor: s.rt >= 8 ? '#4C6474' : s.rt >= 6 ? '#5F7A8B' : s.rt >= 4 ? '#9DAFBB' : '#C9A227'});
       m.bindPopup('<b>' + esc(s.n) + '</b><br>' + sg(s.s) + ' vs B.C. · Top ' + s.pct + '%<br><a href="#school-' + s.id + '" data-open="' + s.id + '">Details</a>');
       m.addTo(layer); pts.push([s.lat, s.lng]);
     });
