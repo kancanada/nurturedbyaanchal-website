@@ -18,7 +18,7 @@ SHORT = "1Y15WDU7Q_k"
 PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jpg",
           "family": "images/aanchal-family.jpg"}
 
-NAV = [("Home", "/"), ("About", "/about/"), ("Blog", "/blog/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("Brands", "/brands/"), ("Contact", "/contact/")]
+NAV = [("Home", "/"), ("About", "/about/"), ("Blog", "/blog/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("School rankings", "/schools/"), ("Brands", "/brands/"), ("Contact", "/contact/")]
 
 try:
     from content import RECIPES, POSTS, SHOP

@@ -51,7 +51,7 @@ def city_lists():
         if ind:
             body += table(ind, cap=f"Top independent elementary schools in {c}")
         body += f'<p class="sr-all"><a href="/schools/{slug(c)}/">All {len(lst)} elementary schools in {c}, ranked</a></p>'
-        out.append(f'<details class="sr-city" {"open" if c == "Vancouver" else ""}><summary><h3>Best elementary schools in {c} {int(META["last"][:4]) + 2}</h3>'
+        out.append(f'<details class="sr-city" {"open" if c == "Vancouver" else ""}><summary><h3>Best elementary schools in {c} {NEXT}</h3>'
                    f'<span>{len(lst)} schools ranked</span></summary>{body}</details>')
     return "".join(out)
 
@@ -101,7 +101,7 @@ SOURCES = [
 
 def page(n):
     total, metro, van = counts()
-    yr = int(META["last"][:4]) + 2
+    yr = NEXT
     prov = META["prov"]
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in FAQ)
     cities = "".join(f'<option value="{c}"{" selected" if c == "Vancouver" else ""}>{c}</option>' for c in METRO)
@@ -372,6 +372,6 @@ DATE_LABEL = "December 4, 2026"
 def build_all(write, head, header, footer, tail):
     paths = []
     for path, (t, d, x, b) in [("/schools/", index_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
-        write(path, head(t, d, path, x) + header("/news/") + b + tail + footer())
+        write(path, head(t, d, path, x) + header("/schools/") + b + tail + footer())
         paths.append(path)
     return paths

@@ -4,7 +4,7 @@
 #   sources [(label, url)]
 NEWS = [
 {'slug': 'vancouver-school-rankings-2027-bc-elementary-schools',
- 'title': 'Vancouver school rankings 2027: compare every B.C. elementary school',
+ 'title': 'Vancouver school rankings 2026-27: compare every B.C. elementary school',
  'summary': 'B.C. and Vancouver school rankings 2026-27: compare FSA results for 1,238 elementary schools. Filter by city or French immersion, find schools near you.',
  'layout': 'schools',
  'date': '2026-12-04',
