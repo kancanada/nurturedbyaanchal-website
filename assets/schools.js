@@ -1,0 +1,202 @@
+/* B.C. school rankings tool. Data: /data/bc-schools-fsa.json (built by _tools/schools_data.py). */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var Q = $('srQ'), CITY = $('srCity'), SORT = $('srSort'), LIST = $('srList'), COUNT = $('srCount'), MORE = $('srMore');
+  if (!LIST) return;
+  var METRO = ['Vancouver','Burnaby','Surrey','Richmond','Coquitlam','North Vancouver','West Vancouver','New Westminster','Port Coquitlam','Port Moody','Delta','Langley','White Rock','Maple Ridge','Pitt Meadows'];
+  var TESTS = [['L4','Grade 4 literacy'],['N4','Grade 4 numeracy'],['L7','Grade 7 literacy'],['N7','Grade 7 numeracy']];
+  var D, S = [], byId = {}, shown = 25, me = null, cmp = [], filt = {P:false, I:false, fi:false}, map = null, layer = null, open = null;
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function sg(v) { v = Math.round(v); return v > 0 ? '+' + v : String(v).replace('-', '−'); }
+  function km(a, b) { var R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r;
+    var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+    return 2 * R * Math.asin(Math.sqrt(x)); }
+  function tone(v) { return v >= 40 ? 'hi' : v >= 10 ? 'up' : v > -10 ? 'mid' : 'lo'; }
+
+  function spark(tr) {
+    var ys = D.meta.years, pts = ys.map(function (y) { return tr[y]; });
+    var vals = pts.filter(function (v) { return v != null; });
+    if (vals.length < 2) return '';
+    var lo = Math.min.apply(null, vals.concat([0])), hi = Math.max.apply(null, vals.concat([0])), span = (hi - lo) || 1, W = 120, H = 34;
+    var xy = []; pts.forEach(function (v, i) { if (v != null) xy.push([i * (W / (ys.length - 1)), H - 3 - (v - lo) / span * (H - 6)]); });
+    var zero = H - 3 - (0 - lo) / span * (H - 6);
+    return '<svg class="sr-spark" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Five-year trend against the B.C. average">' +
+      '<line x1="0" x2="' + W + '" y1="' + zero.toFixed(1) + '" y2="' + zero.toFixed(1) + '" class="sr-zero"/>' +
+      '<polyline points="' + xy.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' +
+      '<circle cx="' + xy[xy.length - 1][0].toFixed(1) + '" cy="' + xy[xy.length - 1][1].toFixed(1) + '" r="3"/></svg>';
+  }
+
+  function bar(v) { // gap vs B.C. on a -200..+200 scale, centred
+    var w = Math.min(50, Math.abs(v) / 200 * 50);
+    return '<span class="sr-bar"><span class="sr-bar-c"></span><span class="sr-bar-f ' + (v >= 0 ? 'pos' : 'neg') + '" style="' + (v >= 0 ? 'left:50%' : 'right:50%') + ';width:' + w.toFixed(1) + '%"></span></span>';
+  }
+
+  function detail(s) {
+    var p = D.meta.prov, cells = TESTS.map(function (t) {
+      var v = s.cl[t[0]]; if (v == null) return '<tr><th scope="row">' + t[1] + '</th><td colspan="2">Not reported</td></tr>';
+      return '<tr><th scope="row">' + t[1] + '</th><td>' + v + ' <small>vs ' + p[t[0]] + '</small></td><td>' + bar(v - p[t[0]]) + '</td></tr>';
+    }).join('');
+    var part = s.p == null ? 'Not reported (small numbers are hidden)' : s.p + '% of ' + s.ex + ' expected students wrote it';
+    var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.n + ', ' + s.a + ', ' + s.c + ' BC');
+    return '<div class="sr-detail"><table class="sr-tests"><caption>' + D.meta.last + ' average scores (B.C. average in small type)</caption>' + cells + '</table>' +
+      '<p class="sr-trend">' + spark(s.tr) + '<span>Five-year trend vs B.C. average: ' + D.meta.years.map(function (y) { return s.tr[y] == null ? '' : '<b>' + y + '</b> ' + sg(s.tr[y]); }).filter(Boolean).join(' · ') + '</span></p>' +
+      '<p><b>Wrote the FSA in ' + D.meta.last + ':</b> ' + part + (s.p != null && s.p < 70 ? '. <em>Results may say less about the whole school.</em>' : '') + '</p>' +
+      '<p><b>District:</b> ' + esc(s.dn ? 'SD' + parseInt(s.dn, 10) + ' ' + s.d : 'Independent school') + (s.fi ? ' · Offers French immersion' : '') + (s.fr ? ' · Francophone program' : '') + '</p>' +
+      (s.full ? '<p class="sr-warn">The VSB listed this school as full for 2026-27. Full schools for 2027-28 are named January 31, 2027.</p>' : '') +
+      '<p class="sr-links"><a href="' + maps + '" target="_blank" rel="noopener">Map and directions</a>' +
+      '<label class="sr-cmpbox"><input type="checkbox" data-cmp="' + s.id + '"' + (cmp.indexOf(s.id) > -1 ? ' checked' : '') + '> Compare</label></p></div>';
+  }
+
+  function card(s) {
+    var flags = [];
+    if (s.fi) flags.push('<span class="sr-tag">French immersion</span>');
+    if (s.full) flags.push('<span class="sr-tag warn">Full 2026-27</span>');
+    if (s.ex < 20) flags.push('<span class="sr-tag">Small: ' + s.ex + ' tested</span>');
+    if (s.p != null && s.p < 70) flags.push('<span class="sr-tag">' + s.p + '% wrote</span>');
+    var dist = me && s.lat != null ? ' · ' + s._d.toFixed(1) + ' km' : '';
+    var where = s.cr && s.cn > 1 ? '#' + s.cr + ' of ' + s.cn + ' in ' + esc(s.c) : esc(s.c);
+    return '<li class="sr-card t-' + tone(s.s) + (open === s.id ? ' is-open' : '') + '" id="school-' + s.id + '">' +
+      '<button type="button" class="sr-head" aria-expanded="' + (open === s.id) + '" data-id="' + s.id + '">' +
+      '<span class="sr-score"><b>' + sg(s.s) + '</b><small>vs B.C.</small></span>' +
+      '<span class="sr-main"><span class="sr-name">' + esc(s.n) + '</span>' +
+      '<span class="sr-meta">' + (s.t === 'I' ? 'Independent' : 'Public') + ' · ' + where + dist + '</span>' +
+      '<span class="sr-meta2">Top ' + s.pct + '% in B.C.' + (flags.length ? ' ' + flags.join('') : '') + '</span></span>' +
+      '<span class="sr-chev" aria-hidden="true"></span></button>' + (open === s.id ? detail(s) : '') + '</li>';
+  }
+
+  function current() {
+    var q = Q.value.trim().toLowerCase(), c = CITY.value, out = S.filter(function (s) {
+      if (q && s.n.toLowerCase().indexOf(q) < 0) return false;
+      if (!q) { if (c === 'metro' && METRO.indexOf(s.c) < 0) return false; if (c && c !== 'metro' && s.c !== c) return false; }
+      if (filt.P !== filt.I) { if (filt.P && s.t !== 'P') return false; if (filt.I && s.t !== 'I') return false; }
+      if (filt.fi && !s.fi) return false;
+      return true;
+    });
+    var k = SORT.value;
+    out.sort(k === 'n' ? function (a, b) { return a.n.localeCompare(b.n); } :
+             k === 'imp' ? function (a, b) { return (b.imp == null ? -999 : b.imp) - (a.imp == null ? -999 : a.imp); } :
+             k === 'near' && me ? function (a, b) { return a._d - b._d; } : function (a, b) { return b.s - a.s; });
+    return out;
+  }
+
+  function render() {
+    var list = current();
+    LIST.innerHTML = list.slice(0, shown).map(card).join('');
+    var where = Q.value.trim() ? 'matching "' + esc(Q.value.trim()) + '"' : CITY.value === 'metro' ? 'in Metro Vancouver' : CITY.value ? 'in ' + esc(CITY.value) : 'in B.C.';
+    COUNT.innerHTML = '<b>' + list.length + '</b> elementary schools ' + where + (SORT.value === 'imp' ? ', biggest gains first' : SORT.value === 'near' && me ? ', nearest first' : '');
+    MORE.hidden = list.length <= shown;
+    if (map) plot(list);
+    sync();
+  }
+
+  function sync() {
+    try {
+      var u = new URL(location.href), p = u.searchParams;
+      CITY.value ? p.set('city', CITY.value) : p.delete('city');
+      Q.value.trim() ? p.set('q', Q.value.trim()) : p.delete('q');
+      SORT.value !== 's' && SORT.value !== 'near' ? p.set('sort', SORT.value) : p.delete('sort');
+      history.replaceState(null, '', u.pathname + (p.toString() ? '?' + p : '') + u.hash);
+    } catch (e) {}
+  }
+
+  function cmpBar() {
+    var b = $('srCmp'); b.hidden = cmp.length === 0;
+    $('srCmpN').textContent = cmp.length + ' of 3 schools picked';
+  }
+  function compare() {
+    var rows = cmp.map(function (id) { return byId[id]; }), p = D.meta.prov;
+    var h = '<h2>Compare schools</h2><div class="sr-table-wrap"><table class="sr-ctable"><thead><tr><th></th>' + rows.map(function (s) { return '<th scope="col">' + esc(s.n) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    h += '<tr><th scope="row">Vs B.C. average (3 years)</th>' + rows.map(function (s) { return '<td><b>' + sg(s.s) + '</b></td>'; }).join('') + '</tr>';
+    h += '<tr><th scope="row">Rank in B.C.</th>' + rows.map(function (s) { return '<td>#' + s.r + ' (top ' + s.pct + '%)</td>'; }).join('') + '</tr>';
+    TESTS.forEach(function (t) { h += '<tr><th scope="row">' + t[1] + ' <small>(B.C. ' + p[t[0]] + ')</small></th>' + rows.map(function (s) { return '<td>' + (s.cl[t[0]] == null ? 'n/a' : s.cl[t[0]]) + '</td>'; }).join('') + '</tr>'; });
+    h += '<tr><th scope="row">Five-year trend</th>' + rows.map(function (s) { return '<td>' + spark(s.tr) + '</td>'; }).join('') + '</tr>';
+    h += '<tr><th scope="row">Wrote the FSA</th>' + rows.map(function (s) { return '<td>' + (s.p == null ? 'n/a' : s.p + '%') + '</td>'; }).join('') + '</tr>';
+    h += '<tr><th scope="row">Type</th>' + rows.map(function (s) { return '<td>' + (s.t === 'I' ? 'Independent' : 'Public') + '</td>'; }).join('') + '</tr>';
+    h += '<tr><th scope="row">French immersion</th>' + rows.map(function (s) { return '<td>' + (s.fi ? 'Yes' : 'No') + '</td>'; }).join('') + '</tr>';
+    $('srDlgBody').innerHTML = h + '</tbody></table></div>';
+    var d = $('srDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+
+  function plot(list) {
+    layer.clearLayers();
+    var pts = [];
+    list.filter(function (s) { return s.lat != null; }).slice(0, 400).forEach(function (s) {
+      var m = L.circleMarker([s.lat, s.lng], {radius: 6, weight: 1, color: '#fff', fillOpacity: .9, fillColor: s.s >= 40 ? '#4C6474' : s.s >= 10 ? '#5F7A8B' : s.s > -10 ? '#9DAFBB' : '#C9A227'});
+      m.bindPopup('<b>' + esc(s.n) + '</b><br>' + sg(s.s) + ' vs B.C. · Top ' + s.pct + '%<br><a href="#school-' + s.id + '" data-open="' + s.id + '">Details</a>');
+      m.addTo(layer); pts.push([s.lat, s.lng]);
+    });
+    if (me) L.circleMarker([me.lat, me.lng], {radius: 7, color: '#141414', fillColor: '#EEF5C2', fillOpacity: 1}).addTo(layer);
+    if (pts.length) map.fitBounds(pts, {padding: [20, 20], maxZoom: 14});
+  }
+  function loadMap() {
+    var box = $('srMap'), btn = $('srMapBtn'), on = box.hidden;
+    box.hidden = !on; btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-pressed', on);
+    if (!on || map) { if (map) setTimeout(function () { map.invalidateSize(); }, 50); return; }
+    var sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    sc.onload = function () {
+      map = L.map(box, {scrollWheelZoom: false});
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+      layer = L.layerGroup().addTo(map); plot(current());
+    };
+    sc.onerror = function () { box.innerHTML = '<p class="sr-count">The map couldn\'t load. The list below still works.</p>'; };
+    document.head.appendChild(sc);
+  }
+
+  function openSchool(id) {
+    var s = byId[id]; if (!s) return;
+    open = id;
+    var list = current(), i = list.indexOf(s);
+    if (i < 0) { Q.value = s.n; CITY.value = ''; list = current(); i = list.indexOf(s); }
+    if (i >= shown) shown = i + 1;
+    render();
+    var el = $('school-' + id); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+  LIST.addEventListener('click', function (e) {
+    var h = e.target.closest('.sr-head');
+    if (h) { open = open === h.dataset.id ? null : h.dataset.id; render(); return; }
+  });
+  document.addEventListener('change', function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute('data-cmp'); if (!id) return;
+    var i = cmp.indexOf(id);
+    if (e.target.checked && i < 0) { if (cmp.length >= 3) { e.target.checked = false; alertMax(); return; } cmp.push(id); }
+    if (!e.target.checked && i > -1) cmp.splice(i, 1);
+    cmpBar();
+  });
+  function alertMax() { $('srCmpN').textContent = 'You can compare up to 3 schools'; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-open]');
+    if (a) { e.preventDefault(); if (map) map.closePopup(); openSchool(a.getAttribute('data-open')); $('tool').scrollIntoView({behavior: 'smooth'}); }
+  });
+  $('srCmpGo').onclick = compare;
+  $('srCmpX').onclick = function () { cmp = []; cmpBar(); render(); };
+  $('srMapBtn').onclick = loadMap;
+  MORE.onclick = function () { shown += 25; render(); };
+  var t; Q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { shown = 25; render(); }, 150); });
+  CITY.onchange = SORT.onchange = function () { shown = 25; render(); };
+  document.querySelectorAll('.sr-chip[data-f]').forEach(function (b) {
+    b.onclick = function () { var f = b.dataset.f; filt[f] = !filt[f]; b.setAttribute('aria-pressed', filt[f]); shown = 25; render(); };
+  });
+  $('srNear').onclick = function () {
+    var b = this; if (!navigator.geolocation) { b.textContent = 'Location not available'; return; }
+    b.textContent = 'Finding you...';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      me = {lat: pos.coords.latitude, lng: pos.coords.longitude};
+      S.forEach(function (s) { s._d = s.lat == null ? 9999 : km(me, s); });
+      SORT.querySelector('[value=near]').disabled = false; SORT.value = 'near'; CITY.value = ''; Q.value = '';
+      b.textContent = 'Near me'; b.setAttribute('aria-pressed', 'true'); shown = 25; render();
+    }, function () { b.textContent = 'Location blocked'; }, {timeout: 10000, maximumAge: 600000});
+  };
+
+  fetch(window.SR_DATA).then(function (r) { return r.json(); }).then(function (d) {
+    D = d; S = d.schools; S.forEach(function (s) { byId[s.id] = s; });
+    try { var p = new URLSearchParams(location.search);
+      if (p.get('city') != null) CITY.value = p.get('city');
+      if (p.get('q')) Q.value = p.get('q');
+      if (p.get('sort')) SORT.value = p.get('sort'); } catch (e) {}
+    var h = location.hash.match(/^#school-(\w+)/);
+    if (h && byId[h[1]]) openSchool(h[1]); else render();
+  }).catch(function () { COUNT.textContent = 'The school list couldn\'t load. Please refresh the page.'; });
+})();

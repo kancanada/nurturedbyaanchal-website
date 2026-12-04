@@ -586,6 +586,11 @@ for n in NEWS_ITEMS:
         extra += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in _faq]}) + '</script>\n'
     srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in n["sources"])
+    if n.get("layout") == "schools":
+        import schools_page as _SP
+        write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra + _SP.ld(n, SITE)) + header("/news/")
+              + _SP.page(n) + NEWS + footer())
+        continue
     if n.get("layout") == "guide":
         _G = guide_mod(n)
         _LD, _type = getattr(_G, "EVENT_LD", {}), getattr(_G, "SCHEMA", "Event")
