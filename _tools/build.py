@@ -853,7 +853,7 @@ for r in RECIPES:
         steps = "".join(f'<li><strong>{html.escape(t)}</strong><ol class="sub">' + "".join(f"<li>{step_html(x, r['servings'], 4)}{tip_html(tp, r['servings'], 4)}</li>" for x, tp in with_tips(sub)) + "</ol></li>" for t, sub in r["method"])
     else:
         steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
-    story = "".join(f"<p>{html.escape(p)}</p>" for p in r.get("story", []))
+    story = "".join(f"<p>{p if '<a ' in p else html.escape(p)}</p>" for p in r.get("story", []))  # stories may carry source links
     reel = ig_embed(r["reel"], "Watch the Reel") if r.get("reel") else ""
     aff = '<p class="note">This post has affiliate links. See the <a href="/disclosure/">disclosure</a>.</p>' if r.get("affiliate") else ""
     ing_count = len(r["ingredients"])
@@ -885,7 +885,7 @@ for r in RECIPES:
     {aff}
     <nav class="rp-toc" aria-label="On this page"><strong>On this page</strong><ul>{toc}</ul></nav>
     <h2 id="about">What is {html.escape(x.get("name", r["title"]))}?</h2><p>{html.escape(x.get("about",""))}</p>
-    <h2>About my recipe</h2>{story}{reel}
+    <h2>{"About this recipe" if r.get("source") == "researched" else "About my recipe"}</h2>{story}{reel}
     <h2 id="ingredients">Ingredients</h2>
     <div data-base="{base_n}">{serve_toggle()}<ul class="ing ing-main">{ing}</ul></div>
     <h2 id="how">How to make it</h2>

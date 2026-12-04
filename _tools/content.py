@@ -855,9 +855,140 @@ RECIPES = [
            'tempering for 5 to 7 minutes until aromatic but not browned, rests the batter for 20 minutes, adds a little more water if it thickens, and steams for 10 to 12 minutes. It notes that '
            'thick yogurt needs more water and runny yogurt less. <a href="https://www.cookwithmanali.com/rava-idli/" rel="noopener">Cook With Manali</a> uses a little more yogurt for the same amount '
            'of rava and fries the cashews first to press into each idli. Both use a quick leavening agent at the end; this version uses a small amount of baking soda, mixed in just before steaming.']}
+,
+{'slug': 'butter-chicken-recipe-mild-toddlers-fresh-tomatoes',
+ 'title': 'Butter chicken for toddlers: mild, with fresh tomatoes',
+ 'summary': 'A mild butter chicken recipe made with fresh tomatoes, cashews and ghee, with no chilli in the base so toddlers can share it. Plus the fix for a thin, watery sauce.',
+ 'date': '2026-12-04',
+ 'cat': 'Toddler meals',
+ 'colour': '#C8552B',
+ 'source': 'researched',
+ 'prep': 40,
+ 'cook': 40,
+ 'servings': 4,
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_makhani.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg" rel="noopener">stu_spivack</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener '
+           'license">CC BY-SA 2.0</a>, via Wikimedia Commons',
+ 'ingredients': ['600 g boneless chicken thighs, cut into 1 inch pieces',
+                 '½ cup thick plain yogurt',
+                 '1 tbsp lemon juice',
+                 '1 tbsp ginger, finely grated',
+                 '4 garlic cloves, finely grated',
+                 '½ tsp salt, for the marinade',
+                 '1 tsp garam masala, for the marinade',
+                 '¼ tsp turmeric',
+                 '20 raw cashews',
+                 '½ cup hot water, for soaking the cashews',
+                 '2 tbsp ghee, for searing the chicken',
+                 '1 tbsp ghee, for the sauce',
+                 '3 green cardamom pods',
+                 '3 cloves',
+                 '1 inch cinnamon stick',
+                 '1 medium onion, roughly chopped',
+                 '6 medium ripe red tomatoes, roughly chopped',
+                 '1 cup water, for cooking the tomatoes',
+                 '2 tbsp butter',
+                 '½ tsp salt, for the sauce',
+                 '½ cup water, to loosen the sauce',
+                 '½ tsp sugar or grated jaggery (optional)',
+                 '½ tsp garam masala, to finish',
+                 '1 tsp kasuri methi',
+                 '4 tbsp heavy cream',
+                 '1 tbsp butter, for the chilli butter',
+                 '1 tsp Kashmiri chilli powder, for the grown-ups',
+                 '2 tbsp chopped coriander'],
+ 'steps': ['Marinate the chicken in yogurt, lemon, ginger, garlic and mild spices for at least 30 minutes.',
+           'Cook onion, tomatoes and soaked cashews with whole spices until soft, then blend until smooth.',
+           'Sear the chicken in ghee in batches, so it browns instead of stewing.',
+           'Cook the purée down in butter until thick and glossy, add the chicken and simmer until cooked through.',
+           "Finish with kasuri methi and cream, spoon out the kids' portion, then stir chilli butter into the rest."],
+ 'story': ['Butter chicken, or murgh makhani, is chicken in a smooth, buttery tomato and cashew gravy. It comes from Delhi, and this week it is one of the rising searches for Indian recipes in '
+           'Canada on Google Trends. Because the gravy is creamy and only gently spiced, it is also one of the easiest curries to share with a toddler, as long as the heat stays out of the base.',
+           'What we learned from the top versions: <a href="https://www.indianhealthyrecipes.com/butter-chicken/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) blends fresh tomatoes with '
+           'cashews and a little sautéed onion, which she says cuts the acidity of the tomatoes, marinates the chicken for at least 30 minutes or overnight, and notes to reduce the chilli for kids. '
+           '<a href="https://www.recipetineats.com/butter-chicken/" rel="noopener">RecipeTin Eats</a> keeps it very simple with a yogurt marinade and a sauce of passata and cream. <a '
+           'href="https://cafedelites.com/butter-chicken/" rel="noopener">Cafe Delites</a> sears the chicken in batches first, then cooks it through in the blended sauce.',
+           'We read the 21 comments shown under the RecipeTin Eats recipe and the 4 under Cafe Delites. The most common topic, in 7 of the 21 RecipeTin Eats comments, was a thin or watery sauce, or '
+           'how to fix one. The fixes other readers shared: use thick, full-fat yogurt, sear the chicken in batches so it does not release water into the pan, and simmer the sauce uncovered a little '
+           'longer. One reader also found that leaving chicken in yogurt for a long time made it grainy. Families with little ones came up too: one Cafe Delites reader said her 1 and 5 year olds '
+           'love it.',
+           'This version uses fresh tomatoes instead of passata, ghee and butter instead of oil, sears the chicken in batches and keeps all the chilli out of the base. The grown-ups get theirs as a '
+           "quick chilli butter stirred in at the end, after the kids' portion is out. Cook the chicken until there is no pink inside, or to 74°C (165°F), which is "
+           '<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html" rel="noopener">Health Canada\'s safe cooking temperature</a> for chicken pieces.']}
 ]
 
 POSTS = [
+{'slug': 'beauty-standards-marriageable-women-break-the-cycle',
+ 'title': 'Skin colour, weight, glasses: stop making girls "marriageable"',
+ 'summary': 'From a young age, girls are told to look fairer, thinner or more "marriageable". What the research says about colourism and body image, and how moms can break the cycle.',
+ 'date': '2026-12-04',
+ 'date_label': 'December 4, 2026',
+ 'read': '6 min read',
+ 'published': '2026-12-04T06:00:00-08:00',
+ 'image': '/images/album/sweater-portrait.jpg',
+ 'blocks': [('p',
+             'A relative visits, looks at your daughter and says it kindly, almost like advice. "She should stay out of the sun." Or "She has such a pretty face, if only she lost a little weight." '
+             'Or "Get her contact lenses before the rishta talks start." Nobody at the table means harm. Everyone nods. And a little girl learns that something about her needs fixing before she is '
+             'good enough.'),
+            ('p', 'Most of us heard some version of this growing up. The scary part is how easily we repeat it.'),
+            ('p',
+             "I shared a short video about this, and in the caption I put it as plainly as I could: a woman's skin colour, weight, acne, body hair, glasses, clothes, or the way she speaks should "
+             'never determine her worth.'),
+            ('yt', 'v93QfTJ6Tc8', "Maybe it's time we break that cycle: a woman's worth was never up for negotiation"),
+            ('h', 'The list of things to "fix" starts early'),
+            ('p',
+             'As I wrote in the caption, from a young age women are made to feel that something about them needs to change: to look prettier, to be more acceptable, or to become more "marriageable". '
+             'It is rarely one big comment. It is a hundred small ones about complexion, weight, hair, skin and the way she talks, collected over years.'),
+            ('p',
+             "This is not only a South Asian problem, but research shows how deep it runs. In 2017 Dove published a global report on girls' body image, based on interviews with more than 5,000 girls "
+             'aged 10 to 17 in 14 countries. As <a '
+             'href="https://www.huffingtonpost.co.uk/entry/more-than-half-of-girls-have-low-body-esteem-and-its-holding-them-back-from-key-opportunities_uk_59d399eae4b048a443254564" '
+             'rel="noopener">HuffPost UK reported</a>, 54% of the girls did not have high body esteem, and almost 6 in 10 had avoided an activity because of the way they look. Girls with low body '
+             'esteem also said they felt extra pressure to get good grades, to get married and to never make mistakes.'),
+            ('p', 'Read that last part again. When a girl does not feel good about how she looks, the pressure to be "good enough" spills into everything else, including marriage.'),
+            ('h', '"Fair, slim, homely": the matrimonial checklist'),
+            ('p', 'In our community, the word "marriageable" carries a lot of weight. Anyone who has seen a matrimonial ad or a biodata knows the words that keep showing up next to a woman\'s name.'),
+            ('p',
+             'Researchers at Duke University, T. Jerome Utley and William Darity, studied the marriage ads in one Sunday edition of the Times of India from March 2013. Their paper, <a '
+             'href="https://ideas.repec.org/a/spr/blkpoe/v43y2016i2d10.1007_s12114-016-9233-x.html" rel="noopener">"India\'s Color Complex: One Day\'s Worth of Matrimonials"</a>, found that skin '
+             'shade was described far more often in ads placed by brides or their families than in ads placed by grooms or their families. And whenever complexion was mentioned, it was lighter skin '
+             'being offered or asked for. The authors describe lighter skin as working like a form of capital for women in the marriage market.'),
+            ('p',
+             'Even big brands have had to face this. In 2020, Hindustan Unilever <a '
+             'href="https://www.hul.co.in/news/press-releases/2020/huls-flagship-skin-care-brand-fair-lovely-to-be-known-as-glow-lovely/" rel="noopener">announced</a> that its Fair &amp; Lovely skin '
+             'cream would be renamed Glow &amp; Lovely. A new name on a tube is a small step. The comments at family functions are a lot harder to rename.'),
+            ('h', 'We pass it on without realising it'),
+            ('p', 'This is the part of my caption I care about most: often, we pass these same insecurities and expectations to the next generation without even realising it.'),
+            ('p',
+             'Nobody sits down and decides to give their daughter a complex. It happens in passing. A mom who was told to stay out of the sun says the same thing at the park. An aunty who was teased '
+             'about her weight jokes about a niece\'s second helping. A grandmother who was rejected over glasses suggests lenses "just for the photos". Each of them is repeating what was done to '
+             'her.'),
+            ('p',
+             'The Dove report found a hopeful flip side too. Among girls with high body esteem, about 8 in 10 said they think they are beautiful even if they look different from what they see in the '
+             'media. Among girls with low body esteem, it was about 1 in 10. How a girl feels about herself changes how much those outside messages can hurt her.'),
+            ('h', 'What breaking the cycle can look like'),
+            ('p', "In my caption I said it simply: maybe it's time we break that cycle. Here is what that can mean at home, in plain terms:"),
+            ('p',
+             '• <strong>Drop the "if only".</strong> "Such a pretty face, if only..." is never a compliment. Leave the sentence at the face, or better, talk about something she did.<br>• '
+             '<strong>Stop rating complexion.</strong> No "fair", "dusky" or "dark" as a description of a child\'s value, not even as a joke.<br>• <strong>Watch how we talk about our own '
+             'bodies.</strong> Kids hear us criticise ourselves in the mirror, and they learn the script.<br>• <strong>Step in at family gatherings.</strong> A calm "She\'s perfect as she is" '
+             'changes the room more than we think.<br>• <strong>Praise what she can do.</strong> Her ideas, her kindness, her effort, her jokes.'),
+            ('p',
+             'None of this needs a big speech. It needs a lot of small moments that tell her the opposite of what we were told. If "log kya kahenge" is what keeps those comments going, I wrote about '
+             'that too in <a href="/blog/log-kya-kahenge-stop-letting-it-decide-for-women/">stop letting "log kya kahenge" decide for women</a>. And the same thing happens at work, which I talked '
+             'about in <a href="/blog/skills-over-looks-women-at-work/">stop judging women at work by how they look</a>.'),
+            ('h', 'The fair pushback'),
+            ('p',
+             'Some people will say this is overthinking it, and that families comment on looks because they care and want their girls to have the best chances. The intention often is care. But when '
+             'care keeps arriving as a list of things to change, what a girl hears is that she is not enough as she is.'),
+            ('p',
+             'Others will say looking after yourself is not a bad thing. Absolutely. Wanting to feel good in your skin, wear what you love or be strong and healthy is your choice. The problem starts '
+             'when her worth, or her chances at marriage, depend on it.'),
+            ('p',
+             "As I wrote: let's raise women who feel confident in their own skin, who don't have to earn acceptance by changing themselves, and who know that their worth was never up for "
+             "negotiation. Women don't need more pressure. They need more spaces where they can simply be themselves."),
+            ('ask', 'What were you told to change?', 'Tell me one comment about your looks that stayed with you, and what you want your kids to hear instead.')]},
+
 {'slug': 'stop-saying-just-a-housewife-homemaker-worth',
  'title': 'Stop saying "just a housewife." Her work runs the house.',
  'summary': 'A homemaker manages a budget, a schedule, a kitchen, emotions and homework, unpaid and unseen. What Statistics Canada says that work is worth, and why it deserves respect.',

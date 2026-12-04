@@ -3,6 +3,65 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': '509-youth-tactical-helmet-recall-lead-canada',
+ 'title': 'Recall: 509 youth helmets in Canada over lead in the gasket',
+ 'summary': "509 and 509 for Polaris Youth Tactical 2.0 helmets are recalled in Canada because the eye port gasket has high lead levels. Which helmets, what to do, plus two more kids' recalls.",
+ 'date': '2026-12-04',
+ 'date_label': 'December 4, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-04T06:05:00-08:00',
+ 'image': 'https://recalls-rappels.canada.ca/sites/default/files/styles/x_large/public/alert/recall/82842/Polaris%202.png?itok=CZYV_xOC',
+ 'image_alt': 'The eight colours of the recalled 509 Youth Tactical 2.0 helmet',
+ 'credit': 'Photo: <a href="https://recalls-rappels.canada.ca/en/alert-recall/509-youth-tactical-20-helmets-and-509-polaris-youth-tactical-20-helmets-recalled-due" rel="noopener">Health Canada</a>',
+ 'blocks': [('p',
+             'If your child wears a 509 helmet when they ride with you, check it today. On December 3, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/509-youth-tactical-20-helmets-and-509-polaris-youth-tactical-20-helmets-recalled-due" rel="noopener">Health Canada</a> recalled '
+             '509 Youth Tactical 2.0 helmets and 509 for Polaris Youth Tactical 2.0 helmets because the rubber gasket around the eye port contains elevated levels of lead.'),
+            ('p', "These are kids' helmets, and winter riding season is here. This is how to tell if yours is affected and what to do."),
+            ('h', 'Which helmets are recalled'),
+            ('p',
+             'Every recalled helmet has "Tactical 2.0" printed on the back of the helmet and on the side of the visor. Health Canada lists them in youth sizes, including Youth Small (YS) and Youth '
+             'Medium (YM), in these colours:'),
+            ('table',
+             ['Brand', 'Helmet', 'Colours listed'],
+             [['509',
+               'Youth Tactical 2.0',
+               'Black Camouflage, Black Legacy (Black), Black/Red, Emerald (Teal/Black), Legacy (Black/White), Sharkskin (Blue/Red), Speedsta Coral (Black/Teal/Coral), Teal Maroon'],
+              ['509 for Polaris', 'Youth Tactical 2.0', 'See the full size and colour table in the recall notice']],
+             'Recalled 509 Youth Tactical 2.0 helmets'),
+            ('p',
+             'The company told Health Canada that 1,838 of these helmets were sold in Canada and 7,813 in the United States, between February 2022 and August 2026. They were made in China and '
+             'distributed by Polaris Industries Ltd. of Winnipeg. As of October 26, 2026, the company had received no reports of incidents in Canada or the U.S.'),
+            ('h', 'Why lead matters for kids'),
+            ('p',
+             'Health Canada says lead is highly toxic, especially to children. Its notice lists a range of serious health effects linked to lead exposure, and explains that lead builds up in the '
+             "body, so ongoing exposure to even very small amounts can add up over time. A helmet gasket sits right around a child's face, which is why this one is worth acting on."),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Stop using it right away</strong>, and dispose of it so that it cannot be used again, as Health Canada advises.<br>• <strong>509 customers</strong> can contact 509 at '
+             'support@ride509.com or (877) 743-3509, Monday to Friday, 10 a.m. to 3 p.m. MST. They will receive a credit equal to the purchase price.<br>• <strong>509 for Polaris customers</strong> '
+             "can call 1-800-POLARIS (765-2747). They can choose a replacement helmet or a credit equal to the purchase price.<br>• <strong>Don't pass it on.</strong> It is illegal to sell, give "
+             'away or redistribute a recalled product in Canada, so it should not go to a hand-me-down pile or an online marketplace.'),
+            ('h', 'Two more recalls for kids this week'),
+            ('p',
+             '<strong>Eufy Smart Sock (model T8340).</strong> On December 3, <a href="https://recalls-rappels.canada.ca/en/alert-recall/eufy-smart-sock" rel="noopener">Health Canada</a> posted a '
+             "recall of the Eufy Smart Sock baby monitor made by Anker Innovations. According to the notice, over time the sensor's rear cover may separate from the front casing and come off "
+             "completely, and the loose piece could then end up in a baby's hands. Health Canada lists the issue as device compatibility and an unauthorised medical device. More than 10 lot or "
+             'serial numbers are affected, so the notice asks owners to contact the manufacturer for details.'),
+            ('p',
+             '<strong>LeMieux Junior Vector Balance Stirrup.</strong> Also on December 3, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/lemieux-junior-vector-balance-stirrup-recalled-due-injury-hazard" rel="noopener">Health Canada</a> recalled this children\'s '
+             "horse riding stirrup because it can catch a rider's boot during a fall, even when the release arm opens. The recalled colours are aluminum (grey), black and rose gold. LeMieux offers a "
+             'full refund or a voucher; owners can register at lemieux.com/product-recall or call 1-855-731-1978.'),
+            ('think',
+             "Helmets are the one thing we never skip with our kids, so it is unsettling when the helmet itself is the problem. If you have one of these, or a hand-me-down helmet you're not sure "
+             'about, check the back and the visor for "Tactical 2.0" before the next ride. And it is worth signing up for Health Canada\'s recall emails, so these reach you before they reach the '
+             'news.')],
+ 'sources': [('Health Canada, December 3, 2026: 509 Youth Tactical 2.0 helmets and 509 for Polaris Youth Tactical 2.0 helmets recalled due to chemical hazard',
+              'https://recalls-rappels.canada.ca/en/alert-recall/509-youth-tactical-20-helmets-and-509-polaris-youth-tactical-20-helmets-recalled-due'),
+             ('Health Canada, December 3, 2026: Eufy Smart Sock', 'https://recalls-rappels.canada.ca/en/alert-recall/eufy-smart-sock'),
+             ('Health Canada, December 3, 2026: LeMieux Junior Vector Balance Stirrup recalled due to injury hazard',
+              'https://recalls-rappels.canada.ca/en/alert-recall/lemieux-junior-vector-balance-stirrup-recalled-due-injury-hazard')]},
 {'slug': 'vancouver-school-rankings-2027-bc-elementary-schools',
  'title': 'Vancouver school rankings 2026-27: every B.C. elementary school',
  'summary': 'B.C. and Vancouver school rankings 2026-27: compare FSA results for 1,238 elementary schools. Filter by city or French immersion, find schools near you.',

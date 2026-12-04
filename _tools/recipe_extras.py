@@ -1,6 +1,27 @@
 """Swasthi-style extra sections for each recipe: about, substitutes, tips, FAQs."""
 
 EXTRAS = {
+'butter-chicken-recipe-mild-toddlers-fresh-tomatoes': {'name': 'butter chicken',
+ 'about': 'Butter chicken (murgh makhani) is chicken simmered in a smooth gravy of tomatoes, butter, cashews and cream, finished with kasuri methi (dried fenugreek leaves). It is a North Indian '
+          'restaurant classic from Delhi, usually served with naan or rice.',
+ 'subs': [],
+ 'tips': ['Use thick, full-fat yogurt for the marinade. Thin yogurt runs off the chicken and waters down the sauce.',
+          'Sear the chicken in two batches. A crowded pan steams the chicken and leaves liquid behind, which is the most common reason the sauce turns thin.',
+          'Use the ripest red tomatoes you can find. Pale tomatoes make a sour, pinkish sauce.',
+          'Cook the purée until the butter shines at the edges before adding the chicken. That is when the raw tomato taste is gone.',
+          'Add the cream off the heat, so it stays silky and does not split.'],
+ 'faqs': [('Can toddlers eat butter chicken?',
+           'Yes, if you keep the heat out of it. This version has no chilli in the marinade or the base, and the grown-ups add chilli butter at the end. Cut the chicken into small pieces for little '
+           'ones and serve it with rice. Sit with your little one while they eat.'),
+          ('Why is my butter chicken sauce watery?',
+           'It was the most common complaint in the reader comments we read. Usually the yogurt was thin, or the chicken went into the pan all at once and released water. Sear in batches and simmer '
+           'the sauce uncovered for a few more minutes until it coats a spoon.'),
+          ('Can I make butter chicken without cashews?',
+           'Yes. Swasthi at Indian Healthy Recipes suggests using a little more heavy cream instead, and less water. The sauce will be a little less thick and nutty.'),
+          ('How do I know the chicken is cooked?',
+           'Cut the thickest piece open: there should be no pink inside. Health Canada\'s safe cooking temperature for chicken pieces is 74°C (165°F).'),
+          ('Can I make it ahead?',
+           'Yes. Keep it in a covered container in the fridge for up to 2 days and reheat until steaming hot. The sauce thickens in the fridge, so add a splash of water when you warm it up.')]},
 "weeknight-moong-dal-tadka": {
  "name": "moong dal tadka",
  "about": "Moong dal tadka is split yellow lentils simmered soft, then finished with a sizzling tempering of ghee, cumin, garlic and tomato. It's the everyday dal of North Indian homes: light, high in protein and on the table in half an hour.",
