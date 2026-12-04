@@ -76,6 +76,14 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   <div class="wrap"><p class="reels-foot"><a class="btn btn-light" href="{IG}" rel="noopener">Watch on Instagram</a></p></div>
 </section>
 
+<section class="sr-band">
+  <div class="wrap sr-band-in">
+    <div><p class="sr-band-k">New for B.C. parents</p><h2>School rankings 2026-27</h2>
+    <p>Compare FSA results for 1,238 B.C. elementary schools, including every Vancouver school. Filter by city or French immersion, or find schools near you.</p></div>
+    <p class="sr-band-cta"><a class="btn" href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">Compare schools</a><a href="/schools/">Rankings by city</a></p>
+  </div>
+</section>
+
 <section class="latest">
   <div class="wrap">
     <div class="latest-head reveal"><h2>The longer version</h2><a href="/blog/">All posts</a></div>

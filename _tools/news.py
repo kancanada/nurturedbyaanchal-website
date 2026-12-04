@@ -5,7 +5,7 @@
 NEWS = [
 {'slug': 'vancouver-school-rankings-2027-bc-elementary-schools',
  'title': 'Vancouver school rankings 2027: compare every B.C. elementary school',
- 'summary': 'Search and compare FSA results for 1,200+ B.C. elementary schools, including every Vancouver school. Filter by city or French immersion, find schools near you.',
+ 'summary': 'B.C. and Vancouver school rankings 2026-27: compare FSA results for 1,238 elementary schools. Filter by city or French immersion, find schools near you.',
  'layout': 'schools',
  'date': '2026-12-04',
  'date_label': 'December 4, 2026',

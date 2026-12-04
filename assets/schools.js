@@ -44,7 +44,7 @@
       '<p><b>Wrote the FSA in ' + D.meta.last + ':</b> ' + part + (s.p != null && s.p < 70 ? '. <em>Results may say less about the whole school.</em>' : '') + '</p>' +
       '<p><b>District:</b> ' + esc(s.dn ? 'SD' + parseInt(s.dn, 10) + ' ' + s.d : 'Independent school') + (s.fi ? ' · Offers French immersion' : '') + (s.fr ? ' · Francophone program' : '') + '</p>' +
       (s.full ? '<p class="sr-warn">The VSB listed this school as full for 2026-27. Full schools for 2027-28 are named January 31, 2027.</p>' : '') +
-      '<p class="sr-links"><a href="' + maps + '" target="_blank" rel="noopener">Map and directions</a>' +
+      '<p class="sr-links"><a href="/schools/' + s.slug + '/">Full school page</a><a href="' + maps + '" target="_blank" rel="noopener">Map and directions</a>' +
       '<label class="sr-cmpbox"><input type="checkbox" data-cmp="' + s.id + '"' + (cmp.indexOf(s.id) > -1 ? ' checked' : '') + '> Compare</label></p></div>';
   }
 

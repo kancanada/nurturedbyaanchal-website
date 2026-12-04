@@ -34,7 +34,7 @@ for sid, g in s.groupby("SCHOOL_NUMBER"):
         lat = lng = float("nan")
     if lat != lat or lng != lng:
         lat = lng = None
-    name = str(li.SCHOOL_NAME).strip()
+    name = str(li.SCHOOL_NAME).strip().replace("¿", "ʔ")
     trend = {y[:4]: round(float(gy.gap.mean())) for y, gy in g.groupby("SCHOOL_YEAR")}
     cells = {f"{r.FSA_SKILL_CODE[0]}{int(r.GRADE)}": round(r.AVG_SCORE) for r in last.itertuples()}
     lit = last[last.FSA_SKILL_CODE == "Literacy"]
@@ -56,6 +56,13 @@ for o in out:
 N = len(out)
 for o in out:
     o["pct"] = max(1, round(100 * o["r"] / N))
+import re
+seen = set()
+for o in out:
+    b = re.sub(r"[^a-z0-9]+", "-", f'{o["n"]} {o["c"]}'.lower().replace("’", "").replace("'", "")).strip("-") or o["id"]
+    if b in seen:
+        b = f'{b}-{o["id"]}'
+    seen.add(b); o["slug"] = b
 cityrank = {}
 for o in out:
     cityrank.setdefault(o["c"], []).append(o)

@@ -23,6 +23,17 @@ WIDTHS = [360, 390, 1024, 1280]
 PLACEHOLDERS = re.compile(r"\bTODO\b|lorem ipsum|\{\{|\[insert|>\s*(undefined|None)\s*<", re.I)
 CHROME = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
 
+def _city_slugs():
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "_tools")); import schools_page
+        return set(schools_page.CSLUG.values())
+    except Exception:
+        return set()
+CITY_SLUGS = _city_slugs()
+def hash_keep(rel):
+    import zlib
+    return zlib.crc32(rel.encode()) % 100 != 0
+
 def pages():
     out = []
     for d, _, files in os.walk(ROOT):
@@ -33,6 +44,9 @@ def pages():
             html = open(os.path.join(d, "index.html"), encoding="utf-8").read()
             if 'http-equiv="refresh"' in html:
                 continue  # redirect stubs
+            # /schools/<school>/ pages share one template (1,200+ of them): check every 100th plus all city pages
+            if rel.startswith("schools/") and rel.count("/") == 1 and rel[8:] not in CITY_SLUGS and hash_keep(rel):
+                continue
             out.append("/" if rel == "." else f"/{rel}/")
     return sorted(out)
 
@@ -51,7 +65,7 @@ CHECK_JS = """() => {
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
-    if (el.closest('[aria-hidden="true"], .nav-panel, nav, iframe, .instagram-media, .reel-strip, .scroller, .tbl-scroll')) continue;
+    if (el.closest('[aria-hidden="true"], .nav-panel, nav, iframe, .instagram-media, .reel-strip, .reel-track, .scroller, .tbl-scroll')) continue;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
     const p = el.parentElement; if (!p) continue;

@@ -590,6 +590,7 @@ for n in NEWS_ITEMS:
         import schools_page as _SP
         write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra + _SP.ld(n, SITE)) + header("/news/")
               + _SP.page(n) + NEWS + footer())
+        SCHOOL_PATHS = _SP.build_all(write, head, header, footer, NEWS)
         continue
     if n.get("layout") == "guide":
         _G = guide_mod(n)
@@ -933,6 +934,7 @@ if ISSUES:
 # ================= SITEMAP =================
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
+paths += globals().get("SCHOOL_PATHS", [])
 paths += [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

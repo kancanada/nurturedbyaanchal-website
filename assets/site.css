@@ -696,3 +696,30 @@ ul.sources li{margin:6px 0}
 @media (min-width:760px){.sr-controls{grid-template-columns:1.4fr 1fr}.sr-chips{grid-column:1/-1}.sr-tool{padding:24px}.sr-hero-txt{padding:40px 40px 48px}}
 @media (max-width:480px){.sr-wrap{padding-left:18px;padding-right:18px}.sr-tool{margin-left:-8px;margin-right:-8px;padding:14px 12px}.sr-head{grid-template-columns:64px 1fr 14px;gap:10px;padding:12px}.sr-row{grid-template-columns:1fr}.sr-tests th{width:auto}}
 .sr-cmp[hidden],.sr-more[hidden],.sr-map[hidden]{display:none}
+.sr-all{margin:4px 0 18px;font-size:.95rem}
+.sp{max-width:860px;padding-top:24px;padding-bottom:20px}
+.sp h1{font-size:clamp(1.7rem,5.6vw,2.6rem);margin:6px 0 10px}
+.sp h2{font-size:clamp(1.3rem,4vw,1.7rem);margin:36px 0 12px}
+.sp-crumbs{font-size:.85rem;color:var(--muted);margin:0}
+.sp-sub{color:var(--muted);margin-top:0}
+.sp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.sp-stats div{background:#F6F7F1;border-radius:16px;padding:14px 16px}
+.sp-stats b{display:block;font-size:1.7rem;font-weight:600;font-variant-numeric:tabular-nums}
+.sp-stats span{font-size:.85rem;color:var(--muted)}
+.sp-trend{display:grid;gap:12px}
+.sp-spark{width:100%;max-width:340px;height:auto}
+.sp-spark polyline{fill:none;stroke:var(--slate-dark);stroke-width:2.5}
+.sp-spark circle{fill:var(--slate-dark)}
+.sp-links{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
+.sp-cities{line-height:2}
+.sp-citylist{columns:2;padding-left:1.1em}
+.sp-citylist li{margin:6px 0;break-inside:avoid}
+.sr-band{background:var(--lime);padding:36px 0}
+.sr-band-in{display:grid;gap:16px;align-items:center}
+.sr-band h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin:2px 0 8px}
+.sr-band p{margin:0}
+.sr-band-k{font-size:.9rem;color:var(--olive)}
+.sr-band-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+@media (min-width:820px){.sr-band-in{grid-template-columns:1.6fr 1fr}.sr-band-cta{justify-content:flex-end}.sp-trend{grid-template-columns:1fr 1fr;align-items:center}}
+@media (max-width:480px){.sp{padding-left:18px;padding-right:18px}.sp-citylist{columns:1}}
+.sp-sec{padding-top:0!important}
