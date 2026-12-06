@@ -22,7 +22,7 @@ PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jp
 # When set, the AdSense script goes on news and school ranking pages, and ads.txt is written.
 ADSENSE = "ca-pub-9184005560609133"
 
-NAV = [("Home", "/"), ("About", "/about/"), ("Blog", "/blog/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("School rankings", "/schools/"), ("Brands", "/brands/"), ("Contact", "/contact/")]
+NAV = [("Home", "/"), ("About", "/about/"), ("Blog", "/blog/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("Brands", "/brands/"), ("Contact", "/contact/")]
 
 try:
     from content import RECIPES, POSTS, SHOP
