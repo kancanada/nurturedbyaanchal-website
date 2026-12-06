@@ -359,9 +359,9 @@ RECIPES = [
             'For the tadka, heat a little ghee in a small pan, fry the rest of the garlic until golden, turn off the heat, add the red chillies and chilli powder and pour over the dal. Finish with '
             'lemon.']},
  {'slug': 'soft-roti-recipe-whole-wheat-chapati',
- 'title': 'Soft roti recipe (whole wheat chapati)',
+ 'title': 'Soft roti recipe: how to make soft roti with atta (toddler-friendly)',
  'cat': 'Weeknight dinners',
- 'summary': 'An easy roti recipe for soft, puffy whole wheat chapati with just atta, water and salt. The everyday Indian roti that goes with every dal and sabzi.',
+ 'summary': 'How to make soft roti with atta: a soft dough, a 20 minute rest, thin even rolling and a hot tawa. Whole wheat chapati with ghee, plus how to serve it to toddlers.',
  'prep': 25,
  'cook': 15,
  'servings': 4,
@@ -369,9 +369,9 @@ RECIPES = [
  'colour': '#C8913A',
  'story': ["Roti is the thing that turns a pot of dal or sabzi into dinner. It's also one of those recipes that sounds intimidating until you've made it a few times, and then you can make it half "
            'asleep.',
-           "This is a plain whole wheat chapati: atta, water, a pinch of salt and a little oil. Small, soft rotis torn into pieces are great for toddlers learning to feed themselves, and they're "
+           "This is a plain whole wheat chapati: atta, warm water, a pinch of salt and a little ghee. Small, soft rotis torn into pieces are great for toddlers learning to feed themselves, and they're "
            'easy to roll up with a little dal or ghee for a lunchbox.'],
- 'ingredients': ['2 cups whole wheat flour (atta), plus extra for dusting', '¾ to 1 cup warm water (add slowly)', '½ tsp salt (optional)', '1 tsp oil', 'Ghee or butter for brushing (optional)'],
+ 'ingredients': ['2 cups whole wheat flour (atta)', '¾ to 1 cup warm water', '½ tsp salt', '1 tsp ghee, for the dough', '¼ cup atta, for dusting', '2 tbsp ghee, for brushing (optional)'],
  'steps': ['Mix the atta and salt in a wide bowl. Add the warm water a little at a time, mixing with your fingers, until it comes together into a soft dough.',
            'Add the oil and knead for 5 to 7 minutes until the dough is smooth and soft, and springs back slowly when pressed.',
            'Cover and rest the dough for at least 15 to 20 minutes. This makes the rotis softer and easier to roll.',
@@ -915,9 +915,139 @@ RECIPES = [
            'This version uses fresh tomatoes instead of passata, ghee and butter instead of oil, sears the chicken in batches and keeps all the chilli out of the base. The grown-ups get theirs as a '
            "quick chilli butter stirred in at the end, after the kids' portion is out. Cook the chicken until there is no pink inside, or to 74°C (165°F), which is "
            '<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html" rel="noopener">Health Canada\'s safe cooking temperature</a> for chicken pieces.']}
+,
+{'slug': 'paneer-tikka-recipe-toddlers-stovetop-mild',
+ 'title': 'Paneer tikka for toddlers: mild, soft and made on the stovetop',
+ 'summary': 'A mild paneer tikka recipe for toddlers and grown-ups, cooked in ghee on the stovetop with no oven or skewers. How to keep paneer soft and stop the marinade sliding off.',
+ 'date': '2026-12-06',
+ 'cat': 'Toddler meals',
+ 'colour': '#C2532D',
+ 'source': 'researched',
+ 'prep': 25,
+ 'cook': 20,
+ 'servings': 4,
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_Tikka_(2172840954).jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Paneer_Tikka_(2172840954).jpg" rel="noopener">Jamie from Toronto</a>, <a href="https://creativecommons.org/licenses/by/2.0/" '
+           'rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons',
+ 'ingredients': ['400 g paneer, cut into 1 inch cubes',
+                 '3 cups warm water, for soaking the paneer',
+                 '1 tbsp ghee, for roasting the besan',
+                 '2 tbsp besan (gram flour)',
+                 '¾ cup thick plain yogurt (hung curd or Greek yogurt)',
+                 '2 tsp ginger, finely grated',
+                 '2 garlic cloves, finely grated',
+                 '1 tsp coriander powder',
+                 '½ tsp cumin powder',
+                 '½ tsp garam masala',
+                 '¼ tsp turmeric',
+                 '½ tsp salt',
+                 '1 tbsp lemon juice',
+                 '1 tsp kasuri methi',
+                 '1 medium red onion, cut into 1 inch pieces',
+                 '1 medium red bell pepper, cut into 1 inch pieces',
+                 '1 tbsp ghee, for the first batch',
+                 '1 tbsp ghee, for the second batch',
+                 '1 tbsp ghee, for the chilli ghee',
+                 '1 tsp Kashmiri chilli powder, for the grown-ups',
+                 '½ tsp chaat masala, for the grown-ups (optional)',
+                 '2 tbsp chopped coriander'],
+ 'steps': ['Soak the paneer cubes in warm water for 15 minutes, then pat dry.',
+           'Roast the besan in ghee until nutty, then mix it into thick yogurt with ginger, garlic, mild spices, salt, lemon and kasuri methi.',
+           'Coat the paneer, onion and pepper in the marinade and chill for 1 to 2 hours.',
+           'Cook in two batches in ghee on medium heat until golden on all sides, without overcooking.',
+           "Spoon out the kids' portion and cut it into small pieces, then toss the rest in chilli ghee and chaat masala."],
+ 'story': ['Paneer tikka is cubes of paneer (fresh Indian cheese) marinated in spiced yogurt and cooked over high heat until charred at the edges, usually with onion and peppers. This week it is a '
+           '"breakout" rising topic on Google Trends in Canada for searches around chaat and Indian starters. With the chilli kept out of the marinade, it also makes a soft, protein-rich finger food '
+           'that toddlers can share with the rest of the family.',
+           'What we learned from the top versions: <a href="https://www.indianhealthyrecipes.com/paneer-tikka-on-stove-top/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) uses about 3 '
+           'tablespoons of thick yogurt for every 100 g of paneer, fries a spoon of besan in the oil for the marinade, marinates for 1 to 2 hours and warns that overnight can break the paneer. <a '
+           'href="https://www.cookwithmanali.com/paneer-tikka/" rel="noopener">Cook With Manali</a> soaks store-bought paneer in warm water for 15 to 20 minutes before marinating, and both she and '
+           '<a href="https://www.vegrecipesofindia.com/paneer-tikka-recipe-paneer-tikka/" rel="noopener">Veg Recipes of India</a> (Dassana) say that thick, hung yogurt is what stops the marinade '
+           'from running off. All three say the same thing about texture: overcooked paneer turns rubbery.',
+           'We read the 21 reader comments shown under the Indian Healthy Recipes page and the 22 under Cook With Manali. The biggest theme was how to cook it without a tandoor or oven: 4 of the 21 '
+           'Indian Healthy Recipes readers used an air fryer, and 5 of the 22 Cook With Manali readers asked about a grill, barbecue or air fryer. On Cook With Manali, 3 of the 22 comments were '
+           'about texture, such as paneer breaking or getting hard while it waits. One Indian Healthy Recipes reader swapped the mustard oil for ghee and said the flavour was different but great, '
+           'and one said their children love it.',
+           "This version is made in a pan, so no oven, grill or skewers are needed. It uses ghee instead of mustard oil, keeps all the chilli out of the marinade and adds it to the grown-ups' "
+           'portion at the end. For little ones, cut the cooked paneer into small pieces or thin strips: <a '
+           'href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> advises not serving food on '
+           'toothpicks or skewers to children under 4.']}
 ]
 
 POSTS = [
+{'slug': 'real-freedom-let-women-choose-career-home-or-both',
+ 'title': 'Real freedom is letting a woman choose her own life',
+ 'summary': 'Business owner, stay-at-home mom or a couple who flips the roles: why equality is not one mold for every woman, with what Statistics Canada says about how families really live.',
+ 'date': '2026-12-06',
+ 'date_label': 'December 6, 2026',
+ 'read': '6 min read',
+ 'published': '2026-12-06T06:30:00-08:00',
+ 'image': '/images/album/sunglasses-son.jpg',
+ 'blocks': [('p',
+             'You tell someone you are going back to work after maternity leave, and you can see them decide what kind of mother you are. You tell someone else you are staying home with the '
+             'kids for a few years, and you watch them decide what kind of woman you are. Either way, somebody has an opinion about the life you picked.'),
+            ('p', 'We say women today are free. But a lot of the time, we have only swapped one checklist for another.'),
+            ('p',
+             'I said it in a short video, and I will say it again here: real freedom isn\'t forcing every woman into the same mold. It\'s letting her choose her own life.'),
+            ('yt', 'yCUuHtDD-oo', 'Stop telling women what modern freedom should look like'),
+            ('h', 'Equality does not mean identical lives'),
+            ('p',
+             'Here is my unpopular opinion. Equality doesn\'t mean men and women have to live identical lives. We are biologically different in important ways, including our reproductive '
+             'biology. But that doesn\'t make one gender more valuable than the other.'),
+            ('p',
+             'Different is not less. A woman can carry a baby, take time off to recover and feed that baby, and still be every bit as capable, ambitious and valuable as any man in her office. '
+             'Admitting that our lives look different is not the same as saying we are worth less.'),
+            ('p',
+             'And the numbers show how much women\'s lives in Canada have already changed. <a '
+             'href="https://www.statcan.gc.ca/o1/en/plus/8654-women-own-one-five-canadian-businesses-and-are-seeing-faster-wage-growth-gaps-progress" rel="noopener">Statistics Canada</a> '
+             'reports that the labour force participation rate for women aged 15 and older grew from 45.7% in 1976 to 61.2% in 2024. Women have more options today than our mothers did. The '
+             'question is whether we are allowed to actually use them.'),
+            ('h', 'If she wants to build a business, back her'),
+            ('p',
+             'A woman who wants to build a business should be supported. Not questioned about who will look after the kids, not told she is "doing too much", not made to feel selfish for '
+             'wanting something of her own.'),
+            ('p',
+             'According to the same <a '
+             'href="https://www.statcan.gc.ca/o1/en/plus/8654-women-own-one-five-canadian-businesses-and-are-seeing-faster-wage-growth-gaps-progress" rel="noopener">Statistics Canada '
+             'release</a>, in the third quarter of 2025 there were just over 1 million private sector businesses in Canada, and 20.9% of them were majority-owned by women. That is about one in '
+             'five. Most of those owners said they were optimistic about the year ahead. So the women building something are out there. They need fewer raised eyebrows and more people in '
+             'their corner.'),
+            ('h', 'If she wants to stay home, respect her'),
+            ('p',
+             'A woman who wants to stay home and raise her children should be respected too. Not pitied, not called "just a housewife", and not treated like she gave up on herself. I wrote '
+             'about this in <a href="/blog/stop-saying-just-a-housewife-homemaker-worth/">stop saying "just a housewife"</a>, because running a home is real work, even when nobody pays for '
+             'it.'),
+            ('p',
+             'Staying home is also a choice fewer families can make now. As <a '
+             'href="https://globalnews.ca/news/2072836/modern-family-dual-incomes-the-norm-stay-at-home-dads-on-rise/" rel="noopener">Global News reported</a> from Statistics Canada data in '
+             '2015, the number of single-earner families with a stay-at-home parent fell from 1.5 million in 1976 to 500,000 in 2014. Two incomes became the norm. That makes the women who do '
+             'stay home a smaller group, and smaller groups are easier to judge. They deserve the same respect as the woman in the boardroom.'),
+            ('h', 'Traditional roles or reversed roles: their call'),
+            ('p',
+             'If a couple chooses traditional roles, that should be their choice. If they reverse their roles, that should be their choice as well.'),
+            ('p',
+             'Reversed roles are not just an idea. The same <a href="https://globalnews.ca/news/2072836/modern-family-dual-incomes-the-norm-stay-at-home-dads-on-rise/" '
+             'rel="noopener">Statistics Canada data</a> showed that more than one in ten stay-at-home parents were fathers, compared with just two per cent in 1976. Some families have the dad at '
+             'home. Some have the mom at home. Many have both parents working. None of them owe the rest of us an explanation.'),
+            ('p',
+             'Which is really my whole point: in my caption I wrote that forcing every woman into the same mold isn\'t equality. It\'s just a new set of expectations to satisfy. Whether the '
+             'expectation is "stay home" or "never stay home", it is still somebody else deciding for her.'),
+            ('h', 'The fair pushback'),
+            ('p',
+             'Not everyone agrees with this view, and the other side deserves a fair hearing. In 2005, the American lawyer and writer Linda Hirshman published an essay called "Homeward Bound" in '
+             'The American Prospect. As her <a href="https://en.wikipedia.org/wiki/Linda_Hirshman" rel="noopener">Wikipedia biography</a> summarises it, she was worried that highly educated women '
+             'were leaving their careers after marriage to become homemakers, and she argued that this was a socially harmful choice because it meant fewer women in positions of influence.'),
+            ('p',
+             'I understand that worry. When fewer women are at the top, decisions get made without us. But I don\'t think the answer is to tell individual women which life is the "right" one. '
+             'The answer is to make both paths possible and respected, so that a woman who steps back for a few years can step forward again, and a woman who never steps back isn\'t made to '
+             'feel guilty for it. I talked about that guilt in <a href="/blog/working-mom-vs-stay-at-home-mom-guilt/">working mom vs stay-at-home mom</a>.'),
+            ('p',
+             'One viewer left a comment saying they had finally found a real definition of feminism. That is how I see it too. It was never about competing with men, as I said in <a '
+             'href="/blog/real-empowerment-self-worth-not-competing-with-men/">real empowerment is owning your self-worth</a>. It is about choice.'),
+            ('p',
+             'Real freedom isn\'t forcing every woman into the same mold. It\'s letting her choose her own life. And then respecting what she chooses.'),
+            ('ask', 'What did you choose?', 'Career, home, both, or roles flipped at your house? Tell me what you chose and the comment you hear most about it.')]},
+
 {'slug': 'beauty-standards-marriageable-women-break-the-cycle',
  'title': 'Skin colour, weight, glasses: stop making girls "marriageable"',
  'summary': 'From a young age, girls are told to look fairer, thinner or more "marriageable". What the research says about colourism and body image, and how moms can break the cycle.',

@@ -1,6 +1,27 @@
 """Swasthi-style extra sections for each recipe: about, substitutes, tips, FAQs."""
 
 EXTRAS = {
+'paneer-tikka-recipe-toddlers-stovetop-mild': {'name': 'paneer tikka',
+ 'about': 'Paneer tikka is a North Indian starter of paneer cubes marinated in spiced yogurt and cooked at high heat, traditionally in a tandoor clay oven, usually with onion and bell pepper. At '
+          'home it is made in an oven, an air fryer or a pan, and served with mint chutney and a squeeze of lemon.',
+ 'subs': [],
+ 'tips': ['Soak store-bought paneer in warm water for 15 minutes. It goes into the pan softer and stays softer.',
+          'Use thick yogurt. Runny yogurt lets out water and the marinade slides off in the pan.',
+          'Roast the besan first. It helps the marinade cling to the paneer and gives a light crust.',
+          'Cook in two batches with space between the pieces, so they brown instead of steaming.',
+          'Stop cooking as soon as the paneer is golden. Overcooked paneer turns rubbery and chewy.'],
+ 'faqs': [('Can toddlers eat paneer tikka?',
+           'Yes, if you keep it mild and cut it small. This version has no chilli in the marinade; the grown-ups get chilli ghee at the end. Cut the paneer into small pieces or thin strips, take it '
+           'off any skewers, and sit with your little one while they eat. HealthLinkBC advises not serving food on toothpicks or skewers to children under 4.'),
+          ('How do I make paneer tikka without an oven?',
+           'Cook it in a heavy pan on medium heat in two batches, turning the pieces until they are golden on most sides, about 6 to 8 minutes per batch. That is the method in this recipe. It was '
+           'the most common question in the reader comments we read.'),
+          ('Why did my paneer tikka turn hard or rubbery?',
+           'Usually it cooked for too long. Take it off the heat as soon as it is golden. Soaking store-bought paneer in warm water for 15 minutes before marinating also helps it stay soft.'),
+          ('Why does the marinade slide off the paneer?',
+           'The yogurt was too thin, or the paneer was wet. Use thick hung curd or Greek yogurt, pat the paneer dry, and mix in roasted besan so the marinade clings.'),
+          ('Can I make paneer tikka in an air fryer?',
+           'Yes. Indian Healthy Recipes cooks it at 200°C (390°F) for about 5 minutes, brushes it with marinade, then cooks it for 2 more minutes. Several readers in the comments made it this way.')]},
 'butter-chicken-recipe-mild-toddlers-fresh-tomatoes': {'name': 'butter chicken',
  'about': 'Butter chicken (murgh makhani) is chicken simmered in a smooth gravy of tomatoes, butter, cashews and cream, finished with kasuri methi (dried fenugreek leaves). It is a North Indian '
           'restaurant classic from Delhi, usually served with naan or rice.',
@@ -252,7 +273,7 @@ EXTRAS = {
  'about': "Roti, also called chapati or phulka, is the everyday unleavened flatbread of North Indian and Pakistani homes. It's made from whole wheat flour (atta), water and sometimes a little salt "
           'and oil, rolled thin and cooked on a hot tawa until it puffs.',
  'subs': [('Atta (whole wheat chapati flour)', 'Regular whole wheat flour works, but the rotis may be a little denser. Mix half and half with all-purpose flour for softer rotis.'),
-          ('Oil in the dough', 'A teaspoon of ghee, or leave it out.'),
+          ('Ghee in the dough', 'You can leave it out.'),
           ('Warm water', 'Warm milk or a mix of milk and water gives extra-soft rotis, which many kids love.'),
           ('Tawa', 'Any heavy flat skillet or cast-iron pan.')],
  'tips': ['Keep the dough soft. A stiff dough makes stiff rotis.',
@@ -261,6 +282,7 @@ EXTRAS = {
           'Stack hot rotis in a cloth-lined container so they steam and stay soft.'],
  'faqs': [('Why is my roti hard?', 'Usually the dough was too stiff, it was rolled too thick, or it cooked too long on low heat. Use a softer dough and a hot pan.'),
           ('Do I need to put roti on an open flame to puff it?', 'No. Pressing the edges gently with a folded cloth on the tawa works too. On an electric stove, the cloth method is the safest.'),
+          ('How do I make soft roti with atta?', 'Make a soft dough with warm water, knead it for 5 to 7 minutes, rest it covered for at least 20 minutes, roll it thin and even, and cook it on a hot tawa so it puffs. Brush it with ghee and stack it in a cloth-lined container so the steam keeps it soft.'),
           ('Is roti good for toddlers?', 'Yes, soft roti torn into small pieces is a common finger food. Serve it with dal or a little ghee, and skip the salt for babies.'),
           ('Can I make the dough ahead?', 'Yes. Store it covered in the fridge for up to 2 days. Let it come to room temperature before rolling.')]},
 'moong-dal-chilla-recipe-lunchbox': {'name': 'moong dal chilla',

@@ -3,6 +3,71 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'amrit-organic-natural-hing-recall-undeclared-wheat-bc',
+ 'title': 'Recall: Amrit hing in B.C. and Alberta over undeclared wheat',
+ 'summary': 'Amrit brand Organic Natural Hing (100 g) is recalled in B.C. and Alberta because it contains wheat not listed on the label. Which pack, what to do, plus a kids\' swing seat recall.',
+ 'date': '2026-12-06',
+ 'date_label': 'December 6, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-06T06:35:00-08:00',
+ 'image': 'https://recalls-rappels.canada.ca/sites/default/files/styles/x_large/public/alert/recall/82764/Amrit%20-%20Organic%20Natural%20Hing%20-%20100%20g%20-%20Front.jpg?itok=9jp5rI_t',
+ 'image_alt': 'Front of the recalled Amrit Organic Natural Hing 100 g pouch',
+ 'credit': 'Photo: <a href="https://recalls-rappels.canada.ca/en/alert-recall/amrit-brand-organic-natural-hing-recalled-due-undeclared-wheat" rel="noopener">Canadian Food Inspection Agency</a>',
+ 'blocks': [('p',
+             'If you keep hing in your spice box and someone in your family has celiac disease or a wheat allergy, check the pack today. On December 4, the <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/amrit-brand-organic-natural-hing-recalled-due-undeclared-wheat" rel="noopener">Canadian Food Inspection Agency (CFIA)</a> '
+             'posted a recall of Amrit brand Organic Natural Hing because it contains wheat that is not declared on the label.'),
+            ('p',
+             'The product was sold in British Columbia and Alberta. Hing, also called asafoetida, goes into a lot of everyday South Asian cooking, from <a href="/recipes/weeknight-moong-dal-tadka/">dal tadka</a> to <a href="/recipes/one-pot-vegetable-khichdi-toddler/">khichdi</a> and '
+             '<a href="/recipes/south-indian-sambar-recipe-vegetable/">sambar</a>, often in very small pinches. That is exactly why a hidden allergen in it is easy to miss.'),
+            ('h', 'Which hing is recalled'),
+            ('table',
+             ['Brand', 'Product', 'Size', 'UPC', 'Codes'],
+             [['Amrit', 'Organic Natural Hing', '100 g', '8 45382 03418 8', 'All packages where wheat is not declared on the label']],
+             'Recalled Amrit hing'),
+            ('p',
+             'In the photo the CFIA posted, the recalled pack is a gold and dark brown pouch with a clear window, and the front reads "Natural | Gluten-Free | Superior Quality". If you have this '
+             'pouch, check the UPC on the back against the table above.'),
+            ('p',
+             'The CFIA lists this as a Class 1 recall, which is its highest-risk category. The recall was triggered by the company, Amrit Foods Enterprises Inc., and the notice says there has been '
+             'one reported reaction linked to eating the product. The CFIA is investigating, which it says may lead to the recall of other products.'),
+            ('h', 'What to do if you have it'),
+            ('p',
+             '• <strong>Don\'t use it</strong> if anyone you cook for has celiac disease, another gluten-related disorder, or a wheat allergy or sensitivity. The CFIA warns it may cause a serious '
+             'or life-threatening reaction for them.<br>• <strong>Throw it out or return it</strong> to the store where you bought it.<br>• <strong>Don\'t pass it on</strong> or serve it to '
+             'guests.<br>• <strong>Questions?</strong> The notice lists Amrit Foods Enterprises at 1-604-590-0661 or info@amritfoods.com, and the CFIA at 1-613-773-2342.'),
+            ('h', 'Why wheat in hing is a known issue'),
+            ('p',
+             'Pure asafoetida is a dried resin that is very strong and hard to grate, so most hing sold for home cooking is a "compounded" powder. As <a '
+             'href="https://en.wikipedia.org/wiki/Asafoetida" rel="noopener">Wikipedia\'s asafoetida entry</a> explains, compounded hing is made by mixing the resin with things like gum arabic, '
+             'rice flour or wheat flour, and turmeric. Some brands use rice flour and some use wheat flour, which is why the label matters.'),
+            ('p',
+             'In Canada, <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/gluten-pamphlet.html" rel="noopener">Health Canada</a> says '
+             'gluten sources in prepackaged food must be declared on the label by the grain name, such as wheat. Its advice for people with celiac disease or a wheat allergy is simple: read the '
+             'label every time. This recall is the reason the label alone is not always enough, so it is worth signing up for recall alerts too.'),
+            ('h', 'Also this week: kids\' swing seats sold on Amazon.ca'),
+            ('p',
+             'On December 4, <a href="https://recalls-rappels.canada.ca/en/alert-recall/pacearth-swing-seats-sold-amazonca-recalled-due-fall-hazard" rel="noopener">Health Canada</a> also '
+             'recalled PACEARTH swing seats sold on Amazon.ca in green, blue, pink and purple. The seat, the metal carabiners or quick links, or the webbing straps can break during use, which is a '
+             'fall hazard. Health Canada lists the audience as including children.'),
+            ('table',
+             ['Colour', 'ASIN'],
+             [['Green', 'B07BHCK9DM'], ['Blue', 'B07X5SK1DR'], ['Pink', 'B07X5S55PM'], ['Purple', 'B089K4W37R']],
+             'Recalled PACEARTH swing seats'),
+            ('p',
+             'About 2,539 were sold in Canada between 2020 and 2023, and as of November 17, 2026 the company had no reports of incidents or injuries in Canada. Stop using the swing, make it '
+             'unusable by separating the plastic base from the rest, and email recall@pacearth.com for a refund. The company asks for proof of purchase and proof that the swing was destroyed. '
+             'Recalled products can\'t be sold or given away in Canada, so don\'t list it on Marketplace.'),
+            ('think',
+             'Hing is one of those spices we never think twice about, because we only use a pinch. But a pinch is enough to matter for a child or a grandparent with celiac disease. If you cook '
+             'for someone who can\'t have wheat, check your spice box tonight, and send this to the family WhatsApp group, because this one was sold right here in B.C.')],
+ 'sources': [('Canadian Food Inspection Agency, December 4, 2026: Amrit brand Organic Natural Hing recalled due to undeclared wheat',
+              'https://recalls-rappels.canada.ca/en/alert-recall/amrit-brand-organic-natural-hing-recalled-due-undeclared-wheat'),
+             ('Health Canada, December 4, 2026: PACEARTH Swing Seats sold on Amazon.ca recalled due to fall hazard',
+              'https://recalls-rappels.canada.ca/en/alert-recall/pacearth-swing-seats-sold-amazonca-recalled-due-fall-hazard'),
+             ('Health Canada: Gluten, a group of proteins that people with gluten-related disorders should avoid',
+              'https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/gluten-pamphlet.html'),
+             ('Wikipedia: Asafoetida', 'https://en.wikipedia.org/wiki/Asafoetida')]},
 {'slug': '509-youth-tactical-helmet-recall-lead-canada',
  'title': 'Recall: 509 youth helmets in Canada over lead in the gasket',
  'summary': "509 and 509 for Polaris Youth Tactical 2.0 helmets are recalled in Canada because the eye port gasket has high lead levels. Which helmets, what to do, plus two more kids' recalls.",
@@ -391,9 +456,9 @@ NEWS = [
               'https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-planning-resources/children.html')]},
 {'slug': 'pacific-blue-cross-cyber-incident-what-bc-families-should-do',
  'title': 'Pacific Blue Cross down: cyber incident update for B.C. families',
- 'summary': "Is Pacific Blue Cross still down? Dental direct billing resumed Dec. 2, but other claims are on hold. What it means for receipts, appointments and scam calls.",
- 'updated': '2026-12-03T06:20:00-08:00',
- 'updated_label': 'December 3, 2026',
+ 'summary': "Is Pacific Blue Cross still down? Pharmacies and dentists can direct bill again, but other claims are on hold. What it means for receipts, appointments and scam calls.",
+ 'updated': '2026-12-06T06:40:00-08:00',
+ 'updated_label': 'December 6, 2026',
  'date': '2026-11-30',
  'date_label': 'November 30, 2026',
  'read': '4 min read',
@@ -408,18 +473,19 @@ NEWS = [
             ('p',
              "For parents, this lands in the middle of a busy season: kids' dental cleanings, cold and flu prescriptions, and the year-end rush to use up benefits before December 31. Here is what "
              'the company has said so far, and what you can do in the meantime.'),
-            ('h', 'Is Pacific Blue Cross still down? (Update, December 3)'),
+            ('h', 'Is Pacific Blue Cross still down? (Update, December 6)'),
             ('p',
-             'Partly. In its <a href="https://www.pac.bluecross.ca/" rel="noopener">latest notice</a>, last updated December 2 at 5:45 p.m., Pacific Blue Cross says its website is still '
-             'unavailable, but <strong>direct billing has resumed for dental offices as of December 2</strong>. Dentists can once again send claims to Pacific Blue Cross electronically. The '
-             'company says claims that need a manual review may be delayed, and that claim payments will be processed once normal services resume.'),
+             'Partly. Pharmacies and dentists can direct bill again. In its <a href="https://www.pac.bluecross.ca/" rel="noopener">latest notice</a>, last updated December 4 at 6:00 p.m., '
+             'Pacific Blue Cross says <strong>direct billing resumed for dental offices on December 2</strong> and <strong>for pharmacies on December 3</strong>, so both can once again send '
+             'claims to Pacific Blue Cross electronically. That means you can fill a prescription at the counter the usual way. The company says claims that need a manual review may be delayed, '
+             'and that claim payments will be processed once normal services resume.'),
             ('p',
-             'For other providers, such as pharmacies, physiotherapists and massage therapists, Pacific Blue Cross says it is working to restore services as quickly as possible and has not '
-             'given a date.'),
+             'For other providers, such as physiotherapists and massage therapists, Pacific Blue Cross says it is working to resume all other services as quickly as possible and '
+             'has not given a date. Members are still asked to hold on to other claims and receipts until then.'),
             ('h', 'How long will Pacific Blue Cross be down?'),
             ('p',
              'There is no official end date yet. Pacific Blue Cross says restoring services is a complex process, and that it will share updates as more information becomes available. '
-             'Dental direct billing is the first service it has said is back since the disruption began on November 25.'),
+             'Dental direct billing (December 2) and pharmacy direct billing (December 3) are the services it has said are back since the disruption began on November 25.'),
             ('p', "Answers from the company's updated FAQ that matter most for families:"),
             ('p',
              '• <strong>Can I still go to my appointment?</strong> Yes. Your coverage has not changed. Your provider may ask you to pay up front, or hold the claim and submit it later. Keep the '
@@ -440,7 +506,7 @@ NEWS = [
              '• <strong>Hold on to claims and receipts</strong>, and any plan paperwork, until normal service resumes. They will be processed then.<br>• <strong>Keep expecting disability '
              'payments.</strong> The company says short-term and long-term disability benefits will continue.<br>• <strong>Call Medi-Assist for travel emergencies.</strong> If you are travelling and '
              'have an emergency, the notice says to call Medi-Assist at 1-888-699-9333 within Canada and the U.S.'),
-            ('p', 'The contact centre is open Monday to Friday, 8 a.m. to 4:30 p.m. Pacific time, at 604-419-2000 in the Lower Mainland or 1-877-722-2583 toll-free.'),
+            ('p', 'The contact centre now has longer hours: Monday to Friday, 7:30 a.m. to 5:30 p.m., and Saturday, 10 a.m. to 4 p.m. Pacific time, at 604-419-2000 in the Lower Mainland or 1-877-722-2583 toll-free.'),
             ('h', 'Watch out for scam calls and texts'),
             ('p',
              'Scammers often follow big cyber incidents with fake messages. Pacific Blue Cross says it will never ask for your password, banking details or personal information by phone, text, email '
@@ -458,7 +524,7 @@ NEWS = [
              'I work in insurance, so I know how much people count on their coverage working when they need it. Paying out of pocket, even for a week, is hard on a family budget, especially in '
              "December. Keep your receipts safe, don't share your details with anyone who calls or texts you about this, and check the official notice for updates. Has the outage affected you or "
              'your clinic? Tell me in the comments.')],
- 'sources': [('Pacific Blue Cross: website notice and member FAQ about the cyber incident, last updated December 2, 2026', 'https://www.pac.bluecross.ca/'),
+ 'sources': [('Pacific Blue Cross: website notice and member FAQ about the cyber incident, last updated December 4, 2026', 'https://www.pac.bluecross.ca/'),
              ('CBC News, November 29, 2026: Pacific Blue Cross outage leaves patients, health-care providers without services',
               'https://www.cbc.ca/news/canada/british-columbia/pacific-blue-cross-outage-9.7441242')]},
 {'slug': 'langley-christmas-village-free-family-market-2026',
@@ -575,8 +641,10 @@ NEWS = [
               'https://www.cbc.ca/news/canada/british-columbia/bc-lagging-10-dollars-a-day-child-care-report-9.7313308')]},
 
     {'slug': 'canada-child-benefit-december-11-2026-payment-early',
- 'title': 'Canada Child Benefit: December payment lands early, Dec. 11',
- 'summary': 'The December Canada Child Benefit payment arrives on December 11 instead of the 20th. What families can expect, who qualifies and how to check your amount.',
+ 'title': 'Canada Child Benefit December 2026 date: paid early on Dec. 11',
+ 'summary': 'When is the Canada Child Benefit paid in December 2026? Friday, December 11, with the B.C. family benefit in the same deposit. All 2026 dates, amounts and FAQs.',
+ 'updated': '2026-12-06T06:45:00-08:00',
+ 'updated_label': 'December 6, 2026',
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '4 min read',
@@ -584,8 +652,9 @@ NEWS = [
  'image_alt': 'A hand holding two Canadian 20 dollar bills',
  'credit': 'Photo via Unsplash',
  'blocks': [('p',
-             'If you get the Canada Child Benefit (CCB), mark your calendar: the December payment is coming early this year. The Canada Revenue Agency (CRA) lists the December 2026 payment date as '
-             '<strong>Friday, December 11</strong>, more than a week before the usual 20th of the month.'),
+             'The December 2026 Canada Child Benefit (CCB) payment is on <strong>Friday, December 11</strong>, more than a week before the usual 20th of the month. That date is listed on the '
+             '<a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html" rel="noopener">Canada Revenue Agency\'s CCB payment dates '
+             'page</a>, and in B.C. the B.C. family benefit arrives in the same deposit.'),
             ('p', 'For families planning holiday shopping, travel or just the extra grocery bills that December brings, that timing can make a real difference.'),
             ('h', 'The dates'),
             ('p',
@@ -593,6 +662,14 @@ NEWS = [
              'CCB was paid on November 20, and the next payment is December 11, 2026. CCB payments normally go out on the 20th of each month, or the closest business day before it when the 20th '
              'falls on a weekend or holiday. December is the usual exception, because of the holidays.'),
             ('p', "The CRA says that if your payment hasn't arrived, you should wait five working days from the payment date before contacting it."),
+            ('table',
+             ['Month', 'CCB payment date 2026'],
+             [['January', 'January 20'], ['February', 'February 20'], ['March', 'March 20'], ['April', 'April 20'], ['May', 'May 20'], ['June', 'June 19'], ['July', 'July 20'],
+              ['August', 'August 20'], ['September', 'September 18'], ['October', 'October 20'], ['November', 'November 20'], ['December', '<strong>December 11</strong>']],
+             'Canada Child Benefit payment dates 2026'),
+            ('p',
+             'Source: the <a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html" rel="noopener">CRA\'s CCB payment dates '
+             'page</a>, checked December 5, 2026. We will add the 2027 dates here once the CRA posts them.'),
             ('h', 'How much families can get'),
             ('p',
              'The CCB is a tax-free monthly payment for families raising children under 18. The amount depends on your adjusted family net income from your last tax return, how many children you '
@@ -604,10 +681,17 @@ NEWS = [
             ('p', 'Families caring for a child who qualifies for the disability tax credit may also get the Child Disability Benefit, which is usually paid together with the CCB.'),
             ('h', 'B.C. families: check what is included'),
             ('p',
-             'The CRA also runs some provincial and territorial family benefits, and it says some of them are combined with the CCB into a single monthly payment while others are paid separately. '
-             'B.C. is one of the provinces listed on the <a '
-             'href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-we-calculate-your-ccb.html" rel="noopener">CRA\'s "how '
-             'much you can get" page</a>, so it\'s worth logging in to CRA My Account to see exactly what is in your payment and when it arrives.'),
+             'The <a href="https://www2.gov.bc.ca/gov/content/family-social-supports/affordability/family-benefit" rel="noopener">B.C. family benefit</a> is run by the CRA for the province. '
+             'The Province of B.C. says eligible families get it each month as a combined payment with the Canada Child Benefit, so in December it arrives on December 11 too. If your child is '
+             'registered for the CCB, they are automatically registered for the B.C. family benefit, as long as you (and your spouse or partner) file your taxes.'),
+            ('p', 'For the July 2026 to June 2027 benefit period, the province lists these maximum yearly amounts:'),
+            ('table',
+             ['Child', 'Maximum per year', 'Reduced amount (at least, for family net income $30,176 to $96,562)'],
+             [['First child', '$1,750', '$775'], ['Second child', '$1,100', '$750'], ['Each additional child', '$900', '$725']],
+             'B.C. family benefit maximums, July 2026 to June 2027'),
+            ('p',
+             'Families with an adjusted family net income under $30,176 for 2025 get the maximum. Above $96,562, the amounts are reduced by 4% of the income over that line until they reach zero. '
+             'Your exact combined amount is in CRA My Account.'),
             ('h', 'Who qualifies'),
             ('p',
              'To get the CCB, you need to live with a child under 18, be mainly responsible for their care, and be a resident of Canada for tax purposes. You or your spouse or partner also needs to '
@@ -620,6 +704,19 @@ NEWS = [
              'The most common reason payments stop or get delayed is a missing tax return. Both parents need to file every year, even if one of you had no income. New parents can usually apply when '
              "they register the baby's birth, or through CRA My Account."),
             ('p', "If you're not sure what you'll get, the CRA has a child and family benefits calculator, and your exact amount and date are in My Account."),
+            ('h', 'Questions families are asking'),
+            ('faq',
+             [('When do we get the CCB in December 2026?',
+               'On Friday, December 11, 2026, according to the CRA. It is earlier than the usual 20th because of the holidays.'),
+              ('When is the child tax benefit paid in December?',
+               'Many people still call the Canada Child Benefit the "child tax benefit" or "baby bonus". It is the same monthly payment, and in December 2026 it is paid on December 11.'),
+              ('Is the B.C. family benefit paid on the same day?',
+               'Yes. The Province of B.C. says it is paid each month together with the Canada Child Benefit as one combined payment, so it also arrives on December 11.'),
+              ('Is there a $1,350 CRA benefit in December?',
+               'We could not find any $1,350 December payment on the CRA\'s official payment dates pages. Your CCB amount depends on your family income and how many children you have and '
+               'how old they are. Check the exact amount in CRA My Account, and be careful with posts that promise one fixed amount for everyone.'),
+              ('What if my December payment does not arrive?',
+               'The CRA says to wait five working days after the payment date before contacting it.')]),
             ('think',
              "I know this sounds like a small thing, but in a month like December, knowing the money comes on the 11th instead of the 20th helps me plan. If you're a new mom, please make sure you've "
              "actually applied. It's easy to miss in the newborn blur, and both of you filing taxes every year matters more than most people realise. Share this with a mom friend who might not know "
@@ -627,7 +724,9 @@ NEWS = [
  'sources': [('Canada Revenue Agency: payment dates for CRA administered benefits and credits', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html'),
              ('Canada Revenue Agency: Canada child benefit, how much you can get',
               'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-we-calculate-your-ccb.html'),
-             ('MTL Blog, November 5, 2026', 'https://www.mtlblog.com/canada-child-benefit-november-2026')]},
+             ('MTL Blog, November 5, 2026', 'https://www.mtlblog.com/canada-child-benefit-november-2026'),
+             ('Canada Revenue Agency: Canada child benefit payment dates', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html'),
+             ('Province of B.C.: B.C. family benefit (last updated June 17, 2026)', 'https://www2.gov.bc.ca/gov/content/family-social-supports/affordability/family-benefit')]},
     {'slug': 'lock-de-icer-recall-prestone-motomaster-turmeric-recall',
  'title': 'Recall: 416,000 lock de-icers, plus a turmeric powder',
  'summary': 'Prestone, MotoMaster, Kleen-Flo and Winter Proof lock de-icers recalled over leaks and fire risk, plus a Cold Grind turmeric powder in Ontario.',
@@ -799,8 +898,10 @@ NEWS = [
              ('City of Surrey: Skating at the Plaza', 'https://www.surrey.ca/plazaskating'),
              ('Vancouver Rundown, November 26, 2026', 'https://vancouverrundown.substack.com/p/vancouver-rundown-thursday-november-df5')]},
     {'slug': 'bc-education-savings-grant-ending-2028',
-     'title': "B.C.'s free $1,200 RESP grant is ending in 2028",
-     'summary': 'B.C. is ending its $1,200 Training and Education Savings Grant in April 2028. Who can still get it, how to apply, and why families want more time.',
+     'title': "B.C. RESP grant (BCTESG): the free $1,200 is ending in 2028",
+     'summary': 'The B.C. RESP grant (BCTESG) puts $1,200 into a child\'s RESP with no contribution needed, but it ends April 1, 2028. Who can still get it and how to apply.',
+ 'updated': '2026-12-06T06:50:00-08:00',
+ 'updated_label': 'December 6, 2026',
      'date': '2026-11-27',
      'date_label': 'November 27, 2026',
      'read': '4 min read',
@@ -808,9 +909,10 @@ NEWS = [
      'image_alt': 'A white piggy bank on a pink background',
      'credit': 'Photo via Unsplash',
      'blocks': [('p',
-                 "If you have young kids in B.C., there's a deadline worth knowing about. The B.C. Training and Education Savings Grant, better known as the BCTESG, is being shut down. It's the $1,200 "
-                 "the province puts into a child's RESP, with no contribution required from the family."),
-                ('h', "What's changing"),
+             "The B.C. RESP grant, officially the B.C. Training and Education Savings Grant (BCTESG), is a one-time $1,200 the province puts into a child's RESP, with no contribution required "
+             "from the family. It can be claimed between a child's 6th birthday and the day before they turn 9, and the province is ending it on April 1, 2028."),
+            ('p', "If you have young kids in B.C., that deadline is worth knowing about. Here is who can still get it and how."),
+            ('h', "What's changing"),
                 ('p',
                  'The province\'s <a href="https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Budget_and_Fiscal_Plan.pdf" rel="noopener">Budget 2026 fiscal plan</a>, released in February, says the grant will '
                  'be discontinued effective April 1, 2028.'),
@@ -844,7 +946,20 @@ NEWS = [
                  '• If your child is 6, 7 or 8, ask your bank or RESP provider about the BCTESG this month.<br>• If your child already has an RESP, check whether the $1,200 has actually been paid in. '
                  'Your annual RESP statement should show it.<br>• If your child is younger, open an RESP anyway if it suits your budget. The federal Canada Education Savings Grant and Canada Learning '
                  "Bond are separate federal programs and are not part of this change.<br>• Keep an eye on the news. If the province changes the end date, we'll update this story."),
-                ('think',
+                ('h', 'B.C. RESP grant: quick answers'),
+            ('faq',
+             [('How much is the B.C. RESP grant?',
+               '$1,200 per eligible child, paid once into the child\'s RESP. The Province of B.C. says no matching or extra contribution is needed.'),
+              ('Who can get the BC RESP grant?',
+               'A child can apply between their 6th birthday and the day before they turn 9. The parent or guardian and the child must live in B.C. when applying.'),
+              ('When does the B.C. RESP grant end?',
+               'B.C.\'s Budget 2026 fiscal plan says the grant will be discontinued effective April 1, 2028. As of December 5, 2026, that date has not changed.'),
+              ('How do I apply for the BCTESG?',
+               'Through a bank or other RESP provider that takes part in the program. The province says it has 56 partners, including most major banks. Ask for the BCTESG when you open the RESP, '
+               'or ask your current provider to apply if your child already has one.'),
+              ('Is the B.C. RESP grant the same as the federal grant?',
+               'No. The federal Canada Education Savings Grant and Canada Learning Bond are separate federal programs with their own rules.')]),
+            ('think',
                  "My son is two, so under the current rules he'll never be old enough to apply before this ends. $1,200 is real money when you're starting an RESP from zero. If you have a child aged 6 "
                  "to 8, please don't leave it sitting there. And if you have friends with kids that age, send them this.")],
      'sources': [('B.C. Budget 2026: Budget and Fiscal Plan 2026/27 to 2028/29, February 17, 2026', 'https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Budget_and_Fiscal_Plan.pdf'),
