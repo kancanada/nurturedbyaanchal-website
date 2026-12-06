@@ -2,6 +2,20 @@
 # Fields: date (YYYY-MM-DD), date_label, title, summary, note (list of paragraphs in her voice, no invented experiences),
 #   blogs / news / recipes (lists of slugs that exist on the site), brand (name from BRANDS in deals.py)
 ISSUES = [
+    {'date': '2026-12-06',
+     'date_label': 'December 6, 2026',
+     'title': 'Nurtured by Aanchal weekly: December 6, 2026',
+     'summary': 'This week: B.C. school rankings for every elementary school, real freedom for women, "marriageable" beauty standards, a hing recall and two mild toddler dinners.',
+     'note': ['Hi, it\'s Aanchal.',
+              'If you have a little one heading to kindergarten soon, or you\'re thinking about moving within Metro Vancouver, start with the school rankings this week. '
+              'It covers every B.C. elementary school, built only from the province\'s own test results, so you can look up the schools near you.',
+              'On the blog, this week kept coming back to choice: a woman\'s right to pick her own life, whether that\'s a career, home or both, and why we need to stop raising girls to be "marriageable". '
+              'I\'d love to hear where you stand.',
+              'Two mild dinners the whole family can share are below too. Save what you need, skip what you don\'t, and go easy on yourself this week.'],
+     'blogs': ['real-freedom-let-women-choose-career-home-or-both', 'beauty-standards-marriageable-women-break-the-cycle', 'stop-saying-just-a-housewife-homemaker-worth'],
+     'news': ['vancouver-school-rankings-2027-bc-elementary-schools', 'amrit-organic-natural-hing-recall-undeclared-wheat-bc', 'pacific-blue-cross-cyber-incident-what-bc-families-should-do'],
+     'recipes': ['paneer-tikka-recipe-toddlers-stovetop-mild', 'butter-chicken-recipe-mild-toddlers-fresh-tomatoes'],
+     'brand': 'Sprout Moms'},
     {'date': '2026-11-29',
      'date_label': 'November 29, 2026',
      'title': 'Nurtured by Aanchal weekly: November 29, 2026',

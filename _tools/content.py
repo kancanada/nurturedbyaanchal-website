@@ -50,15 +50,39 @@ RECIPES = [
         "ingredients": ["200 g paneer, crumbled", "1 tbsp oil or butter", "½ tsp cumin seeds", "1 small onion, finely chopped", "1 small tomato, finely chopped", "¼ cup finely chopped capsicum (bell pepper)", "¼ tsp turmeric", "½ tsp chilli powder", "½ tsp salt", "¼ tsp garam masala", "Coriander, chopped", "3 rotis or tortillas", "Green chutney or ketchup (optional)"],
         "steps": ["Heat oil in a pan. Add cumin, then onion, and cook for 3 minutes.", "Add tomato and capsicum and cook until soft.", "Add turmeric, chilli powder and salt, then the crumbled paneer. Stir for 2–3 minutes. Don't overcook or the paneer gets rubbery.", "Finish with garam masala and coriander.", "Warm the rotis, spread a little chutney, add the bhurji and roll up tightly. Wrap in foil for the lunchbox."],
     },
-    {
-        "slug": "vegetable-upma-breakfast", "title": "10-minute vegetable upma", "cat": "Breakfast",
-        "summary": "A warm, filling South Indian breakfast from semolina and veggies. Faster than toast once you've made it twice.",
-        "prep": 5, "cook": 12, "servings": 3, "date": "2026-11-24", "colour": "#81B29A",
-        "story": ["Busy mornings need breakfasts that don't take a lot of thought. Upma is that for me: one pan, pantry ingredients, and it keeps you full until lunch.",
-                  "Roasting the semolina first is the step that stops it going lumpy."],
-        "ingredients": ["1 cup fine semolina (sooji / rava)", "1 tbsp oil or ghee", "½ tsp mustard seeds", "1 tsp urad dal (optional)", "8–10 curry leaves", "1 small onion, chopped", "1 tsp grated ginger", "½ cup mixed vegetables (peas, carrot, beans)", "2½ cups hot water", "1 tsp salt", "Lemon and coriander to finish"],
-        "steps": ["Dry-roast the semolina in a pan on medium heat for 4–5 minutes until it smells nutty. Set aside.", "Heat oil, add mustard seeds and let them pop. Add urad dal and curry leaves.", "Add onion, ginger and vegetables and cook for 3 minutes.", "Pour in the hot water and salt and bring to a boil.", "Lower the heat and add the semolina slowly, stirring constantly, so no lumps form.", "Cover and cook on low for 2 minutes. Fluff up, squeeze in lemon and add coriander."],
-    },
+    {'slug': 'vegetable-upma-breakfast',
+     'title': 'Vegetable upma recipe (sooji upma) for toddlers and busy mornings',
+     'cat': 'Breakfast',
+     'summary': 'How to make soft vegetable upma from semolina (sooji or rava) in about 25 minutes: roast the rava, add it slowly to boiling water, and keep it mild and soft for toddlers.',
+     'prep': 10,
+     'cook': 15,
+     'servings': 4,
+     'date': '2026-11-24',
+     'colour': '#81B29A',
+     'story': ['Upma is a savoury South Indian breakfast of roasted semolina (sooji or rava) cooked in water with a tempering of mustard seeds, curry leaves, onion and vegetables. The two '
+               'things that make it soft and lump-free are roasting the rava first and pouring it slowly into water that is already boiling.',
+               'It is also an easy, soft food to share with a toddler: there is no chilli in this version, the texture is like a thick porridge, and their portion can be loosened with a little '
+               'hot water. Semolina is made from wheat, so it is not suitable for anyone with a wheat allergy or celiac disease.'],
+     'ingredients': ['1½ cups fine semolina (sooji / rava)',
+                     '2 tbsp ghee, for the tempering',
+                     '1 tsp mustard seeds',
+                     '1 tsp urad dal',
+                     '10 to 12 curry leaves',
+                     '1 medium onion, finely chopped',
+                     '1 tsp ginger, finely grated',
+                     '¾ cup mixed vegetables (peas, carrot, beans), finely chopped',
+                     '4 cups water',
+                     '1 tsp salt',
+                     '1 tbsp ghee, to finish',
+                     '1 tbsp lemon juice',
+                     '2 tbsp chopped coriander'],
+     'steps': ['Dry-roast the semolina on medium-low until it smells nutty but is still pale, then set it aside.',
+               'Fry mustard seeds, urad dal and curry leaves in ghee, then cook the onion, ginger and vegetables.',
+               'Add boiling water and salt, then pour in the roasted rava slowly while stirring.',
+               'Cover and cook on low for 2 to 3 minutes, then finish with ghee, lemon and coriander.',
+               "Spoon out the kids' portion, pick out the curry leaves and loosen it with a little hot water."],
+     'updated': '2026-12-06T06:30:00-08:00',
+     'updated_label': 'December 6, 2026'},
     {
         "slug": "mini-besan-chilla-toddler-finger-food", "image": 'https://commons.wikimedia.org/wiki/Special:FilePath/Besan_chilla.jpg?width=1200', "credit": 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Besan_chilla.jpg" rel="noopener">Patelaahil</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons', "title": "Mini besan chillas (toddler finger food)", "cat": "Toddler meals",
         "summary": "Small savoury chickpea-flour pancakes with grated veg. Soft, easy to hold, and great for little hands.",
@@ -975,6 +999,77 @@ RECIPES = [
 ]
 
 POSTS = [
+{'slug': 'mother-in-law-is-not-your-postpartum-plan',
+ 'title': 'Your mother-in-law is not your postpartum plan',
+ 'summary': 'In many desi homes the plan for a new baby is "his mom is coming to help". Why the husband has to be at the centre of postpartum support, with what Canadian parental leave data shows.',
+ 'date': '2026-12-06',
+ 'date_label': 'December 6, 2026',
+ 'read': '6 min read',
+ 'published': '2026-12-06T06:20:00-08:00',
+ 'image': '/images/album/pregnant-market.jpg',
+ 'blocks': [('p',
+             'The due date is circled on the calendar. The crib is built. Someone asks how you are going to manage those first weeks with a newborn, and the answer comes out before you even think '
+             'about it: "His mom is coming to help." Everyone nods. It sounds like a plan.'),
+            ('p',
+             'In a lot of South Asian families, that is simply how it goes. Saasu maa flies in or moves in, and the whole family relaxes, because the baby will be in experienced hands.'),
+            ('p',
+             'I made a short video about this, because I see it all the time, and my point was simple: your mother-in-law can be a bonus. She cannot be the plan.'),
+            ('yt', 'xihYjMC7PNs', 'Your mother-in-law is not your postpartum plan'),
+            ('h', '"Saasu maa is coming to help." But is that actually help?'),
+            ('p',
+             'I get why families do it. In Indian culture, that is just what happens when a baby is coming, and a lot of that comes from love. But look at what actually happens in many homes. '
+             'Saasu maa comes, she takes over the kitchen, she holds the baby, and everyone assumes it is handled.'),
+            ('p',
+             'The question nobody asks is: handled for whom? The kitchen is running and the baby is being held, but the new mom is still the one who is healing. The plan was built around the '
+             'baby and the house, not around her.'),
+            ('h', 'When his mom steps in, he steps back'),
+            ('p',
+             'Here is the part nobody says out loud. When his mom is the primary support, he steps back. In his mind, the women have it covered.'),
+            ('p',
+             'And the numbers show how easy it still is for dads to stay on the sidelines, even in Canada. In its <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/251029/dq251029a-eng.htm" '
+             'rel="noopener">2024 Employment Insurance Coverage Survey</a>, Statistics Canada found that 51.9% of the spouses or partners of new parents (the vast majority of them fathers) had claimed '
+             'or planned to claim paternity or parental benefits. That is up from 46.6% in 2022, which is real progress. But it also means close to half did not. And the ones who did took an average '
+             'of 9.6 weeks, compared with an average parental leave of 12.1 months for the surveyed parents, who were mostly mothers.'),
+            ('p',
+             'So even when dads take leave, it is usually short. If his mom is also in the house doing everything, it becomes very easy for those weeks to turn into "she has got it" weeks.'),
+            ('h', 'Healing, hormones and a second job'),
+            ('p',
+             'Now think about where the new mom is. You are postpartum. You are healing. You are hormonally all over the place. And on top of that, you are managing the relationship with your '
+             'mother-in-law.'),
+            ('p',
+             'That means navigating her opinions about feeding. About how you are holding the baby. About what you should be eating. Every one of those conversations takes energy, and you have to '
+             'keep the peace while you have it.'),
+            ('p',
+             'That is not rest. That is a second job. I wrote about the mental load moms carry in <a href="/blog/touched-out-moms-mental-load-at-night/">touched out</a>, and this is the same thing in '
+             'its most intense form: one more person whose feelings you are managing, at the exact time you have the least left to give.'),
+            ('h', 'Put your husband at the centre of the plan'),
+            ('p',
+             'Your postpartum plan needs your husband at the centre. Not outsourced. Not delegated to his mother. Him.'),
+            ('p',
+             'In Canada, the system is actually built to make room for that. Outside Quebec, <a href="https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental.html" rel="noopener">EI '
+             'parental benefits</a> can be shared between parents. Standard parental benefits go up to 40 weeks, but one parent cannot receive more than 35 of them, and extended benefits go up to 69 '
+             'weeks, with a 61-week limit for one parent. In other words, some of those weeks only exist if the second parent takes them. Parents can take their weeks at the same time or one after '
+             'the other.'),
+            ('p',
+             'Not every family can afford for both parents to be on a reduced income at once, and EI pays a portion of your earnings, not all of it. But it is worth sitting down together before the '
+             'baby comes and asking honestly: what will he do, and when? Night feeds, diapers, cooking, the laundry, being the one who answers relatives at the door. Write it down. That is a plan.'),
+            ('p',
+             'If his mom comes too, wonderful. She can be the bonus that makes the hard weeks easier. She just cannot be the reason he does not have to show up.'),
+            ('h', 'The fair pushback'),
+            ('p',
+             'Most of the comments on the video agreed, and a few were from moms describing their own experience. One mom said her first baby came with her mother-in-law in the house and it was very '
+             'difficult, and her second, with just her partner, was calm and peaceful for both of them. Another said this is the reality in so many homes, and new mothers suffer in silence.'),
+            ('p',
+             'Not everyone agreed, and those views deserve a fair hearing. One viewer pointed out that many husbands only get a week or two off work, that not every family can afford a cook or a '
+             'maid, and that a mother-in-law who comes to help should not be treated like a servant. Another said she comes with real experience of raising children, and that children should grow '
+             'up close to their elders.'),
+            ('p',
+             'Both of those things are true. A mother-in-law who comes to help is giving something real, and she deserves respect and thanks for it. Grandparents matter. And a lot of fathers really '
+             'do not get much time off. But none of that changes my point. Experience in the house is not the same as the husband stepping up. Respecting her help and expecting him to be at the '
+             'centre are not opposites. The best postpartum homes probably have both.'),
+            ('p', 'Your mother-in-law can be a bonus. She cannot be the plan.'),
+            ('ask', 'Who was at the centre of your postpartum?', 'Your husband, your mom, your mother-in-law, or mostly you? Tell me how those first weeks really looked at your house, and what you would plan differently.')]},
+
 {'slug': 'real-freedom-let-women-choose-career-home-or-both',
  'title': 'Real freedom is letting a woman choose her own life',
  'summary': 'Business owner, stay-at-home mom or a couple who flips the roles: why equality is not one mold for every woman, with what Statistics Canada says about how families really live.',

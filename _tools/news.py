@@ -3,6 +3,58 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'icbc-basic-rates-frozen-until-2028-bc-families',
+ 'title': 'ICBC basic insurance rates frozen until March 2028',
+ 'summary': 'B.C. is keeping ICBC basic auto insurance rates unchanged through March 31, 2028. What the freeze covers, what it does not, and what it means for family budgets.',
+ 'date': '2026-12-06',
+ 'date_label': 'December 6, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-06T06:25:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/ICBC_Driver_Licensing_Centre,_Royal_Centre_(48868127733).jpg?width=1600',
+ 'image_alt': 'An ICBC driver licensing office in downtown Vancouver',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:ICBC_Driver_Licensing_Centre,_Royal_Centre_(48868127733).jpg" rel="noopener">GoToVan</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons',
+ 'blocks': [('p',
+             'If you drive in B.C., your basic ICBC insurance rate will not go up before spring 2028. On December 4, the <a href="https://news.gov.bc.ca/releases/2026FIN0034-001168" '
+             'rel="noopener">Province of B.C. announced</a> that basic auto insurance rates will stay at their current levels through March 31, 2028, one more year than the freeze that was already in place.'),
+            ('p',
+             'For families, that means one fixed cost you can plan around in the 2027 budget, whether the car is for the commute, daycare drop-off or getting the kids to school.'),
+            ('h', 'What was announced'),
+            ('p',
+             'The Province says it directed the B.C. Utilities Commission, which regulates ICBC\'s basic insurance rates, to keep them unchanged. The legal direction is <a '
+             'href="https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0454_2026" rel="noopener">Order in Council 454</a>. Finance Minister Peter Milobar said the goal is to make sure '
+             'drivers are not facing another increase while household budgets are already stretched.'),
+            ('table',
+             ['What', 'Details'],
+             [['What is frozen', 'ICBC basic auto insurance rates'],
+              ['Until', 'March 31, 2028'],
+              ['Announced', 'December 4, 2026, by the B.C. Ministry of Finance'],
+              ['Previous freeze', 'Through spring 2027, announced October 28, 2025']],
+             'ICBC rate freeze at a glance'),
+            ('h', 'How long rates have been frozen'),
+            ('p',
+             'This is not the first freeze. When the province <a href="https://news.gov.bc.ca/releases/2025AG0063-001064" rel="noopener">announced the last one</a> on October 28, 2025, it said '
+             'keeping basic rates unchanged through spring 2027 marked seven years in a row without an increase. That release credited Enhanced Care, the care-based model ICBC moved to in 2021, '
+             'with an immediate cut to basic rates that saved the average customer $496, about 28%.'),
+            ('h', 'What the freeze does not cover'),
+            ('p',
+             'The announcement is about the basic rate only. It does not say anything about optional coverage, which many drivers buy on top of basic insurance, and your own premium can still change '
+             'based on things like your driving record, your vehicle and how you use it. ICBC explains what basic insurance includes on its <a '
+             'href="https://www.icbc.com/insurance/products-coverage/Pages/basic-insurance.aspx" rel="noopener">basic insurance page</a>.'),
+            ('p',
+             'The Province also says it expects the legislature to bring back the special committee that was reviewing ICBC\'s Enhanced Care model, and that it will review the committee\'s '
+             'recommendations once they are ready. Nothing about care and recovery benefits for people injured in crashes changes with this announcement.'),
+            ('h', 'What families can do'),
+            ('p',
+             '• <strong>Check your renewal.</strong> When your policy comes up, look at the basic and optional parts separately, so you know what actually changed.<br>'
+             '• <strong>Review your optional coverage.</strong> If your car is older or you drive less than you used to, it is worth asking your broker whether your optional coverage still fits.<br>'
+             '• <strong>Plan for the rest.</strong> A frozen rate helps with one line of the budget. Fuel, parking and repairs are separate.'),
+            ('think',
+             'I work in insurance, so I know how much a predictable premium matters when you are planning a year of family spending. One fixed number does not solve the cost of living, but it is '
+             'one less surprise. When your renewal comes, take ten minutes to look at your optional coverage too. Share this with a friend who is renewing soon.')],
+ 'sources': [('Province of B.C., December 4, 2026: Helping B.C. drivers save on auto insurance costs', 'https://news.gov.bc.ca/releases/2026FIN0034-001168'),
+             ('B.C. Laws: Order in Council 454/2026', 'https://www.bclaws.gov.bc.ca/civix/document/id/oic/oic_cur/0454_2026'),
+             ('Province of B.C., October 28, 2025: basic ICBC rates unchanged through spring 2027', 'https://news.gov.bc.ca/releases/2025AG0063-001064'),
+             ('ICBC: Basic insurance', 'https://www.icbc.com/insurance/products-coverage/Pages/basic-insurance.aspx')]},
 {'slug': 'amrit-organic-natural-hing-recall-undeclared-wheat-bc',
  'title': 'Recall: Amrit hing in B.C. and Alberta over undeclared wheat',
  'summary': 'Amrit brand Organic Natural Hing (100 g) is recalled in B.C. and Alberta because it contains wheat not listed on the label. Which pack, what to do, plus a kids\' swing seat recall.',
@@ -199,7 +251,7 @@ NEWS = [
               'https://www.bccdc.ca/about/news-stories/stories/2026/dpic-data-dashboard')]},
 
 {'slug': 'obounce-indoor-playground-park-royal-west-vancouver',
- 'title': "O'Bounce indoor playground opens at Park Royal",
+ 'title': "O'Bounce kids play centre opens at Park Royal, West Vancouver",
  'summary': "O'Bounce, a new indoor playground with slides, a ball pit and a pretend kitchen, is open at Park Royal in West Vancouver. Prices, hours and the holiday 2-hour limit.",
  'date': '2026-12-03',
  'date_label': 'December 3, 2026',
