@@ -996,9 +996,134 @@ RECIPES = [
            'portion at the end. For little ones, cut the cooked paneer into small pieces or thin strips: <a '
            'href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> advises not serving food on '
            'toothpicks or skewers to children under 4.']}
+,
+{'slug': 'keema-matar-recipe-toddlers-mild-ground-meat-peas',
+ 'title': 'Keema matar for toddlers: mild ground meat and peas in one pan',
+ 'cat': 'Toddler meals',
+ 'summary': "A mild keema matar (spiced ground meat with peas) cooked in ghee with fresh tomatoes, with the chilli added only to the grown-ups' portion. One pan, about 40 minutes.",
+ 'prep': 10,
+ 'cook': 30,
+ 'servings': 4,
+ 'date': '2026-12-07',
+ 'colour': '#8C4A2F',
+ 'source': 'researched',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Keema_Matar_(a_dish_from_India).jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Keema_Matar_(a_dish_from_India).jpg" rel="noopener">Cabeza2000</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+           'rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'story': ['Keema matar is ground meat (keema) cooked with onion, ginger, garlic, tomato and spices, with green peas (matar) stirred in at the end. It is a weeknight staple in many North Indian and '
+           'Pakistani homes, eaten with roti or rice. This week, "ground meat" is a breakout rising topic on Google Trends in Canada for searches around Indian recipes. Made without chilli, it is '
+           'also a soft, easy dinner to share with a toddler: the meat is already in small pieces, and the peas are easy to squash.',
+           'What we learned from the top versions: <a href="https://www.teaforturmeric.com/keema-matar/" rel="noopener">Tea for Turmeric</a> (Izzah) browns the onion for about 8 minutes before the '
+           'meat goes in, adds a spoon of yogurt with the tomato, then simmers the keema covered for 15 minutes before the peas. <a href="https://pipingpotcurry.com/keema-recipe/" '
+           'rel="noopener">Piping Pot Curry</a> cooks the tomato and spices down until the fat separates before adding the meat, and stresses mixing the meat in well so it does not form lumps. <a '
+           'href="https://www.indianhealthyrecipes.com/keema-recipe/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) adds the meat right after the ginger garlic paste and the tomato later, and '
+           'cooks off the extra liquid at the end for a semi-dry keema. All three break up the meat as it browns, and Tea for Turmeric and Piping Pot Curry both add the garam masala near the end.',
+           'We read the 12 reader comments on the most recent comment page of the Tea for Turmeric recipe and the 5 reader comments under Piping Pot Curry. On Tea for Turmeric, 3 of the 12 readers '
+           'made it, or asked about making it, with a different meat or protein (2 with chicken, 1 with plant-based meat), 3 asked about or did large batches for meal prep, and 2 found the black '
+           'pepper too strong when scaling up. One Piping Pot Curry reader left out the pepper because of young kids and said it was still good, and another could not find ground goat and asked what '
+           'else to use.',
+           'This version uses ghee instead of seed oil, fresh tomatoes instead of canned, and leaves the chilli, green chilli and black pepper out of the pot. The grown-ups get theirs as a quick '
+           "chilli ghee poured over their portion at the end, after the kids' portion is out. Cook ground beef or lamb until no pink remains, or to 71°C (160°F), which is <a "
+           'href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html" rel="noopener">Health Canada\'s safe cooking temperature</a> for '
+           'ground meat. If you make it with ground chicken or turkey, cook it to 74°C (165°F). For another mild dinner from the same pan, see our <a '
+           'href="/recipes/butter-chicken-recipe-mild-toddlers-fresh-tomatoes/">butter chicken for toddlers</a>.'],
+ 'ingredients': ['500 g lean ground beef or lamb',
+                 '2 tbsp ghee',
+                 '1 tsp cumin seeds',
+                 '1 bay leaf',
+                 '1 large onion, finely chopped',
+                 '1 tbsp ginger, finely grated',
+                 '4 garlic cloves, finely grated',
+                 '2 medium tomatoes, finely chopped',
+                 '1 tsp coriander powder',
+                 '½ tsp cumin powder',
+                 '¼ tsp turmeric',
+                 '¾ tsp salt',
+                 '2 tbsp plain whole-milk yogurt',
+                 '¾ cup water',
+                 '1 cup frozen green peas',
+                 '½ tsp garam masala',
+                 '2 tbsp chopped coriander',
+                 '1 tsp lemon juice',
+                 '1 tbsp ghee, for the chilli ghee',
+                 '½ tsp Kashmiri chilli powder, for the grown-ups',
+                 '¼ tsp black pepper, for the grown-ups',
+                 '1 green chilli, finely chopped, for the grown-ups (optional)'],
+ 'steps': ['Brown the onion in ghee with cumin seeds and a bay leaf, then add ginger and garlic.',
+           'Add the ground meat and break it up until no pink remains.',
+           'Cook down the tomatoes, mild spices, salt and yogurt, then simmer covered with water for 12 to 15 minutes.',
+           'Add the peas and cook for 5 minutes, then finish with garam masala, coriander and lemon.',
+           "Spoon out the kids' portion, then pour chilli ghee with black pepper over the grown-ups' keema."]}
 ]
 
 POSTS = [
+{'slug': 'raise-your-girls-to-choose-raise-your-boys-to-respect-it',
+ 'title': 'Raise your girls to choose. Raise your boys to respect that choice.',
+ 'summary': 'What we teach our sons matters as much as what we tell our daughters. On raising a generation that supports her ambition and honours her softness, with what UBC research and Statistics '
+            'Canada show about who kids watch at home.',
+ 'date': '2026-12-07',
+ 'date_label': 'December 7, 2026',
+ 'read': '6 min read',
+ 'published': '2026-12-07T06:20:00-08:00',
+ 'image': '/images/album/wedding-veil.jpg',
+ 'blocks': [('p',
+             'Your little one is on the kitchen floor with a toy pot, stirring nothing, very seriously. Later they push a car across the rug and make the engine sound. They are not just playing. '
+             'They are copying. Kids learn what grown-ups do by watching who does it.'),
+            ('p',
+             'We spend a lot of time talking about what we will tell our daughters. We talk much less about what we will teach our sons. And that is the half of the conversation I wanted to start '
+             'with my latest short video.'),
+            ('p', 'My line was simple: raise your girls to choose, and raise your boys to respect that choice.'),
+            ('yt', 'slmV2qqOtxs', 'Raise your girls to choose and raise your boys to respect that choice'),
+            ('h', 'What I would tell a daughter'),
+            ('p', 'If I had a daughter, I would tell her that she can be the CEO, or a stay-at-home mom, or both. And she never has to owe anyone an explanation for it.'),
+            ('p',
+             'That last part matters. A lot of women do make their own choice, and then spend years defending it: to relatives, to colleagues, to other moms. I wrote more about that in <a '
+             'href="/blog/real-freedom-let-women-choose-career-home-or-both/">real freedom is letting a woman choose her own life</a>. A choice you have to keep explaining does not feel like a free '
+             'one.'),
+            ('h', 'What I am teaching my son'),
+            ('p', 'I have a son, and this is what I want him to learn: respect the choice the woman in his life makes. Whatever it is. Support her ambition. Honour her softness.'),
+            ('p',
+             "Both of those, together. Ambition and softness are not opposites, and a woman should not have to give up one to be taken seriously for the other. In my caption I put it this way: let's "
+             'build a generation where her ambition is supported and her softness is honoured.'),
+            ('p', 'Respect is not only something you say, though. It shows up in who stands up to clear the table, who remembers the daycare form, who gets up when the baby cries.'),
+            ('h', 'Kids learn it from what they see at home'),
+            ('p',
+             'There is research on this from right here in Vancouver. A University of British Columbia team led by psychology researcher Alyssa Croft studied 326 children aged 7 to 13 and at least '
+             'one parent in each family. <a href="https://www.psychologicalscience.org/news/releases/dads-who-share-the-load-bolster-daughters-aspirations.html" rel="noopener">As the Association for '
+             "Psychological Science reported</a>, the strongest predictor of daughters' own career ambitions was how their fathers handled household chores."),
+            ('p',
+             'Even when fathers said they believed in gender equality, if the chores at home still followed the traditional split, their daughters were more likely to picture themselves in '
+             "traditionally female jobs. The researchers' takeaway was that talking about equality is important, but fathers also have to live it at home, because their daughters are watching."),
+            ('p',
+             'The sons are watching too. A boy who grows up seeing his dad cook, fold laundry and do bedtime learns that this is simply what men do. He does not need a lecture about respect later. '
+             'He has already seen it.'),
+            ('h', 'Where Canadian homes are today'),
+            ('p',
+             'We are not starting from zero. In 2020, <a href="https://www.statcan.gc.ca/o1/en/plus/196-do-your-chores" rel="noopener">Statistics Canada</a> found that 68% of Canadians were '
+             'satisfied with how household tasks were shared with their spouse or partner. Doing the dishes (45%) and housework (43%) were the tasks most likely to be shared equally.'),
+            ('p',
+             'But the same release found that women were nearly twice as likely as men to be dissatisfied with how chores were shared (16% compared with 9%), whether or not they were doing paid '
+             'work. Early in the pandemic, women were more likely to be the ones preparing meals (48%) and doing the laundry (56%).'),
+            ('p',
+             'Care works the same way. In 2022, <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/221108/dq221108b-eng.htm" rel="noopener">Statistics Canada</a> reported that 52% of women '
+             'aged 15 and older provided some form of care to children or to adults who needed it, paid or unpaid, compared with 42% of men. Women were also more likely to report negative effects '
+             'from caregiving, like feeling tired, worried or anxious.'),
+            ('p',
+             'So when I say the next generation should not have to fight for the choices we are fighting for today, this is what I mean. Our sons will be the partners, co-parents and managers of the '
+             'next generation of women. What they see at home now is what they will think is normal then.'),
+            ('h', 'The fair pushback'),
+            ('p',
+             'The video is new, so there is no comment section to draw on yet. But there is an obvious pushback, and it deserves a fair hearing: saying "raise your boys to respect her choice" is '
+             'easy. Living it is harder, because most of us are still working out our own split at home, and the research above says kids copy what we do, not what we say.'),
+            ('p',
+             'There is a second one worth naming. In the UBC study, being a stay-at-home mom was listed among the traditionally female paths daughters were more likely to picture. Some people read '
+             'findings like that as saying the career path is the "better" one. That is not my point. A daughter who chooses to stay home after seeing real options has made a choice. A daughter who '
+             'never saw any other option did not get one. The difference is the choice.'),
+            ('p', 'Raise your girls to choose. Raise your boys to respect that choice. And then let them watch us do it.'),
+            ('ask',
+             'What are you teaching your kids about this?',
+             'Is it something you say out loud, or something they see at home? Tell me what you want your son or daughter to learn about choices, and what you are still working on.')]},
+
 {'slug': 'mother-in-law-is-not-your-postpartum-plan',
  'title': 'Your mother-in-law is not your postpartum plan',
  'summary': 'In many desi homes the plan for a new baby is "his mom is coming to help". Why the husband has to be at the centre of postpartum support, with what Canadian parental leave data shows.',

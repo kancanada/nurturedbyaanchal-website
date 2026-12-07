@@ -1,6 +1,27 @@
 """Swasthi-style extra sections for each recipe: about, substitutes, tips, FAQs."""
 
 EXTRAS = {
+'keema-matar-recipe-toddlers-mild-ground-meat-peas': {'name': 'keema matar',
+ 'about': 'Keema matar is a North Indian and Pakistani dish of ground meat cooked with onion, tomato, ginger, garlic and spices, with green peas added near the end. It is usually made with ground '
+          'goat, lamb or beef, and is served with roti, paratha, naan or plain rice.',
+ 'subs': [],
+ 'tips': ['Brown the onion properly, until golden. It gives the keema most of its flavour.',
+          'Break up the meat with a wooden spatula as soon as it goes in, so it cooks in small, even pieces with no lumps.',
+          'Cook the tomatoes until they turn soft and the ghee shines at the edges before you add the water.',
+          'Add the frozen peas only in the last 5 minutes, so they stay green and sweet.',
+          "Keep the chilli and pepper out of the pot. Pour chilli ghee over the grown-ups' plates instead."],
+ 'faqs': [('Can toddlers eat keema matar?',
+           'Many families serve it to toddlers because the meat is already in small pieces and soft. Keep the chilli and pepper out, as in this recipe, mash the peas lightly for younger toddlers, '
+           'and check it has cooled before serving. Sit with your little one while they eat.'),
+          ('What meat is best for keema?',
+           'Ground goat (mutton) or lamb is traditional, and ground beef is common in North America. Ground chicken or turkey also works; cook poultry to 74°C (165°F). Readers of the recipes we '
+           'studied also made it with plant-based ground meat.'),
+          ('How do I stop keema from going lumpy?',
+           'Add the meat to a hot pan and break it up straight away with a wooden spatula, pressing and stirring until it is in small crumbles and no longer pink.'),
+          ('Can I make keema matar without yogurt?', 'Yes. Tea for Turmeric says you can simply leave the yogurt out without changing anything else.'),
+          ('Can I make it ahead and freeze it?',
+           "Yes. Cool it quickly, keep it in the fridge for up to 3 days, or freeze it in portions. Reheat until steaming hot all the way through, to 74°C (165°F), which is Health Canada's safe "
+           'temperature for leftovers.')]},
 'paneer-tikka-recipe-toddlers-stovetop-mild': {'name': 'paneer tikka',
  'about': 'Paneer tikka is a North Indian starter of paneer cubes marinated in spiced yogurt and cooked at high heat, traditionally in a tandoor clay oven, usually with onion and bell pepper. At '
           'home it is made in an oven, an air fryer or a pan, and served with mint chutney and a squeeze of lemon.',
