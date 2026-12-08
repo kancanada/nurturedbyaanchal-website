@@ -3,6 +3,73 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'shein-baby-rattle-teether-set-recall-choking-canada',
+ 'title': 'Recall: SHEIN baby rattle and teether set in Canada over choking risk',
+ 'summary': 'A seven-piece baby rattle and teether set sold by SHEIN is recalled in Canada because it has small parts. How to check yours, what to do, plus a swing seat recall.',
+ 'date': '2026-12-08',
+ 'date_label': 'December 8, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-08T09:30:00-08:00',
+ 'image': 'https://recalls-rappels.canada.ca/sites/default/files/styles/x_large/public/alert/recall/83049/Picture1.png?itok=FnZDG0pf',
+ 'image_alt': 'The seven pastel toys in the recalled Baby Rattle and Teether Toy Set, with its pink storage box',
+ 'credit': 'Photo: <a href="https://recalls-rappels.canada.ca/en/alert-recall/baby-rattle-and-teether-toy-set-recalled-due-choking-hazard" rel="noopener">Health Canada</a>',
+ 'blocks': [('p',
+             'If you bought a pastel baby rattle and teether set from SHEIN in the last year and a half, check it before your baby plays with it again. On December 7, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/baby-rattle-and-teether-toy-set-recalled-due-choking-hazard" rel="noopener">Health Canada</a> recalled the Baby Rattle and '
+             'Teether Toy Set because the toys contain small parts. They are meant for children under three, which makes small parts a choking hazard.'),
+            ('p',
+             'Rattles and teethers go straight into little mouths, and sets like this are a popular gift and hand-me-down at this time of year. This is how to tell if yours is affected.'),
+            ('h', 'Which set is recalled'),
+            ('p',
+             'The recalled set has seven toys in pastel colours and different shapes, shown in the photo above. The way to confirm it is the SKU on the packaging: look for '
+             '<strong>sk25070936134444119</strong> on the upper right corner of the label.'),
+            ('table',
+             ['What', 'Details'],
+             [['Product', 'Baby Rattle and Teether Toy Set (7 toys, pastel colours)'],
+              ['SKU', 'sk25070936134444119, upper right corner of the label on the packaging'],
+              ['Sold in Canada', '336 units, from July 2025 to July 2026'],
+              ['Sold by', 'SHEIN (imported by SHEIN Distribution Canada Limited, Woodbridge, Ont.)'],
+              ['Made by', 'Shantou Kaijiadi Toys Co., Ltd., China'],
+              ['Hazard', 'Small parts, choking hazard for children under 3'],
+              ['Recall date', 'December 7, 2026 (RA-83049)']],
+             'The recalled SHEIN rattle and teether set at a glance'),
+            ('p',
+             'As of December 3, the company had received no reports of incidents or injuries in Canada. <a href="https://globalnews.ca/news/12182151/baby-rattle-teether-recall/" '
+             'rel="noopener">Global News</a> also reported the recall on December 7.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Stop using it right away</strong> and throw it out in a way that it cannot be used again, as Health Canada advises.<br>'
+             '• <strong>Ask SHEIN for a refund.</strong> Call 888-971-5568 (9 a.m. to 6 p.m. PT, Monday to Friday), email cacsteam@shein.com, or go to the <a href="https://ca.shein.com/" '
+             'rel="noopener">SHEIN Canada site</a> and click "Recalls" at the bottom of the page.<br>'
+             "• <strong>Don't pass it on.</strong> It is illegal to sell, give away or redistribute a recalled product in Canada, so it should not go in a donation bag or an online marketplace "
+             'listing.<br>'
+             '• <strong>Report a problem.</strong> If something happened with this toy or any other product, you can tell Health Canada with its <a '
+             'href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html" rel="noopener">incident report form</a>.'),
+            ('h', 'Also recalled: PACEARTH swing seats sold on Amazon.ca'),
+            ('p',
+             'On December 4, <a href="https://recalls-rappels.canada.ca/en/alert-recall/pacearth-swing-seats-sold-amazonca-recalled-due-fall-hazard" rel="noopener">Health Canada</a> recalled '
+             'PACEARTH swing seats sold on Amazon.ca in green, blue, pink and purple. Health Canada says the seats, the metal carabiners or quick links, or the webbing straps can break while '
+             'someone is swinging, which is a fall hazard. The company reported 2,539 sold in Canada between 2020 and 2023, and no incidents or injuries in Canada as of November 17.'),
+            ('table',
+             ['Colour', 'ASIN', 'MSKU'],
+             [['Green', 'B07BHCK9DM', 'PE017-swing ca'],
+              ['Blue', 'B07X5SK1DR', 'PE017-swing blue ca'],
+              ['Pink', 'B07X5S55PM', 'PE017-swing pink ca'],
+              ['Purple', 'B089K4W37R', 'PE017-swing purple ca']],
+             'Recalled PACEARTH swing seats'),
+            ('p',
+             'If you have one, stop using it, take it down and make it unusable by separating the plastic seat from the rest, then email recall@pacearth.com for a refund. The company asks for '
+             'proof of purchase and proof that the swing was destroyed. You can find the ASIN in your Amazon.ca order details.'),
+            ('think',
+             'Baby toys are the things we buy without a second thought, especially when they come in a cute set at a good price. A rattle is one of the first toys a baby gets, and everything goes '
+             'in the mouth, so this is one to check today. If you have little ones, it is worth signing up for Health Canada\'s recall emails so these reach you first. Share this with a friend '
+             'who has a new baby.')],
+ 'sources': [('Health Canada, December 7, 2026: Baby Rattle and Teether Toy Set recalled due to choking hazard',
+              'https://recalls-rappels.canada.ca/en/alert-recall/baby-rattle-and-teether-toy-set-recalled-due-choking-hazard'),
+             ('Global News, December 7, 2026: Baby toys sold by Shein are being recalled over choking risk', 'https://globalnews.ca/news/12182151/baby-rattle-teether-recall/'),
+             ('Health Canada, December 4, 2026: PACEARTH Swing Seats sold on Amazon.ca recalled due to fall hazard',
+              'https://recalls-rappels.canada.ca/en/alert-recall/pacearth-swing-seats-sold-amazonca-recalled-due-fall-hazard'),
+             ('Health Canada: Report an incident involving a consumer product', 'https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html')]},
 {'slug': 'icbc-basic-rates-frozen-until-2028-bc-families',
  'title': 'ICBC basic insurance rates frozen until March 2028',
  'summary': 'B.C. is keeping ICBC basic auto insurance rates unchanged through March 31, 2028. What the freeze covers, what it does not, and what it means for family budgets.',

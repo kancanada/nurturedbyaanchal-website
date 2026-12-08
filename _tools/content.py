@@ -1054,6 +1054,62 @@ RECIPES = [
            'Cook down the tomatoes, mild spices, salt and yogurt, then simmer covered with water for 12 to 15 minutes.',
            'Add the peas and cook for 5 minutes, then finish with garam masala, coriander and lemon.',
            "Spoon out the kids' portion, then pour chilli ghee with black pepper over the grown-ups' keema."]}
+,
+{'slug': 'semiya-upma-recipe-toddlers-soft-vermicelli-upma',
+ 'title': 'Semiya upma for toddlers: soft vermicelli upma with vegetables',
+ 'cat': 'Toddler meals',
+ 'summary': "A soft, mild semiya (vermicelli) upma cooked in ghee with carrot, beans and peas, ready in about 25 minutes. The nuts and chilli go on the grown-ups' plates only.",
+ 'prep': 10,
+ 'cook': 15,
+ 'servings': 4,
+ 'date': '2026-12-08',
+ 'colour': '#B8863B',
+ 'source': 'researched',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Traditional_Vermicelli_Upma_(Semiya_Upma)_with_Fresh_Vegetables.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Traditional_Vermicelli_Upma_(Semiya_Upma)_with_Fresh_Vegetables.jpg" rel="noopener">Srujanabotcha</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'story': ['Semiya upma is a South Indian breakfast of thin wheat vermicelli (semiya) cooked in a tempering of mustard seeds, urad dal and curry leaves with onion and vegetables. It is quick, it is '
+           'soft, and the strands are easy for small hands to pick up, which is why many families make it for toddlers and the lunchbox. This week, "vermicelli" is a rising topic on Google Trends in '
+           'Canada for searches around Indian recipes (up 350% in the past 7 days when we checked on December 8).',
+           'What we learned from the top versions: <a href="https://www.indianhealthyrecipes.com/semiya-upma-vermicelli-upma-recipe/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) uses 1.5 '
+           'cups of water for every cup of thick wheat semiya, a little less for thin semiya, adds the semiya all at once to rapidly boiling water and then rests the upma covered for 5 to 6 minutes, '
+           'which she calls important for a fluffy result. <a href="https://www.vegrecipesofindia.com/vermicelli-upma-seviyan-upma" rel="noopener">Dassana\'s Veg Recipes</a> roasts the vermicelli on '
+           'low heat until golden even when the pack says it is pre-roasted, and warns that too much water makes it mushy. <a href="https://hebbarskitchen.com/semiya-upma-recipe-vermicelli-upma/" '
+           'rel="noopener">Hebbars Kitchen</a> also uses 1.5 cups of water per cup and adds carrot, beans, peas and capsicum, and <a href="https://www.tarladalal.com/semiya-upma-2873r" '
+           'rel="noopener">Tarla Dalal</a> makes it with rice vermicelli and hot water instead. The water ratio is where the versions disagree most: from about 1.3 to 2 cups of water per cup of '
+           'semiya, because thickness and brand change how much it drinks.',
+           "We read the reader comments we could see on the first two pages: 23 on Indian Healthy Recipes and 24 on Dassana's Veg Recipes. Water was the main question. On Indian Healthy Recipes, 5 "
+           "of the 23 comments were about the water amount, including the one reader whose upma came out sticky because she used too much water, and on Dassana's page 2 of the 24 asked how much "
+           "water to use. Only 1 comment across both pages mentioned kids (they loved it). One reader on Dassana's page avoids sticky upma by boiling the vermicelli separately, draining it and "
+           'mixing it into the tempering.',
+           'This version is built for a family with a toddler: ghee instead of seed oil, fresh vegetables chopped small so they cook soft, and no chilli or nuts in the pot. The grown-ups get a quick '
+           'ghee topping with fried cashews or peanuts and green chilli at the end. <a '
+           'href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> advises not offering whole '
+           'peanuts, nuts and seeds to children until they are at least 4 years old, which is why the nuts stay on the adult plates. For another quick South Indian breakfast, see our <a '
+           'href="/recipes/vegetable-upma-breakfast/">vegetable upma for toddlers</a> and <a href="/recipes/rava-idli-recipe-toddlers-instant/">rava idli</a>.'],
+ 'ingredients': ['2 cups thin wheat vermicelli (semiya), broken into 2-inch pieces',
+                 '3 cups water',
+                 '2 tbsp ghee',
+                 '½ tsp mustard seeds',
+                 '½ tsp cumin seeds',
+                 '1 tsp urad dal',
+                 '10 to 12 curry leaves',
+                 '1 medium onion, finely chopped',
+                 '1 tsp ginger, finely grated',
+                 '1 small carrot, finely chopped',
+                 '8 to 10 green beans, finely chopped',
+                 '¼ cup frozen green peas',
+                 '¾ tsp salt',
+                 '1 tbsp lemon juice',
+                 '2 tbsp chopped coriander',
+                 "1 tbsp ghee, for the grown-ups' topping",
+                 '2 tbsp cashews or peanuts, for the grown-ups',
+                 '1 green chilli, finely chopped, for the grown-ups (optional)'],
+ 'steps': ['Roast the vermicelli in a dry pan until light golden, then set aside.',
+           'Temper mustard seeds, cumin and urad dal in ghee, then add curry leaves, onion and ginger.',
+           'Cook the carrot, beans and peas until soft, then add water and salt and bring to a rolling boil.',
+           'Add the vermicelli, cook until the water is absorbed, then cover and rest for 5 minutes.',
+           "Finish with lemon and coriander, spoon out the kids' portion, then top the grown-ups' plates with nuts and chilli fried in ghee."]}
 ]
 
 POSTS = [

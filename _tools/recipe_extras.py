@@ -1,6 +1,27 @@
 """Swasthi-style extra sections for each recipe: about, substitutes, tips, FAQs."""
 
 EXTRAS = {
+'semiya-upma-recipe-toddlers-soft-vermicelli-upma': {'name': 'semiya upma',
+ 'about': 'Semiya upma (also called vermicelli upma, seviyan upma or sevai uppittu) is a South Indian breakfast made with thin wheat or rice vermicelli cooked in a tempering of mustard seeds, '
+          'lentils and curry leaves, usually with onion and vegetables, and finished with lemon and coriander. It is made the same way as rava upma, with vermicelli in place of semolina.',
+ 'subs': [],
+ 'tips': ['Roast the vermicelli on low heat until light golden, even if the pack says pre-roasted. Roasted strands stay separate.',
+          'Measure the water. Thin and thick vermicelli drink different amounts, so check the pack and start with 1.5 cups of water per cup of vermicelli.',
+          'Add the vermicelli only once the water is at a rolling boil, and stir it in gently so the strands do not break.',
+          'Rest it covered, off the heat, for 5 minutes. That is what makes it fluffy instead of wet.',
+          'Chop the vegetables small so they cook soft before the vermicelli goes in.'],
+ 'faqs': [('Is semiya upma good for toddlers?',
+           'Many families serve it to toddlers because the strands are soft and easy to pick up. Keep the chilli and whole nuts out, as in this recipe, make sure it has cooled, and sit with your '
+           'little one while they eat.'),
+          ('Why did my semiya upma turn mushy?',
+           'Usually too much water, unroasted vermicelli or stirring too much at the end. Roast the vermicelli first, measure the water, add it only to boiling water and let it rest covered.'),
+          ('What if my upma is still hard?',
+           'Sprinkle a few tablespoons of boiling water over it, cover and let it steam for a few minutes. Indian Healthy Recipes suggests adding it a little at a time.'),
+          ('Can I use rice vermicelli?',
+           'Yes. Rice vermicelli cooks differently from wheat: Tarla Dalal adds it to hot water and cooks it covered for a few minutes, and Indian Healthy Recipes boils it per the pack, drains it '
+           'and mixes it into the tempering.'),
+          ('Can I pack semiya upma in a lunchbox?',
+           'Yes. Pack it warm in an insulated container. It firms up as it cools, so a teaspoon of ghee or a splash of hot water when you reheat it in the morning keeps it soft.')]},
 'keema-matar-recipe-toddlers-mild-ground-meat-peas': {'name': 'keema matar',
  'about': 'Keema matar is a North Indian and Pakistani dish of ground meat cooked with onion, tomato, ginger, garlic and spices, with green peas added near the end. It is usually made with ground '
           'goat, lamb or beef, and is served with roti, paratha, naan or plain rice.',
