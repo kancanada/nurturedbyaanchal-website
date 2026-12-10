@@ -3,6 +3,96 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'orb-funkee-stretchee-toys-recall-asbestos-canada',
+ 'title': 'Recall: ORB Funkee and Stretchee squishy toys in Canada over asbestos',
+ 'summary': 'Five sand-filled ORB Funkee and Stretchee squeeze toys are recalled in Canada after federal testing found asbestos. Which toys and lots, what to do, plus a baby costume recall.',
+ 'date': '2026-12-10',
+ 'date_label': 'December 10, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-10T06:30:00-08:00',
+ 'image': 'https://recalls-rappels.canada.ca/sites/default/files/inline-images/image_50.png',
+ 'image_alt': 'The recalled ORB Funkee Monkee Jumbo squeeze toy, green and blue, in its box',
+ 'credit': 'Photo: <a href="https://recalls-rappels.canada.ca/en/alert-recall/orb-factory-toys-recalled-due-asbestos-contamination" rel="noopener">Health Canada</a>',
+ 'blocks': [('p',
+             'If your child has a stretchy, sand-filled ORB Funkee or Stretchee squeeze toy, check it today. On December 9, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/orb-factory-toys-recalled-due-asbestos-contamination" rel="noopener">Health Canada</a> posted a recall of five ORB '
+             'toys after federal testing found asbestos in them above trace amounts. Canadian law bans consumer products, toys included, that contain more than trace amounts of asbestos.'),
+            ('p',
+             'These squishy animals are popular stocking stuffers and sensory toys, so they are easy to find in a toy bin or a gift pile this month. Here is which ones are affected and what to do.'),
+            ('h', 'Which ORB toys are recalled'),
+            ('p',
+             'The recall covers five products, identified by lot number. They were sold in Canada from March 15, 2024 to July 30, 2025, and were made in China for The ORB Factory Limited of Halifax.'),
+            ('table',
+             ['Product', 'Lot number'],
+             [['ORB Funkee Monkee Jumbo', '2472391A'],
+              ['ORB Funkee Animalz Dog Jumbo, and Dog Jumbo with Ball', '2152491A'],
+              ['ORB Funkee Animalz Axolotls Mega', '2152491A'],
+              ['ORB Funkee Animalz Mega Puppies', '2152491A'],
+              ['ORB Stretchee Animalz', '3102491A'],
+              ['Recall date', 'December 9, 2026 (RA-83076)']],
+             'Recalled ORB toys and lot numbers'),
+            ('p',
+             'The photo above shows the Funkee Monkee Jumbo; the <a href="https://recalls-rappels.canada.ca/en/alert-recall/orb-factory-toys-recalled-due-asbestos-contamination" rel="noopener">Health Canada notice</a> has photos of every recalled toy and colour. The notice does not say how many were sold or which stores sold them.'),
+            ('h', 'How the asbestos was found'),
+            ('p',
+             'Environment and Climate Change Canada (ECCC) enforcement officers took several ORB Funkee squeeze toys from the company\'s corporate office during an inspection and sent them '
+             'for lab testing, <a href="https://www.newswire.ca/news-releases/environment-and-climate-change-canada-issues-ministerial-direction-ordering-the-orb-factory-limited-to-remove-toy-products-containing-asbestos-from-the-canadian-marketplace-805185803.html" '
+             'rel="noopener">ECCC said on November 20</a>. The tests found more than trace amounts of asbestos. On November 12, the department issued a Ministerial Direction ordering the '
+             'company to recall the affected toys, refund customers who return them by April 30, 2027, test at least one sample from every lot of sand-filled toys sold in Canada, and recall '
+             'any toy it cannot show is compliant. So more lots could be added later.'),
+            ('p',
+             'In the United States, the <a href="https://www.cpsc.gov/Recalls/2026/Orb-Funkee-Squeeze-Toys-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Asbestos-Exposure-Imported-by-The-Orb-Factory" '
+             'rel="noopener">Consumer Product Safety Commission</a> recalled Orb Funkee squeeze toys earlier this year for the same reason, and the <a '
+             'href="https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-orb-funkee-sand-toys-2603-0062" rel="noopener">U.K. product safety office</a> also recalled '
+             'ORB Funkee sand toys.'),
+            ('h', 'What the government says about the risk'),
+            ('p',
+             'According to ECCC, asbestos is a risk when its fibres get into the air and are breathed in. That can happen if a product is damaged, broken, cut or wears down. ECCC says that '
+             'if a toy is intact and in good condition, exposure is considered low because the fibres stay inside. If a toy splits or breaks down with play, fibres could be released. '
+             'Health Canada has more on <a href="https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/health-risks-asbestos.html" rel="noopener">asbestos and '
+             'health</a>. If you have a health concern, talk to your doctor or call 8-1-1 to reach HealthLink BC.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Check the lot number</strong> on the toy or its packaging against the table above.<br>'
+             '• <strong>Stop using it right away</strong> and put it where your kids cannot reach it, as Health Canada advises. Try not to squeeze, cut or open it.<br>'
+             '• <strong>Return it for a refund</strong> by April 30, 2027. Contact The ORB Factory at 1-800-741-0089 or recall@orbtoys.com, or see the recall page on the company\'s website.<br>'
+             '• <strong>Don\'t pass it on.</strong> Recalled products cannot be sold, given away or donated in Canada.<br>'
+             '• <strong>Questions about the asbestos rules</strong> can go to ECCC at ec.amiante-asbestos.ec@canada.ca.'),
+            ('h', 'Also recalled: Genco monkey and monster baby costumes'),
+            ('p',
+             'On December 9, <a href="https://recalls-rappels.canada.ca/en/alert-recall/genco-monkey-and-monster-costumes-recalled-due-flammability-hazard" rel="noopener">Health Canada</a> '
+             'also recalled Genco Monkey (brown) and Monster (blue) costumes for babies and toddlers. Each is a jumpsuit with a tail, hood and booties. Health Canada says they do not meet the '
+             'flammability rules for toys and can catch fire quickly near a candle, lighter or match. 570 were sold in Canada from July to November 2026, and the company had no reports of '
+             'incidents in Canada as of December 3.'),
+            ('table',
+             ['Costume and size', 'Item number', 'UPC'],
+             [['Monkey 6M', 'C00153-6M', '4895267607972'],
+              ['Monkey 12M', 'C00153-12M', '4895267606173'],
+              ['Monkey 18M', 'C00153-18M', '4895267607989'],
+              ['Monkey 2T', 'C00153-2T', '4895267606180'],
+              ['Monster 6M', 'C000174-6M', '4895267606807'],
+              ['Monster 12M', 'C000174-12M', '4895267606814'],
+              ['Monster 18M', 'C000174-18M', '4895267606821'],
+              ['Monster 2T', 'C000174-2T', '4895267606838']],
+             'Recalled Genco costumes'),
+            ('p',
+             'If you have one, stop using it and return it to the importer, Kroeger Marketing, for a refund. Email information@kroegerinc.com. You can report a problem with any product using '
+             'Health Canada\'s <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html" rel="noopener">incident report form</a>. Last week we '
+             'also covered the <a href="/news/shein-baby-rattle-teether-set-recall-choking-canada/">SHEIN baby rattle and teether set recall</a>.'),
+            ('think',
+             'Squishy toys feel like the safest thing in the toy box. Nobody expects to read a lot number on one. This is a two-minute check, and it is worth doing before the holidays, when '
+             'more of these get wrapped and passed between cousins. Share this with the moms in your group chat.')],
+ 'sources': [('Health Canada, December 9, 2026: ORB Factory toys recalled due to asbestos contamination',
+              'https://recalls-rappels.canada.ca/en/alert-recall/orb-factory-toys-recalled-due-asbestos-contamination'),
+             ('Environment and Climate Change Canada (Newswire), November 20, 2026: Ministerial Direction ordering The ORB Factory Limited to remove toy products containing asbestos',
+              'https://www.newswire.ca/news-releases/environment-and-climate-change-canada-issues-ministerial-direction-ordering-the-orb-factory-limited-to-remove-toy-products-containing-asbestos-from-the-canadian-marketplace-805185803.html'),
+             ('Health Canada: Asbestos and your health', 'https://www.canada.ca/en/health-canada/services/air-quality/indoor-air-contaminants/health-risks-asbestos.html'),
+             ('U.S. Consumer Product Safety Commission, 2026: Orb Funkee Squeeze Toys Recalled',
+              'https://www.cpsc.gov/Recalls/2026/Orb-Funkee-Squeeze-Toys-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Asbestos-Exposure-Imported-by-The-Orb-Factory'),
+             ('U.K. Office for Product Safety and Standards: Product Recall: ORB Funkee Sand Toys (2603-0062)',
+              'https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-orb-funkee-sand-toys-2603-0062'),
+             ('Health Canada, December 9, 2026: Genco Monkey and Monster Costumes recalled due to flammability hazard',
+              'https://recalls-rappels.canada.ca/en/alert-recall/genco-monkey-and-monster-costumes-recalled-due-flammability-hazard')]},
 {'slug': 'bank-of-canada-rate-hike-december-2026-bc-families',
  'title': 'Bank of Canada raises rate to 2.75%: what it means for B.C. families',
  'summary': 'The Bank of Canada raised its key rate to 2.75% on December 9, and big banks moved prime to 4.95%. What changes for variable mortgages, lines of credit and family budgets.',
@@ -1619,4 +1709,16 @@ NEWS.append({
  'image': _OK.HERO[0], 'image_alt': 'The Lynn Canyon suspension bridge over a forested canyon, North Vancouver', 'credit': _OK.HERO[1],
  'sources': [(e['name'], e['url']) for e in _OK.EVENTS],
  'blocks': [('faq', _OK.FAQ)],
+})
+
+import guide_weekend_20261211 as _WK1211
+NEWS.append({
+ 'slug': 'things-to-do-in-vancouver-this-weekend-december-11-13-2026',
+ 'title': 'Things to do in Vancouver this weekend with kids: December 11 to 13, 2026',
+ 'summary': 'Things to do in Vancouver this weekend with kids, Dec 11 to 13: a Nutcracker, a free toddler storytime, holiday markets, free skating and light shows, with prices and links.',
+ 'date': '2026-12-10', 'date_label': 'December 10, 2026', 'published': '2026-12-10T06:35:00-08:00', 'read': '5 min read',
+ 'layout': 'guide', 'guide': 'guide_weekend_20261211',
+ 'image': _WK1211.HERO[0], 'image_alt': "Dancers of Canada's Royal Winnipeg Ballet in a snowy scene from Nutcracker", 'credit': _WK1211.HERO[1],
+ 'sources': [(e['name'], e['url'] if e['url'].startswith('http') else 'https://nurturedbyaanchal.com' + e['url']) for e in _WK1211.EVENTS],
+ 'blocks': [('faq', _WK1211.FAQ)],
 })

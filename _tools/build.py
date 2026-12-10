@@ -588,11 +588,11 @@ def guide_html(n):
 for n in NEWS_ITEMS:
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"],
           "description": n["summary"], "datePublished": iso(n), "dateModified": iso(n, "updated"),
-          "image": [n["image"]], "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en-CA",
+          "image": [absurl(n["image"])], "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en-CA",
           "articleSection": "News", "isAccessibleForFree": True,
           "citation": [u for _, u in n["sources"]],
           "mainEntityOfPage": f'{SITE}/news/{n["slug"]}/'}
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{n["image"]}">\n' + article_meta(n, "News") + crumbs("News", "/news/", n["title"], f'/news/{n["slug"]}/')
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{absurl(n["image"])}">\n' + article_meta(n, "News") + crumbs("News", "/news/", n["title"], f'/news/{n["slug"]}/')
     _faq = [q for b in n["blocks"] if b[0] == "faq" for q in b[1]]
     if _faq:
         extra += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
