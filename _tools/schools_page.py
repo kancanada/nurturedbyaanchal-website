@@ -266,38 +266,37 @@ def facts_html(s):
             + "".join(parts) + (f'<p class="sp-links">{links}</p>' if links else ""))
 
 
+_YR = {}
+
+
+def year_rating(y, v):
+    if y not in _YR:
+        vals = sorted((x["tr"][y] for x in SCHOOLS if y in x["tr"]), reverse=True)
+        _YR[y] = vals
+    vals = _YR[y]; n = len(vals)
+    r = 1 + sum(1 for t in vals if t > v)
+    return round(10 * (n - r) / (n - 1), 1) if n > 1 else 10.0, r, n
+
+
 def trend_html(s):
     ys = [y for y in META["years"] if y in s["tr"]]
     if not ys:
         return ""
-    mx = max(abs(s["tr"][y]) for y in ys) or 1
-    rows = []
-    for y in ys:
-        v = round(s["tr"][y]); w = max(2, round(abs(v) / mx * 100))
-        word = "above" if v > 0 else ("below" if v < 0 else "at")
-        lab = f"{abs(v)} points {word} B.C." if v else "Same as B.C."
-        rows.append(f'<div class="tr-row"><span class="tr-y">{y}-{str(int(y) + 1)[2:]}</span>'
-                    f'<span class="tr-bar"><i class="{"up" if v >= 0 else "down"}" style="width:{w}%"></i></span>'
-                    f'<span class="tr-v">{lab}</span></div>')
-    vals = [round(s["tr"][y]) for y in ys]
-    allup, alldown = all(v > 0 for v in vals), all(v < 0 for v in vals)
-    first, last = vals[0], vals[-1]
     yl = lambda y: f"{y}-{str(int(y) + 1)[2:]}"
-    if allup:
-        sumtxt = f"Students at {html.escape(s['n'])} scored above the B.C. average every year from {yl(ys[0])} to {yl(ys[-1])}."
-    elif alldown:
-        sumtxt = f"Students at {html.escape(s['n'])} scored below the B.C. average every year from {yl(ys[0])} to {yl(ys[-1])}."
+    data = [(y,) + year_rating(y, s["tr"][y]) for y in ys]
+    rows = "".join(f'<div class="tr-row"><span class="tr-y">{yl(y)}</span>'
+                   f'<span class="tr-bar"><i style="width:{max(3, rv * 10):.0f}%"></i></span>'
+                   f'<span class="tr-v"><b>{rv}/10</b> · #{r:,} of {n:,}</span></div>' for y, rv, r, n in data)
+    f, l = data[0], data[-1]
+    if len(data) == 1:
+        txt = f"In {yl(f[0])}, {html.escape(s['n'])} rated {f[1]} out of 10."
+    elif abs(l[1] - f[1]) < 0.5:
+        txt = f"{html.escape(s['n'])} has rated about the same each year: {f[1]} out of 10 in {yl(f[0])} and {l[1]} in {yl(l[0])}."
     else:
-        sumtxt = f"Students at {html.escape(s['n'])} scored above the B.C. average in some years and below it in others."
-    ph = lambda v: f"{abs(v)} points {'above' if v > 0 else 'below'}" if v else "level with"
-    if len(vals) > 1:
-        if abs(last - first) < 5:
-            sumtxt += " The gap has stayed about the same."
-        else:
-            sumtxt += f" It went from {ph(first)} the B.C. average in {yl(ys[0])} to {ph(last)} in {yl(ys[-1])}."
-    return (f'<h2>How the school did each year</h2><p>{sumtxt}</p>'
-            f'<div class="tr-chart" role="img" aria-label="Points above or below the B.C. average by school year">{"".join(rows)}</div>'
-            f'<p class="sp-sub">Average of the four Grade 4 and 7 reading and math tests, compared with the B.C. average for the same year.</p>')
+        txt = f"{html.escape(s['n'])} went from {f[1]} out of 10 in {yl(f[0])} to {l[1]} in {yl(l[0])}."
+    return (f'<h2>Rating each year</h2><p>{txt}</p>'
+            f'<div class="tr-chart" role="img" aria-label="Rating out of 10 by school year">{rows}</div>'
+            f'<p class="sp-sub">Each year\'s rating uses only that year\'s Grade 4 and 7 reading and math results. The rating at the top of the page uses the last three years together.</p>')
 
 
 def school_page(s):
@@ -306,22 +305,20 @@ def school_page(s):
     dist = f'SD{int(s["dn"])} {s["d"]}' if s["dn"] and s["t"] == "P" else ""
     rows = "".join(
         f'<tr><th scope="row">{lab}</th><td>{s["cl"][k] if k in s["cl"] else "Not reported"}</td><td>{p[k]}</td>'
-        f'<td>{sgn(s["cl"][k] - p[k]) if k in s["cl"] else ""}</td></tr>' for k, lab in TESTS)
+        f'<td>{(("Higher by " if s["cl"][k] > p[k] else "Lower by ") + str(abs(round(s["cl"][k] - p[k])))) if k in s["cl"] and round(s["cl"][k] - p[k]) else ("Same" if k in s["cl"] else "")}</td></tr>' for k, lab in TESTS)
     yrs = "".join(f'<tr><th scope="row">{y}-{str(int(y) + 1)[2:]}</th><td>{sgn(s["tr"][y])}</td></tr>' for y in META["years"] if y in s["tr"])
     near = []
     if s["lat"] is not None:
         near = sorted((x for x in SCHOOLS if x is not s and x["lat"] is not None), key=lambda x: km(s, x))[:6]
     nrows = "".join(f'<tr><td><a href="{surl(x)}">{html.escape(x["n"])}</a><span class="sr-sub">{pub_label(x)} · {km(s, x):.1f} km</span></td>'
-                    f'<td class="sr-num">{sgn(x["s"])}</td><td class="sr-num">Top {x["pct"]}%</td></tr>' for x in near)
+                    f'<td class="sr-num">{rt(x)}/10</td><td class="sr-num">#{x["r"]} of {META["n"]:,}</td></tr>' for x in near)
     part = (f'{s["p"]}% of the {s["ex"]} students expected to write the FSA in {SY} wrote it.' if s["p"] is not None
             else f'{s["ex"]} students were expected to write the FSA in {SY}. The province hides exact participation counts for small groups.')
     if s["p"] is not None and s["p"] < 70:
         part += " With fewer students writing, the average says less about the whole school."
     small = f' Only {s["ex"]} students were expected to write, so one class can move its results a lot from year to year.' if s["ex"] < 20 else ""
-    better = "above" if s["s"] >= 0 else "below"
-    good = (f'By test results, yes: over the last three years its students scored {abs(round(s["s"]))} points {better} the B.C. average, '
-            f'ranking in the top {s["pct"]}% of B.C. elementary schools.' if s["pct"] <= 25 else
-            f'Its students scored {abs(round(s["s"]))} points {better} the B.C. average over the last three years, ranking #{s["r"]} of {META["n"]:,} schools in B.C.')
+    good = (f'By test results, it rates {rt(s)} out of 10 and ranks #{s["r"]} of {META["n"]:,} elementary schools in B.C.'
+            + (f', #{s["cr"]} of {s["cn"]} in {s["c"]}.' if s.get("cn", 0) > 1 else '.'))
     good += " Test scores are one piece. Visit, ask how the school supports kids like yours, and talk to families there."
     faq = [(f'Is {s["n"]} a good school?', good),
            (f'Where is {s["n"]}?', f'{html.escape(s["a"])}, {html.escape(s["c"])}, BC {s["pc"][:3]} {s["pc"][3:]}.'),
@@ -344,11 +341,11 @@ def school_page(s):
 <p>{html.escape(s["n"])} is a {kind} elementary school at {html.escape(s["a"])} in {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by Grade 4 and Grade 7 students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 literacy and {s["cl"].get("N4", "n/a")} in Grade 4 numeracy, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
 {facts_html(s)}
 <h2>{SY} results vs the B.C. average</h2>
-<div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Test</th><th scope="col">School</th><th scope="col">B.C.</th><th scope="col">Gap</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Test</th><th scope="col">This school</th><th scope="col">B.C. average</th><th scope="col">Compared with B.C.</th></tr></thead><tbody>{rows}</tbody></table></div>
 {trend_html(s)}
 <h2>How many students wrote the test</h2>
 <p>{part}</p>
-{f'<h2>Nearby elementary schools</h2><div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">School</th><th scope="col">Vs B.C.</th><th scope="col">In B.C.</th></tr></thead><tbody>{nrows}</tbody></table></div>' if nrows else ''}
+{f'<h2>Nearby elementary schools</h2><div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">School</th><th scope="col">Rating</th><th scope="col">Rank in B.C.</th></tr></thead><tbody>{nrows}</tbody></table></div>' if nrows else ''}
 <p class="sp-links"><a class="btn" href="{TOOL}#school-{s["id"]}">Compare with other schools</a> <a href="{maps}" target="_blank" rel="noopener">Map and directions</a>{f' · <a href="/schools/{CSLUG[s["c"]]}/">All schools in {html.escape(s["c"])}</a>' if s["c"] in CSLUG else ''}</p>
 {'<p class="sr-warn">The Vancouver School Board listed this school as full for 2026-27 kindergarten. It names full schools for 2027-28 on January 31, 2027. Priority registration runs November 1, 2026 to January 31, 2027.</p>' if s["full"] else ''}
 <h2>Questions parents ask</h2>
@@ -366,7 +363,7 @@ def school_page(s):
     title = f'{s["n"]} ranking {RY}: FSA results'
     if len(title) > 60:
         title = f'{s["n"]} ranking {RY}'
-    desc = (f'{s["n"]} ({s["c"]}) FSA results {SY}: {sgn(s["s"])} vs the B.C. average, #{s["r"]} of {META["n"]:,} B.C. elementary schools. '
+    desc = (f'{s["n"]} ({s["c"]}) ranking {RY}: rated {rt(s)}/10, #{s["r"]} of {META["n"]:,} B.C. elementary schools by FSA results. '
             f'Trend, nearby schools.')
     return title, desc, extra, body
 
