@@ -164,6 +164,7 @@ def footer(scripts=""):
       <p><a href="/privacy/">Privacy policy</a></p>
       <p><a href="/blog/">Blog</a></p>
       <p><a href="/news/">News</a></p>
+      <p><a href="/schools/">B.C. school rankings</a></p>
       <p><a href="/work-with-me/">Work with me (brands)</a></p>
     </div>
     <div>
