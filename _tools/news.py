@@ -732,8 +732,8 @@ NEWS = [
 {'slug': 'pacific-blue-cross-cyber-incident-what-bc-families-should-do',
  'title': 'Pacific Blue Cross down: cyber incident update for B.C. families',
  'summary': "Is Pacific Blue Cross still down? Pharmacies and dentists can direct bill again, but other claims are on hold. What it means for receipts, appointments and scam calls.",
- 'updated': '2026-12-06T06:40:00-08:00',
- 'updated_label': 'December 6, 2026',
+ 'updated': '2026-12-10T06:40:00-08:00',
+ 'updated_label': 'December 10, 2026',
  'date': '2026-11-30',
  'date_label': 'November 30, 2026',
  'read': '4 min read',
@@ -748,18 +748,18 @@ NEWS = [
             ('p',
              "For parents, this lands in the middle of a busy season: kids' dental cleanings, cold and flu prescriptions, and the year-end rush to use up benefits before December 31. Here is what "
              'the company has said so far, and what you can do in the meantime.'),
-            ('h', 'Is Pacific Blue Cross still down? (Update, December 6)'),
+            ('h', 'Is Pacific Blue Cross still down? (Update, December 10)'),
             ('p',
-             'Partly. Pharmacies and dentists can direct bill again. In its <a href="https://www.pac.bluecross.ca/" rel="noopener">latest notice</a>, last updated December 4 at 6:00 p.m., '
+             'Partly, and it has been since November 25. Pharmacies and dentists can direct bill again, but other claims are still on hold. In its <a href="https://www.pac.bluecross.ca/" rel="noopener">latest notice</a>, last updated December 9 at 1:25 p.m., '
              'Pacific Blue Cross says <strong>direct billing resumed for dental offices on December 2</strong> and <strong>for pharmacies on December 3</strong>, so both can once again send '
              'claims to Pacific Blue Cross electronically. That means you can fill a prescription at the counter the usual way. The company says claims that need a manual review may be delayed, '
              'and that claim payments will be processed once normal services resume.'),
             ('p',
              'For other providers, such as physiotherapists and massage therapists, Pacific Blue Cross says it is working to resume all other services as quickly as possible and '
              'has not given a date. Members are still asked to hold on to other claims and receipts until then.'),
-            ('h', 'How long will Pacific Blue Cross be down?'),
+            ('h', 'How long has Pacific Blue Cross been down, and how long will it be?'),
             ('p',
-             'There is no official end date yet. Pacific Blue Cross says restoring services is a complex process, and that it will share updates as more information becomes available. '
+             'The disruption began on Wednesday, November 25, so as of December 10 it has gone on for more than two weeks. There is no official end date yet: the December 9 notice still does not give one. Pacific Blue Cross says restoring services is a complex process, and that it will share updates as more information becomes available. '
              'Dental direct billing (December 2) and pharmacy direct billing (December 3) are the services it has said are back since the disruption began on November 25.'),
             ('p', "Answers from the company's updated FAQ that matter most for families:"),
             ('p',
