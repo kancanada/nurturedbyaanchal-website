@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Collect the latest news for each school page. Runs nightly in GitHub Actions; no AI.
+"""Collect the latest news for each school page. Runs weekly in GitHub Actions; no AI.
 
 Sources:
   1. The school's own website feed (<site>/feed/), for schools whose website we know
      (from _tools/school_facts.json links).
   2. Google News search for the school's exact name plus its city.
 
-Each night it refreshes every school with a known website, plus about 1/7 of the
-others (rotating by weekday), so all 1,238 are covered once a week.
+Runs once a week (Sunday) and refreshes every school.
 Writes data/school_news.json: {slug: {"checked": "YYYY-MM-DD", "items": [...]}}.
 """
 import json
@@ -111,9 +110,6 @@ def main():
     for s in schools:
         slug = s["slug"]
         site = (facts.get(slug, {}).get("links") or {}).get("school_website")
-        due = bool(site) or zlib.crc32(slug.encode()) % 7 == today.weekday()
-        if not due:
-            continue
         items = (school_feed(site) if site else []) + google_news(s["n"], s["c"])
         seen, fresh = set(), []
         for i in sorted(items, key=lambda x: x["_dt"], reverse=True):
