@@ -266,6 +266,40 @@ def facts_html(s):
             + "".join(parts) + (f'<p class="sp-links">{links}</p>' if links else ""))
 
 
+def trend_html(s):
+    ys = [y for y in META["years"] if y in s["tr"]]
+    if not ys:
+        return ""
+    mx = max(abs(s["tr"][y]) for y in ys) or 1
+    rows = []
+    for y in ys:
+        v = round(s["tr"][y]); w = max(2, round(abs(v) / mx * 100))
+        word = "above" if v > 0 else ("below" if v < 0 else "at")
+        lab = f"{abs(v)} points {word} B.C." if v else "Same as B.C."
+        rows.append(f'<div class="tr-row"><span class="tr-y">{y}-{str(int(y) + 1)[2:]}</span>'
+                    f'<span class="tr-bar"><i class="{"up" if v >= 0 else "down"}" style="width:{w}%"></i></span>'
+                    f'<span class="tr-v">{lab}</span></div>')
+    vals = [round(s["tr"][y]) for y in ys]
+    allup, alldown = all(v > 0 for v in vals), all(v < 0 for v in vals)
+    first, last = vals[0], vals[-1]
+    yl = lambda y: f"{y}-{str(int(y) + 1)[2:]}"
+    if allup:
+        sumtxt = f"Students at {html.escape(s['n'])} scored above the B.C. average every year from {yl(ys[0])} to {yl(ys[-1])}."
+    elif alldown:
+        sumtxt = f"Students at {html.escape(s['n'])} scored below the B.C. average every year from {yl(ys[0])} to {yl(ys[-1])}."
+    else:
+        sumtxt = f"Students at {html.escape(s['n'])} scored above the B.C. average in some years and below it in others."
+    ph = lambda v: f"{abs(v)} points {'above' if v > 0 else 'below'}" if v else "level with"
+    if len(vals) > 1:
+        if abs(last - first) < 5:
+            sumtxt += " The gap has stayed about the same."
+        else:
+            sumtxt += f" It went from {ph(first)} the B.C. average in {yl(ys[0])} to {ph(last)} in {yl(ys[-1])}."
+    return (f'<h2>How the school did each year</h2><p>{sumtxt}</p>'
+            f'<div class="tr-chart" role="img" aria-label="Points above or below the B.C. average by school year">{"".join(rows)}</div>'
+            f'<p class="sp-sub">Average of the four Grade 4 and 7 reading and math tests, compared with the B.C. average for the same year.</p>')
+
+
 def school_page(s):
     p = META["prov"]
     kind = "independent" if s["t"] == "I" else "public"
@@ -311,10 +345,8 @@ def school_page(s):
 {facts_html(s)}
 <h2>{SY} results vs the B.C. average</h2>
 <div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Test</th><th scope="col">School</th><th scope="col">B.C.</th><th scope="col">Gap</th></tr></thead><tbody>{rows}</tbody></table></div>
-<h2>Five-year trend</h2>
-<p>How far the school's average sat above or below the B.C. average each year (all four tests combined).</p>
-<div class="sp-trend">{spark_svg(s["tr"])}<div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">School year</th><th scope="col">Vs B.C.</th></tr></thead><tbody>{yrs}</tbody></table></div></div>
-<h2>Who wrote the test</h2>
+{trend_html(s)}
+<h2>How many students wrote the test</h2>
 <p>{part}</p>
 {f'<h2>Nearby elementary schools</h2><div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">School</th><th scope="col">Vs B.C.</th><th scope="col">In B.C.</th></tr></thead><tbody>{nrows}</tbody></table></div>' if nrows else ''}
 <p class="sp-links"><a class="btn" href="{TOOL}#school-{s["id"]}">Compare with other schools</a> <a href="{maps}" target="_blank" rel="noopener">Map and directions</a>{f' · <a href="/schools/{CSLUG[s["c"]]}/">All schools in {html.escape(s["c"])}</a>' if s["c"] in CSLUG else ''}</p>
