@@ -737,3 +737,4 @@ ul.sources li{margin:6px 0}
 .sp-news{list-style:none;padding:0;margin:.6em 0 .4em}.sp-news li{padding:.6em 0;border-bottom:1px solid #ecebe3}.sp-news li a{font-weight:500}.sp-news .sr-sub{display:block;margin-top:2px}
 .sp-tip{margin:1em 0;padding:.9em 1.1em;background:#f6f5ef;border-radius:12px}.sp-tip p{margin:0 0 .3em}.sp-tip cite{font-size:.85rem;color:#6b6b5a;font-style:normal}
 .sp-tipform{display:grid;gap:8px;max-width:620px;margin:1em 0 1.5em}.sp-tipform label{font-weight:600;font-size:.92rem}.sp-tipform textarea,.sp-tipform input{font:inherit;padding:10px 12px;border:1px solid #d9d7cc;border-radius:10px;width:100%;box-sizing:border-box}.sp-tipform .btn{justify-self:start}
+.tr-svg .to{stroke:#b5654a;stroke-width:2;stroke-dasharray:6 5}.tr-svg .tol{font-size:13px;fill:#b5654a;font-weight:600;font-family:Poppins,sans-serif}

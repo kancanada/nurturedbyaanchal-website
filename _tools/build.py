@@ -484,6 +484,12 @@ def render_blocks(blocks):
             out.append(f'<div class="ask"><h3>{html.escape(val)}</h3><p>{b[2]}</p><p class="follow-line">Follow me on Instagram for more like this, and tell me yours in a DM.</p><p><a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a> <a class="btn btn-ghost-dark" href="mailto:{EMAIL}?subject={html.escape(val)}">Email me</a></p></div>')
     return "\n    ".join(out)
 
+def crumbs(section, sec_path, title, path):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": section, "item": SITE + sec_path},
+        {"@type": "ListItem", "position": 3, "name": title, "item": SITE + path}]}) + '</script>\n'
+
 for p in POSTS:
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
           "description": p["summary"], "datePublished": iso(p), "dateModified": iso(p, "updated"),
@@ -491,7 +497,7 @@ for p in POSTS:
           "mainEntityOfPage": f'{SITE}/blog/{p["slug"]}/'}
     if p.get("image"):
         ld["image"] = [SITE + p["image"]]
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + article_meta(p, "Blog")
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + article_meta(p, "Blog") + crumbs("Blog", "/blog/", p["title"], f'/blog/{p["slug"]}/')
     write(f'/blog/{p["slug"]}/', head(p["title"], p["summary"], f'/blog/{p["slug"]}/', extra)
           + header("/blog/") + page_title(html.escape(p["title"]), html.escape(p["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post">
@@ -586,7 +592,7 @@ for n in NEWS_ITEMS:
           "articleSection": "News", "isAccessibleForFree": True,
           "citation": [u for _, u in n["sources"]],
           "mainEntityOfPage": f'{SITE}/news/{n["slug"]}/'}
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{n["image"]}">\n' + article_meta(n, "News")
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{n["image"]}">\n' + article_meta(n, "News") + crumbs("News", "/news/", n["title"], f'/news/{n["slug"]}/')
     _faq = [q for b in n["blocks"] if b[0] == "faq" for q in b[1]]
     if _faq:
         extra += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -877,7 +883,7 @@ for r in RECIPES:
         f'<a class="r-card" href="/recipes/{o["slug"]}/"><img src="{o["image"]}" alt="{html.escape(o["title"])}" loading="lazy"><span class="r-meta">{o["prep"] + o["cook"]} min</span><h3>{html.escape(o["title"])}</h3></a>'
         for o in [o for o in RECIPES if o["slug"] != r["slug"] and o.get("cat") == r.get("cat")][:3] or [o for o in RECIPES if o["slug"] != r["slug"]][:3])
     toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in [("about", "What is it"), ("ingredients", "Ingredients"), ("how", "How to make it"), ("tips", "Expert tips"), ("faqs", "FAQs"), ("recipe", "Recipe card")])
-    write(f'/recipes/{r["slug"]}/', head(r["title"], r["summary"], f'/recipes/{r["slug"]}/', extra + f'<meta property="og:image" content="{absurl(r["image"])}">\n')
+    write(f'/recipes/{r["slug"]}/', head(r["title"], r["summary"], f'/recipes/{r["slug"]}/', extra + crumbs("Recipes", "/recipes/", r["title"], f'/recipes/{r["slug"]}/') + f'<meta property="og:image" content="{absurl(r["image"])}">\n')
           + header("/recipes/") + page_title(html.escape(r["title"]), html.escape(r["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post rp">
     <p class="meta-line">By Aanchal Bathija · {html.escape(r.get("cat",""))} · {r["prep"] + r["cook"]} min · serves 2 or 4</p>
@@ -948,6 +954,11 @@ with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     _mod = {f"/blog/{x['slug']}/": iso(x, "updated") for x in POSTS}
     _mod.update({f"/news/{x['slug']}/": iso(x, "updated") for x in list(NEWS_ITEMS) + list(PICKS)})
+    _mod.update({f"/recipes/{x['slug']}/": x["date"] for x in RECIPES if x.get("date")})
+    try:
+        _mod.update(_SP.SCHOOL_MOD)
+    except NameError:
+        pass
     for p in paths:
         lm = f"<lastmod>{_mod[p]}</lastmod>" if p in _mod else ""
         f.write(f"  <url><loc>{SITE}{p}</loc>{lm}</url>\n")

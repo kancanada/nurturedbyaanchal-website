@@ -283,7 +283,7 @@ def trend_html(s):
     if not ys:
         return ""
     data = [(int(y), year_rating(y, s["tr"][y])[1]) for y in ys]
-    rs = [r for _, r in data]
+    rs = [r for _, r in data] + [s["r"]]
     lo, hi = min(rs), max(rs)
     pad = max(20, (hi - lo) * 0.25)
     top, bot = max(1, lo - pad), hi + pad
@@ -298,7 +298,10 @@ def trend_html(s):
     pts = " ".join(f"{xs(i):.1f},{yv(r):.1f}" for i, (_, r) in enumerate(data))
     dots = "".join(f'<circle cx="{xs(i):.1f}" cy="{yv(r):.1f}" r="5" class="td"><title>{y}: #{r:,}</title></circle>'
                    f'<text x="{xs(i):.1f}" y="{H - 12}" class="tl" text-anchor="middle">{y}</text>' for i, (y, r) in enumerate(data))
-    svg = (f'<svg class="tr-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Rank in B.C. by year">{grid}'
+    oy = yv(s["r"])
+    overall = (f'<line x1="{L}" x2="{W - R}" y1="{oy:.1f}" y2="{oy:.1f}" class="to"/>'
+               f'<text x="{W - R}" y="{oy - 7:.1f}" class="tol" text-anchor="end">Overall #{s["r"]:,}</text>')
+    svg = (f'<svg class="tr-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Rank in B.C. by year">{grid}{overall}'
            f'<text x="{L - 10}" y="{T - 14}" class="tl" text-anchor="end">Rank</text>'
            f'<polyline points="{pts}" class="tp"/>{dots}</svg>')
     (y0, r0), (y1, r1) = data[0], data[-1]
@@ -311,8 +314,9 @@ def trend_html(s):
         txt = f"{nm} went from #{r0:,} in {y0} to #{r1:,} in {y1} among B.C. elementary schools."
     else:
         txt = f"{nm} ranked #{r0:,} in B.C. in both {y0} and {y1}."
+    txt += f' Its overall rank of #{s["r"]:,}, at the top of the page, averages the last three years, so one year doesn\'t swing it too much.'
     return (f'<h2>Rank in B.C. each year</h2><p>{txt} Higher on the chart is better.</p>{svg}'
-            f'<p class="sp-sub">Each year is ranked on that year\'s Grade 4 and 7 reading and math tests, written in the fall. The rank at the top of the page uses the last three years together.</p>')
+            f'<p class="sp-sub">Each dot is that year\'s rank on its own, from the Grade 4 and 7 reading and math tests written in the fall. The dashed line is the overall rank.</p>')
 
 
 _ROOT = Path(__file__).parent.parent
@@ -410,6 +414,10 @@ def school_page(s):
 """
     ld_ = {"@context": "https://schema.org", "@type": "ElementarySchool", "name": s["n"],
            "address": {"@type": "PostalAddress", "streetAddress": s["a"], "addressLocality": s["c"], "addressRegion": "BC", "postalCode": s["pc"], "addressCountry": "CA"}}
+    _site = ((FACTS.get(s["slug"]) or {}).get("links") or {}).get("school_website")
+    if _site:
+        ld_["url"] = _site
+        ld_["sameAs"] = [_site]
     if s["lat"] is not None:
         ld_["geo"] = {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lng"]}
     fq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -484,8 +492,22 @@ def index_page():
 DATE_LABEL = "December 4, 2026"
 
 
+SCHOOL_MOD = {}
+BASE_MOD = "2026-12-09"
+
+
+def school_mod(s):
+    d = [BASE_MOD, (FACTS.get(s["slug"]) or {}).get("on") or "", (SNEWS.get(s["slug"]) or {}).get("checked") or ""]
+    return max(x for x in d if x)
+
+
 def build_all(write, head, header, footer, tail):
     paths = []
+    for s in SCHOOLS:
+        SCHOOL_MOD[surl(s)] = school_mod(s)
+    for c in CITY_PAGES:
+        SCHOOL_MOD[f"/schools/{CSLUG[c]}/"] = max(SCHOOL_MOD[surl(s)] for s in SCHOOLS if s["c"] == c)
+    SCHOOL_MOD["/schools/"] = max(SCHOOL_MOD.values())
     for path, (t, d, x, b) in [("/schools/", index_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
         write(path, head(t, d, path, x) + header("/schools/") + b + tail + footer())
         paths.append(path)
