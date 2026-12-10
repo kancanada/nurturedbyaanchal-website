@@ -730,3 +730,4 @@ ul.sources li{margin:6px 0}
 .sp-stats b small{font-size:.5em;color:var(--muted);font-weight:400}
 @media (min-width:901px) and (max-width:1200px){.site-nav{gap:14px}.site-nav a{font-size:.92rem}.site-nav .btn{padding:11px 16px}.site-header .wrap{padding:0 24px}}
 .sr-simple td a{overflow-wrap:anywhere}@media (max-width:400px){.sr-simple td,.sr-simple th{padding:9px 5px}}
+.sp-facts{margin:.4em 0 1.2em;padding-left:1.2em}.sp-facts li{margin:.35em 0;line-height:1.55}.sp-src{font-size:.78rem;color:#6b6b5a;white-space:nowrap;margin-left:.25em}.sp-src::before{content:"Source: "}

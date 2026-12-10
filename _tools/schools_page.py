@@ -1,6 +1,7 @@
 """Interactive B.C. school rankings page (layout 'schools' in news.py).
 Data: /data/bc-schools-fsa.json, built by _tools/schools_data.py from B.C. open data (FSA + school locations)."""
-import html, json, os
+import html, json, os, re
+from pathlib import Path
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DATA = json.load(open(os.path.join(ROOT, "data", "bc-schools-fsa.json")))
@@ -226,6 +227,45 @@ def crumbs(items):
     return f'<p class="sp-crumbs">{vis}</p>', f'<script type="application/ld+json">{json.dumps(ld_)}</script>\n'
 
 
+FACTS = json.load(open(Path(__file__).parent / "school_facts.json", encoding="utf-8")) if (Path(__file__).parent / "school_facts.json").exists() else {}
+FACT_GROUPS = [("Grades and programs", ("grades", "programs", "french_immersion", "enrollment", "accreditation", "preschool")),
+               ("The school day", ("bell_times", "school_day", "care", "before_after_care", "lunch", "uniforms", "policies")),
+               ("Getting in", ("kindergarten", "catchment", "admissions", "tuition")),
+               ("Clubs, sports and events", ("activities", "athletics", "community")),
+               ("Building and history", ("building", "facilities", "history", "nearby")),
+               ("Contact", ("contact",))]
+LINK_LABELS = {"school_website": "School website", "catchment_map": "Catchment map", "kindergarten_registration": "Kindergarten registration", "french_immersion": "French immersion"}
+
+
+def src_label(u):
+    h = re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+    return h
+
+
+def facts_html(s):
+    f = FACTS.get(s["slug"])
+    if not f or not f["facts"]:
+        return ""
+    used, parts = set(), []
+    for title, topics in FACT_GROUPS + [("More", None)]:
+        items = [x for x in f["facts"] if (topics is None and x["topic"] not in used) or (topics and x["topic"] in topics)]
+        if topics: used.update(topics)
+        if not items: continue
+        lis = "".join(f'<li>{html.escape(x["text"])} <a class="sp-src" href="{html.escape(x["source"])}" rel="noopener" target="_blank">{html.escape(src_label(x["source"]))}</a></li>' for x in items)
+        parts.append(f"<h3>{title}</h3><ul class=\"sp-facts\">{lis}</ul>")
+    links = " · ".join(f'<a href="{html.escape(u)}" rel="noopener" target="_blank">{LINK_LABELS.get(k, k.replace("_", " ").capitalize())}</a>' for k, u in f["links"].items())
+    bby = (' Kindergarten registration and French immersion for all Burnaby public schools are on the <a href="/schools/burnaby/#burnaby-registration">Burnaby schools page</a>.'
+           if s["c"] == "Burnaby" and s["t"] == "P" else "")
+    from datetime import date as _d
+    try:
+        when = _d.fromisoformat(f["on"]).strftime("%B %-d, %Y")
+    except Exception:
+        when = ""
+    return (f'<h2 id="parents">What parents should know about {html.escape(s["n"])}</h2>'
+            f'<p class="sp-sub">From the school&#x27;s and district&#x27;s own websites{", checked " + when if when else ""}. Each line links to its source.{bby}</p>'
+            + "".join(parts) + (f'<p class="sp-links">{links}</p>' if links else ""))
+
+
 def school_page(s):
     p = META["prov"]
     kind = "independent" if s["t"] == "I" else "public"
@@ -268,6 +308,7 @@ def school_page(s):
   {f'<div><b>#{s["cr"]}</b><span>of {s["cn"]} in {html.escape(s["c"])}</span></div>' if s.get("cn", 0) > 1 else ''}
 </div>
 <p>{html.escape(s["n"])} is a {kind} elementary school at {html.escape(s["a"])} in {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by Grade 4 and Grade 7 students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 literacy and {s["cl"].get("N4", "n/a")} in Grade 4 numeracy, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
+{facts_html(s)}
 <h2>{SY} results vs the B.C. average</h2>
 <div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Test</th><th scope="col">School</th><th scope="col">B.C.</th><th scope="col">Gap</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>Five-year trend</h2>
@@ -298,6 +339,13 @@ def school_page(s):
     return title, desc, extra, body
 
 
+BBY_REG = ('<h2 id="burnaby-registration">Kindergarten and French immersion in Burnaby</h2>'
+           '<p>Burnaby School District takes kindergarten registration online, starting in February for the next school year '
+           '(<a href="https://burnabyschools.ca/kindergarten-registration/" rel="noopener" target="_blank">burnabyschools.ca</a>).</p>'
+           '<p>French immersion applications are accepted in February. Each year in early March, the district holds a lottery for French immersion '
+           '(<a href="https://burnabyschools.ca/french-immersion/" rel="noopener" target="_blank">burnabyschools.ca</a>).</p>')
+
+
 def city_page(c):
     lst = BYCITY[c]
     pub = [s for s in lst if s["t"] == "P"]; ind = [s for s in lst if s["t"] == "I"]; fi = [s for s in lst if s["fi"]]
@@ -318,6 +366,7 @@ def city_page(c):
 <p>{intro}</p>
 <p><a class="btn" href="{TOOL}?city={html.escape(c).replace(" ", "+")}">Filter, map and compare {html.escape(c)} schools</a></p>
 {city_table(lst)}
+{BBY_REG if c == "Burnaby" else ""}
 <h2>How these rankings work</h2>
 <p>Ratings run from 0 to 10, where 10 is the top school in B.C. They come from each school's average score on the province's Grade 4 and 7 reading and math tests (FSA) over the last three years, compared with the B.C. average.</p>
 <h2>Other cities</h2><p class="sp-cities">{others}</p>
