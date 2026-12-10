@@ -3,6 +3,72 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'bank-of-canada-rate-hike-december-2026-bc-families',
+ 'title': 'Bank of Canada raises rate to 2.75%: what it means for B.C. families',
+ 'summary': 'The Bank of Canada raised its key rate to 2.75% on December 9, and big banks moved prime to 4.95%. What changes for variable mortgages, lines of credit and family budgets.',
+ 'date': '2026-12-09',
+ 'date_label': 'December 9, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-09T16:50:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Ottawa_-_ON_-_Bank_of_Canada.jpg?width=1600',
+ 'image_alt': 'The Bank of Canada head office on Wellington Street in Ottawa, a stone building between two glass towers',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Ottawa_-_ON_-_Bank_of_Canada.jpg" rel="noopener">Wladyslaw</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, via Wikimedia Commons',
+ 'blocks': [('p',
+             'If your family has a variable-rate mortgage or a line of credit, borrowing just got a little more expensive. On December 9, the <a '
+             'href="https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/" rel="noopener">Bank of Canada</a> raised its key interest rate by 0.25 percentage points, '
+             'from 2.5% to 2.75%. Within hours, Canada\'s big banks raised their prime rate from 4.70% to 4.95%, starting December 10.'),
+            ('p',
+             'It is the second quarter-point increase in a row: the Bank also raised the rate in <a href="https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/" '
+             'rel="noopener">October</a>. Here is what changed, why, and what it means for a household budget in B.C.'),
+            ('h', 'What changed on December 9'),
+            ('table',
+             ['What', 'Before', 'Now'],
+             [['Bank of Canada policy rate', '2.5%', '2.75%'],
+              ['Big banks\' prime rate', '4.70%', '4.95% (from Dec. 10)'],
+              ['Next Bank of Canada decision', '', 'January 27, 2027']],
+             'Bank of Canada rate and prime rate, December 2026'),
+            ('p',
+             'RBC, TD, BMO, CIBC, Scotiabank, National Bank, Laurentian Bank and Desjardins all announced the higher prime rate, the <a '
+             'href="https://ca.finance.yahoo.com/news/rbc-td-bmo-cibc-others-202304911.html" rel="noopener">Financial Post</a> reported. <a '
+             'href="https://www.newswire.ca/news-releases/td-canada-trust-announces-change-to-td-prime-rate-883959807.html" rel="noopener">TD</a> confirmed its prime rate rises to 4.95% '
+             'on December 10.'),
+            ('h', 'Why the Bank raised rates'),
+            ('p',
+             'In its announcement, the Bank said the economy has held up better than expected while inflation is still too high. Inflation was 3.1% in October, and the economy grew '
+             '2.2% in the third quarter. The Bank also said growth in the first three quarters of 2026 was stronger than it had estimated, and that rising producer and import prices '
+             'are expected to push consumer prices up in the coming months. It called this hike a way to remove stimulus the economy no longer needs, and it did not promise what '
+             'happens next: future moves depend on the data.'),
+            ('h', 'What it means for your family'),
+            ('p',
+             '• <strong>Variable-rate mortgage with fixed payments:</strong> most of these borrowers will see the same monthly payment, but more of it now goes to interest. The <a '
+             'href="https://ca.news.yahoo.com/no-panic-just-yet-bank-233908542.html" rel="noopener">Vancouver Sun</a> puts it at about $21 more interest a month for every $100,000 '
+             'borrowed, which is roughly $104 a month on a $500,000 balance.<br>'
+             '• <strong>Adjustable-rate mortgage:</strong> here the payment itself goes up. The Vancouver Sun says each quarter-point adds about $14 a month per $100,000, or roughly $90 on '
+             'a $500,000 mortgage.<br>'
+             '• <strong>Fixed-rate mortgage:</strong> your rate does not change until renewal. If you renew in 2027, it is worth asking your lender or a mortgage broker about rates early.<br>'
+             '• <strong>Home equity line of credit (HELOC) or line of credit:</strong> these usually follow prime, so the rate rises by the same 0.25 points. On a $10,000 balance, that is '
+             'about $25 more interest a year.<br>'
+             '• <strong>Savings:</strong> some banks may pay a little more on savings accounts, but that is each bank\'s own decision, so check your rate rather than assume it changed.'),
+            ('p',
+             'The Vancouver Sun also reported that B.C. mortgage brokers expect the hike to push home ownership further out of reach for some buyers, while one Vancouver broker said '
+             'there is no sign of the kind of panic families felt in 2023. If your payment is getting close to what lenders call a trigger rate, where the payment no longer covers the '
+             'interest, call your lender now rather than waiting for a letter.'),
+            ('h', 'What this does not change'),
+            ('p',
+             'Government benefits are not tied to the Bank of Canada rate. The <a href="/news/canada-child-benefit-december-11-2026-payment-early/">Canada Child Benefit for December</a> '
+             'still arrives on Friday, December 11, and <a href="/news/icbc-basic-rates-frozen-until-2028-bc-families/">ICBC basic insurance rates</a> stay frozen until March 2028. '
+             'If you are building savings for a child, the <a href="/news/bc-education-savings-grant-ending-2028/">B.C. RESP grant</a> is also unaffected.'),
+            ('think',
+             'Rate news can feel like it belongs to someone else in the house. It doesn\'t. Whether you earn the paycheque or run the home, you should know what kind of mortgage you have, '
+             'when it renews and what it costs each month. Tonight is a good night to look at it together.')],
+ 'sources': [('Bank of Canada, December 9, 2026: Bank of Canada raises the policy rate by 25 basis points to 2¾%', 'https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/'),
+             ('Bank of Canada, October 28, 2026: Bank of Canada raises the policy rate by 25 basis points to 2½%', 'https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/'),
+             ('TD Canada Trust (Newswire), December 9, 2026: TD Canada Trust announces change to TD Prime Rate',
+              'https://www.newswire.ca/news-releases/td-canada-trust-announces-change-to-td-prime-rate-883959807.html'),
+             ('Financial Post (via Yahoo Finance), December 9, 2026: RBC, TD, BMO, CIBC, Scotiabank and others raise their prime rate to 4.95%',
+              'https://ca.finance.yahoo.com/news/rbc-td-bmo-cibc-others-202304911.html'),
+             ('Vancouver Sun (via Yahoo News), December 9, 2026: No panic just yet, but Bank of Canada rate hike puts home ownership in B.C. further out of reach for some',
+              'https://ca.news.yahoo.com/no-panic-just-yet-bank-233908542.html')]},
 {'slug': 'shein-baby-rattle-teether-set-recall-choking-canada',
  'title': 'Recall: SHEIN baby rattle and teether set in Canada over choking risk',
  'summary': 'A seven-piece baby rattle and teether set sold by SHEIN is recalled in Canada because it has small parts. How to check yours, what to do, plus a swing seat recall.',

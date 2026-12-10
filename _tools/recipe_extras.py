@@ -1,6 +1,32 @@
 """Swasthi-style extra sections for each recipe: about, substitutes, tips, FAQs."""
 
 EXTRAS = {
+'homemade-paneer-recipe-soft-paneer-toddlers': {'name': 'paneer',
+ 'about': 'Paneer is a fresh, unaged Indian cheese made by curdling hot milk with an acid such as lemon juice, vinegar or yogurt, then draining and pressing the curds into a block. '
+          'Because it is made without rennet, it does not melt when heated, which is why it holds its shape in curries, tikka and bhurji. The same curds, drained but not pressed, '
+          'are called chhena and are used for sweets like rasgulla.',
+ 'subs': [],
+ 'tips': ['Use whole milk (3.25% in Canada). Low-fat, UHT and ultra-filtered milk give less paneer, and many readers say they curdle badly.',
+          'Turn off the heat before you add the lemon juice, and stop adding it as soon as the whey turns clear and greenish. Too much acid makes paneer hard.',
+          'Do not keep cooking the curds once they separate. Extra heat is the most common cause of rubbery paneer.',
+          'Rinse the curds with cold water. It stops the cooking and takes away the lemon taste.',
+          'Press lightly and briefly for soft paneer to crumble, and longer under more weight for firm cubes that hold up in curry.'],
+ 'faqs': [('How do you make paneer soft?',
+           'Use whole milk, add only as much lemon juice as it takes to curdle, take it off the heat straight away and press it lightly for under an hour. Dassana\'s Veg Recipes '
+           'also suggests hanging the curds instead of pressing them for a softer result.'),
+          ('Why is my milk not curdling for paneer?',
+           'Usually the milk is ultra-pasteurized or UHT, or it was not hot enough. Bring it back to a boil, turn off the heat and add the lemon juice 1 tsp at a time. If it still '
+           'will not split, try a different brand of plain pasteurized whole milk.'),
+          ('How much paneer does 1 litre of milk make?',
+           'About 200 g, the yield Dassana\'s Veg Recipes and Indian Healthy Recipes report. Readers on Cook with Manali report roughly 150 to 225 g, depending on the milk.'),
+          ('Can toddlers eat homemade paneer?',
+           'Many families offer paneer to toddlers because it is soft and mild. Make it with pasteurized milk, crumble it or cut it into small, thin pieces, and sit with your '
+           'little one while they eat.'),
+          ('How long does homemade paneer last?',
+           'Keep it in an airtight container in the fridge, covered with water that you change daily, for 2 to 3 days. You can also freeze cubes for up to a month and thaw them '
+           'in warm water.'),
+          ('What can I do with the leftover whey?',
+           'Use the lemon whey instead of water to knead roti or paratha dough, or to cook dal or rice. It keeps in the fridge for 2 to 3 days.')]},
 'semiya-upma-recipe-toddlers-soft-vermicelli-upma': {'name': 'semiya upma',
  'about': 'Semiya upma (also called vermicelli upma, seviyan upma or sevai uppittu) is a South Indian breakfast made with thin wheat or rice vermicelli cooked in a tempering of mustard seeds, '
           'lentils and curry leaves, usually with onion and vegetables, and finished with lemon and coriander. It is made the same way as rava upma, with vermicelli in place of semolina.',

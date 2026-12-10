@@ -1110,6 +1110,51 @@ RECIPES = [
            'Cook the carrot, beans and peas until soft, then add water and salt and bring to a rolling boil.',
            'Add the vermicelli, cook until the water is absorbed, then cover and rest for 5 minutes.',
            "Finish with lemon and coriander, spoon out the kids' portion, then top the grown-ups' plates with nuts and chilli fried in ghee."]}
+,
+{'slug': 'homemade-paneer-recipe-soft-paneer-toddlers',
+ 'title': 'Homemade paneer recipe: soft paneer for toddlers, with 2 ingredients',
+ 'cat': 'Toddler meals',
+ 'summary': 'How to make paneer at home with whole milk and lemon juice: soft enough to crumble for a toddler, or pressed longer into firm cubes for curry. About 400 g, plus an hour to press.',
+ 'prep': 10,
+ 'cook': 20,
+ 'servings': 4,
+ 'date': '2026-12-09',
+ 'colour': '#C9A86A',
+ 'source': 'researched',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Panir_Paneer_Indian_cheese_fresh.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Panir_Paneer_Indian_cheese_fresh.jpg" rel="noopener">Sonja Pauen (Stanhopea)</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/de/deed.en" rel="noopener license">CC BY 2.0 DE</a>, via Wikimedia Commons',
+ 'story': ['Paneer is a fresh Indian cheese made by curdling hot milk with an acid such as lemon juice, then draining and pressing the curds. It needs no rennet and no ageing, and '
+           'it takes about 30 minutes of hands-on time. Homemade paneer is softer than most store-bought blocks, which makes it easy to crumble or cut small for a toddler. This '
+           'week, "homemade paneer recipe" is a Breakout search (the biggest jump Google shows) among rising paneer searches on Google Trends in Canada, when we checked on December 9.',
+           'What we learned from the top versions: <a href="https://www.indianhealthyrecipes.com/how-to-make-paneer/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) brings 2 '
+           'litres of full-fat milk to a gentle boil, turns off the heat before adding the acid, and stops heating as soon as it curdles, because overcooking makes paneer hard and '
+           'grainy. <a href="https://www.vegrecipesofindia.com/how-to-make-paneer-homemade-paneer/" rel="noopener">Dassana\'s Veg Recipes</a> gets about 200 g from each litre and '
+           'shows the trade-off most clearly: hanging the curds for about an hour gives softer paneer, while pressing under 500 to 600 g for 30 to 40 minutes gives a firmer block. '
+           '<a href="https://www.cookwithmanali.com/how-to-make-paneer-at-home-homemade-paneer-recipe/" rel="noopener">Cook with Manali</a>, written for North American kitchens, '
+           'uses 1 to 1.5 tbsp of vinegar or lemon per litre, added a little at a time, and rinses the curds in cold water to take away the sour taste. <a '
+           'href="https://www.tarladalal.com/paneer-recipe--how-to-make-paneer-424r" rel="noopener">Tarla Dalal</a> waits a minute after the boil before adding lemon and warns '
+           'that a heavy weight makes paneer dense and rubbery. Everyone agrees on whole milk, not low-fat or UHT milk.',
+           'We read the reader comments visible on the first three pages: 67 reader comments on Dassana\'s page, 99 on Cook with Manali and 35 on Indian Healthy Recipes, 201 in '
+           'all. The most common theme was the milk itself: 12 comments (7 on Cook with Manali, 3 on Dassana\'s page and 2 on Indian Healthy Recipes) were about milk that would '
+           'not curdle, needed far more acid than the recipe said, or was low-fat or ultra-pasteurized. Next came texture: 7 comments were about paneer that fell apart in curry '
+           'or came out hard and chewy, and the recipes themselves name the usual causes: too much acid, too much heat after curdling, or too much weight. 8 comments asked about '
+           'or reported yield. '
+           'Only 1 of the 201 mentioned kids.',
+           'This version is built for a family with a toddler: plain whole milk and fresh lemon, nothing else, and a shorter press so the paneer stays soft. Spoon out the '
+           'toddler\'s share as soft crumbles or thin strips, which follows <a '
+           'href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC\'s</a> advice to '
+           'cut food for young children into small pieces. Then press the rest longer for grown-up curries like our <a href="/recipes/palak-paneer-recipe-punjabi-style/">palak '
+           'paneer</a>, <a href="/recipes/matar-paneer-recipe-punjabi-style/">matar paneer</a> or <a href="/recipes/paneer-tikka-recipe-toddlers-stovetop-mild/">mild paneer '
+           'tikka</a>, or crumble it into <a href="/recipes/paneer-bhurji-lunchbox-wrap/">paneer bhurji wraps</a>.'],
+ 'ingredients': ['2 litres whole milk (3.25%), not UHT or ultra-filtered',
+                 '3 tbsp fresh lemon juice, plus a little more if needed',
+                 '4 cups cold water, for rinsing'],
+ 'steps': ['Bring the whole milk to a full boil in a heavy pot, stirring so it does not catch.',
+           'Turn off the heat, wait a minute, then stir in the lemon juice a spoon at a time until the curds separate from clear, greenish whey.',
+           'Drain through a muslin-lined colander, then rinse the curds with cold water and squeeze gently.',
+           'Hang for 30 minutes, then press under a light weight for 45 minutes to 1 hour for soft paneer, or longer for firm cubes.',
+           "Crumble or cut the kids' portion small, chill the rest and cut into cubes."]}
 ]
 
 POSTS = [
