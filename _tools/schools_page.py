@@ -282,21 +282,37 @@ def trend_html(s):
     ys = [y for y in META["years"] if y in s["tr"]]
     if not ys:
         return ""
-    yl = lambda y: f"{y}-{str(int(y) + 1)[2:]}"
-    data = [(y,) + year_rating(y, s["tr"][y]) for y in ys]
-    rows = "".join(f'<div class="tr-row"><span class="tr-y">{yl(y)}</span>'
-                   f'<span class="tr-bar"><i style="width:{max(3, rv * 10):.0f}%"></i></span>'
-                   f'<span class="tr-v"><b>{rv}/10</b> · #{r:,} of {n:,}</span></div>' for y, rv, r, n in data)
-    f, l = data[0], data[-1]
+    data = [(int(y), year_rating(y, s["tr"][y])[1]) for y in ys]
+    rs = [r for _, r in data]
+    lo, hi = min(rs), max(rs)
+    pad = max(20, (hi - lo) * 0.25)
+    top, bot = max(1, lo - pad), hi + pad
+    W, H, L, R, T, B = 460, 230, 62, 26, 34, 38
+    xs = lambda i: L + (W - L - R) * (i / (len(data) - 1) if len(data) > 1 else 0.5)
+    yv = lambda r: T + (H - T - B) * (r - top) / ((bot - top) or 1)
+    step = max(1, round((bot - top) / 4 / 10) * 10) or 1
+    ticks, t = [], (int(top) // step + 1) * step
+    while t < bot:
+        ticks.append(t); t += step
+    grid = "".join(f'<line x1="{L}" x2="{W - R}" y1="{yv(t):.1f}" y2="{yv(t):.1f}" class="tg"/><text x="{L - 10}" y="{yv(t) + 4:.1f}" class="tl" text-anchor="end">#{t:,}</text>' for t in ticks)
+    pts = " ".join(f"{xs(i):.1f},{yv(r):.1f}" for i, (_, r) in enumerate(data))
+    dots = "".join(f'<circle cx="{xs(i):.1f}" cy="{yv(r):.1f}" r="5" class="td"/><text x="{xs(i):.1f}" y="{yv(r) - 12:.1f}" class="tv" text-anchor="middle">#{r:,}</text>'
+                   f'<text x="{xs(i):.1f}" y="{H - 12}" class="tl" text-anchor="middle">{y}</text>' for i, (y, r) in enumerate(data))
+    svg = (f'<svg class="tr-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Rank in B.C. by year">{grid}'
+           f'<text x="{L - 10}" y="{T - 14}" class="tl" text-anchor="end">Rank</text>'
+           f'<polyline points="{pts}" class="tp"/>{dots}</svg>')
+    (y0, r0), (y1, r1) = data[0], data[-1]
+    nm = html.escape(s["n"])
     if len(data) == 1:
-        txt = f"In {yl(f[0])}, {html.escape(s['n'])} rated {f[1]} out of 10."
-    elif abs(l[1] - f[1]) < 0.5:
-        txt = f"{html.escape(s['n'])} has rated about the same each year: {f[1]} out of 10 in {yl(f[0])} and {l[1]} in {yl(l[0])}."
+        txt = f"{nm} ranked #{r0:,} in B.C. in {y0}."
+    elif r1 < r0:
+        txt = f"{nm} moved up from #{r0:,} in {y0} to #{r1:,} in {y1} among B.C. elementary schools."
+    elif r1 > r0:
+        txt = f"{nm} went from #{r0:,} in {y0} to #{r1:,} in {y1} among B.C. elementary schools."
     else:
-        txt = f"{html.escape(s['n'])} went from {f[1]} out of 10 in {yl(f[0])} to {l[1]} in {yl(l[0])}."
-    return (f'<h2>Rating each year</h2><p>{txt}</p>'
-            f'<div class="tr-chart" role="img" aria-label="Rating out of 10 by school year">{rows}</div>'
-            f'<p class="sp-sub">Each year\'s rating uses only that year\'s Grade 4 and 7 reading and math results. The rating at the top of the page uses the last three years together.</p>')
+        txt = f"{nm} ranked #{r0:,} in B.C. in both {y0} and {y1}."
+    return (f'<h2>Rank in B.C. each year</h2><p>{txt} Higher on the chart is better.</p>{svg}'
+            f'<p class="sp-sub">Each year is ranked on that year\'s Grade 4 and 7 reading and math tests, written in the fall. The rank at the top of the page uses the last three years together.</p>')
 
 
 def school_page(s):
