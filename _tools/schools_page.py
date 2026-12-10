@@ -296,7 +296,7 @@ def trend_html(s):
         ticks.append(t); t += step
     grid = "".join(f'<line x1="{L}" x2="{W - R}" y1="{yv(t):.1f}" y2="{yv(t):.1f}" class="tg"/><text x="{L - 10}" y="{yv(t) + 4:.1f}" class="tl" text-anchor="end">#{t:,}</text>' for t in ticks)
     pts = " ".join(f"{xs(i):.1f},{yv(r):.1f}" for i, (_, r) in enumerate(data))
-    dots = "".join(f'<circle cx="{xs(i):.1f}" cy="{yv(r):.1f}" r="5" class="td"/><text x="{xs(i):.1f}" y="{yv(r) - 12:.1f}" class="tv" text-anchor="middle">#{r:,}</text>'
+    dots = "".join(f'<circle cx="{xs(i):.1f}" cy="{yv(r):.1f}" r="5" class="td"><title>{y}: #{r:,}</title></circle>'
                    f'<text x="{xs(i):.1f}" y="{H - 12}" class="tl" text-anchor="middle">{y}</text>' for i, (y, r) in enumerate(data))
     svg = (f'<svg class="tr-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Rank in B.C. by year">{grid}'
            f'<text x="{L - 10}" y="{T - 14}" class="tl" text-anchor="end">Rank</text>'
