@@ -1,0 +1,23 @@
+name: School news (nightly)
+on:
+  schedule:
+    - cron: '17 10 * * *'   # 3:17 AM Vancouver (PDT) / 2:17 AM (PST)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
+      - run: python3 _tools/school_news.py
+      - run: python3 _tools/build.py > /dev/null
+      - run: |
+          git config user.name "Anuj Soni"
+          git config user.email "noreply@kancanada.com"
+          git add data/school_news.json schools
+          git diff --cached --quiet || (git commit -m "Nightly school news update" && git pull --rebase -q && git push)

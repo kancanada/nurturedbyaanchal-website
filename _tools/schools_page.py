@@ -315,6 +315,43 @@ def trend_html(s):
             f'<p class="sp-sub">Each year is ranked on that year\'s Grade 4 and 7 reading and math tests, written in the fall. The rank at the top of the page uses the last three years together.</p>')
 
 
+_ROOT = Path(__file__).parent.parent
+SNEWS = json.load(open(_ROOT / "data" / "school_news.json", encoding="utf-8")) if (_ROOT / "data" / "school_news.json").exists() else {}
+STIPS = json.load(open(Path(__file__).parent / "school_tips.json", encoding="utf-8")) if (Path(__file__).parent / "school_tips.json").exists() else {}
+
+
+def _d(iso):
+    from datetime import date as _dd
+    try:
+        return _dd.fromisoformat(iso).strftime("%b %-d, %Y")
+    except Exception:
+        return ""
+
+
+def news_html(s):
+    n = SNEWS.get(s["slug"]) or {}
+    items = n.get("items") or []
+    if not items:
+        return ""
+    lis = "".join(f'<li><a href="{html.escape(i["link"])}" rel="noopener nofollow" target="_blank">{html.escape(i["title"])}</a>'
+                  f'<span class="sr-sub">{html.escape(i.get("source") or "")}{" · " if i.get("source") else ""}{_d(i["date"])}</span></li>' for i in items)
+    return (f'<h2 id="news">Latest news about {html.escape(s["n"])}</h2><ul class="sp-news">{lis}</ul>'
+            f'<p class="sp-sub">Headlines link to the school, the district or the news outlet. Checked {_d(n.get("checked", ""))}.</p>')
+
+
+def tips_html(s):
+    tips = STIPS.get(s["slug"]) or []
+    shown = "".join(f'<blockquote class="sp-tip"><p>{html.escape(t["text"])}</p><cite>{html.escape(t.get("who") or "A parent")}, {html.escape(t.get("when", ""))}</cite></blockquote>' for t in tips)
+    subj = f"Parent tip: {s['n']} ({s['slug']})"
+    return (f'<h2 id="tips">Parent tips for {html.escape(s["n"])}</h2>'
+            + (shown or f'<p>No tips yet. If your child goes to {html.escape(s["n"])}, what should a new family know?</p>')
+            + f'<form class="sp-tipform" onsubmit="var f=this,b=encodeURIComponent(f.tip.value+\'\\n\\nName to show: \'+(f.who.value||\'A parent\'));location.href=\'mailto:aanchal@nurturedbyaanchal.com?subject={html.escape(subj).replace(" ", "%20")}&body=\'+b;return false">'
+              '<label for="tip">Your tip</label><textarea id="tip" name="tip" rows="4" required maxlength="1200" placeholder="Drop-off, before-school care, the parent community, what you wish you knew..."></textarea>'
+              '<label for="who">First name to show (optional)</label><input id="who" name="who" maxlength="40" placeholder="A parent">'
+              '<p class="sp-sub">Please don\'t name teachers, staff or children. Tips are read before they appear here.</p>'
+              '<button class="btn" type="submit">Send my tip</button></form>')
+
+
 def school_page(s):
     p = META["prov"]
     kind = "independent" if s["t"] == "I" else "public"
@@ -356,6 +393,7 @@ def school_page(s):
 </div>
 <p>{html.escape(s["n"])} is a {kind} elementary school at {html.escape(s["a"])} in {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by Grade 4 and Grade 7 students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 literacy and {s["cl"].get("N4", "n/a")} in Grade 4 numeracy, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
 {facts_html(s)}
+{news_html(s)}
 <h2>{SY} results vs the B.C. average</h2>
 <div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Test</th><th scope="col">This school</th><th scope="col">B.C. average</th><th scope="col">Compared with B.C.</th></tr></thead><tbody>{rows}</tbody></table></div>
 {trend_html(s)}
@@ -366,6 +404,7 @@ def school_page(s):
 {'<p class="sr-warn">The Vancouver School Board listed this school as full for 2026-27 kindergarten. It names full schools for 2027-28 on January 31, 2027. Priority registration runs November 1, 2026 to January 31, 2027.</p>' if s["full"] else ''}
 <h2>Questions parents ask</h2>
 <div class="sr-faq">{"".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in faq)}</div>
+{tips_html(s)}
 <p><small>How we calculate this: the gap between the school's average FSA score and the B.C. average in each of the four tests, averaged over {META["rankyears"][0]} to {META["last"]}. Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. Not affiliated with the Fraser Institute. <a href="{TOOL}#how">More on the method</a>.</small></p>
 </div></section>
 """
