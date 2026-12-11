@@ -301,7 +301,7 @@ def trend_html(s):
     oy = yv(s["r"])
     overall = (f'<line x1="{L}" x2="{W - R}" y1="{oy:.1f}" y2="{oy:.1f}" class="to"/>'
                f'<text x="{W - R}" y="{oy - 7:.1f}" class="tol" text-anchor="end">Overall #{s["r"]:,}</text>')
-    svg = (f'<svg class="tr-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Rank in B.C. by year">{grid}{overall}'
+    svg = (f'<svg class="tr-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Rank in B.C. by year">{grid}'
            f'<text x="{L - 10}" y="{T - 14}" class="tl" text-anchor="end">Rank</text>'
            f'<polyline points="{pts}" class="tp"/>{dots}</svg>')
     (y0, r0), (y1, r1) = data[0], data[-1]
@@ -314,9 +314,9 @@ def trend_html(s):
         txt = f"{nm} went from #{r0:,} in {y0} to #{r1:,} in {y1} among B.C. elementary schools."
     else:
         txt = f"{nm} ranked #{r0:,} in B.C. in both {y0} and {y1}."
-    txt += f' Its overall rank of #{s["r"]:,}, at the top of the page, averages the last three years, so one year doesn\'t swing it too much.'
     return (f'<h2>Rank in B.C. each year</h2><p>{txt} Higher on the chart is better.</p>{svg}'
-            f'<p class="sp-sub">Each dot is that year\'s rank on its own, from the Grade 4 and 7 reading and math tests written in the fall. The dashed line is the overall rank.</p>')
+            f'<p class="tr-avg"><strong>3-year average rank: #{s["r"]:,}</strong></p>'
+            f'<p class="sp-sub">Each dot is that year\'s rank on its own, from the Grade 4 and 7 reading and math tests written in the fall.</p>')
 
 
 _ROOT = Path(__file__).parent.parent
