@@ -228,6 +228,8 @@ def crumbs(items):
 
 
 FACTS = json.load(open(Path(__file__).parent / "school_facts.json", encoding="utf-8")) if (Path(__file__).parent / "school_facts.json").exists() else {}
+ONLINE = re.compile(r"online|distributed|virtual|\bDL\b|distance|home ?learn|e-?learn", re.I)
+def POBOX(s): return bool(re.match(r"\s*(p\.?\s*o\.?\s*)?box\b", s["a"] or "", re.I))
 INTROS = json.load(open(Path(__file__).parent / "school_intros.json", encoding="utf-8")) if (Path(__file__).parent / "school_intros.json").exists() else {}
 FACT_GROUPS = [("Grades and programs", ("grades", "programs", "french_immersion", "enrollment", "accreditation", "preschool")),
                ("The school day", ("bell_times", "school_day", "care", "before_after_care", "lunch", "uniforms", "policies")),
@@ -243,14 +245,38 @@ def src_label(u):
     return h
 
 
+FACT_GROUPS2 = [("Grades and programs", ("grades", "programs", "french_immersion", "enrollment", "accreditation", "preschool", "tuition")),
+                ("Before and after school", ("care", "before_after_care")),
+                ("The school day", ("bell_times", "school_day", "lunch")),
+                ("Getting in", ("kindergarten", "catchment", "admissions")),
+                ("Clubs and sports", ("activities", "athletics"))]
+_PRI = ["grades", "french_immersion", "programs", "tuition", "care", "before_after_care", "admissions", "kindergarten", "catchment", "bell_times", "athletics", "activities", "enrollment", "preschool", "school_day", "lunch", "accreditation"]
+_DROP = re.compile(r"mission|committed|commitment|philosophy|cornerstone|motto|\bvision\b|values were|FCI|replacement value|projects? (enrol|enroll)|seismic|air handl|heat pump|roof|renovat|construction|capital|fundrais|PAC |PAC\.|Purdy|bake sale|movie night|pancake|newsletter|Twitter|Instagram|Facebook|blog|vice principal|head teacher|principal|supply list|uniform|hoodie|dress code|cardigan|crest|hot lunch|MunchaLunch|Munch A Lunch|lunch program|wait outside|no longer|SkyTrain|shopping|dining|winter concert|Christmas concert|book fair|spirit day|Remembrance|Halloween|Terry Fox|(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d|20\d\d-20\d\d|\b202[5-9]\b", re.I)
+
+
+def clean_facts(s):
+    f = FACTS.get(s["slug"])
+    if not f:
+        return []
+    intro = INTROS.get(s["slug"], "")
+    keep, seen = [], set()
+    for x in f["facts"]:
+        t = x["text"].strip()
+        if x["topic"] not in _PRI or _DROP.search(t) or t in intro or t.lower() in seen:
+            continue
+        seen.add(t.lower()); keep.append(x)
+    keep.sort(key=lambda x: _PRI.index(x["topic"]))
+    return keep[:8]
+
+
 def facts_html(s):
     f = FACTS.get(s["slug"])
-    if not f or not f["facts"]:
+    items_all = clean_facts(s)
+    if not f or not items_all:
         return ""
-    used, parts = set(), []
-    for title, topics in FACT_GROUPS + [("More", None)]:
-        items = [x for x in f["facts"] if (topics is None and x["topic"] not in used) or (topics and x["topic"] in topics)]
-        if topics: used.update(topics)
+    parts = []
+    for title, topics in FACT_GROUPS2:
+        items = [x for x in items_all if x["topic"] in topics]
         if not items: continue
         lis = "".join(f'<li>{html.escape(x["text"])} <a class="sp-src" href="{html.escape(x["source"])}" rel="noopener" target="_blank">{html.escape(src_label(x["source"]))}</a></li>' for x in items)
         parts.append(f"<h3>{title}</h3><ul class=\"sp-facts\">{lis}</ul>")
@@ -316,7 +342,7 @@ def trend_html(s):
     else:
         txt = f"{nm} ranked #{r0:,} in B.C. in both {y0} and {y1}."
     return (f'<h2>Rank in B.C. each year</h2><p>{txt} Higher on the chart is better.</p>{svg}'
-            f'<p class="tr-avg"><strong>3-year average rank: #{s["r"]:,}</strong></p>'
+            f'<p class="tr-avg"><strong>Overall rank: #{s["r"]:,}</strong> (the last three years of scores combined, so one unusual year doesn\'t swing it). On {y1} results alone it ranked #{r1:,}.</p>'
             f'<p class="sp-sub">Each dot is that year\'s rank on its own, from the Grade 4 and 7 reading and math tests written in the fall.</p>')
 
 
@@ -367,7 +393,7 @@ def school_page(s):
     yrs = "".join(f'<tr><th scope="row">{y}-{str(int(y) + 1)[2:]}</th><td>{sgn(s["tr"][y])}</td></tr>' for y in META["years"] if y in s["tr"])
     near = []
     if s["lat"] is not None:
-        near = sorted((x for x in SCHOOLS if x is not s and x["lat"] is not None), key=lambda x: km(s, x))[:6]
+        near = sorted((x for x in SCHOOLS if x is not s and x["lat"] is not None and not ONLINE.search(x["n"])), key=lambda x: km(s, x))[:6]
     nrows = "".join(f'<tr><td><a href="{surl(x)}">{html.escape(x["n"])}</a><span class="sr-sub">{pub_label(x)} · {km(s, x):.1f} km</span></td>'
                     f'<td class="sr-num">{rt(x)}/10</td><td class="sr-num">#{x["r"]} of {META["n"]:,}</td></tr>' for x in near)
     part = (f'{s["p"]}% of the {s["ex"]} students expected to write the FSA in {SY} wrote it.' if s["p"] is not None
@@ -376,28 +402,28 @@ def school_page(s):
         part += " With fewer students writing, the average says less about the whole school."
     small = f' Only {s["ex"]} students were expected to write, so one class can move its results a lot from year to year.' if s["ex"] < 20 else ""
     good = (f'By test results, it rates {rt(s)} out of 10 and ranks #{s["r"]} of {META["n"]:,} elementary schools in B.C.'
-            + (f', #{s["cr"]} of {s["cn"]} in {s["c"]}.' if s.get("cn", 0) > 1 else '.'))
+            + (f', and #{s["cr"]} of {s["cn"]} in {s["c"]}' if s.get("cn", 0) > 1 else '') + ', using the last three years of results.')
     good += " Test scores are one piece. Visit, ask how the school supports kids like yours, and talk to families there."
     faq = [(f'Is {s["n"]} a good school?', good),
-           (f'Where is {s["n"]}?', f'{html.escape(s["a"])}, {html.escape(s["c"])}, BC {s["pc"][:3]} {s["pc"][3:]}.'),
+           (f'Where is {s["n"]}?', (f'In {html.escape(s["c"])}, BC. Its listed address is a post office box ({html.escape(s["a"])}), so check the school website for directions.' if POBOX(s) else f'{html.escape(s["a"])}, {html.escape(s["c"])}, BC {s["pc"][:3]} {s["pc"][3:]}.')),
            (f'Does {s["n"]} offer French immersion?', "Yes, according to the province's school list." if s["fi"] else "Not according to the province's school list.")]
     cr_html, cr_ld = crumbs([("School rankings", "/schools/")] + ([(s["c"], f'/schools/{CSLUG[s["c"]]}/')] if s["c"] in CSLUG else []) + [(s["n"], "")])
-    maps = f'https://www.google.com/maps/search/?api=1&query={html.escape(s["n"] + ", " + s["a"] + ", " + s["c"] + " BC").replace(" ", "+")}'
+    maps = f'https://www.google.com/maps/search/?api=1&query={html.escape(s["n"] + ", " + ("" if POBOX(s) else s["a"] + ", ") + s["c"] + " BC").replace(" ", "+")}'
     tags = []
     if s["fi"]: tags.append('<span class="sr-tag">French immersion</span>')
     if s["fr"]: tags.append('<span class="sr-tag">Francophone program</span>')
     if s["full"]: tags.append('<span class="sr-tag warn">VSB: full for 2026-27 kindergarten</span>')
     body = f"""<section class="sp-sec"><div class="wrap sp">
 {cr_html}
-<h1>{html.escape(s["n"])} ranking {RY}: FSA results</h1>
+<h1>{html.escape(s["n"])} ranking {NEXT}: FSA results</h1>
 <p class="sp-sub">{"Independent" if s["t"] == "I" else "Public"} elementary school in {html.escape(s["c"])}{", " + html.escape(dist) if dist else ""}. {" ".join(tags)}</p>
 <div class="sp-stats">
   <div><b>{rt(s)}<small>/10</small></b><span>rating</span></div>
-  <div><b>#{s["r"]}</b><span>of {META["n"]:,} in B.C.</span></div>
+  <div><b>#{s["r"]}</b><span>of {META["n"]:,} in B.C. (3 years)</span></div>
   {f'<div><b>#{s["cr"]}</b><span>of {s["cn"]} in {html.escape(s["c"])}</span></div>' if s.get("cn", 0) > 1 else ''}
 </div>
 {f'<p class="sp-intro">{html.escape(INTROS[s["slug"]])}</p>' if s["slug"] in INTROS else ''}
-<p>{html.escape(s["n"])} is a {kind} elementary school at {html.escape(s["a"])} in {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by Grade 4 and Grade 7 students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 literacy and {s["cl"].get("N4", "n/a")} in Grade 4 numeracy, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
+<p>{html.escape(s["n"])} is {"an" if kind == "independent" else "a"} {kind} elementary school {"in" if POBOX(s) else "at " + html.escape(s["a"]) + " in"} {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by {"Grade 4 and Grade 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 literacy and {s["cl"].get("N4", "n/a")} in Grade 4 numeracy, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
 {facts_html(s)}
 {news_html(s)}
 <h2>{SY} results vs the B.C. average</h2>
@@ -425,10 +451,10 @@ def school_page(s):
     fq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     extra = cr_ld + f'<script type="application/ld+json">{json.dumps(ld_)}</script>\n<script type="application/ld+json">{json.dumps(fq)}</script>\n'
-    title = f'{s["n"]} ranking {RY}: FSA results'
+    title = f'{s["n"]} ranking {NEXT}: FSA results'
     if len(title) > 60:
-        title = f'{s["n"]} ranking {RY}'
-    desc = (f'{s["n"]} ({s["c"]}) ranking {RY}: rated {rt(s)}/10, #{s["r"]} of {META["n"]:,} B.C. elementary schools by FSA results. '
+        title = f'{s["n"]} ranking {NEXT}'
+    desc = (f'{s["n"]} ({s["c"]}) ranking {NEXT}: rated {rt(s)}/10, #{s["r"]} of {META["n"]:,} B.C. elementary schools by FSA results. '
             f'Trend, nearby schools.')
     return title, desc, extra, body
 
@@ -456,7 +482,7 @@ def city_page(c):
     body = f"""<section class="sp-sec"><div class="wrap sp">
 {cr_html}
 <h1>Best elementary schools in {html.escape(c)}, {NEXT}</h1>
-<p class="sp-sub">Every {html.escape(c)} elementary school ranked by {SY} FSA results, public and independent. Updated {DATE_LABEL}.</p>
+<p class="sp-sub">Every {html.escape(c)} elementary school ranked by FSA results (last three years combined), public and independent. Updated {DATE_LABEL}.</p>
 <p>{intro}</p>
 <p><a class="btn" href="{TOOL}?city={html.escape(c).replace(" ", "+")}">Filter, map and compare {html.escape(c)} schools</a></p>
 {city_table(lst)}
@@ -472,7 +498,7 @@ def city_page(c):
     title = f"Best elementary schools in {c} {NEXT}: FSA rankings"
     if len(title) > 60:
         title = f"Best elementary schools in {c} {NEXT}"
-    desc = f"All {len(lst)} {c} elementary schools ranked by {SY} FSA results vs the B.C. average, public and independent, with French immersion and trends."
+    desc = f"All {len(lst)} {c} elementary schools ranked by FSA results (last three years combined) vs the B.C. average, public and independent, with French immersion and trends."
     return title, desc, cr_ld + f'<script type="application/ld+json">{json.dumps(item)}</script>\n', body
 
 
@@ -480,7 +506,7 @@ def index_page():
     cards = "".join(f'<li><a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a> <span class="sr-sub">{len(BYCITY[c])} schools</span></li>' for c in CITY_PAGES)
     body = f"""<section class="sp-sec"><div class="wrap sp">
 <h1>B.C. elementary school rankings {NEXT}</h1>
-<p class="sp-sub">{META["n"]:,} B.C. elementary schools ranked by {SY} Foundation Skills Assessment results, with a page for every school.</p>
+<p class="sp-sub">{META["n"]:,} B.C. elementary schools ranked by Foundation Skills Assessment results from the last three years, with a page for every school.</p>
 <p><a class="btn" href="{TOOL}">Search, map and compare schools</a></p>
 <h2>Rankings by city</h2><ul class="sp-citylist">{cards}</ul>
 <p>Looking for a smaller town? Search for the school in the <a href="{TOOL}">comparison tool</a>; every school there has its own page.</p>
