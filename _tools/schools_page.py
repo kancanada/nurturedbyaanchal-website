@@ -192,7 +192,7 @@ CITY_PAGES = sorted([c for c, l in BYCITY.items() if len(l) >= 8], key=lambda c:
 CSLUG = {c: slug(c) for c in CITY_PAGES}
 SY = f'{META["last"][:4]}-{META["last"][7:]}'          # 2025-26 style label for the data year
 NEXT = f'{int(META["last"][:4]) + 1}-{int(META["last"][7:]) + 1}'  # 2026-27 school year
-TESTS = [("L4", "Grade 4 literacy"), ("N4", "Grade 4 numeracy"), ("L7", "Grade 7 literacy"), ("N7", "Grade 7 numeracy")]
+TESTS = [("L4", "Grade 4 reading"), ("N4", "Grade 4 math"), ("L7", "Grade 7 reading"), ("N7", "Grade 7 math")]
 RY = META["last"][5:]  # year the results came out, e.g. 2026
 TOOL = "/news/vancouver-school-rankings-2027-bc-elementary-schools/"
 
@@ -462,12 +462,13 @@ def school_page(s):
 </div>
 {f'<p class="sp-intro">{html.escape(INTROS[s["slug"]])}</p>' if s["slug"] in INTROS else ''}
 {catch_html(s)}
-<p>{html.escape(s["n"])} is {"an" if kind == "independent" else "a"} {kind} elementary school {"in" if POBOX(s) else "at " + html.escape(s["a"]) + " in"} {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by {"Grade 4 and Grade 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 literacy and {s["cl"].get("N4", "n/a")} in Grade 4 numeracy, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
+<p>{html.escape(s["n"])} is {"an" if kind == "independent" else "a"} {kind} elementary school {"in" if POBOX(s) else "at " + html.escape(s["a"]) + " in"} {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by {"Grade 4 and Grade 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 reading and {s["cl"].get("N4", "n/a")} in Grade 4 math, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
 {facts_html(s)}
 {news_html(s)}
-<h2>{SY} results vs the B.C. average</h2>
-<p>These are the province's Foundation Skills Assessment (FSA) scores from fall {META["last"][:4]}. Literacy is reading and writing; numeracy is math. Scores are points on the province's own scale, not percentages or marks. "This school" is the average score of its students who wrote the test. The B.C. average is about 470, so what matters is the gap: within 10 points is about average, 40 or more points is a big difference.</p>
-<div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Test</th><th scope="col">This school</th><th scope="col">B.C. average</th><th scope="col">Compared with B.C.</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>How students here did on B.C.'s reading and math tests</h2>
+<p>Every fall, all Grade 4 and Grade 7 students in B.C. write the same provincial reading and math tests. The scores are points, not percentages. A typical B.C. student scores around 470, so the question is how far above or below that this school's students land.</p>
+<div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Test (fall {META["last"][:4]})</th><th scope="col">Students here averaged</th><th scope="col">All of B.C. averaged</th><th scope="col">How this school compares</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="sp-sub">Within 10 points of B.C. is about average; 40 or more points is a big difference.</p>
 {trend_html(s)}
 <h2>How many students wrote the test</h2>
 <p>{part}</p>
