@@ -614,7 +614,12 @@ for n in NEWS_ITEMS:
                  "startDate": _LD[e["id"]][0], "endDate": _LD[e["id"]][1],
                  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
                  "location": {"@type": "Place", "name": _LD[e["id"]][2], "address": addr},
-                 "image": e["photo"][0], "description": e["why"], "isAccessibleForFree": e["badge"] == "Free"}
+                 "description": e["why"], "isAccessibleForFree": e["badge"] == "Free",
+                 "organizer": {"@type": "Organization", "name": _LD[e["id"]][2], "url": e["url"]},
+                 "performer": {"@type": "PerformingGroup", "name": _LD[e["id"]][2]},
+                 "offers": dict({"@type": "Offer", "url": e["url"], "availability": "https://schema.org/InStock", "validFrom": _LD[e["id"]][0]},
+                                **({"price": "0", "priceCurrency": "CAD"} if e["badge"] == "Free" else {})),
+                 **({"image": (SITE + e["photo"][0]) if e["photo"][0].startswith("/") else e["photo"][0]} if not e["photo"][0].startswith("ig:") else {})}
             it = {"@type": _type, "name": e["name"], "url": e["url"], "description": e["why"]}
             if not e["photo"][0].startswith("ig:"): it["image"] = e["photo"][0]
             if _type != "Movie": it["address"] = addr
