@@ -251,7 +251,7 @@ FACT_GROUPS2 = [("Grades and programs", ("grades", "programs", "french_immersion
                 ("Getting in", ("kindergarten", "catchment", "admissions")),
                 ("Clubs and sports", ("activities", "athletics"))]
 _PRI = ["grades", "french_immersion", "programs", "tuition", "care", "before_after_care", "admissions", "kindergarten", "catchment", "bell_times", "athletics", "activities", "enrollment", "preschool", "school_day", "lunch", "accreditation"]
-_DROP = re.compile(r"mission|committed|commitment|philosophy|cornerstone|motto|\bvision\b|values were|FCI|replacement value|projects? (enrol|enroll)|seismic|air handl|heat pump|roof|renovat|construction|capital|fundrais|PAC |PAC\.|Purdy|bake sale|movie night|pancake|newsletter|Twitter|Instagram|Facebook|blog|vice principal|head teacher|principal|supply list|uniform|hoodie|dress code|cardigan|crest|hot lunch|MunchaLunch|Munch A Lunch|lunch program|wait outside|no longer|SkyTrain|shopping|dining|winter concert|Christmas concert|book fair|spirit day|Remembrance|Halloween|Terry Fox|(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d|20\d\d-20\d\d|\b202[5-9]\b", re.I)
+_DROP = re.compile(r"mission|committed|commitment|philosophy|cornerstone|motto|\bvision\b|values were|FCI|replacement value|projects? (enrol|enroll)|seismic|air handl|heat pump|roof|renovat|construction|capital|fundrais|PAC |PAC\.|Purdy|bake sale|movie night|pancake|newsletter|Twitter|Instagram|Facebook|blog|vice principal|head teacher|principal|supply list|uniform|hoodie|dress code|cardigan|crest|hot lunch|MunchaLunch|Munch A Lunch|lunch program|wait outside|no longer|SkyTrain|maximum potential|their potential|points of learning|San Diego|forget their lunch|ready-made meals|\b20[12]\d\b|shopping|dining|winter concert|Christmas concert|book fair|spirit day|Remembrance|Halloween|Terry Fox|(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d|20\d\d-20\d\d|\b202[5-9]\b", re.I)
 
 
 def clean_facts(s):
@@ -265,6 +265,11 @@ def clean_facts(s):
         if x["topic"] not in _PRI or _DROP.search(t) or t in intro or t.lower() in seen:
             continue
         seen.add(t.lower()); keep.append(x)
+    iw = set(re.findall(r"[a-z]{4,}", intro.lower()))
+    def dup(t):
+        w = set(re.findall(r"[a-z]{4,}", t.lower()))
+        return bool(w) and len(w & iw) / len(w) >= 0.6
+    keep = [dict(x, topic=("programs" if re.search(r"strong ?start|preschool", x["text"], re.I) else x["topic"])) for x in keep if not dup(x["text"])]
     keep.sort(key=lambda x: _PRI.index(x["topic"]))
     return keep[:8]
 
@@ -343,7 +348,7 @@ def trend_html(s):
         txt = f"{nm} ranked #{r0:,} in B.C. in both {y0} and {y1}."
     return (f'<h2>Rank in B.C. each year</h2><p>{txt} Higher on the chart is better.</p>{svg}'
             f'<p class="tr-avg"><strong>Overall rank: #{s["r"]:,}</strong> (the last three years of scores combined, so one unusual year doesn\'t swing it). On {y1} results alone it ranked #{r1:,}.</p>'
-            f'<p class="sp-sub">Each dot is that year\'s rank on its own, from the Grade 4 and 7 reading and math tests written in the fall.</p>')
+            f'<p class="sp-sub">Each dot is that year\'s rank on its own, from the {"Grade 4 and 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} reading and math tests written in the fall.</p>')
 
 
 _ROOT = Path(__file__).parent.parent
@@ -401,7 +406,7 @@ def school_page(s):
     if s["p"] is not None and s["p"] < 70:
         part += " With fewer students writing, the average says less about the whole school."
     small = f' Only {s["ex"]} students were expected to write, so one class can move its results a lot from year to year.' if s["ex"] < 20 else ""
-    good = (f'By test results, it rates {rt(s)} out of 10 and ranks #{s["r"]} of {META["n"]:,} elementary schools in B.C.'
+    good = (f'By test results, it rates {rt(s)} out of 10 and ranks #{s["r"]:,} of {META["n"]:,} elementary schools in B.C.'
             + (f', and #{s["cr"]} of {s["cn"]} in {s["c"]}' if s.get("cn", 0) > 1 else '') + ', using the last three years of results.')
     good += " Test scores are one piece. Visit, ask how the school supports kids like yours, and talk to families there."
     faq = [(f'Is {s["n"]} a good school?', good),
@@ -419,7 +424,7 @@ def school_page(s):
 <p class="sp-sub">{"Independent" if s["t"] == "I" else "Public"} elementary school in {html.escape(s["c"])}{", " + html.escape(dist) if dist else ""}. {" ".join(tags)}</p>
 <div class="sp-stats">
   <div><b>{rt(s)}<small>/10</small></b><span>rating</span></div>
-  <div><b>#{s["r"]}</b><span>of {META["n"]:,} in B.C. (3 years)</span></div>
+  <div><b>#{s["r"]:,}</b><span>of {META["n"]:,} in B.C. (3 years)</span></div>
   {f'<div><b>#{s["cr"]}</b><span>of {s["cn"]} in {html.escape(s["c"])}</span></div>' if s.get("cn", 0) > 1 else ''}
 </div>
 {f'<p class="sp-intro">{html.escape(INTROS[s["slug"]])}</p>' if s["slug"] in INTROS else ''}
@@ -441,7 +446,7 @@ def school_page(s):
 </div></section>
 """
     ld_ = {"@context": "https://schema.org", "@type": "ElementarySchool", "name": s["n"],
-           "address": {"@type": "PostalAddress", "streetAddress": s["a"], "addressLocality": s["c"], "addressRegion": "BC", "postalCode": s["pc"], "addressCountry": "CA"}}
+           "address": {"@type": "PostalAddress", **({} if POBOX(s) else {"streetAddress": s["a"]}), "addressLocality": s["c"], "addressRegion": "BC", "postalCode": s["pc"], "addressCountry": "CA"}}
     _site = ((FACTS.get(s["slug"]) or {}).get("links") or {}).get("school_website")
     if _site:
         ld_["url"] = _site
@@ -454,7 +459,7 @@ def school_page(s):
     title = f'{s["n"]} ranking {NEXT}: FSA results'
     if len(title) > 60:
         title = f'{s["n"]} ranking {NEXT}'
-    desc = (f'{s["n"]} ({s["c"]}) ranking {NEXT}: rated {rt(s)}/10, #{s["r"]} of {META["n"]:,} B.C. elementary schools by FSA results. '
+    desc = (f'{s["n"]} ({s["c"]}) ranking {NEXT}: rated {rt(s)}/10, #{s["r"]:,} of {META["n"]:,} B.C. elementary schools by FSA results. '
             f'Trend, nearby schools.')
     return title, desc, extra, body
 
