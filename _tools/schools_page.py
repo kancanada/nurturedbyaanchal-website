@@ -230,6 +230,31 @@ def crumbs(items):
 FACTS = json.load(open(Path(__file__).parent / "school_facts.json", encoding="utf-8")) if (Path(__file__).parent / "school_facts.json").exists() else {}
 ONLINE = re.compile(r"online|distributed|virtual|\bDL\b|distance|home ?learn|e-?learn", re.I)
 def POBOX(s): return bool(re.match(r"\s*(p\.?\s*o\.?\s*)?box\b", s["a"] or "", re.I))
+_ADM = json.load(open(Path(__file__).parent / "school_admissions.json", encoding="utf-8")) if (Path(__file__).parent / "school_admissions.json").exists() else {"admissions": {}, "catchment": {}}
+ADM, CATCH = _ADM["admissions"], _ADM["catchment"]
+_ADM_ORDER = ["tuition", "fees", "discounts", "how_to_apply", "priority", "deadlines", "waitlist"]
+_ADM_DROP = re.compile(r"great|excellent|welcoming|vibrant|nurturing|\bstrong\b|dedicated", re.I)
+
+
+def adm_html(s):
+    a = ADM.get(s["slug"])
+    if not a:
+        return ""
+    fs = sorted([f for f in a["facts"] if f["topic"] in _ADM_ORDER and not _ADM_DROP.search(f["text"])], key=lambda f: _ADM_ORDER.index(f["topic"]))[:8]
+    if not fs:
+        return ""
+    lis = "".join(f'<li>{html.escape(x["text"])} <a class="sp-src" href="{html.escape(x["source"])}" rel="noopener" target="_blank">{html.escape(src_label(x["source"]))}</a></li>' for x in fs)
+    more = f' <a href="{html.escape(a["url"])}" rel="noopener" target="_blank">Admissions page</a>' if a.get("url", "").startswith("http") else ""
+    return f'<h3>Cost and how to apply</h3><ul class="sp-facts">{lis}</ul><p class="sp-sub">Fees change each year, so confirm with the school before applying.{more}</p>'
+
+
+def catch_html(s):
+    u = CATCH.get(str(int(s["dn"]))) if s.get("dn") and s["t"] == "P" else None
+    if not u:
+        return ""
+    return f'<p class="sp-catch">Not sure if your home is in this school\'s catchment? <a href="{html.escape(u)}" rel="noopener" target="_blank">Check your address with {html.escape(s["d"])} school district</a>.</p>'
+
+
 INTROS = json.load(open(Path(__file__).parent / "school_intros.json", encoding="utf-8")) if (Path(__file__).parent / "school_intros.json").exists() else {}
 FACT_GROUPS = [("Grades and programs", ("grades", "programs", "french_immersion", "enrollment", "accreditation", "preschool")),
                ("The school day", ("bell_times", "school_day", "care", "before_after_care", "lunch", "uniforms", "policies")),
@@ -277,9 +302,11 @@ def clean_facts(s):
 def facts_html(s):
     f = FACTS.get(s["slug"])
     items_all = clean_facts(s)
-    if not f or not items_all:
+    adm = adm_html(s)
+    if not items_all and not adm:
         return ""
-    parts = []
+    f = f or {"facts": [], "links": {}, "on": ""}
+    parts = [adm] if adm else []
     for title, topics in FACT_GROUPS2:
         items = [x for x in items_all if x["topic"] in topics]
         if not items: continue
@@ -428,6 +455,7 @@ def school_page(s):
   {f'<div><b>#{s["cr"]}</b><span>of {s["cn"]} in {html.escape(s["c"])}</span></div>' if s.get("cn", 0) > 1 else ''}
 </div>
 {f'<p class="sp-intro">{html.escape(INTROS[s["slug"]])}</p>' if s["slug"] in INTROS else ''}
+{catch_html(s)}
 <p>{html.escape(s["n"])} is {"an" if kind == "independent" else "a"} {kind} elementary school {"in" if POBOX(s) else "at " + html.escape(s["a"]) + " in"} {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by {"Grade 4 and Grade 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 literacy and {s["cl"].get("N4", "n/a")} in Grade 4 numeracy, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
 {facts_html(s)}
 {news_html(s)}
@@ -487,7 +515,7 @@ def city_page(c):
     body = f"""<section class="sp-sec"><div class="wrap sp">
 {cr_html}
 <h1>Best elementary schools in {html.escape(c)}, {NEXT}</h1>
-<p class="sp-sub">Every {html.escape(c)} elementary school ranked by FSA results (last three years combined), public and independent. Updated {DATE_LABEL}.</p>
+<p class="sp-sub">Every {html.escape(c)} elementary school ranked by FSA results (last three years combined), public and independent. Updated {DATE_LABEL}.</p>{"".join(sorted({f'<p class="sp-catch"><a href="{html.escape(CATCH[str(int(x["dn"]))])}" rel="noopener" target="_blank">Find your catchment school ({html.escape(x["d"])} school district)</a></p>' for x in lst if x["t"] == "P" and x.get("dn") and str(int(x["dn"])) in CATCH}))}
 <p>{intro}</p>
 <p><a class="btn" href="{TOOL}?city={html.escape(c).replace(" ", "+")}">Filter, map and compare {html.escape(c)} schools</a></p>
 {city_table(lst)}
