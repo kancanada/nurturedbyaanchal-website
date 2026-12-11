@@ -255,6 +255,10 @@ def catch_html(s):
     return f'<p class="sp-catch">Not sure if your home is in this school\'s catchment? <a href="{html.escape(u)}" rel="noopener" target="_blank">Check your address with {html.escape(s["d"])} school district</a>.</p>'
 
 
+def band(d):
+    return ("Well above average" if d >= 40 else "Above average" if d >= 10 else "About average" if d > -10 else "Below average" if d > -40 else "Well below average")
+
+
 INTROS = json.load(open(Path(__file__).parent / "school_intros.json", encoding="utf-8")) if (Path(__file__).parent / "school_intros.json").exists() else {}
 FACT_GROUPS = [("Grades and programs", ("grades", "programs", "french_immersion", "enrollment", "accreditation", "preschool")),
                ("The school day", ("bell_times", "school_day", "care", "before_after_care", "lunch", "uniforms", "policies")),
@@ -421,7 +425,7 @@ def school_page(s):
     dist = f'SD{int(s["dn"])} {s["d"]}' if s["dn"] and s["t"] == "P" else ""
     rows = "".join(
         f'<tr><th scope="row">{lab}</th><td>{s["cl"][k] if k in s["cl"] else "Not reported"}</td><td>{p[k]}</td>'
-        f'<td>{(("Higher by " if s["cl"][k] > p[k] else "Lower by ") + str(abs(round(s["cl"][k] - p[k])))) if k in s["cl"] and round(s["cl"][k] - p[k]) else ("Same" if k in s["cl"] else "")}</td></tr>' for k, lab in TESTS)
+        f'<td>{(f"<strong>{band(s['cl'][k] - p[k])}</strong><br><span class=\"sr-sub\">" + ((str(abs(round(s['cl'][k] - p[k]))) + (" points higher" if s['cl'][k] > p[k] else " points lower")) if round(s['cl'][k] - p[k]) else "Same score") + "</span>") if k in s["cl"] else ""}</td></tr>' for k, lab in TESTS)
     yrs = "".join(f'<tr><th scope="row">{y}-{str(int(y) + 1)[2:]}</th><td>{sgn(s["tr"][y])}</td></tr>' for y in META["years"] if y in s["tr"])
     near = []
     if s["lat"] is not None:
@@ -462,6 +466,7 @@ def school_page(s):
 {facts_html(s)}
 {news_html(s)}
 <h2>{SY} results vs the B.C. average</h2>
+<p>These are the province's Foundation Skills Assessment (FSA) scores from fall {META["last"][:4]}. Literacy is reading and writing; numeracy is math. Scores are points on the province's own scale, not percentages or marks. "This school" is the average score of its students who wrote the test. The B.C. average is about 470, so what matters is the gap: within 10 points is about average, 40 or more points is a big difference.</p>
 <div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Test</th><th scope="col">This school</th><th scope="col">B.C. average</th><th scope="col">Compared with B.C.</th></tr></thead><tbody>{rows}</tbody></table></div>
 {trend_html(s)}
 <h2>How many students wrote the test</h2>
