@@ -438,6 +438,8 @@ def school_page(s):
     good += " Test scores are one piece. Visit, ask how the school supports kids like yours, and talk to families there."
     faq = [(f'Is {s["n"]} a good school?', good),
            (f'Where is {s["n"]}?', (f'In {html.escape(s["c"])}, BC. Its listed address is a post office box ({html.escape(s["a"])}), so check the school website for directions.' if POBOX(s) else f'{html.escape(s["a"])}, {html.escape(s["c"])}, BC {s["pc"][:3]} {s["pc"][3:]}.')),
+           *([(f'How much does {s["n"]} cost?', html.escape(next(f["text"] for f in ADM[s["slug"]]["facts"] if f["topic"] == "tuition") + " Fees change each year, so confirm with the school."))] if s["slug"] in ADM and any(f["topic"] == "tuition" for f in ADM[s["slug"]]["facts"]) else []),
+           *([(f'How do I know if my home is in the {s["n"]} catchment?', f'Check your address with the {html.escape(s["d"])} school district\'s official lookup: {CATCH[str(int(s["dn"]))]}')] if catch_html(s) else []),
            (f'Does {s["n"]} offer French immersion?', "Yes, according to the province's school list." if s["fi"] else "Not according to the province's school list.")]
     cr_html, cr_ld = crumbs([("School rankings", "/schools/")] + ([(s["c"], f'/schools/{CSLUG[s["c"]]}/')] if s["c"] in CSLUG else []) + [(s["n"], "")])
     maps = f'https://www.google.com/maps/search/?api=1&query={html.escape(s["n"] + ", " + ("" if POBOX(s) else s["a"] + ", ") + s["c"] + " BC").replace(" ", "+")}'
@@ -488,7 +490,7 @@ def school_page(s):
     if len(title) > 60:
         title = f'{s["n"]} ranking {NEXT}'
     desc = (f'{s["n"]} ({s["c"]}) ranking {NEXT}: rated {rt(s)}/10, #{s["r"]:,} of {META["n"]:,} B.C. elementary schools by FSA results. '
-            f'Trend, nearby schools.')
+            + ('Tuition and how to apply, ' if s["slug"] in ADM else ('Catchment check, ' if catch_html(s) else '')) + 'trend, nearby schools.')
     return title, desc, extra, body
 
 
@@ -554,7 +556,7 @@ DATE_LABEL = "December 4, 2026"
 
 
 SCHOOL_MOD = {}
-BASE_MOD = "2026-12-09"
+BASE_MOD = "2026-12-11"
 
 
 def school_mod(s):
