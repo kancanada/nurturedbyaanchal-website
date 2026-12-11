@@ -123,7 +123,7 @@
     var pts = [];
     list.filter(function (s) { return s.lat != null; }).slice(0, 400).forEach(function (s) {
       var m = L.circleMarker([s.lat, s.lng], {radius: 6, weight: 1, color: '#fff', fillOpacity: .9, fillColor: s.rt >= 8 ? '#4C6474' : s.rt >= 6 ? '#5F7A8B' : s.rt >= 4 ? '#9DAFBB' : '#C9A227'});
-      m.bindPopup('<b>' + esc(s.n) + '</b><br>' + sg(s.s) + ' vs B.C. · Top ' + s.pct + '%<br><a href="#school-' + s.id + '" data-open="' + s.id + '">Details</a>');
+      m.bindPopup('<b>' + esc(s.n) + '</b><br>Rated ' + s.rt.toFixed(1) + ' out of 10 · #' + s.r + ' of ' + D.meta.n.toLocaleString() + ' in B.C.<br><a href="#school-' + s.id + '" data-open="' + s.id + '">See details</a>');
       m.addTo(layer); pts.push([s.lat, s.lng]);
     });
     if (me) L.circleMarker([me.lat, me.lng], {radius: 7, color: '#141414', fillColor: '#EEF5C2', fillOpacity: 1}).addTo(layer);
@@ -168,7 +168,7 @@
   function alertMax() { $('srCmpN').textContent = 'You can compare up to 3 schools'; }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-open]');
-    if (a) { e.preventDefault(); if (map) map.closePopup(); openSchool(a.getAttribute('data-open')); $('tool').scrollIntoView({behavior: 'smooth'}); }
+    if (a) { e.preventDefault(); if (map) map.closePopup(); openSchool(a.getAttribute('data-open')); }
   });
   $('srCmpGo').onclick = compare;
   $('srCmpX').onclick = function () { cmp = []; cmpBar(); render(); };
@@ -198,5 +198,6 @@
       if (p.get('sort')) SORT.value = p.get('sort'); } catch (e) {}
     var h = location.hash.match(/^#school-(\w+)/);
     if (h && byId[h[1]]) openSchool(h[1]); else render();
+    try { if (p && (p.get('city') != null || p.get('q'))) { $('tool').scrollIntoView(); if (p.get('map') !== '0') loadMap(); } } catch (e) {}
   }).catch(function () { COUNT.textContent = 'The school list couldn\'t load. Please refresh the page.'; });
 })();

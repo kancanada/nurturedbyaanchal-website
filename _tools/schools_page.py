@@ -124,7 +124,7 @@ def page(n):
       <button type="button" class="sr-chip" data-f="I" aria-pressed="false">Independent</button>
       <button type="button" class="sr-chip" data-f="fi" aria-pressed="false">French immersion</button>
       <button type="button" class="sr-chip sr-near" id="srNear">Near me</button>
-      <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="false">Map</button>
+      <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="false">Show map</button>
     </div>
   </div>
   <div id="srMap" class="sr-map" hidden></div>
