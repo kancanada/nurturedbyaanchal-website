@@ -3,6 +3,74 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'mount-seymour-day-use-pass-winter-2026-how-to-book',
+ 'title': 'Mount Seymour day-use passes start Dec. 18: how to book',
+ 'summary': 'From Dec. 18, you need a free BC Parks day-use pass to park at Mount Seymour. When passes open, the new waiting room, AM and PM slots, and tips for families.',
+ 'date': '2026-12-11',
+ 'date_label': 'December 11, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-11T08:10:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Cloudy_snowscape.jpg?width=1200',
+ 'image_alt': 'Snow-covered trees in Mount Seymour Provincial Park with clouds below the mountain',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Cloudy_snowscape.jpg" rel="noopener">Andrew Plowright</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+           'rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons (Mount Seymour Provincial Park, November 2015)',
+ 'blocks': [('p',
+             'If Mount Seymour is on your winter break list for tobogganing or snow play with the kids, you will need a free BC Parks day-use pass for your car starting <strong>Friday, December 18, '
+             '2026</strong>. Passes open at 7 a.m. two days before your visit, and you now need a BC Parks account to book one.'),
+            ('p',
+             'The Province announced the change in a <a href="https://news.gov.bc.ca/releases/2026ENV0042-001171" rel="noopener">news release on December 8</a>. Here is what families need to know '
+             'before the holidays, from the release and the <a href="https://bcparks.ca/reservations/day-use-passes/" rel="noopener">BC Parks day-use pass page</a>.'),
+            ('h', 'When you need a pass'),
+            ('p',
+             '• <strong>Every day from December 18, 2026 to January 3, 2027</strong>, from 7 a.m. to 4 p.m.<br>• <strong>After that, weekends and holidays only</strong>, until March 28, 2027, '
+             'according to the release. The BC Parks page lists the weekend season as January 9 to March 29, 2027, so check the page for your date.<br>• The pass is for your vehicle. Each car needs '
+             'its own pass, and it covers up to 12 people, adults and kids together.'),
+            ('p',
+             'BC Parks says the pass is for parking in lots P1 and Lower P5. You do not need one if you arrive after 4 p.m., have a valid Mt Seymour Resort pass or reservation, or come up on the Mt '
+             'Seymour Resort shuttle.'),
+            ('h', 'AM or PM: pick your slot'),
+            ('p',
+             'There are two time slots a day, and you can book one of each:'),
+            ('p',
+             '• <strong>AM pass:</strong> arrive and leave between 7 a.m. and noon.<br>• <strong>PM pass:</strong> arrive and leave between noon and 4 p.m.<br>• Staying all day? BC Parks says to book '
+             'both.'),
+            ('p',
+             'With little ones, the AM slot usually lines up best with nap time, but that is your call. Passes are free, and they cannot be moved to another date, time or person.'),
+            ('h', 'How booking works this year'),
+            ('p',
+             'Two things are new, and both are worth setting up before the morning you book:'),
+            ('p',
+             '• <strong>A BC Parks account.</strong> You have to log in and verify your identity to book. The Province says this is to stop bots and misuse. The easiest way is with a BC Services Card '
+             'account; if you cannot set one up, you can make a BC Parks account with an email and password at <a href="https://reserve.bcparks.ca/dayuse/login" rel="noopener">reserve.bcparks.ca</a>.'
+             '<br>• <strong>A virtual waiting room.</strong> If you log in before 7 a.m., you are placed in a waiting room. When booking opens, everyone in it gets a random place in line, and you are '
+             'told when it is your turn. So there is no advantage to refreshing at 6:59.'),
+            ('p',
+             'Passes go on sale at 7 a.m. two days before your visit. For a Saturday, that means booking at 7 a.m. on Thursday. Your pass is emailed to you. Passes cannot be booked by phone or through '
+             'the camping reservations site.'),
+            ('h', 'Before you drive up'),
+            ('p',
+             '• <strong>Screenshot or print your pass and QR code.</strong> Cell service is limited on the mountain, and park operators check passes when you arrive.<br>• <strong>Cancel if your plans '
+             'change.</strong> A sick toddler happens. The Province asks people to cancel unused passes so another family can have the parking spot.<br>• Mount Seymour Park has facilities for '
+             'skiing, snowshoeing, tubing and tobogganing, and about one million people visit every year, according to the Province, so expect it to be busy over the holidays.'),
+            ('p',
+             'Day-use passes have been used at Mount Seymour since 2020 to cut down on traffic jams and full parking lots. If you would rather stay closer to the city, our guide to '
+             '<a href="/news/outdoor-activities-for-kids-vancouver/">outdoor activities for kids in Vancouver</a> and this week\'s '
+             '<a href="/news/things-to-do-in-vancouver-this-weekend-december-11-13-2026/">things to do in Vancouver this weekend</a> have more ideas, and the '
+             '<a href="/news/robson-square-ice-rink-free-skating-2026/">Robson Square rink</a> needs no booking at all.'),
+            ('think',
+             'Snow is one of the best free outings for a toddler, and I like that the waiting room makes booking fairer instead of rewarding whoever clicks fastest. My tip: set up your BC Parks account '
+             'this weekend, not at 6:55 a.m. on booking day with a little one on your hip.'),
+            ('faq',
+             [('Do I need a day-use pass for Mount Seymour?',
+               'Yes, for your vehicle, from December 18, 2026. Passes are required daily from 7 a.m. to 4 p.m. until January 3, 2027, then on weekends and holidays. They are free.'),
+              ('When can I book a Mount Seymour day-use pass?', 'At 7 a.m. two days before your visit, on the BC Parks day-use pass website. You need a BC Parks account to book.'),
+              ('Do kids need their own pass?', 'No. The pass is per vehicle and covers up to 12 people, adults and children.'),
+              ('Do I need a pass if I have a Mt Seymour Resort ticket?',
+               'BC Parks says you do not need a day-use pass if you have a valid reservation for services from Mt Seymour Resort, a valid resort pass, or arrive on the resort shuttle.')]),
+            ('ask', 'Heading up the mountain this winter?', "Tell me your family's favourite snow spot near Vancouver, and any tips for booking the passes, and I'll share the best ones.")],
+ 'sources': [('Government of B.C. news release, December 8, 2026: Day-use passes return to Mount Seymour Park this winter', 'https://news.gov.bc.ca/releases/2026ENV0042-001171'),
+             ('BC Parks: Day-use passes (Mount Seymour times, slots and exemptions)', 'https://bcparks.ca/reservations/day-use-passes/'),
+             ('BC Parks day-use pass login', 'https://reserve.bcparks.ca/dayuse/login')]},
 {'slug': 'orb-funkee-stretchee-toys-recall-asbestos-canada',
  'title': 'Recall: ORB Funkee and Stretchee squishy toys in Canada over asbestos',
  'summary': 'Five sand-filled ORB Funkee and Stretchee squeeze toys are recalled in Canada after federal testing found asbestos. Which toys and lots, what to do, plus a baby costume recall.',
@@ -93,6 +161,97 @@ NEWS = [
               'https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-orb-funkee-sand-toys-2603-0062'),
              ('Health Canada, December 9, 2026: Genco Monkey and Monster Costumes recalled due to flammability hazard',
               'https://recalls-rappels.canada.ca/en/alert-recall/genco-monkey-and-monster-costumes-recalled-due-flammability-hazard')]},
+{'slug': 'bc-sex-ed-two-weeks-notice-parents-january-2027',
+ 'title': "B.C. sex ed: parents get two weeks' notice from Jan. 1, 2027",
+ 'summary': "From Jan. 1, 2027, B.C. parents get two weeks' notice before sexual health lessons. What changes, how alternative delivery works, and how people reacted.",
+ 'date': '2026-12-12',
+ 'date_label': 'December 12, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-12T06:10:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/British_Columbia_Parliament_Buildings_in_Victoria,_British_Columbia,_Canada_03.jpg?width=1200',
+ 'image_alt': 'The British Columbia Parliament Buildings in Victoria at dusk, with lawns and a garden path',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:British_Columbia_Parliament_Buildings_in_Victoria,_British_Columbia,_Canada_03.jpg" rel="noopener">Michal Klajban</a>, '
+           '<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'blocks': [('p',
+             "If your child is in a B.C. public school, you will get <strong>two weeks' notice before sexual health education is taught in their class, starting January 1, 2027</strong>. "
+             'The notice gives you time to decide whether your child covers that material in class or in another way, under an existing ministry policy called alternative delivery.'),
+            ('p',
+             'Education and Child Care Minister Lynne Block announced the change in a <a href="https://news.gov.bc.ca/releases/2026ECC0026-001177" rel="noopener">statement on December 10</a>, '
+             'after writing to every school board in the province. Here is what it means for families, in plain words.'),
+            ('h', 'What is changing'),
+            ('p',
+             "• <strong>Two weeks' notice, from January 1, 2027.</strong> Parents are told before sexual health lessons happen in their child's class.<br>"
+             '• <strong>A curriculum review, from January 2027.</strong> The ministry will review the kindergarten to Grade 10 physical and health education (PHE) curriculum to make sure sexual '
+             "health content fits each student's age and development. The minister asked for it to be done in time for any changes to be in place for the 2027-28 school year.<br>"
+             '• <strong>A review of books and resources.</strong> School boards are asked to review the learning resources on these topics in classrooms and school libraries, to make sure they are '
+             'age-appropriate and match the provincial curriculum.'),
+            ('h', 'Alternative delivery: what it is, and what it is not'),
+            ('p',
+             "The notice is tied to a policy B.C. already has. The ministry's "
+             '<a href="https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/legislation-policy/public-schools/alternative-delivery-in-the-physical-and-health-curriculum" '
+             'rel="noopener">Alternative Delivery policy</a> (last revised in 2018) lets students, with a parent\'s consent, learn the reproduction and sexuality topics in PHE K-9 and PHE 10 '
+             'outside regular classroom teaching.'),
+            ('p',
+             '• <strong>It is not an opt-out.</strong> The policy says students still have to learn the material and show the school they have met those learning standards.<br>'
+             '• <strong>It is agreed with the school.</strong> The student, the parents and the school must all agree on the other way of learning it, such as home instruction with a package the '
+             'school chooses, or self-directed study.<br>'
+             '• <strong>It only covers those topics.</strong> It does not apply to any other part of the curriculum.'),
+            ('h', 'How to ask your school'),
+            ('p',
+             'Each school district has its own procedure and request form. A few in Metro Vancouver: '
+             '<a href="https://media.vsb.bc.ca/media/Default/medialib/ap-206a_alternate_delivery_of_curriculum.edfc3873158.pdf" rel="noopener">Vancouver (AP 206A)</a>, '
+             '<a href="https://surreyschools.ca/ap-208-formerly-8425-and-procedure-84251-alternative-delivery-to-physical-health-education-k-10" rel="noopener">Surrey (AP 208)</a> and '
+             '<a href="https://www.sd44.ca:443/Board/PoliciesProcedures/Series200/Policy202/Documents/Policy202AlternateDeliveryAP.pdf" rel="noopener">North Vancouver (Policy 202)</a>. '
+             "For any other district, search its website for \"alternate delivery\" or ask your child's principal. The minister's statement does not say whether districts will change these "
+             'forms, so check with your school after January 1.'),
+            ('h', 'Where SOGI 123 fits in'),
+            ('p',
+             'The statement also says SOGI 123 "has divided communities in this province." SOGI 123 is a set of resources for teachers on making classrooms inclusive of sexual orientation and gender '
+             'identity and on preventing bullying, introduced in B.C. schools in 2016. It is not a curriculum and it is not sex ed, '
+             '<a href="https://houston-today.com/2026/12/10/after-sogi-directive-b-c-education-minister-orders-broader-sex-ed-review/" rel="noopener">Black Press Media reports</a>. '
+             "Premier Lorne Doerkson had earlier ordered SOGI 123 removed from government websites, and the minister's letter goes further than that directive."),
+            ('p',
+             'In the same statement, Block said bullying of any student or staff member, for any reason, is unacceptable, and that the government is committed to strengthening the measures that '
+             'keep schools safe and respectful.'),
+            ('h', 'How people reacted'),
+            ('p',
+             '• <strong>The minister</strong> says the government was elected to give parents a voice in what their children are taught, and that schools should focus on literacy, numeracy and '
+             'critical thinking.<br>'
+             '• <strong>The BC Teachers\' Federation</strong> accused the government of treating inclusive education policies like SOGI 123 as if they were sex education, '
+             '<a href="https://castanet.net/news/Kelowna/640915/SOGI-123-supporters-gather-in-Kelowna-amid-provincial-education-changes" rel="noopener">Castanet reports</a>.<br>'
+             '• <strong>NDP education critic Stephanie Higginson</strong> said parents can already review materials and challenge resources, and <strong>B.C. Green Leader Emily Lowan</strong> said '
+             'the letter mixes up sexual health and SOGI 123, according to Black Press Media.<br>'
+             '• <strong>UBC nursing professor Elizabeth Saewyc</strong> pointed to a 2024 study she co-authored that found less bullying in schools using the SOGI resources.<br>'
+             '• Columnist Rob Shaw, writing in <a href="https://www.vancouverisawesome.com/economy-law-politics/rob-shaw-albertas-book-bans-loom-over-bcs-sex-ed-review-13120682" rel="noopener">Vancouver '
+             'Is Awesome</a>, said the library review raises questions about whether B.C. could follow Alberta in removing school library books.'),
+            ('p',
+             'Rallies supporting SOGI 123 were held in several communities this week, including Victoria, Ladner and Kelowna. If you are weighing schools for your family, our '
+             '<a href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">B.C. school rankings</a> have results for every elementary school, and our story on the '
+             '<a href="/news/bc-child-care-mandate-letter-10-a-day-plan-2026/">new child care plan</a> covers the rest of the minister\'s to-do list.'),
+            ('think',
+             "Whatever you think of this change, the practical part is the same for every parent: when the notice comes home, read it, ask the school what will be taught and how, and keep talking "
+             "with your kids at home. And on one thing everyone in this story agrees: no child should be bullied at school."),
+            ('faq',
+             [("When do B.C. parents get notice before sex ed?",
+               "From January 1, 2027, parents get two weeks' notice before sexual health education is taught in their child's class, according to the Minister of Education and Child Care."),
+              ('Can I opt my child out of sex ed in B.C.?',
+               "Not fully. B.C.'s Alternative Delivery policy lets a student learn the reproduction and sexuality topics another way, such as at home with school materials, but the student must still "
+               'learn them and show the school they have met the learning standards.'),
+              ('Is SOGI 123 part of the sex ed curriculum?',
+               'No. SOGI 123 is a set of resources for teachers on inclusion and bullying prevention, not a curriculum, as Black Press Media and Castanet report.'),
+              ('When will the B.C. sex ed curriculum review be done?',
+               'The ministry starts reviewing the K-10 physical and health education curriculum in January 2027, and the minister asked for it to be finished in time for any changes to be in place '
+               'for the 2027-28 school year.')]),
+            ('ask', 'Have a child in school?', "Tell me what your school shares with parents about health lessons, and what you would want to know. I'll pull together the most useful answers.")],
+ 'sources': [('Government of B.C., December 10, 2026: Minister\'s statement on parental say in education', 'https://news.gov.bc.ca/releases/2026ECC0026-001177'),
+             ('Government of B.C.: Alternative Delivery in the Physical and Health Education and Planning 10 Curricula',
+              'https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/legislation-policy/public-schools/alternative-delivery-in-the-physical-and-health-curriculum'),
+             ('Black Press Media (Houston Today), December 10, 2026', 'https://houston-today.com/2026/12/10/after-sogi-directive-b-c-education-minister-orders-broader-sex-ed-review/'),
+             ('Castanet, December 2026: SOGI 123 supporters gather in Kelowna', 'https://castanet.net/news/Kelowna/640915/SOGI-123-supporters-gather-in-Kelowna-amid-provincial-education-changes'),
+             ('Vancouver Is Awesome, Rob Shaw, December 11, 2026', 'https://www.vancouverisawesome.com/economy-law-politics/rob-shaw-albertas-book-bans-loom-over-bcs-sex-ed-review-13120682'),
+             ('Vancouver School Board: AP 206A Alternate Delivery of Curriculum', 'https://media.vsb.bc.ca/media/Default/medialib/ap-206a_alternate_delivery_of_curriculum.edfc3873158.pdf'),
+             ('Surrey Schools: AP 208 Alternative Delivery to Physical and Health Education K-10', 'https://surreyschools.ca/ap-208-formerly-8425-and-procedure-84251-alternative-delivery-to-physical-health-education-k-10'),
+             ('North Vancouver School District: Policy 202 Alternate Delivery', 'https://www.sd44.ca:443/Board/PoliciesProcedures/Series200/Policy202/Documents/Policy202AlternateDeliveryAP.pdf')]},
 {'slug': 'bank-of-canada-rate-hike-december-2026-bc-families',
  'title': 'Bank of Canada raises rate to 2.75%: what it means for B.C. families',
  'summary': 'The Bank of Canada raised its key rate to 2.75% on December 9, and big banks moved prime to 4.95%. What changes for variable mortgages, lines of credit and family budgets.',
@@ -475,6 +634,8 @@ NEWS = [
 
 {'slug': 'obounce-indoor-playground-park-royal-west-vancouver',
  'title': "O'Bounce kids play centre opens at Park Royal, West Vancouver",
+ 'updated': '2026-12-11T08:25:00-08:00',
+ 'updated_label': 'December 11, 2026',
  'summary': "O'Bounce, a new indoor playground with slides, a ball pit and a pretend kitchen, is open at Park Royal in West Vancouver. Prices, hours and the holiday 2-hour limit.",
  'date': '2026-12-03',
  'date_label': 'December 3, 2026',
@@ -485,7 +646,8 @@ NEWS = [
  'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Park_Royal_Shopping_Centre_North_Wing_2025.JPG" rel="noopener">Canmenwalker</a>, <a '
            'href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, via Wikimedia Commons (Park Royal North, where O\'Bounce is)',
  'blocks': [('p',
-             "Rainy season is here, and so is a new place to let little ones run. O'Bounce, an indoor playground at Park Royal in West Vancouver, opened its doors with a soft opening on Tuesday, "
+             "O'Bounce is a new kids' indoor play centre at Park Royal North, 755 Park Royal N in West Vancouver. It is open every day (10 a.m. to 7 p.m. Monday to Thursday, 10 a.m. to 9 p.m. Friday and Saturday, 11 a.m. to 7 p.m. Sunday, per Park Royal's listing on December 11), and general admission for one adult and one child is $32.99 before tax. "
+             "Rainy season is here, and so is a new place to let little ones run. O'Bounce opened its doors with a soft opening on Tuesday, "
              'November 24, according to the <a href="https://www.instagram.com/obounceparkroyal/" rel="noopener">O\'Bounce Instagram account</a>. <a '
              'href="https://parkroyal.ca/store/obounce-coming-soon" rel="noopener">Park Royal\'s store directory</a> now lists it as open in Park Royal North.'),
             ('h', "What's inside"),
@@ -515,7 +677,8 @@ NEWS = [
              '• <strong>Monday to Thursday:</strong> 10 a.m. to 7 p.m.<br>• <strong>Friday and Saturday:</strong> 10 a.m. to 9 p.m.<br>• <strong>Sunday:</strong> 11 a.m. to 7 p.m.<br>• '
              '<strong>Where:</strong> 755 Park Royal N, West Vancouver (Park Royal North)<br>• <strong>Phone:</strong> 778-279-7888'),
             ('h', 'Heads-up for the holidays'),
-            ('p', "If you're planning a winter-break visit, O'Bounce says play will be limited to 2 hours per visit from December 18, 2026 to January 3, 2027, so every child gets a turn."),
+            ('p', "If you're planning a winter-break visit, O'Bounce says play will be limited to 2 hours per visit from December 18, 2026 to January 3, 2027, so every child gets a turn. "
+             'If you would rather get outside, <a href="/news/mount-seymour-day-use-pass-winter-2026-how-to-book/">Mount Seymour now needs a free day-use pass</a> from December 18.'),
             ('h', 'Tips if you go with a toddler'),
             ('p',
              '• Go on a weekday if you can, when admission is unlimited play.<br>• Check the play rules on their Instagram before you leave.<br>• If you have a membership in mind, try one visit '

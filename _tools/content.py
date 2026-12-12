@@ -1155,9 +1155,200 @@ RECIPES = [
            'Drain through a muslin-lined colander, then rinse the curds with cold water and squeeze gently.',
            'Hang for 30 minutes, then press under a light weight for 45 minutes to 1 hour for soft paneer, or longer for firm cubes.',
            "Crumble or cut the kids' portion small, chill the rest and cut into cubes."]}
+,
+{'slug': 'bhindi-masala-recipe-toddlers-indian-okra-not-slimy',
+ 'title': 'Bhindi masala for toddlers: Indian okra recipe, not slimy',
+ 'cat': 'Toddler meals',
+ 'summary': "A dry bhindi masala (Indian okra stir-fry) cooked in ghee with onion and fresh tomato, with the chilli added only to the grown-ups' portion. How to keep it from going slimy.",
+ 'prep': 20,
+ 'cook': 30,
+ 'servings': 4,
+ 'date': '2026-12-11',
+ 'colour': '#5B7A2E',
+ 'source': 'researched',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Bhindi_Masala.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bhindi_Masala.jpg" rel="noopener">Monali.mishra</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+           'rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'ingredients': ['500 g okra (bhindi)',
+ '3 tbsp ghee',
+ '1 tsp cumin seeds',
+ '2 medium onions, thinly sliced',
+ '1 tsp ginger, finely grated',
+ '3 cloves garlic, finely grated',
+ '2 medium tomatoes, finely chopped',
+ '¼ tsp turmeric',
+ '1½ tsp coriander powder',
+ '¾ tsp salt',
+ '1 tsp amchur (dry mango powder)',
+ '½ tsp garam masala',
+ '½ tsp Kashmiri chilli powder, for the grown-ups',
+ '1 green chilli, slit, for the grown-ups (optional)',
+ '2 tbsp chopped coriander'],
+ 'steps': ['Wash the whole okra, then dry every pod completely before you cut it.',
+           'Cut the okra into ¾-inch pieces and fry it in ghee, uncovered, until the sticky threads are gone.',
+           'Make a quick masala with cumin, onion, ginger, garlic, tomato and ground spices.',
+           'Fold the okra into the masala with salt, amchur and garam masala, uncovered.',
+           "Spoon out the kids' portion, then add chilli to the grown-ups' bhindi and finish with coriander."],
+ 'story': ['Bhindi masala is okra (bhindi) cut into short pieces, fried until it loses its stickiness and then tossed in a dry onion and tomato masala. It is one of the most common everyday sabzis in North '
+           'Indian homes, eaten with roti and dal. This week, "indian okra recipe" is a rising search on Google Trends in Canada (up 90% in the past 7 days under searches for Indian recipes when we '
+           'checked on December 11).',
+           'What we learned from the top versions: every popular recipe we read agrees on one thing, which is that okra goes slimy when it is wet when you cut it. <a '
+           'href="https://www.indianhealthyrecipes.com/bhindi-masala-recipe/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) wipes the okra fully dry, never washes it after cutting, cuts '
+           '¾-inch pieces because smaller pieces get stickier, and fries it uncovered until the sticky residue is gone. <a href="https://www.vegrecipesofindia.com/bhindi-masala/" rel="noopener">Veg '
+           'Recipes of India</a> (Dassana) sautés the okra separately in an open pan, uses tomato and amchur for acidity, and adds salt only once the okra joins the masala. <a '
+           'href="https://www.cookwithmanali.com/bhindi-masala-okra-stir-fry/" rel="noopener">Cook With Manali</a> fries it on medium for 10 minutes and then on low for 5, because high heat browns '
+           'the outside before the slime cooks off. <a href="https://hebbarskitchen.com/bhindi-masala-recipe-bhindi-ki-gravy/" rel="noopener">Hebbars Kitchen</a> makes a dhaba-style gravy '
+           'version instead, with tomato purée and curd. The versions disagree on amchur (two of the four use it), cumin seeds and how big to cut the pieces.',
+           'We read the 50 reader comments on the first comment page of the Cook With Manali recipe. The question that came up most was whether frozen okra works; her answer is to press it '
+           'between paper towels for 1 to 2 hours first. Others asked what to use instead of amchur (lemon juice) and whether bhindi freezes well (she would not freeze it).',
+           "This version is built for a family with a toddler: ghee instead of seed oil, fresh tomatoes, and the chilli stirred into the grown-ups' portion only. Okra pieces are round, and <a "
+           'href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> advises cutting round foods '
+           "lengthwise into small pieces for young children, so the kids' portion is cut into thin strips. HealthLinkBC also suggests giving children ages 1 to 3 <a "
+           'href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">the same foods the family eats</a>, made with little or no added salt, '
+           'so the salt here is kept modest. Serve it with <a href="/recipes/soft-roti-recipe-whole-wheat-chapati/">soft roti</a> and <a href="/recipes/weeknight-moong-dal-tadka/">moong dal tadka</a> '
+           'for a full weeknight plate.']}
 ]
 
 POSTS = [
+{'slug': 'aurat-hi-aurat-ki-dushman-hai-women-supporting-women',
+ 'title': "Aurat hi aurat ki dushman hai? Different choices, same womanhood",
+ 'summary': "Back to work too soon, or quit your career? Every choice gets judged, often by other women. Is a woman really a woman's worst enemy? What the research says.",
+ 'date': '2026-12-12',
+ 'date_label': 'December 12, 2026',
+ 'read': '6 min read',
+ 'published': '2026-12-12T06:00:00-08:00',
+ 'image': '/images/album/eat-coconut.jpg',
+ 'blocks': [('p',
+             'You go back to work a few months after the baby, and someone at the family dinner says, <em>"Itni jaldi kaam par wapas chali gayi?"</em> She went back to work so soon? '
+             'Your cousin steps away from her career to raise her kids, and the same table says, <em>"Career chhod ke ghar par baith gayi."</em> She left her career to sit at home. '
+             'Two opposite choices. One verdict: you are doing it wrong.'),
+            ('p',
+             'And very often, the voice saying it belongs to another woman. That is why so many of us grew up with the old line <em>aurat hi aurat ki dushman hai</em>: a woman is a woman\'s worst enemy.'),
+            ('p', '<strong>So I asked one question: is that really true, even in 2026?</strong>'),
+            ('yt', '9XZHQ0ij8iA', "Different choices. Same womanhood. We don't need to agree with every woman's choice to respect it."),
+            ('h', 'Different women, same verdict'),
+            ('p',
+             'Look at those two comments again. One woman is judged for working. The other is judged for not working. There is no choice that escapes the comment, and that tells you the problem '
+             'was never the choice.'),
+            ('p',
+             'The numbers say most moms hear it. In a U.S. national poll of 475 mothers of children up to age 5, the '
+             '<a href="https://www.mottpoll.org/sites/default/files/documents/061917_criticizingmoms.pdf" rel="noopener">C.S. Mott Children\'s Hospital National Poll on Children\'s Health</a> '
+             'found that 61% had been criticized about their parenting choices. Among those moms, the most common topics were discipline (70%), diet and nutrition (52%), sleep (46%), breast- or '
+             'bottle-feeding (39%) and child care (16%). When six in ten moms of little kids are told they are doing it wrong, no single mom is the problem.'),
+            ('h', "Is a woman really a woman's worst enemy?"),
+            ('p',
+             'Here is the surprising part. The same poll asked who the criticism came from. The top answers were the mom\'s own parents (37%), her spouse or the child\'s other parent (36%) and her '
+             'in-laws (31%). Friends came in at 14%, other mothers in public at 12% and social media commenters at 7%. The judgment mostly comes from home, from men and women alike. Blaming it all on '
+             '"aurat" leaves a lot of people out.'),
+            ('p',
+             'Researchers have also looked at the "queen bee", the woman at work who seems to pull the ladder up behind her. In a study of 63 senior policewomen in three Dutch cities, '
+             '<a href="https://www.psychologicalscience.org/news/releases/the-myth-of-the-queen-bee-work-and-sexism.html" rel="noopener">reported by the Association for Psychological Science</a>, '
+             'women who felt little connection to other women at work distanced themselves from them after recalling gender bias in their careers. Women who felt a strong connection did the opposite: '
+             'they said they wanted to mentor other women.'),
+            ('p',
+             'A <a href="https://dspace.library.uu.nl/bitstream/handle/1874/334334/queen.pdf?sequence=1" rel="noopener">2016 review in <em>The Leadership Quarterly</em></a> by the same lead researcher, '
+             'Belle Derks, goes further. It argues that queen bee behaviour is a result of the discrimination women face in male-dominated workplaces, not a typically feminine trait, and that the '
+             'same distancing shows up in other groups that are treated unfairly. In other words, when women turn on women, it is often learned under pressure. And anything learned can be unlearned.'),
+            ('h', 'Feminism was never about one right path'),
+            ('p',
+             'This is the heart of it. Feminism was never about one right path. It was about women getting to choose a path at all.'),
+            ('p',
+             'In Canada, both paths are common. <a href="https://www150.statcan.gc.ca/n1/pub/36-28-0001/2023011/article/00003-eng.htm" rel="noopener">Statistics Canada</a> reports that the '
+             'employment rate of mothers aged 25 to 54 with children under 6 grew from 32% in 1976 to a peak of 72% in 2019 and 2021. So most moms of young kids work for pay, and plenty do not. '
+             'Neither group is the exception, and neither one is doing womanhood wrong. I wrote more about this in '
+             '<a href="/blog/real-freedom-let-women-choose-career-home-or-both/">real freedom is letting a woman choose her own life</a> and in '
+             '<a href="/blog/working-mom-vs-stay-at-home-mom-guilt/">why the guilt is the same either way</a>.'),
+            ('h', 'Imagine if we cheered instead of compared'),
+            ('p',
+             'Imagine if we cheered for each other instead of comparing. Imagine if the aunties, the cousins, and even all of us on Instagram said one thing to every woman: whatever you choose, '
+             "I've got you."),
+            ('p',
+             'We do not need to agree with every woman\'s choice to respect it. Less comparison, less judgment, more solidarity. That is all.'),
+            ('p',
+             'And the cycle can break. In the Mott poll, 42% of criticized moms said the criticism made them feel unsure about their choices, and half said they avoid people who are too critical. '
+             'But 56% said that after being criticized themselves, they stopped criticizing other mothers. The women who felt it are the ones who end it.'),
+            ('h', 'The fair pushback'),
+            ('p',
+             'Not every comment is an attack. Sometimes the aunty who says "so soon?" is worried about you, and the elders who raised five kids do know things. Advice you ask for, from someone who '
+             'loves you, is a gift.'),
+            ('p',
+             'The difference is between advice and a verdict. Even the Mott poll\'s authors suggest that family members accept that mothers may have more current information, and that "what we used '
+             'to do" may not be the best advice today. Share what you know, kindly, and then let her choose. Supporting her does not mean you would make the same choice.'),
+            ('p',
+             'So here is my ask. Support the woman next to you, even when her path is not yours. Comment "support" if you are done judging.'),
+            ('ask',
+             'Which comment have you heard?',
+             '"So soon?" or "why did you quit?" Tell me which one came your way and how you answered. And share this with a woman whose path looks different from yours.')]},
+{'slug': '50-50-marriage-is-accounting-not-companionship',
+ 'title': 'A 50-50 marriage is accounting, not companionship',
+ 'summary': "Splitting every chore down the middle sounds fair, but real partnership is respect and flexibility: giving 70 when your partner only has 30. What Canadian data and research say.",
+ 'date': '2026-12-11',
+ 'date_label': 'December 11, 2026',
+ 'read': '6 min read',
+ 'published': '2026-12-11T08:00:00-08:00',
+ 'image': '/images/album/eat-pizza.jpg',
+ 'blocks': [('p',
+             "It's 9 p.m. The kitchen is finally quiet, and you're standing at the sink doing a different kind of math. You did daycare drop-off. You booked the dentist. You did bath time. "
+             "He did the groceries and took out the recycling. So who did more today? And if you're keeping that list in your head, what does it say about how the two of you are doing?"),
+            ('p', 'A lot of couples are told the answer is a 50-50 marriage: split everything down the middle and nobody gets taken for granted. I see why it sounds fair. But I made a short video about this, and my line was simple.'),
+            ('p', '<strong>A 50-50 marriage is accounting, not companionship.</strong>'),
+            ('yt', 'dFJ5JEpL-BA', 'A 50-50 marriage is accounting, not companionship. Build a team, not a scoreboard.'),
+            ('h', 'Some days you give 70. Next week it flips.'),
+            ('p',
+             'Real partnership is not about splitting every chore exactly in half or tracking who did more. Some days you give 70 and he gives 30. Next week it flips. That is not unfair. That is what '
+             'it looks like when two people are actually carrying a family together, with all the sick days, work deadlines and sleepless nights that come with it.'),
+            ('p',
+             'Life with a baby or a toddler is the clearest example. When researchers at Ohio State followed 182 dual-earner couples having their first baby, '
+             '<a href="https://news.osu.edu/when-the-baby-comes-working-couples-no-longer-share-housework-equally/" rel="noopener">they found</a> that after the birth, the mothers\' total daily '
+             'workload went up by about 2 hours a day and the fathers\' by about 40 minutes. No couple planned that split. Life simply asked more of one person for a while. The question is what '
+             'happens next: does the other person step up when it is their turn?'),
+            ('h', 'Stop tracking. Start asking "what do we need right now?"'),
+            ('p',
+             "Real marriage isn't tracking who did more. It's asking what do we need right now. That one question changes the whole conversation, from \"I did the dishes, so you do the laundry\" to "
+             '"this week is heavy for you, so I\'ve got bedtime."'),
+            ('p',
+             'There is research behind this. In a study summarised by the '
+             '<a href="https://spsp.org/news-center/character-context-blog/keeping-score-relationship-recipe-conflict-and-dissatisfaction" rel="noopener">Society for Personality and Social '
+             'Psychology</a>, 82 couples kept a daily diary for four weeks. On days with conflict, the partners who kept score felt a bigger drop in closeness. For the partners who did not keep score, '
+             'a fight did not change how close they felt. The same research found that when both partners estimated their share of the chores, the two numbers added up to more than 100%. We all '
+             'tend to remember our own work best.'),
+            ('p',
+             'The Gottman Institute, which has studied couples for decades, puts it bluntly in its list of '
+             '<a href="https://www.gottman.com/blog/why-some-conventional-marriage-wisdom-is-wrong/" rel="noopener">marriage myths</a>: "Dealmaking, contracts and quid pro quo mostly operate in unhappy marriages." It also warns '
+             'that tracking chores can make couples keep score, and that keeping score can lead to resentment.'),
+            ('h', 'The roles don\'t matter. Respect does.'),
+            ('p',
+             'Maybe you lead the business while he leads bedtime. Maybe he provides while you nurture. Maybe you swap every year. Every family\'s version will look different, and none of them is the '
+             'one right answer.'),
+            ('p',
+             'Canadian couples are already mixing things up. A <a href="https://www150.statcan.gc.ca/n1/pub/11f0019m/11f0019m2021003-eng.htm" rel="noopener">Statistics Canada study</a> of '
+             '2016 and 2017 data found that children\'s bedtime activities were shared equally by 55.8% of couples, done mostly by the woman in 39.0%, and mostly by the man in 5.2%. Laundry was a '
+             'different story: mostly done by the woman in 61.1% of couples.'),
+            ('p',
+             'And the bigger picture is still uneven. In the 2022 Time Use Survey, <a href="https://www.statcan.gc.ca/hub-carrefour/quality-life-qualite-vie/society-societe/time-use-emploi-temp-eng.htm" '
+             'rel="noopener">Statistics Canada</a> found women spent an average of 3.7 hours a day on unpaid work and men 2.6. Mothers spent 7.5 hours a day caring for their children and fathers 4.9, '
+             '<a href="https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2024041-eng.htm" rel="noopener">according to a 2024 StatCan release</a>. That is exactly why respect matters more than a '
+             'fixed role. When one person keeps giving more, the other one has to see it.'),
+            ('h', 'Build a team, not a scoreboard'),
+            ('p',
+             'A team does not ask who scored more points this week. A team asks who is open, who is tired, and who can take the next play.'),
+            ('p',
+             'It also seems to help with the stress. The same 2024 StatCan release found that parents who shared child care tasks equally were less likely to say they cut back on sleep (58% compared '
+             'with 68%) or felt constantly stressed for lack of time (68% compared with 75%).'),
+            ('h', 'The fair pushback: what about clear 50-50 boundaries?'),
+            ('p',
+             'The video is new, so there are no comments to draw on yet. But the pushback is easy to guess, because I asked it myself in the caption: some people prefer clear 50-50 boundaries, and '
+             'that is a fair choice.'),
+            ('p',
+             'For a lot of moms, "be flexible" has quietly meant "you do more, forever." The numbers back that up. In the 2024 StatCan release, 64% of fathers said they shared at least half of the child '
+             'care tasks equally, but only 46% of mothers said the same. If one partner is always giving 70, a clear split can feel like the only way to be seen.'),
+            ('p',
+             'I understand that. My point is that the flexibility only works when it actually flips. Seventy-thirty this week, thirty-seventy next week. If it never flips, the problem is not that '
+             'you stopped counting. The problem is respect, and that is the conversation to have.'),
+            ('p', 'So, do you agree with this mindset, or do you prefer clear 50-50 boundaries?'),
+            ('ask',
+             'How do you and your partner split things?',
+             'Do you keep it 50-50, or does it flip week to week? Tell me what works in your home, and share this with your partner if it got you talking.')]},
 {'slug': 'hana-baby-adventure-world-new-westminster-screen-free-play',
  'title': 'Hana Baby Adventure World: a screen-free weekend plan for toddlers in New Westminster',
  'summary': 'We took Azai to Hana Baby Adventure World, an indoor playground for kids 1 to 10 in New Westminster. What is there, where it is, and why screen-free play spaces help on busy weekends.',
@@ -2724,12 +2915,16 @@ POSTS = [
     },
     {
         "slug": "patriarchal-bargain-saloni-khanna-women-and-money",
-        "title": "The \"patriarchal bargain\": why women keep the cycle going (and how to break it)",
-        "summary": "On Raj Shamani's podcast, Saloni Khanna explained the patriarchal bargain and why so many women still hand over money decisions. A mom who works in insurance reacts.",
-        "date": "2026-11-24", "date_label": "November 24, 2026", "read": "6 min read",
+        "title": "The patriarchal bargain: meaning, examples and how to break the cycle",
+        "summary": "What is the patriarchal bargain? The sociology term, who coined it, the mother-in-law example, and what Saloni Khanna said about women and money on Raj Shamani's podcast.",
+        "date": "2026-11-24", "date_label": "November 24, 2026", "read": "7 min read",
+        "updated": "2026-12-11T08:20:00-08:00", "updated_label": "December 11, 2026",
         "image": "/images/aanchal-kitchen.jpg",
         "blocks": [
-            ("p", "This episode is older, but one idea from it has stuck with me for days: the <em>patriarchal bargain</em>."),
+            ("p", "The <em>patriarchal bargain</em> is a term from sociology for the strategies women use to gain security and some power inside a male-dominated system, by working within its rules instead of challenging them. Sociologist Deniz Kandiyoti coined it in her 1988 article <a href=\"https://doi.org/10.1177/089124388002003004\" rel=\"noopener\">\"Bargaining with Patriarchy\"</a> in the journal <em>Gender &amp; Society</em>."),
+            ("h", "What the patriarchal bargain means"),
+            ("p", "Kandiyoti described what she called \"classic patriarchy\" in South Asia and the Middle East. A young bride enters her husband's household and is subordinate to everyone in it, including her mother-in-law. By staying obedient and raising sons whose loyalty she can count on, she earns security and, later in life, authority over her own daughters-in-law. That trade is the bargain, and it is why the cycle keeps going: the women who paid the price are the ones who enforce it next. You can read a short summary on <a href=\"https://en.wikipedia.org/wiki/Patriarchal_bargain\" rel=\"noopener\">Wikipedia</a>."),
+            ("p", "I heard it explained on a podcast episode that is older, but the idea has stuck with me for days."),
             ("yt", "KvbLepJMnb8", "\"Cheating Culture, Modern Dating, Patriarchy & Feminism\", Saloni Khanna on Figuring Out with Raj Shamani (YouTube). The patriarchy section is near the end."),
             ("h", "What she explained"),
             ("p", "Saloni Khanna, an economist and educator, describes it as a concept from sociology. A woman who suffered under patriarchy as a young daughter-in-law later becomes the mother-in-law, and instead of ending the cycle, she passes it on. \"We went through worse, so you can handle this.\" She gets out of the prison, and lets the next woman in."),
@@ -2741,6 +2936,10 @@ POSTS = [
             ("p", "And the patriarchal bargain explains so much of <em>log kya kahenge</em>. A lot of the pressure on young wives doesn't come from husbands. It comes from women who were hurt and never got to heal."),
             ("h", "How we break it"),
             ("p", "Start small. Know your own accounts and policies. Talk about money with your girlfriends, not just recipes and kids. And if you're the elder in the house one day, decide that what you went through stops with you."),
+            ("faq", [("What is the patriarchal bargain?", "A term from sociology for the strategies women use to gain security and some power inside a male-dominated system by following its rules. Deniz Kandiyoti introduced it in 1988."),
+                     ("Who coined the term patriarchal bargain?", "Sociologist Deniz Kandiyoti, in her article \"Bargaining with Patriarchy\", published in <em>Gender &amp; Society</em> in September 1988."),
+                     ("What is an example of the patriarchal bargain?", "The mother-in-law cycle: a woman who was controlled as a young daughter-in-law gains authority as she gets older, and then expects the same obedience from her own daughter-in-law instead of ending it. Saloni Khanna gives this example on Raj Shamani's podcast."),
+                     ("How do you break the patriarchal bargain?", "By deciding the cycle stops with you: knowing your own money and policies, talking openly with other women, and, if you become the elder in the house, not passing on what you went through.")]),
             ("ask", "Who handles the money in your home?", "Is it shared, one person, or still the elders? And have you seen the patriarchal bargain in your family? Share on Instagram or email me. I'll pull together your answers (anonymously) in a follow-up."),
             ("p", "<small>My personal reaction to a publicly available episode. Views are paraphrased; watch the full conversation for context. This isn't financial advice.</small>"),
         ],

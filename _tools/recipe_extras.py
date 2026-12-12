@@ -575,4 +575,22 @@ EXTRAS = {
            'Yes. Grease small steel bowls or a cake tin, set them on a trivet in a large pot with boiling water, cover and steam until a skewer comes out clean. Larger cakes take a few minutes '
            'longer.'),
           ('How do I store leftover rava idli?', 'Keep them in a covered container in the fridge for up to 2 days and re-steam for a few minutes until soft and hot.')]},
+ 'bhindi-masala-recipe-toddlers-indian-okra-not-slimy': {'about': 'Bhindi masala is a dry or semi-dry North Indian sabzi of okra (bhindi) pieces fried until no longer sticky, then tossed with an onion and tomato masala and ground spices. It is usually '
+          'eaten with roti, paratha or dal and rice.',
+ 'faqs': [('How do I make bhindi not slimy?',
+           'Wash the okra whole, dry it fully, cut it into ¾-inch pieces with a dry knife, fry it uncovered until the sticky threads are gone, and add salt and amchur only at the end. The recipe '
+           'pages we read all agree on drying before cutting.'),
+          ('Should I wash okra before or after cutting?', 'Before. Wash it whole, then dry it completely. Washing after cutting lets water into the cut pods and makes them slimy.'),
+          ('Can toddlers eat bhindi?',
+           'Many families serve bhindi to toddlers as part of the family meal. Keep the chilli out of their portion, as in this recipe, cut round pieces lengthwise into thin strips as HealthLinkBC '
+           'advises for round foods, and sit with your little one while they eat.'),
+          ('Can I use frozen okra?', 'Yes. Cook With Manali suggests pressing frozen okra between paper towels for 1 to 2 hours to remove the moisture first, then frying it the same way.'),
+          ('What can I use instead of amchur?', 'Lemon juice. Cook With Manali and Veg Recipes of India both suggest it as the swap. Squeeze it in at the very end and taste.')],
+ 'name': 'bhindi masala',
+ 'subs': [],
+ 'tips': ['Wash the okra whole and dry it completely before cutting. Wet okra is what makes it slimy.',
+          'Cut pieces about ¾ inch long. Very small pieces get stickier.',
+          'Cook the okra uncovered, on medium and then low heat, and do not crowd the pan.',
+          'Add the salt only once the okra is back in the masala.',
+          'Acid helps: the tomato and amchur at the end keep the texture clean. Lemon juice works if you have no amchur.']},
 }
