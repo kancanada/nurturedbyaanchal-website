@@ -19,5 +19,5 @@ jobs:
       - run: |
           git config user.name "Anuj Soni"
           git config user.email "noreply@kancanada.com"
-          git add data/school_news.json schools
-          git diff --cached --quiet || (git commit -m "Weekly school news update" && git pull --rebase -q && git push)
+          git add -A
+          git diff --cached --quiet || (git commit -m "Weekly school news update" && git pull --rebase --autostash -q && git push)
