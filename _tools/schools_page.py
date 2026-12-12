@@ -504,8 +504,10 @@ def school_page(s):
 def _a(u, t): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
 # Kindergarten 2027-28 key dates by school district number, from each district's own site (checked Dec 12, 2026)
 REG = {
-    41: ("Burnaby", ['Kindergarten registration is online, starting in February for the next school year (' + _a("https://burnabyschools.ca/kindergarten-registration/", "burnabyschools.ca") + ').',
+    41: ("Burnaby", ['Registration for 2027-28, including kindergarten, opens February 1, 2027, online. Every registration received in February gets equal priority, so there is no need to apply on day one (' + _a("https://burnabyschools.ca/registration/", "burnabyschools.ca") + ').',
                      'French immersion applications are accepted in February, with a lottery in early March (' + _a("https://burnabyschools.ca/french-immersion/", "burnabyschools.ca") + ').']),
+    38: ("Richmond", ['Kindergarten registration for 2027-28 opened November 1, 2026, online, for children born in 2022 (' + _a("https://sd38.bc.ca/student-registration/kindergarten-registration/", "sd38.bc.ca") + ').',
+                      'Register during the priority 1 period, November 1 to January 15, for the best chance at your catchment school. Placement emails go out by February 12, 2027 (' + _a("https://sd38.bc.ca/student-registration/kindergarten-registration/", "sd38.bc.ca") + ').']),
     39: ("Vancouver", ['Priority kindergarten registration runs from November 1 to January 31. You register at your catchment school first, then you can apply for district choice programs such as French immersion (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').',
                        'Full schools for 2027-28 are decided on January 31, 2027. In 2026-27, 14 of the 87 Vancouver elementary schools were full (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').']),
     43: ("Coquitlam", ['Programs of choice (French immersion, Mandarin bilingual, Montessori) take online applications from January 7 at 9 a.m. to January 13 at 4 p.m., 2027 (' + _a("https://sd43.bc.ca/registration-information", "sd43.bc.ca") + ').',
@@ -522,7 +524,7 @@ def reg_html(dn, h=2):
     if not r:
         return ""
     lis = "".join(f"<li>{x}</li>" for x in r[1])
-    return f'<h{h}>Kindergarten 2027-28: key dates in {html.escape(r[0])} schools</h{h}><ul class="sp-facts">{lis}</ul><p class="sp-sub">Dates come from the school district\'s website. Always confirm with the district before you apply.</p>'
+    return f'<h{h}>Kindergarten 2027-28: key dates in {html.escape(r[0])} schools</h{h}><ul class="sp-facts">{lis}</ul><p class="sp-sub">Dates come from the school district\'s website. Always confirm with the district before you apply. <a href="/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/">All Metro Vancouver dates</a>.</p>'
 
 
 

@@ -3,6 +3,79 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'kindergarten-registration-2027-metro-vancouver-dates-by-district',
+ 'title': 'Kindergarten registration 2027 in Metro Vancouver: dates by school district',
+ 'summary': 'Is your child born in 2022? Kindergarten registration for September 2027 is opening across Metro Vancouver. The dates for Vancouver, Burnaby, Coquitlam, Surrey, Richmond and West Vancouver.',
+ 'date': '2026-12-12',
+ 'date_label': 'December 12, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-12T16:00:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/General_Wolfe_Elementary_School_Vancouver_1.jpg?width=1600',
+ 'image_alt': 'General Wolfe Elementary School, a red-brick 1910 school building in Vancouver',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:General_Wolfe_Elementary_School_Vancouver_1.jpg" rel="noopener">kennethaw88</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, via Wikimedia Commons',
+ 'blocks': [('p',
+             'If your child was born in 2022, they can start kindergarten in September 2027, and registration is already open in some Metro Vancouver school districts. '
+             'Every district runs its own timeline, and a few of them reward families who register early. Here are the dates, straight from each district\'s website (checked December 12, 2026).'),
+            ('h', 'The short version'),
+            ('p',
+             '• <strong>Vancouver:</strong> priority registration November 1 to January 31.<br>'
+             '• <strong>Richmond:</strong> priority registration November 1 to January 15.<br>'
+             '• <strong>Coquitlam, Port Coquitlam and Port Moody:</strong> programs of choice January 7 to 13, 2027; kindergarten registration February 1 to 4, 2027.<br>'
+             '• <strong>Surrey and White Rock:</strong> registration begins in January 2027.<br>'
+             '• <strong>Burnaby:</strong> registration opens February 1, 2027.<br>'
+             '• <strong>West Vancouver:</strong> the early French immersion lottery period opened October 15, 2026; applications for all grades open January 15, 2027.'),
+            ('h', 'Vancouver'),
+            ('p',
+             'The Vancouver School Board says families must register at their neighbourhood catchment school during the priority registration period, November 1 to January 31, before applying for '
+             'kindergarten choice programs such as French immersion. Full schools for 2027-28 will be decided on January 31, 2027. For 2026-27, 14 of the 87 Vancouver elementary schools were full '
+             '(<a href="https://www.vsb.bc.ca/page/5195" rel="noopener">VSB kindergarten registration</a>).'),
+            ('h', 'Richmond'),
+            ('p',
+             'Richmond opened kindergarten registration for children born in 2022 on November 1, 2026. The district encourages families to register during the priority 1 period, November 1 to '
+             'January 15, for the best chance at their catchment school, and says placement decisions will be emailed by February 12, 2027 '
+             '(<a href="https://sd38.bc.ca/student-registration/kindergarten-registration/" rel="noopener">Richmond School District</a>).'),
+            ('h', 'Coquitlam, Port Coquitlam and Port Moody'),
+            ('p',
+             'School District 43 runs two steps. Online applications for kindergarten programs of choice (French immersion, Mandarin bilingual and Montessori) are open from January 7 at 9 a.m. to '
+             'January 13 at 4 p.m. Regular kindergarten registration for September 2027 is February 1 to 4, 2027, by emailing your documents to your catchment school '
+             '(<a href="https://sd43.bc.ca/registration-information" rel="noopener">SD43 registration</a>, '
+             '<a href="https://sd43.bc.ca/kindergarten-registration" rel="noopener">SD43 kindergarten</a>).'),
+            ('h', 'Surrey and White Rock'),
+            ('p',
+             'Surrey Schools says children born in 2022 are eligible for kindergarten in 2027-28, and that registration for the next school year begins in January, at your catchment school. '
+             'Early French immersion and other programs of choice are filled by a district lottery '
+             '(<a href="https://surreyschools.ca/school-registration" rel="noopener">Surrey Schools registration</a>).'),
+            ('h', 'Burnaby'),
+            ('p',
+             'Burnaby opens registration for 2027-28 on February 1, 2027, online. The district says all registrations received in February get equal priority, whatever day they arrive, so you do not '
+             'need to apply at the stroke of midnight (<a href="https://burnabyschools.ca/registration/" rel="noopener">Burnaby Schools registration</a>). French immersion applications are also '
+             'taken in February.'),
+            ('h', 'West Vancouver'),
+            ('p',
+             'West Vancouver\'s lottery period for early French immersion kindergarten opened October 15, 2026, with placements in early December. Applications for all grades open January 15, 2027 '
+             'at 8 a.m. (<a href="https://westvancouverschools.ca/admissions/admissions-timelines/" rel="noopener">West Vancouver Schools admissions</a>).'),
+            ('h', 'What to have ready'),
+            ('p',
+             'Each district has its own list, but Vancouver\'s is typical: proof that you live in the district, your child\'s birth certificate, immigration documents if they apply, immunization '
+             'records, and any court orders about custody. Find your catchment school first with your district\'s school locator, because in every district above, catchment comes first.'),
+            ('p',
+             'Choosing a school? Our <a href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">B.C. school rankings</a> have test results, French immersion, before and after school care, '
+             'and a link to your district\'s catchment lookup for every elementary school.'),
+            ('think',
+             'Put the date in your phone today. In Vancouver and Richmond the early window is open right now, and in Coquitlam the programs of choice window is only one week long.'),
+            ('faq',
+             [('Which children start kindergarten in September 2027?', 'Children born in 2022, who turn five by December 31, 2027.'),
+              ('When is kindergarten registration in Vancouver for 2027?', 'Priority registration at your catchment school runs from November 1 to January 31, according to the Vancouver School Board.'),
+              ('When is kindergarten registration in Coquitlam for 2027?', 'February 1 to 4, 2027. Programs of choice applications are January 7 to 13, 2027.'),
+              ('When does Burnaby kindergarten registration open for 2027-28?', 'February 1, 2027. All registrations received in February get equal priority.')]),
+            ('ask', 'Registering this year?', 'Tell me which district you are in and what confused you most. I will add the answers here for the next family.')],
+ 'sources': [('Vancouver School Board: Priority Kindergarten Registration', 'https://www.vsb.bc.ca/page/5195'),
+             ('Richmond School District: Kindergarten Registration', 'https://sd38.bc.ca/student-registration/kindergarten-registration/'),
+             ('SD43 (Coquitlam): Registration Information', 'https://sd43.bc.ca/registration-information'),
+             ('SD43 (Coquitlam): Kindergarten Registration', 'https://sd43.bc.ca/kindergarten-registration'),
+             ('Surrey Schools: School Registration', 'https://surreyschools.ca/school-registration'),
+             ('Burnaby Schools: Registration', 'https://burnabyschools.ca/registration/'),
+             ('West Vancouver Schools: Admissions timelines', 'https://westvancouverschools.ca/admissions/admissions-timelines/')]},
 {'slug': 'mount-seymour-day-use-pass-winter-2026-how-to-book',
  'title': 'Mount Seymour day-use passes start Dec. 18: how to book',
  'summary': 'From Dec. 18, you need a free BC Parks day-use pass to park at Mount Seymour. When passes open, the new waiting room, AM and PM slots, and tips for families.',
