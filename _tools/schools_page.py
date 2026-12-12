@@ -462,6 +462,7 @@ def school_page(s):
 </div>
 {f'<p class="sp-intro">{html.escape(INTROS[s["slug"]])}</p>' if s["slug"] in INTROS else ''}
 {catch_html(s)}
+{reg_html(s['dn'], 3) if s['t'] == 'P' else ''}
 <p>{html.escape(s["n"])} is {"an" if kind == "independent" else "a"} {kind} elementary school {"in" if POBOX(s) else "at " + html.escape(s["a"]) + " in"} {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by {"Grade 4 and Grade 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 reading and {s["cl"].get("N4", "n/a")} in Grade 4 math, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
 {facts_html(s)}
 {news_html(s)}
@@ -500,11 +501,29 @@ def school_page(s):
     return title, desc, extra, body
 
 
-BBY_REG = ('<h2 id="burnaby-registration">Kindergarten and French immersion in Burnaby</h2>'
-           '<p>Burnaby School District takes kindergarten registration online, starting in February for the next school year '
-           '(<a href="https://burnabyschools.ca/kindergarten-registration/" rel="noopener" target="_blank">burnabyschools.ca</a>).</p>'
-           '<p>French immersion applications are accepted in February. Each year in early March, the district holds a lottery for French immersion '
-           '(<a href="https://burnabyschools.ca/french-immersion/" rel="noopener" target="_blank">burnabyschools.ca</a>).</p>')
+def _a(u, t): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
+# Kindergarten 2027-28 key dates by school district number, from each district's own site (checked Dec 12, 2026)
+REG = {
+    41: ("Burnaby", ['Kindergarten registration is online, starting in February for the next school year (' + _a("https://burnabyschools.ca/kindergarten-registration/", "burnabyschools.ca") + ').',
+                     'French immersion applications are accepted in February, with a lottery in early March (' + _a("https://burnabyschools.ca/french-immersion/", "burnabyschools.ca") + ').']),
+    39: ("Vancouver", ['Priority kindergarten registration runs from November 1 to January 31. You register at your catchment school first, then you can apply for district choice programs such as French immersion (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').',
+                       'Full schools for 2027-28 are decided on January 31, 2027. In 2026-27, 14 of the 87 Vancouver elementary schools were full (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').']),
+    43: ("Coquitlam", ['Programs of choice (French immersion, Mandarin bilingual, Montessori) take online applications from January 7 at 9 a.m. to January 13 at 4 p.m., 2027 (' + _a("https://sd43.bc.ca/registration-information", "sd43.bc.ca") + ').',
+                       'Kindergarten registration for September 2027 is February 1 to 4, 2027, by emailing your documents to your catchment school. It covers Coquitlam, Port Coquitlam, Port Moody, Anmore and Belcarra (' + _a("https://sd43.bc.ca/kindergarten-registration", "sd43.bc.ca") + ').']),
+    36: ("Surrey", ['Children born in 2022 can start kindergarten in September 2027. Registration for the next school year begins in January, at your catchment school (' + _a("https://surreyschools.ca/school-registration", "surreyschools.ca") + ').',
+                    'Early French immersion and other programs of choice are filled by a district lottery each February (' + _a("https://www.surreyschools.ca/page/1051/school-registration", "surreyschools.ca") + ').']),
+    45: ("West Vancouver", ['The early French immersion kindergarten lottery period for 2027-28 opened October 15, 2026, with placements in early December (' + _a("https://westvancouverschools.ca/admissions/admissions-timelines/", "westvancouverschools.ca") + ').',
+                            'Admissions applications for all grades open January 15, 2027 at 8 a.m. (' + _a("https://westvancouverschools.ca/admissions/admissions-timelines/", "westvancouverschools.ca") + ').']),
+}
+
+
+def reg_html(dn, h=2):
+    r = REG.get(int(dn)) if dn else None
+    if not r:
+        return ""
+    lis = "".join(f"<li>{x}</li>" for x in r[1])
+    return f'<h{h}>Kindergarten 2027-28: key dates in {html.escape(r[0])} schools</h{h}><ul class="sp-facts">{lis}</ul><p class="sp-sub">Dates come from the school district\'s website. Always confirm with the district before you apply.</p>'
+
 
 
 def city_page(c):
@@ -527,7 +546,7 @@ def city_page(c):
 <p>{intro}</p>
 <p><a class="btn" href="{TOOL}?city={html.escape(c).replace(" ", "+")}">Filter, map and compare {html.escape(c)} schools</a></p>
 {city_table(lst)}
-{BBY_REG if c == "Burnaby" else ""}
+{"".join(sorted({reg_html(x["dn"]) for x in lst if x["t"] == "P" and x.get("dn")}))}
 <h2>How these rankings work</h2>
 <p>Ratings run from 0 to 10, where 10 is the top school in B.C. They come from each school's average score on the province's Grade 4 and 7 reading and math tests (FSA) over the last three years, compared with the B.C. average.</p>
 <h2>Other cities</h2><p class="sp-cities">{others}</p>
