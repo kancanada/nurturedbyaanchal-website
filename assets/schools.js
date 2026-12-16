@@ -5,7 +5,7 @@
   if (!LIST) return;
   var METRO = ['Vancouver','Burnaby','Surrey','Richmond','Coquitlam','North Vancouver','West Vancouver','New Westminster','Port Coquitlam','Port Moody','Delta','Langley','White Rock','Maple Ridge','Pitt Meadows'];
   var TESTS = [['L4','Grade 4 literacy'],['N4','Grade 4 numeracy'],['L7','Grade 7 literacy'],['N7','Grade 7 numeracy']];
-  var D, S = [], byId = {}, shown = 25, me = null, addr = null, cmp = [], filt = {P:false, I:false, fi:false}, map = null, layer = null, open = null;
+  var want = false, D, S = [], byId = {}, shown = 25, me = null, addr = null, cmp = [], filt = {P:false, I:false, fi:false}, map = null, layer = null, open = null;
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function sg(v) { v = Math.round(v); return v > 0 ? '+' + v : String(v).replace('-', '−'); }
@@ -89,6 +89,7 @@
   }
 
   function render() {
+    if (!D) { want = true; return; }
     var list = current();
     LIST.innerHTML = list.slice(0, shown).map(card).join('');
     var byAddr = addr && addr.q === Q.value.trim();
@@ -138,10 +139,16 @@
     if (me) { L.circleMarker([me.lat, me.lng], {radius: 7, color: '#141414', fillColor: '#EEF5C2', fillOpacity: 1}).addTo(layer); pts.push([me.lat, me.lng]); }
     if (pts.length) map.fitBounds(pts, {padding: [20, 20], maxZoom: 14});
   }
+  function toggleMap() {
+    var wrap = $('srMapWrap'), btn = $('srMapBtn'), on = wrap.hidden;
+    wrap.hidden = !on; btn.textContent = on ? 'Hide map' : 'Show map'; btn.setAttribute('aria-expanded', on);
+    if (on) { if (map) setTimeout(function () { map.invalidateSize(); }, 50); else loadMap(); }
+  }
+  var mapLoading = false;
   function loadMap() {
-    var box = $('srMap'), wrap = $('srMapWrap'), btn = $('srMapBtn'), on = wrap.hidden;
-    wrap.hidden = !on; btn.textContent = on ? 'Hide map' : 'Show map'; btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-pressed', on);
-    if (!on || map) { if (map) setTimeout(function () { map.invalidateSize(); }, 50); return; }
+    var box = $('srMap'), wrap = $('srMapWrap');
+    if (wrap.hidden) { toggleMap(); return; }
+    if (map || mapLoading) return; mapLoading = true; load();
     var sc = document.createElement('script');
     sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
     sc.onload = function () {
@@ -181,7 +188,8 @@
   });
   $('srCmpGo').onclick = compare;
   $('srCmpX').onclick = function () { cmp = []; cmpBar(); render(); };
-  $('srMapBtn').onclick = loadMap;
+  $('srMapBtn').onclick = toggleMap;
+  $('srMap').addEventListener('click', function (e) { if (e.target.closest('.sr-mapload')) loadMap(); });
   MORE.onclick = function () { shown += 25; render(); };
   function looksLikeAddress(v) { return /\d/.test(v) && v.length >= 6; }
   function geocode(v) {
@@ -217,16 +225,23 @@
 
   // open the map on the first scroll or tap, so it is there for people but doesn't slow the first load
   var auto = function (ev) { if (ev && ev.target && ev.target.closest && ev.target.closest('#srMapBtn')) return; ['scroll', 'pointerdown', 'keydown'].forEach(function (e) { removeEventListener(e, auto); });
-    if (D && !map && $('srMapWrap').hidden) loadMap(); };
+    load(); if (!map && !$('srMapWrap').hidden) loadMap(); };
   ['scroll', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, auto, {passive: true}); });
-  fetch(window.SR_DATA).then(function (r) { return r.json(); }).then(function (d) {
+  // the first 25 schools are already in the page; the full list loads on first use (or at once for links with ?city=, ?q= or #school-)
+  var loading = false;
+  function load() {
+    if (loading) return; loading = true;
+    fetch(window.SR_DATA).then(function (r) { return r.json(); }).then(function (d) {
     D = d; S = d.schools; S.forEach(function (s) { byId[s.id] = s; });
     try { var p = new URLSearchParams(location.search);
       if (p.get('city') != null) CITY.value = p.get('city');
       if (p.get('q')) Q.value = p.get('q');
       if (p.get('sort')) SORT.value = p.get('sort'); } catch (e) {}
     var h = location.hash.match(/^#school-(\w+)/);
-    if (h && byId[h[1]]) openSchool(h[1]); else render();
+    if (h && byId[h[1]]) openSchool(h[1]); else if (want || (p && (p.get('city') != null || p.get('q')))) render();
     try { if (p && (p.get('city') != null || p.get('q'))) { $('tool').scrollIntoView(); if (p.get('map') !== '0') loadMap(); } } catch (e) {}
-  }).catch(function () { COUNT.textContent = 'The school list couldn\'t load. Please refresh the page.'; });
+  }).catch(function () { loading = false; COUNT.textContent = 'The school list couldn\'t load. Please refresh the page.'; });
+  }
+  ['pointerdown', 'focusin', 'keydown', 'touchstart'].forEach(function (e) { $('tool').addEventListener(e, load, {passive: true, capture: true}); });
+  if (/[?&](city|q)=/.test(location.search) || /^#school-/.test(location.hash)) load();
 })();

@@ -163,6 +163,28 @@ def page(n):
 """
 
 
+def pre_cards(n=25):
+    """Same markup as card() in assets/schools.js, so the list is there before the script runs (no layout shift)."""
+    out = []
+    for s in sorted(SCHOOLS, key=lambda x: -x["s"])[:n]:
+        r = s["rt"]; tone = "hi" if r >= 8 else "up" if r >= 6 else "mid" if r >= 4 else "lo"
+        fl = []
+        if s["fi"]: fl.append('<span class="sr-tag">French immersion</span>')
+        if s["full"]: fl.append('<span class="sr-tag warn">Full 2026-27</span>')
+        if s["ol"]: fl.append('<span class="sr-tag">Online school</span>')
+        if s["k12"]: fl.append('<span class="sr-tag">Includes secondary grades</span>')
+        if s["ex"] < 20: fl.append(f'<span class="sr-tag">Small sample: {s["ex"]} tested</span>')
+        if s["p"] is not None and s["p"] < 70: fl.append(f'<span class="sr-tag">{s["p"]}% wrote</span>')
+        c = html.escape(s["c"])
+        where = f"Online · {c}" if s["ol"] else f'#{s["cr"]} of {s["cn"]} in {c}' if s["cr"] and s["cn"] > 1 else c
+        out.append(f'<li class="sr-card t-{tone}" id="school-{s["id"]}"><button type="button" class="sr-head" aria-expanded="false" data-id="{s["id"]}">'
+                   f'<span class="sr-score"><b>{r:.1f}</b><small>out of 10</small></span><span class="sr-main"><span class="sr-name">{html.escape(s["n"])}</span>'
+                   f'<span class="sr-meta">{"Independent" if s["t"] == "I" else "Public"} · {where}</span>'
+                   f'<span class="sr-meta2">#{s["r"]} of {META["n"]:,} in B.C.{(" " + "".join(fl)) if fl else ""}</span></span>'
+                   f'<span class="sr-chev" aria-hidden="true"></span></button></li>')
+    return "".join(out)
+
+
 def tool_html():
     m = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in METRO if c in BYCITY)
     rest = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in sorted(CITY_PAGES) if c not in METRO)
@@ -180,14 +202,14 @@ def tool_html():
       <button type="button" class="sr-chip" data-f="I" aria-pressed="false">Independent</button>
       <button type="button" class="sr-chip" data-f="fi" aria-pressed="false">French immersion</button>
       <button type="button" class="sr-chip sr-near" id="srNear">Near me</button>
-      <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="false">Show map</button>
+      <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="true">Hide map</button>
     </div>
   </div>
-  <div id="srMapWrap" hidden><div id="srMap" class="sr-map"></div>
+  <div id="srMapWrap"><div id="srMap" class="sr-map"><button type="button" class="sr-mapload" onclick="this.textContent='Loading map...'">Tap to load the map</button></div>
   <p class="sr-legend" aria-label="Map key"><span><i style="background:#4C6474"></i>8 to 10</span><span><i style="background:#5F7A8B"></i>6 to 7.9</span><span><i style="background:#9DAFBB"></i>4 to 5.9</span><span><i style="background:#C9A227"></i>Under 4</span><span><i class="me"></i>You or your address</span> <small>Dot colour = rating out of 10</small></p></div>
-  <p class="sr-count" id="srCount" aria-live="polite"></p>
-  <ol class="sr-list" id="srList"></ol>
-  <button type="button" class="btn sr-more" id="srMore" hidden>Show more schools</button>
+  <p class="sr-count" id="srCount" aria-live="polite"><b>{META["n"]}</b> schools in B.C.</p>
+  <ol class="sr-list" id="srList">{pre_cards()}</ol>
+  <button type="button" class="btn sr-more" id="srMore">Show more schools</button>
   <noscript><p>Turn on JavaScript to search and compare schools. Every city is listed below.</p></noscript>
   <div class="sr-cmp" id="srCmp" hidden><span id="srCmpN"></span><button type="button" class="btn" id="srCmpGo">Compare</button><button type="button" class="sr-x" id="srCmpX" aria-label="Clear comparison">Clear</button></div>
   <dialog class="sr-dlg" id="srDlg" aria-label="Compare schools"><div id="srDlgBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
