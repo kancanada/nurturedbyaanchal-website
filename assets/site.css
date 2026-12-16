@@ -695,7 +695,7 @@ ul.sources li{margin:6px 0}
 .sr-faq summary{cursor:pointer;font-weight:500}
 @media (min-width:760px){.sr-controls{grid-template-columns:1.4fr 1fr}.sr-chips{grid-column:1/-1}.sr-tool{padding:24px}.sr-hero-txt{padding:40px 40px 48px}}
 @media (max-width:480px){.sr-wrap{padding-left:18px;padding-right:18px}.sr-tool{margin-left:-8px;margin-right:-8px;padding:14px 12px}.sr-head{grid-template-columns:64px 1fr 14px;gap:10px;padding:12px}.sr-row{grid-template-columns:1fr}.sr-tests th{width:auto}}
-.sr-cmp[hidden],.sr-more[hidden],.sr-map[hidden]{display:none}
+.sr-cmp[hidden],.sr-more[hidden],.sr-map[hidden],#srMapWrap[hidden]{display:none}
 .sr-all{margin:4px 0 18px;font-size:.95rem}
 .sp{max-width:860px;padding-top:24px;padding-bottom:20px}
 .sp h1{font-size:clamp(1.7rem,5.6vw,2.6rem);margin:6px 0 10px}
@@ -741,3 +741,19 @@ ul.sources li{margin:6px 0}
 .tr-avg{margin:.6rem 0 0;font-size:1.05rem;color:#6b6b5a}
 .sp-intro{font-size:1.08rem;line-height:1.65;margin:1rem 0}
 .sp-catch{margin:.6rem 0;font-weight:500}
+/* schools quick wins (Brief 1) */
+.sr-search{margin:0}.sr-lab{display:block;font-weight:600;font-size:.95rem;margin:0 2px 6px}
+.sr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.85rem;margin:8px 2px 0;color:var(--ink)}
+.sr-legend span{display:inline-flex;align-items:center;gap:6px}
+.sr-legend i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #fff;box-shadow:0 0 0 1px rgba(20,20,20,.2)}
+.sr-legend i.me{background:#EEF5C2;border:2px solid #141414;box-shadow:none}
+.sr-legend small{color:var(--muted);flex-basis:100%}
+.sp-summary{background:#F6F7F1;border-radius:16px;padding:14px 18px 14px 34px;margin:14px 0}
+.sp-summary li{margin:4px 0}
+.ct{margin:10px 0}.ct-r{position:absolute;opacity:0;width:1px;height:1px}
+.ct-l{display:inline-block;padding:8px 14px;min-height:40px;margin:0 6px 10px 0;border-radius:999px;border:1.5px solid var(--mist);background:#fff;cursor:pointer;font-size:.92rem}
+.ct-r:checked+.ct-l{background:var(--slate);border-color:var(--slate);color:#fff}
+.ct-r:focus-visible+.ct-l{outline:3px solid var(--slate);outline-offset:2px}
+.ct-p{display:none}
+.ct-r:nth-of-type(1):checked~.ct-p:nth-of-type(1),.ct-r:nth-of-type(2):checked~.ct-p:nth-of-type(2),.ct-r:nth-of-type(3):checked~.ct-p:nth-of-type(3){display:block}
+.sp-az-h{margin:1rem 0 .2rem;font-size:1rem}.sp-az{line-height:2;margin:0}
