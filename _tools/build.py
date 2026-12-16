@@ -109,7 +109,7 @@ def head(title, desc, path, extra=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={CSSV}">
 {(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>\n' if ADSENSE and path.startswith(("/news/", "/schools/")) else "")}{extra}</head>
 <body>
