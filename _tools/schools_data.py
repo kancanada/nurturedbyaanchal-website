@@ -5,6 +5,7 @@ Sources (Open Government Licence - British Columbia), downloaded into _tools/dat
 Method: for each school, the average FSA score in each test (Grade 4 and 7, literacy and numeracy) minus the B.C. average for that
 test and year; the school score is the mean of those gaps over the latest 3 school years. Rank = position among all ranked schools."""
 import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
 import pandas as pd
 RAW = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "data_raw")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), "..", "data", "bc-schools-fsa.json")
@@ -70,6 +71,7 @@ for o in out:
 for c, lst in cityrank.items():
     for o in lst:
         o["cr"] = 1 + sum(1 for x in lst if x["s"] > o["s"]); o["cn"] = len(lst)
+import school_rules; school_rules.apply(out)  # online/K-12 flags and city ranks without online schools
 meta = dict(years=[y[:4] for y in YEARS], last=LAST, rankyears=RANK, n=N,
             prov={f"{k[2][0]}{int(k[1])}": round(v) for k, v in P.items() if k[0] == LAST})
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

@@ -27,7 +27,7 @@ NEWS = [
             ('h', 'Vancouver'),
             ('p',
              'The Vancouver School Board says families must register at their neighbourhood catchment school during the priority registration period, November 1 to January 31, before applying for '
-             'kindergarten choice programs such as French immersion. Full schools for 2027-28 will be decided on January 31, 2027. For 2026-27, 14 of the 87 Vancouver elementary schools were full '
+             'kindergarten choice programs such as French immersion. Full schools for 2027-28 will be decided on January 31, 2027. For 2026-27, 14 of the Vancouver School Board’s 87 public elementary schools were full '
              '(<a href="https://www.vsb.bc.ca/page/5195" rel="noopener">VSB kindergarten registration</a>).'),
             ('h', 'Richmond'),
             ('p',

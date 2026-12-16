@@ -5,7 +5,7 @@
   if (!LIST) return;
   var METRO = ['Vancouver','Burnaby','Surrey','Richmond','Coquitlam','North Vancouver','West Vancouver','New Westminster','Port Coquitlam','Port Moody','Delta','Langley','White Rock','Maple Ridge','Pitt Meadows'];
   var TESTS = [['L4','Grade 4 literacy'],['N4','Grade 4 numeracy'],['L7','Grade 7 literacy'],['N7','Grade 7 numeracy']];
-  var D, S = [], byId = {}, shown = 25, me = null, cmp = [], filt = {P:false, I:false, fi:false}, map = null, layer = null, open = null;
+  var D, S = [], byId = {}, shown = 25, me = null, addr = null, cmp = [], filt = {P:false, I:false, fi:false}, map = null, layer = null, open = null;
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function sg(v) { v = Math.round(v); return v > 0 ? '+' + v : String(v).replace('-', '−'); }
@@ -52,10 +52,12 @@
     var flags = [];
     if (s.fi) flags.push('<span class="sr-tag">French immersion</span>');
     if (s.full) flags.push('<span class="sr-tag warn">Full 2026-27</span>');
-    if (s.ex < 20) flags.push('<span class="sr-tag">Small: ' + s.ex + ' tested</span>');
+    if (s.ol) flags.push('<span class="sr-tag">Online school</span>');
+    if (s.k12) flags.push('<span class="sr-tag">Includes secondary grades</span>');
+    if (s.ex < 20) flags.push('<span class="sr-tag">Small sample: ' + s.ex + ' tested</span>');
     if (s.p != null && s.p < 70) flags.push('<span class="sr-tag">' + s.p + '% wrote</span>');
     var dist = me && s.lat != null ? ' · ' + s._d.toFixed(1) + ' km' : '';
-    var where = s.cr && s.cn > 1 ? '#' + s.cr + ' of ' + s.cn + ' in ' + esc(s.c) : esc(s.c);
+    var where = s.ol ? 'Online · ' + esc(s.c) : s.cr && s.cn > 1 ? '#' + s.cr + ' of ' + s.cn + ' in ' + esc(s.c) : esc(s.c);
     return '<li class="sr-card t-' + tone(s.rt) + (open === s.id ? ' is-open' : '') + '" id="school-' + s.id + '">' +
       '<button type="button" class="sr-head" aria-expanded="' + (open === s.id) + '" data-id="' + s.id + '">' +
       '<span class="sr-score"><b>' + s.rt.toFixed(1) + '</b><small>out of 10</small></span>' +
@@ -66,9 +68,15 @@
   }
 
   function current() {
-    var q = Q.value.trim().toLowerCase(), c = CITY.value, out = S.filter(function (s) {
+    var q = Q.value.trim().toLowerCase(), c = CITY.value, byAddr = addr && addr.q === Q.value.trim();
+    if (byAddr) q = '';
+    var out = S.filter(function (s) {
       if (q && s.n.toLowerCase().indexOf(q) < 0) return false;
-      if (!q) { if (c === 'metro' && METRO.indexOf(s.c) < 0) return false; if (c && c !== 'metro' && s.c !== c) return false; }
+      if (byAddr && s.lat == null) return false;
+      if (!q && !byAddr) {
+        if (c === 'online') { if (!s.ol) return false; }
+        else if (c) { if (s.ol) return false; if (c === 'metro' && METRO.indexOf(s.c) < 0) return false; if (c !== 'metro' && s.c !== c) return false; }
+      }
       if (filt.P !== filt.I) { if (filt.P && s.t !== 'P') return false; if (filt.I && s.t !== 'I') return false; }
       if (filt.fi && !s.fi) return false;
       return true;
@@ -76,15 +84,16 @@
     var k = SORT.value;
     out.sort(k === 'n' ? function (a, b) { return a.n.localeCompare(b.n); } :
              k === 'imp' ? function (a, b) { return (b.imp == null ? -999 : b.imp) - (a.imp == null ? -999 : a.imp); } :
-             k === 'near' && me ? function (a, b) { return a._d - b._d; } : function (a, b) { return b.s - a.s; });
+             (k === 'near' || byAddr) && me ? function (a, b) { return a._d - b._d; } : function (a, b) { return b.s - a.s; });
     return out;
   }
 
   function render() {
     var list = current();
     LIST.innerHTML = list.slice(0, shown).map(card).join('');
-    var where = Q.value.trim() ? 'matching "' + esc(Q.value.trim()) + '"' : CITY.value === 'metro' ? 'in Metro Vancouver' : CITY.value ? 'in ' + esc(CITY.value) : 'in B.C.';
-    COUNT.innerHTML = '<b>' + list.length + '</b> elementary schools ' + where + (SORT.value === 'imp' ? ', biggest gains first' : SORT.value === 'near' && me ? ', nearest first' : '');
+    var byAddr = addr && addr.q === Q.value.trim();
+    var where = byAddr ? 'nearest to ' + esc(addr.label) : Q.value.trim() ? 'matching "' + esc(Q.value.trim()) + '"' + (list.length ? '' : '. To search by address, add a street number and press Enter') : CITY.value === 'online' ? 'that are online schools' : CITY.value === 'metro' ? 'in Metro Vancouver' : CITY.value ? 'in ' + esc(CITY.value) : 'in B.C.';
+    COUNT.innerHTML = '<b>' + list.length + '</b> ' + (list.length === 1 ? 'school ' : 'schools ') + where + (SORT.value === 'imp' ? ', biggest gains first' : !byAddr && SORT.value === 'near' && me ? ', nearest first' : '');
     MORE.hidden = list.length <= shown;
     if (map) plot(list);
     sync();
@@ -126,12 +135,12 @@
       m.bindPopup('<b>' + esc(s.n) + '</b><br>Rated ' + s.rt.toFixed(1) + ' out of 10 · #' + s.r + ' of ' + D.meta.n.toLocaleString() + ' in B.C.<br><a href="#school-' + s.id + '" data-open="' + s.id + '">See details</a>');
       m.addTo(layer); pts.push([s.lat, s.lng]);
     });
-    if (me) L.circleMarker([me.lat, me.lng], {radius: 7, color: '#141414', fillColor: '#EEF5C2', fillOpacity: 1}).addTo(layer);
+    if (me) { L.circleMarker([me.lat, me.lng], {radius: 7, color: '#141414', fillColor: '#EEF5C2', fillOpacity: 1}).addTo(layer); pts.push([me.lat, me.lng]); }
     if (pts.length) map.fitBounds(pts, {padding: [20, 20], maxZoom: 14});
   }
   function loadMap() {
-    var box = $('srMap'), btn = $('srMapBtn'), on = box.hidden;
-    box.hidden = !on; btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-pressed', on);
+    var box = $('srMap'), wrap = $('srMapWrap'), btn = $('srMapBtn'), on = wrap.hidden;
+    wrap.hidden = !on; btn.textContent = on ? 'Hide map' : 'Show map'; btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-pressed', on);
     if (!on || map) { if (map) setTimeout(function () { map.invalidateSize(); }, 50); return; }
     var sc = document.createElement('script');
     sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
@@ -174,7 +183,23 @@
   $('srCmpX').onclick = function () { cmp = []; cmpBar(); render(); };
   $('srMapBtn').onclick = loadMap;
   MORE.onclick = function () { shown += 25; render(); };
-  var t; Q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { shown = 25; render(); }, 150); });
+  function looksLikeAddress(v) { return /\d/.test(v) && v.length >= 6; }
+  function geocode(v) {
+    COUNT.textContent = 'Finding that address...';
+    fetch('https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&minScore=50&addressString=' + encodeURIComponent(v))
+      .then(function (r) { return r.json(); }).then(function (g) {
+        var f = g.features && g.features[0];
+        if (!f || !f.geometry || f.properties.score < 50 || f.properties.matchPrecision === 'PROVINCE') { addr = null; COUNT.textContent = 'We couldn\'t find that address in B.C. Try adding the city, for example "123 Main St, Burnaby".'; LIST.innerHTML = ''; return; }
+        me = {lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0]};
+        S.forEach(function (s) { s._d = s.lat == null ? 9999 : km(me, s); });
+        addr = {q: v, label: f.properties.fullAddress.replace(/, BC$/, '')};
+        SORT.querySelector('[value=near]').disabled = false; SORT.value = 'near'; shown = 25; render();
+        if (!map) loadMap(); else plot(current());
+      }).catch(function () { COUNT.textContent = 'Address search isn\'t working right now. Try "Near me" or type a school name.'; });
+  }
+  $('srForm').addEventListener('submit', function (e) { e.preventDefault(); var v = Q.value.trim(); if (looksLikeAddress(v)) geocode(v); else render(); Q.blur(); });
+  var t; Q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { var v = Q.value.trim(); shown = 25; render();
+    if (looksLikeAddress(v) && !current().length) { clearTimeout(t); t = setTimeout(function () { if (Q.value.trim() === v) geocode(v); }, 700); } }, 150); });
   CITY.onchange = SORT.onchange = function () { shown = 25; render(); };
   document.querySelectorAll('.sr-chip[data-f]').forEach(function (b) {
     b.onclick = function () { var f = b.dataset.f; filt[f] = !filt[f]; b.setAttribute('aria-pressed', filt[f]); shown = 25; render(); };
@@ -190,6 +215,10 @@
     }, function () { b.textContent = 'Location blocked'; }, {timeout: 10000, maximumAge: 600000});
   };
 
+  // open the map on the first scroll or tap, so it is there for people but doesn't slow the first load
+  var auto = function (ev) { if (ev && ev.target && ev.target.closest && ev.target.closest('#srMapBtn')) return; ['scroll', 'pointerdown', 'keydown'].forEach(function (e) { removeEventListener(e, auto); });
+    if (D && !map && $('srMapWrap').hidden) loadMap(); };
+  ['scroll', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, auto, {passive: true}); });
   fetch(window.SR_DATA).then(function (r) { return r.json(); }).then(function (d) {
     D = d; S = d.schools; S.forEach(function (s) { byId[s.id] = s; });
     try { var p = new URLSearchParams(location.search);

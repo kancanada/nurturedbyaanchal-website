@@ -6,6 +6,34 @@ from pathlib import Path
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DATA = json.load(open(os.path.join(ROOT, "data", "bc-schools-fsa.json")))
 META, SCHOOLS = DATA["meta"], DATA["schools"]
+import sys as _sys; _sys.path.insert(0, os.path.dirname(__file__))
+import school_rules as RULES
+RULES.apply(SCHOOLS)
+_yl = lambda y: f"{y[:4]}-{y[7:]}"                 # "2023/2024" -> "2023-24"
+BASIS = f"Based on FSA results from {_yl(META['rankyears'][0])} to {_yl(META['last'])}"
+RATING_NOTE = "Rating out of 10, compared with every B.C. school. Several schools can share a 10."
+SMALL_NOTE = "Small sample: fewer than 20 students wrote the tests, so results can swing a lot from year to year. Kept out of top lists."
+
+
+def md(t, n=155):
+    """Meta description that ends cleanly (whole sentence or clause) under about n characters."""
+    t = " ".join(t.split())
+    if len(t) <= n:
+        return t
+    cut = t[:n]
+    for sep in (". ", "; ", ", "):
+        i = cut.rfind(sep)
+        if i > n * 0.55:
+            return cut[:i].rstrip(",;") + "."
+    return cut.rsplit(" ", 1)[0].rstrip(",;:") + "."
+
+
+def tags(s):
+    out = []
+    if s.get("ol"): out.append('<span class="sr-tag">Online school</span>')
+    if s.get("k12"): out.append('<span class="sr-tag">Includes secondary grades</span>')
+    if s["ex"] < RULES.SMALL: out.append(f'<span class="sr-tag">Small sample: {s["ex"]} tested</span>')
+    return "".join(out)
 METRO = ["Vancouver", "Burnaby", "Surrey", "Richmond", "Coquitlam", "North Vancouver", "West Vancouver", "New Westminster",
          "Port Coquitlam", "Port Moody", "Delta", "Langley", "White Rock", "Maple Ridge", "Pitt Meadows"]
 LIST_CITIES = ["Vancouver", "Burnaby", "Richmond", "Surrey", "Coquitlam", "North Vancouver", "West Vancouver", "New Westminster",
@@ -33,15 +61,15 @@ def name_cell(s, sub=""):
 
 
 def top_metro(n=20):
-    lst = [s for s in SCHOOLS if s["c"] in METRO][:n]
+    lst = [s for s in SCHOOLS if s["c"] in METRO and RULES.top_ok(s)][:n]
     rows = "".join(f'<tr><td class="sr-rk">{i}</td>{name_cell(s)}<td>{html.escape(s["c"])}</td><td class="sr-num"><b>{rt(s)}</b></td></tr>'
                    for i, s in enumerate(lst, 1))
     return (f'<div class="sr-table-wrap"><table class="sr-table sr-simple"><thead><tr><th scope="col">Rank</th><th scope="col">School</th>'
             f'<th scope="col">City</th><th scope="col">Rating</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
-def city_table(lst, n=None):
-    rows = "".join(f'<tr><td class="sr-rk">{s["cr"]}</td>{name_cell(s, " · French immersion" if s["fi"] else "")}'
+def city_table(lst, n=None, rank="cr"):
+    rows = "".join(f'<tr><td class="sr-rk">{s[rank]}</td>{name_cell(s, " · French immersion" if s["fi"] else "")[:-5]}{" " + tags(s) if tags(s) else ""}</td>'
                    f'<td class="sr-num">{s["r"]}/{META["n"]:,}</td><td class="sr-num"><b>{rt(s)}</b></td></tr>' for s in (lst[:n] if n else lst))
     return (f'<div class="sr-table-wrap"><table class="sr-table sr-simple"><thead><tr><th scope="col">Rank</th><th scope="col">School</th>'
             f'<th scope="col">Rank in B.C.</th><th scope="col">Rating</th></tr></thead><tbody>{rows}</tbody></table></div>')
@@ -50,11 +78,12 @@ def city_table(lst, n=None):
 def city_lists():
     out = []
     for c in LIST_CITIES:
-        lst = [s for s in SCHOOLS if s["c"] == c]
+        allc = [s for s in SCHOOLS if s["c"] == c and not s["ol"]]
+        lst = [s for s in allc if RULES.top_ok(s)]
         if not lst:
             continue
-        out.append(f'<h3 class="sr-cityh" id="city-{slug(c)}">{c}</h3>' + city_table(lst, 15)
-                   + f'<p class="sr-all"><a href="/schools/{slug(c)}/">See all {len(lst)} {c} schools</a></p>')
+        out.append(f'<h3 class="sr-cityh" id="city-{slug(c)}">Top 15 in {c}</h3>' + city_table(lst, 15)
+                   + f'<p class="sr-all"><a href="/schools/{slug(c)}/">See all {len(allc)} {c} schools</a></p>')
     return "".join(out)
 
 
@@ -94,15 +123,14 @@ def page(n):
     yr = NEXT
     prov = META["prov"]
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in FAQ)
-    cities = "".join(f'<option value="{c}"{" selected" if c == "Vancouver" else ""}>{c}</option>' for c in METRO)
     return f"""<article class="sr">
 <header class="sr-hero"><img src="{n['image']}" alt="{html.escape(n['image_alt'])}" fetchpriority="high"><div class="sr-hero-txt">
   <p class="sr-kicker">B.C. school rankings {yr}</p><h1>{html.escape(n['title'])}</h1>
   <p class="sr-by">By <a href="/about/" rel="author">Aanchal Bathija</a> · Updated {n['date_label']} · Data: B.C. Ministry of Education, {META['last']}</p></div>
   <p class="sr-credit">{n['credit']}</p></header>
 <div class="wrap sr-wrap">
-<p class="sr-lede">Every B.C. elementary school, ranked, with a <strong>rating out of 10</strong>. The ratings come from the province's own Grade 4 and 7 reading and math tests (the FSA), averaged over the last three school years, {META['rankyears'][0][:4]} to {META['last'][5:]}. 10 is the best in B.C.</p>
-<p class="sr-jump">Jump to: {" · ".join(f'<a href="#city-{slug(c)}">{c}</a>' for c in LIST_CITIES)} · <a href="#tool">Search any school</a></p>
+<p class="sr-lede">Every B.C. elementary school, ranked, with a <strong>rating out of 10</strong>. The ratings come from the province's own Grade 4 and 7 reading and math tests (the FSA), averaged over the last three school years. {BASIS}. {RATING_NOTE}</p>
+<p class="sr-jump">Jump to: {" · ".join(f'<a href="#city-{slug(c)}">{c}</a>' for c in LIST_CITIES)} · <a href="/schools/">Search any school</a></p>
 
 <h2 id="top">Top 20 elementary schools in Greater Vancouver, {yr}</h2>
 {top_metro()}
@@ -111,33 +139,10 @@ def page(n):
 {city_lists()}
 
 <h2 id="search">Search any school in B.C.</h2>
-<p>Type a school's name, or filter by city, public or private, and French immersion. "Near me" shows the schools closest to you.</p>
-<section class="sr-tool" id="tool" aria-label="Compare B.C. elementary schools">
-  <div class="sr-controls">
-    <label class="sr-search"><span class="sr-vh">Search schools</span><input id="srQ" type="search" placeholder="Search a school name" autocomplete="off"></label>
-    <div class="sr-row">
-      <label><span class="sr-vh">City</span><select id="srCity"><option value="">All of B.C.</option><option value="metro">All Metro Vancouver</option>{cities}</select></label>
-      <label><span class="sr-vh">Sort</span><select id="srSort"><option value="s">Highest rating</option><option value="near" disabled>Nearest to me</option><option value="n">A to Z</option></select></label>
-    </div>
-    <div class="sr-chips" role="group" aria-label="Filters">
-      <button type="button" class="sr-chip" data-f="P" aria-pressed="false">Public</button>
-      <button type="button" class="sr-chip" data-f="I" aria-pressed="false">Independent</button>
-      <button type="button" class="sr-chip" data-f="fi" aria-pressed="false">French immersion</button>
-      <button type="button" class="sr-chip sr-near" id="srNear">Near me</button>
-      <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="false">Show map</button>
-    </div>
-  </div>
-  <div id="srMap" class="sr-map" hidden></div>
-  <p class="sr-count" id="srCount" aria-live="polite"></p>
-  <ol class="sr-list" id="srList"></ol>
-  <button type="button" class="btn sr-more" id="srMore" hidden>Show more schools</button>
-  <noscript><p>Turn on JavaScript to search and compare schools. The top schools in each city are listed below.</p></noscript>
-  <div class="sr-cmp" id="srCmp" hidden><span id="srCmpN"></span><button type="button" class="btn" id="srCmpGo">Compare</button><button type="button" class="sr-x" id="srCmpX" aria-label="Clear comparison">Clear</button></div>
-  <dialog class="sr-dlg" id="srDlg" aria-label="Compare schools"><div id="srDlgBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
-</section>
+<p><a class="btn" href="/schools/">Search all {META["n"]:,} schools</a> by name or your address, with a map, filters and side-by-side comparison.</p>
 
 <h2 id="how">How the rating works</h2>
-<p>Every year, Grade 4 and Grade 7 students in B.C. write the province's Foundation Skills Assessment (FSA) in reading and math. We compared each school's average score with the B.C. average over the last three years, ranked all {total:,} schools, and turned the rank into a rating: 10 is the top school in B.C., 5 is the middle, 0 is the bottom. Tap any school to see its actual test scores.</p>
+<p>Every year, Grade 4 and Grade 7 students in B.C. write the province's Foundation Skills Assessment (FSA) in reading and math. We compared each school's average score with the B.C. average over the last three years, ranked all {total:,} schools, and turned the rank into a rating out of 10, compared with every B.C. school: 5 is the middle, 0 is the bottom, and several schools can share a 10. Online schools aren't ranked within cities, and schools where fewer than 20 students wrote are kept out of the top lists. Tap any school to see its actual test scores.</p>
 <h2 id="limits">What test scores can't tell you</h2>
 <p>The FSA measures reading, writing and math in two grades. It doesn't measure teaching quality, kindness, play, arts, sports or how a school supports kids who need extra help. Schools serving families with fewer resources, or many students learning English, can be doing great work that a single average won't show. Use these numbers as a starting point, then visit the school, talk to parents there, and ask how they support kids like yours.</p>
 
@@ -155,8 +160,40 @@ def page(n):
 <ul class="sources">{"".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in SOURCES)}</ul>
 <p><small>Contains information licensed under the Open Government Licence – British Columbia. Calculations, rankings and any errors are ours, not the Ministry's. This page isn't affiliated with the Fraser Institute.</small></p>
 </div></article>
+"""
+
+
+def tool_html():
+    m = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in METRO if c in BYCITY)
+    rest = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in sorted(CITY_PAGES) if c not in METRO)
+    cities = (f'<option value="">All of B.C.</option><option value="metro">All Metro Vancouver</option><optgroup label="Metro Vancouver">{m}</optgroup>'
+              f'<optgroup label="All cities A to Z">{rest}</optgroup><option value="online">Online schools</option>')
+    return f"""<section class="sr-tool" id="tool" aria-label="Compare B.C. elementary schools">
+  <div class="sr-controls">
+    <form class="sr-search" id="srForm" role="search"><label for="srQ" class="sr-lab">School name or your address</label><input id="srQ" type="search" placeholder="e.g. Sperling, or 123 Main St" autocomplete="off" enterkeyhint="search"></form>
+    <div class="sr-row">
+      <label><span class="sr-vh">City</span><select id="srCity">{cities}</select></label>
+      <label><span class="sr-vh">Sort</span><select id="srSort"><option value="s">Highest rating</option><option value="near" disabled>Nearest to me</option><option value="n">A to Z</option></select></label>
+    </div>
+    <div class="sr-chips" role="group" aria-label="Filters">
+      <button type="button" class="sr-chip" data-f="P" aria-pressed="false">Public</button>
+      <button type="button" class="sr-chip" data-f="I" aria-pressed="false">Independent</button>
+      <button type="button" class="sr-chip" data-f="fi" aria-pressed="false">French immersion</button>
+      <button type="button" class="sr-chip sr-near" id="srNear">Near me</button>
+      <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="false">Show map</button>
+    </div>
+  </div>
+  <div id="srMapWrap" hidden><div id="srMap" class="sr-map"></div>
+  <p class="sr-legend" aria-label="Map key"><span><i style="background:#4C6474"></i>8 to 10</span><span><i style="background:#5F7A8B"></i>6 to 7.9</span><span><i style="background:#9DAFBB"></i>4 to 5.9</span><span><i style="background:#C9A227"></i>Under 4</span><span><i class="me"></i>You or your address</span> <small>Dot colour = rating out of 10</small></p></div>
+  <p class="sr-count" id="srCount" aria-live="polite"></p>
+  <ol class="sr-list" id="srList"></ol>
+  <button type="button" class="btn sr-more" id="srMore" hidden>Show more schools</button>
+  <noscript><p>Turn on JavaScript to search and compare schools. Every city is listed below.</p></noscript>
+  <div class="sr-cmp" id="srCmp" hidden><span id="srCmpN"></span><button type="button" class="btn" id="srCmpGo">Compare</button><button type="button" class="sr-x" id="srCmpX" aria-label="Clear comparison">Clear</button></div>
+  <dialog class="sr-dlg" id="srDlg" aria-label="Compare schools"><div id="srDlgBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+</section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
-<script>window.SR_DATA="/data/bc-schools-fsa.json?v={DATA['meta']['n']}{META['last'][:4]}";</script>
+<script>window.SR_DATA="/data/bc-schools-fsa.json?v={META['n']}{os.path.getmtime(os.path.join(ROOT, 'data', 'bc-schools-fsa.json')):.0f}";</script>
 <script src="/assets/schools.js?v={os.path.getmtime(os.path.join(ROOT, 'assets', 'schools.js')):.0f}" defer></script>"""
 
 
@@ -187,14 +224,18 @@ def slug(t):
 
 BYCITY = {}
 for _s in SCHOOLS:
-    BYCITY.setdefault(_s["c"], []).append(_s)
-CITY_PAGES = sorted([c for c, l in BYCITY.items() if len(l) >= 8], key=lambda c: -len(BYCITY[c]))
+    if not _s["ol"]:
+        BYCITY.setdefault(_s["c"], []).append(_s)
+ONLINE_LIST = [s for s in SCHOOLS if s["ol"]]
+CITY_PAGES = sorted(BYCITY, key=lambda c: (-len(BYCITY[c]), c))      # every city with a ranked school gets a plain HTML page
+TOP_CITIES = [c for c in CITY_PAGES if len(BYCITY[c]) >= 8]
 CSLUG = {c: slug(c) for c in CITY_PAGES}
 SY = f'{META["last"][:4]}-{META["last"][7:]}'          # 2025-26 style label for the data year
 NEXT = f'{int(META["last"][:4]) + 1}-{int(META["last"][7:]) + 1}'  # 2026-27 school year
 TESTS = [("L4", "Grade 4 reading"), ("N4", "Grade 4 math"), ("L7", "Grade 7 reading"), ("N7", "Grade 7 math")]
 RY = META["last"][5:]  # year the results came out, e.g. 2026
-TOOL = "/news/vancouver-school-rankings-2027-bc-elementary-schools/"
+TOOL = "/schools/"
+METHOD = "/news/vancouver-school-rankings-2027-bc-elementary-schools/#how"
 
 
 def surl(s):
@@ -429,7 +470,7 @@ def school_page(s):
     yrs = "".join(f'<tr><th scope="row">{y}-{str(int(y) + 1)[2:]}</th><td>{sgn(s["tr"][y])}</td></tr>' for y in META["years"] if y in s["tr"])
     near = []
     if s["lat"] is not None:
-        near = sorted((x for x in SCHOOLS if x is not s and x["lat"] is not None and not ONLINE.search(x["n"])), key=lambda x: km(s, x))[:6]
+        near = sorted((x for x in SCHOOLS if x is not s and x["lat"] is not None and not x["ol"]), key=lambda x: km(s, x))[:6]
     nrows = "".join(f'<tr><td><a href="{surl(x)}">{html.escape(x["n"])}</a><span class="sr-sub">{pub_label(x)} · {km(s, x):.1f} km</span></td>'
                     f'<td class="sr-num">{rt(x)}/10</td><td class="sr-num">#{x["r"]} of {META["n"]:,}</td></tr>' for x in near)
     part = (f'{s["p"]}% of the {s["ex"]} students expected to write the FSA in {SY} wrote it.' if s["p"] is not None
@@ -438,28 +479,31 @@ def school_page(s):
         part += " With fewer students writing, the average says less about the whole school."
     small = f' Only {s["ex"]} students were expected to write, so one class can move its results a lot from year to year.' if s["ex"] < 20 else ""
     good = (f'By test results, it rates {rt(s)} out of 10 and ranks #{s["r"]:,} of {META["n"]:,} elementary schools in B.C.'
-            + (f', and #{s["cr"]} of {s["cn"]} in {s["c"]}' if s.get("cn", 0) > 1 else '') + ', using the last three years of results.')
+            + (f', and #{s["cr"]} of {s["cn"]} in {s["c"]}' if (s.get("cn") or 0) > 1 else '') + ', using the last three years of results.')
     good += " Test scores are one piece. Visit, ask how the school supports kids like yours, and talk to families there."
     faq = [(f'Is {s["n"]} a good school?', good),
            (f'Where is {s["n"]}?', (f'In {html.escape(s["c"])}, BC. Its listed address is a post office box ({html.escape(s["a"])}), so check the school website for directions.' if POBOX(s) else f'{html.escape(s["a"])}, {html.escape(s["c"])}, BC {s["pc"][:3]} {s["pc"][3:]}.')),
            *([(f'How much does {s["n"]} cost?', html.escape(next(f["text"] for f in ADM[s["slug"]]["facts"] if f["topic"] == "tuition") + " Fees change each year, so confirm with the school."))] if s["slug"] in ADM and any(f["topic"] == "tuition" for f in ADM[s["slug"]]["facts"]) else []),
            *([(f'How do I know if my home is in the {s["n"]} catchment?', f'Check your address with the {html.escape(s["d"])} school district\'s official lookup: {CATCH[str(int(s["dn"]))]}')] if catch_html(s) else []),
            (f'Does {s["n"]} offer French immersion?', "Yes, according to the province's school list." if s["fi"] else "Not according to the province's school list.")]
-    cr_html, cr_ld = crumbs([("School rankings", "/schools/")] + ([(s["c"], f'/schools/{CSLUG[s["c"]]}/')] if s["c"] in CSLUG else []) + [(s["n"], "")])
+    cr_html, cr_ld = crumbs([("School rankings", "/schools/")] + ([("Online schools", "/schools/online/")] if s["ol"] else [(s["c"], f'/schools/{CSLUG[s["c"]]}/')] if s["c"] in CSLUG else []) + [(s["n"], "")])
     maps = f'https://www.google.com/maps/search/?api=1&query={html.escape(s["n"] + ", " + ("" if POBOX(s) else s["a"] + ", ") + s["c"] + " BC").replace(" ", "+")}'
     tags = []
     if s["fi"]: tags.append('<span class="sr-tag">French immersion</span>')
+    if s["ol"]: tags.append('<span class="sr-tag">Online school</span>')
+    if s["k12"]: tags.append('<span class="sr-tag">Includes secondary grades</span>')
     if s["fr"]: tags.append('<span class="sr-tag">Francophone program</span>')
     if s["full"]: tags.append('<span class="sr-tag warn">VSB: full for 2026-27 kindergarten</span>')
     body = f"""<section class="sp-sec"><div class="wrap sp">
 {cr_html}
 <h1>{html.escape(s["n"])} ranking {NEXT}: FSA results</h1>
-<p class="sp-sub">{"Independent" if s["t"] == "I" else "Public"} elementary school in {html.escape(s["c"])}{", " + html.escape(dist) if dist else ""}. {" ".join(tags)}</p>
+<p class="sp-sub">{BASIS}. {"Independent" if s["t"] == "I" else "Public"} {"online school based" if s["ol"] else "school"} in {html.escape(s["c"])}{", " + html.escape(dist) if dist else ""}. {" ".join(tags)}</p>
 <div class="sp-stats">
-  <div><b>{rt(s)}<small>/10</small></b><span>rating</span></div>
+  <div><b>{rt(s)}<small>/10</small></b><span>rating out of 10</span></div>
   <div><b>#{s["r"]:,}</b><span>of {META["n"]:,} in B.C. (3 years)</span></div>
-  {f'<div><b>#{s["cr"]}</b><span>of {s["cn"]} in {html.escape(s["c"])}</span></div>' if s.get("cn", 0) > 1 else ''}
+  {f'<div><b>#{s["cr"]}</b><span>of {s["cn"]} in {html.escape(s["c"])}</span></div>' if (s.get("cn") or 0) > 1 else ''}
 </div>
+<p class="sp-sub">{RATING_NOTE}{" Online schools are ranked in B.C. only, not within a city. <a href='/schools/online/'>All online schools</a>." if s["ol"] else ""}{" This school also teaches secondary grades, so it is kept out of the elementary top lists." if s["k12"] else ""}{" " + SMALL_NOTE if s["ex"] < RULES.SMALL else ""}</p>
 {f'<p class="sp-intro">{html.escape(INTROS[s["slug"]])}</p>' if s["slug"] in INTROS else ''}
 {catch_html(s)}
 {reg_html(s['dn'], 3) if s['t'] == 'P' else ''}
@@ -479,7 +523,7 @@ def school_page(s):
 <h2>Questions parents ask</h2>
 <div class="sr-faq">{"".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in faq)}</div>
 {tips_html(s)}
-<p><small>How we calculate this: the gap between the school's average FSA score and the B.C. average in each of the four tests, averaged over {META["rankyears"][0]} to {META["last"]}. Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. Not affiliated with the Fraser Institute. <a href="{TOOL}#how">More on the method</a>.</small></p>
+<p><small>How we calculate this: the gap between the school's average FSA score and the B.C. average in each of the four tests, averaged over three school years. {BASIS}. Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. Not affiliated with the Fraser Institute. <a href="{METHOD}">More on the method</a>.</small></p>
 </div></section>
 """
     ld_ = {"@context": "https://schema.org", "@type": "ElementarySchool", "name": s["n"],
@@ -496,8 +540,8 @@ def school_page(s):
     title = f'{s["n"]} ranking {NEXT}: FSA results'
     if len(title) > 60:
         title = f'{s["n"]} ranking {NEXT}'
-    desc = (f'{s["n"]} ({s["c"]}) ranking {NEXT}: rated {rt(s)}/10, #{s["r"]:,} of {META["n"]:,} B.C. elementary schools by FSA results. '
-            + ('Tuition and how to apply, ' if s["slug"] in ADM else ('Catchment check, ' if catch_html(s) else '')) + 'trend, nearby schools.')
+    desc = md((f'{s["n"]} ({s["c"]}) ranking {NEXT}: rated {rt(s)}/10, #{s["r"]:,} of {META["n"]:,} B.C. elementary schools by FSA results. '
+            + ('Tuition and how to apply, ' if s["slug"] in ADM else ('Catchment check, ' if catch_html(s) else '')) + 'trend, nearby schools.'))
     return title, desc, extra, body
 
 
@@ -509,7 +553,7 @@ REG = {
     38: ("Richmond", ['Kindergarten registration for 2027-28 opened November 1, 2026, online, for children born in 2022 (' + _a("https://sd38.bc.ca/student-registration/kindergarten-registration/", "sd38.bc.ca") + ').',
                       'Register during the priority 1 period, November 1 to January 15, for the best chance at your catchment school. Placement emails go out by February 12, 2027 (' + _a("https://sd38.bc.ca/student-registration/kindergarten-registration/", "sd38.bc.ca") + ').']),
     39: ("Vancouver", ['Priority kindergarten registration runs from November 1 to January 31. You register at your catchment school first, then you can apply for district choice programs such as French immersion (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').',
-                       'Full schools for 2027-28 are decided on January 31, 2027. In 2026-27, 14 of the 87 Vancouver elementary schools were full (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').']),
+                       'Full schools for 2027-28 are decided on January 31, 2027. In 2026-27, 14 of the Vancouver School Board’s 87 public elementary schools were full (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').']),
     43: ("Coquitlam", ['Programs of choice (French immersion, Mandarin bilingual, Montessori) take online applications from January 7 at 9 a.m. to January 13 at 4 p.m., 2027 (' + _a("https://sd43.bc.ca/registration-information", "sd43.bc.ca") + ').',
                        'Kindergarten registration for September 2027 is February 1 to 4, 2027, by emailing your documents to your catchment school. It covers Coquitlam, Port Coquitlam, Port Moody, Anmore and Belcarra (' + _a("https://sd43.bc.ca/kindergarten-registration", "sd43.bc.ca") + ').']),
     36: ("Surrey", ['Children born in 2022 can start kindergarten in September 2027. Registration for the next school year begins in January, at your catchment school (' + _a("https://surreyschools.ca/school-registration", "surreyschools.ca") + ').',
@@ -528,30 +572,63 @@ def reg_html(dn, h=2):
 
 
 
+NEXTREG = {41: "Burnaby kindergarten registration opens February 1, 2027.", 38: "Richmond's priority registration period ends January 15, 2027.",
+           39: "Vancouver priority kindergarten registration closes January 31, 2027.", 43: "Coquitlam kindergarten registration is February 1 to 4, 2027.",
+           36: "Surrey registration for September 2027 begins in January.", 45: "West Vancouver admissions open January 15, 2027."}
+
+
+def main_district(lst):
+    ds = [int(x["dn"]) for x in lst if x["t"] == "P" and x.get("dn")]
+    return max(set(ds), key=ds.count) if ds else None
+
+
+def ranked(lst):
+    """Re-number a list 1..n by score (shared scores share a number)."""
+    for s in lst:
+        s["_k"] = 1 + sum(1 for x in lst if x["s"] > s["s"])
+    return lst
+
+
 def city_page(c):
     lst = BYCITY[c]
     pub = [s for s in lst if s["t"] == "P"]; ind = [s for s in lst if s["t"] == "I"]; fi = [s for s in lst if s["fi"]]
-    best_pub = pub[0] if pub else None
-    imp = sorted([s for s in lst if s["imp"] is not None and s["ex"] >= 20], key=lambda s: -s["imp"])[:3]
-    intro = (f'There are {len(lst)} elementary schools in {html.escape(c)} with {SY} Foundation Skills Assessment results: {len(pub)} public and {len(ind)} independent'
-             f'{f", and {len(fi)} offer French immersion" if fi else ""}. ')
-    if best_pub:
-        intro += (f'The top public school by FSA results is <a href="{surl(best_pub)}">{html.escape(best_pub["n"])}</a>, '
-                  f'with a rating of {rt(best_pub)} out of 10. ')
-
+    top_pub = next((s for s in pub if RULES.top_ok(s)), None)
+    top_fi = next((s for s in fi if RULES.top_ok(s)), None)
+    dn = main_district(lst)
+    reg = NEXTREG.get(dn) if dn else None
+    a = lambda s: f'<a href="{surl(s)}">{html.escape(s["n"])}</a> ({rt(s)}/10)'
+    summ = [f'{len(lst)} elementary school{"s" if len(lst) != 1 else ""} with test results: {len(pub)} public, {len(ind)} independent.']
+    if top_pub: summ.append(f'Top public school: {a(top_pub)}.')
+    if top_fi: summ.append(f'Top French immersion school: {a(top_fi)}.')
+    if reg: summ.append(f'Next kindergarten date: {html.escape(reg)}')
+    elif dn: summ.append(f'Kindergarten dates: check the {html.escape(next(x["d"] for x in lst if x.get("dn") and int(x["dn"]) == dn))} school district website.')
     cr_html, cr_ld = crumbs([("School rankings", "/schools/"), (c, "")])
-    others = " · ".join(f'<a href="/schools/{CSLUG[x]}/">{html.escape(x)}</a>' for x in CITY_PAGES if x != c)
+    near = sorted((x for x in TOP_CITIES if x != c), key=lambda x: len(BYCITY[x]), reverse=True)[:12]
+    others = " · ".join(f'<a href="/schools/{CSLUG[x]}/">{html.escape(x)}</a>' for x in near)
+    small = any(s["ex"] < RULES.SMALL for s in lst)
+    k = slug(c)
+    tabs = []
+    for key, label, rows in (("p", f"Public ({len(pub)})", ranked(list(pub))), ("i", f"Independent ({len(ind)})", ranked(list(ind))), ("a", f"All ({len(lst)})", lst)):
+        if not rows:
+            continue
+        tabs.append((key, label, city_table(rows, rank="_k" if key != "a" else "cr")))
+    first = tabs[0][0]
+    tab_html = "".join(f'<input type="radio" name="ct-{k}" id="ct-{k}-{key}" class="ct-r"{" checked" if key == first else ""}><label for="ct-{k}-{key}" class="ct-l">{lab}</label>' for key, lab, _ in tabs)
+    panels = "".join(f'<div class="ct-p ct-p-{key}">{tb}</div>' for key, _, tb in tabs)
     body = f"""<section class="sp-sec"><div class="wrap sp">
 {cr_html}
 <h1>Best elementary schools in {html.escape(c)}, {NEXT}</h1>
-<p class="sp-sub">Every {html.escape(c)} elementary school ranked by FSA results (last three years combined), public and independent. Updated {DATE_LABEL}.</p>{"".join(sorted({f'<p class="sp-catch"><a href="{html.escape(CATCH[str(int(x["dn"]))])}" rel="noopener" target="_blank">Find your catchment school ({html.escape(x["d"])} school district)</a></p>' for x in lst if x["t"] == "P" and x.get("dn") and str(int(x["dn"])) in CATCH}))}
-<p>{intro}</p>
-<p><a class="btn" href="{TOOL}?city={html.escape(c).replace(" ", "+")}">Filter, map and compare {html.escape(c)} schools</a></p>
-{city_table(lst)}
+<p class="sp-sub">{BASIS}. Updated {DATE_LABEL}.</p>
+<ul class="sp-summary">{"".join(f"<li>{x}</li>" for x in summ)}</ul>{"".join(sorted({f'<p class="sp-catch"><a href="{html.escape(CATCH[str(int(x["dn"]))])}" rel="noopener" target="_blank">Find your catchment school ({html.escape(x["d"])} school district)</a></p>' for x in lst if x["t"] == "P" and x.get("dn") and str(int(x["dn"])) in CATCH}))}
+<p><a class="btn" href="/schools/?city={html.escape(c).replace(" ", "+")}#tool">Map, filter and compare {html.escape(c)} schools</a></p>
+<h2>{"Best public schools" if first == "p" else "Schools"} in {html.escape(c)}</h2>
+<p class="sp-sub">{RATING_NOTE} Switch to see independent schools, or all schools together.</p>
+<div class="ct">{tab_html}{panels}</div>
+{f'<p class="sp-sub">{SMALL_NOTE}</p>' if small else ''}
 {"".join(sorted({reg_html(x["dn"]) for x in lst if x["t"] == "P" and x.get("dn")}))}
 <h2>How these rankings work</h2>
-<p>Ratings run from 0 to 10, where 10 is the top school in B.C. They come from each school's average score on the province's Grade 4 and 7 reading and math tests (FSA) over the last three years, compared with the B.C. average.</p>
-<h2>Other cities</h2><p class="sp-cities">{others}</p>
+<p>{RATING_NOTE} Ratings come from each school's average score on the province's Grade 4 and 7 reading and math tests (FSA) over the last three years, compared with the B.C. average. {BASIS}. Online schools are listed separately on the <a href="/schools/online/">online schools page</a>.</p>
+<h2>Other cities</h2><p class="sp-cities">{others} · <a href="/schools/#all-cities">All cities A to Z</a></p>
 <p><small>Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. Not affiliated with the Fraser Institute.</small></p>
 </div></section>
 """
@@ -560,26 +637,58 @@ def city_page(c):
     title = f"Best elementary schools in {c} {NEXT}: FSA rankings"
     if len(title) > 60:
         title = f"Best elementary schools in {c} {NEXT}"
-    desc = f"All {len(lst)} {c} elementary schools ranked by FSA results (last three years combined) vs the B.C. average, public and independent, with French immersion and trends."
+    desc = md(f"All {len(lst)} {c} elementary schools ranked by FSA results from the last three years, public and independent, with French immersion and kindergarten dates.")
     return title, desc, cr_ld + f'<script type="application/ld+json">{json.dumps(item)}</script>\n', body
 
 
 def index_page():
-    cards = "".join(f'<li><a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a> <span class="sr-sub">{len(BYCITY[c])} schools</span></li>' for c in CITY_PAGES)
+    cards = "".join(f'<li><a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a> <span class="sr-sub">{len(BYCITY[c])} schools</span></li>' for c in TOP_CITIES)
+    letters = {}
+    for c in sorted(CITY_PAGES):
+        letters.setdefault(c[0].upper(), []).append(c)
+    az = "".join(f'<h3 class="sp-az-h">{L}</h3><p class="sp-az">' + " · ".join(f'<a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a>' for c in cs) + "</p>" for L, cs in letters.items())
     body = f"""<section class="sp-sec"><div class="wrap sp">
+<p class="sp-crumbs">School rankings</p>
 <h1>B.C. elementary school rankings {NEXT}</h1>
-<p class="sp-sub">{META["n"]:,} B.C. elementary schools ranked by Foundation Skills Assessment results from the last three years, with a page for every school.</p>
-<p><a class="btn" href="{TOOL}">Search, map and compare schools</a></p>
-<h2>Rankings by city</h2><ul class="sp-citylist">{cards}</ul>
-<p>Looking for a smaller town? Search for the school in the <a href="{TOOL}">comparison tool</a>; every school there has its own page.</p>
+<p class="sp-sub">{BASIS}. {META["n"]:,} schools in {len(CITY_PAGES)} cities, each with its own page. {RATING_NOTE}</p>
+{tool_html()}
+<h2 id="cities">Rankings by city</h2><ul class="sp-citylist">{cards}</ul>
+<h2 id="all-cities">All cities A to Z</h2>
+{az}
+<h2>Online schools</h2>
+<p>Online and distributed-learning schools take students from across B.C., so they aren't ranked within a city. <a href="/schools/online/">See all {len(ONLINE_LIST)} online schools</a>.</p>
+<p><small>How the rating works: each school's average score on the province's Grade 4 and 7 reading and math tests (FSA), compared with the B.C. average over three school years. <a href="{METHOD}">More on the method</a>. Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia.</small></p>
+</div></section>
+"""
+    cr = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "School rankings", "item": "https://nurturedbyaanchal.com/schools/"}]}
+    item = {"@context": "https://schema.org", "@type": "ItemList", "name": "B.C. elementary school rankings by city",
+            "itemListElement": [{"@type": "ListItem", "position": i, "url": f"https://nurturedbyaanchal.com/schools/{CSLUG[c]}/", "name": c} for i, c in enumerate(TOP_CITIES, 1)]}
+    extra = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (cr, item))
+    return (f"B.C. elementary school rankings {NEXT} by city",
+            md(f"Search and compare {META['n']:,} B.C. elementary schools by name or address. Rankings by city from FSA results over three years, with a map."), extra, body)
+
+
+def online_page():
+    lst = ranked(list(ONLINE_LIST))
+    cr_html, cr_ld = crumbs([("School rankings", "/schools/"), ("Online schools", "")])
+    body = f"""<section class="sp-sec"><div class="wrap sp">
+{cr_html}
+<h1>Online elementary schools in B.C., {NEXT}</h1>
+<p class="sp-sub">{BASIS}. {RATING_NOTE}</p>
+<p>Online and distributed-learning schools can teach students from anywhere in B.C., so we list them here instead of ranking them inside the city where the school's office is.</p>
+{city_table(lst, rank="_k")}
+{f'<p class="sp-sub">{SMALL_NOTE}</p>' if any(s["ex"] < RULES.SMALL for s in lst) else ''}
+<p><a href="/schools/">Back to all school rankings</a></p>
 <p><small>Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia.</small></p>
 </div></section>
 """
-    return (f"B.C. elementary school rankings {NEXT} by city",
-            f"Rankings of {META['n']:,} B.C. elementary schools by {SY} FSA results, by city: Vancouver, Surrey, Burnaby, Richmond, Coquitlam and more.", "", body)
+    item = {"@context": "https://schema.org", "@type": "ItemList", "name": "Online elementary schools in B.C. by FSA results",
+            "itemListElement": [{"@type": "ListItem", "position": i, "url": "https://nurturedbyaanchal.com" + surl(s), "name": s["n"]} for i, s in enumerate(lst, 1)]}
+    return (f"Online elementary schools in B.C. {NEXT}", md(f"{len(lst)} B.C. online and distributed-learning schools compared by FSA results from the last three years."),
+            cr_ld + f'<script type="application/ld+json">{json.dumps(item)}</script>\n', body)
 
 
-DATE_LABEL = "December 4, 2026"
+DATE_LABEL = "December 16, 2026"
 
 
 SCHOOL_MOD = {}
@@ -597,8 +706,9 @@ def build_all(write, head, header, footer, tail):
         SCHOOL_MOD[surl(s)] = school_mod(s)
     for c in CITY_PAGES:
         SCHOOL_MOD[f"/schools/{CSLUG[c]}/"] = max(SCHOOL_MOD[surl(s)] for s in SCHOOLS if s["c"] == c)
+    SCHOOL_MOD["/schools/online/"] = max(SCHOOL_MOD[surl(s)] for s in ONLINE_LIST)
     SCHOOL_MOD["/schools/"] = max(SCHOOL_MOD.values())
-    for path, (t, d, x, b) in [("/schools/", index_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
+    for path, (t, d, x, b) in [("/schools/", index_page()), ("/schools/online/", online_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
         write(path, head(t, d, path, x) + header("/schools/") + b + tail + footer())
         paths.append(path)
     return paths
