@@ -8,7 +8,10 @@ DATA = json.load(open(os.path.join(ROOT, "data", "bc-schools-fsa.json")))
 META, SCHOOLS = DATA["meta"], DATA["schools"]
 import sys as _sys; _sys.path.insert(0, os.path.dirname(__file__))
 import school_rules as RULES
-RULES.apply(SCHOOLS)
+_EP = os.path.join(ROOT, "data", "school-enrolment.json")
+ENROL = json.load(open(_EP)) if os.path.exists(_EP) else {"meta": {}, "schools": {}}
+EN = ENROL["schools"]
+RULES.apply(SCHOOLS, EN)
 _yl = lambda y: f"{y[:4]}-{y[7:]}"                 # "2023/2024" -> "2023-24"
 BASIS = f"Based on FSA results from {_yl(META['rankyears'][0])} to {_yl(META['last'])}"
 RATING_NOTE = "Rating out of 10, compared with every B.C. school. Several schools can share a 10."
@@ -135,6 +138,7 @@ def page(n):
 <h2 id="top">Top 20 elementary schools in Greater Vancouver, {yr}</h2>
 {top_metro()}
 
+{remind_html("your city")}
 <h2 id="cities">Rankings by city</h2>
 {city_lists()}
 
@@ -166,7 +170,7 @@ def page(n):
 def pre_cards(n=25):
     """Same markup as card() in assets/schools.js, so the list is there before the script runs (no layout shift)."""
     out = []
-    for s in sorted(SCHOOLS, key=lambda x: -x["s"])[:n]:
+    for s in sorted(SCHOOLS, key=lambda x: (not RULES.top_ok(x), -x["s"]))[:n]:
         r = s["rt"]; tone = "hi" if r >= 8 else "up" if r >= 6 else "mid" if r >= 4 else "lo"
         fl = []
         if s["fi"]: fl.append('<span class="sr-tag">French immersion</span>')
@@ -176,7 +180,7 @@ def pre_cards(n=25):
         if s["ex"] < 20: fl.append(f'<span class="sr-tag">Small sample: {s["ex"]} tested</span>')
         if s["p"] is not None and s["p"] < 70: fl.append(f'<span class="sr-tag">{s["p"]}% wrote</span>')
         c = html.escape(s["c"])
-        where = f"Online · {c}" if s["ol"] else f'#{s["cr"]} of {s["cn"]} in {c}' if s["cr"] and s["cn"] > 1 else c
+        where = f"Online · {c}" if s["ol"] else f'#{s["cr"]} of {s["cn"]} in {c}' if s.get("cr") and s["cn"] > 1 else c
         out.append(f'<li class="sr-card t-{tone}" id="school-{s["id"]}"><button type="button" class="sr-head" aria-expanded="false" data-id="{s["id"]}">'
                    f'<span class="sr-score"><b>{r:.1f}</b><small>out of 10</small></span><span class="sr-main"><span class="sr-name">{html.escape(s["n"])}</span>'
                    f'<span class="sr-meta">{"Independent" if s["t"] == "I" else "Public"} · {where}</span>'
@@ -211,7 +215,7 @@ def tool_html():
   <ol class="sr-list" id="srList">{pre_cards()}</ol>
   <button type="button" class="btn sr-more" id="srMore">Show more schools</button>
   <noscript><p>Turn on JavaScript to search and compare schools. Every city is listed below.</p></noscript>
-  <div class="sr-cmp" id="srCmp" hidden><span id="srCmpN"></span><button type="button" class="btn" id="srCmpGo">Compare</button><button type="button" class="sr-x" id="srCmpX" aria-label="Clear comparison">Clear</button></div>
+  <div class="sr-cmp" id="srCmp" hidden><span id="srCmpN"></span><button type="button" class="btn" id="srCmpGo">Compare side by side</button><button type="button" class="sr-x" id="srCmpX" aria-label="Clear comparison">Clear</button></div>
   <dialog class="sr-dlg" id="srDlg" aria-label="Compare schools"><div id="srDlgBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
 </section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
@@ -408,12 +412,12 @@ def trend_html(s):
     ys = [y for y in META["years"] if y in s["tr"]]
     if not ys:
         return ""
-    data = [(int(y), year_rating(y, s["tr"][y])[1]) for y in ys]
+    data = [(f"{y}-{str(int(y) + 1)[2:]}", year_rating(y, s["tr"][y])[1]) for y in ys]   # school year label, that year's rank
     rs = [r for _, r in data] + [s["r"]]
     lo, hi = min(rs), max(rs)
     pad = max(20, (hi - lo) * 0.25)
     top, bot = max(1, lo - pad), hi + pad
-    W, H, L, R, T, B = 460, 230, 62, 26, 34, 38
+    W, H, L, R, T, B = 460, 240, 62, 30, 40, 38
     xs = lambda i: L + (W - L - R) * (i / (len(data) - 1) if len(data) > 1 else 0.5)
     yv = lambda r: T + (H - T - B) * (r - top) / ((bot - top) or 1)
     step = max(1, round((bot - top) / 4 / 10) * 10) or 1
@@ -423,10 +427,11 @@ def trend_html(s):
     grid = "".join(f'<line x1="{L}" x2="{W - R}" y1="{yv(t):.1f}" y2="{yv(t):.1f}" class="tg"/><text x="{L - 10}" y="{yv(t) + 4:.1f}" class="tl" text-anchor="end">#{t:,}</text>' for t in ticks)
     pts = " ".join(f"{xs(i):.1f},{yv(r):.1f}" for i, (_, r) in enumerate(data))
     dots = "".join(f'<circle cx="{xs(i):.1f}" cy="{yv(r):.1f}" r="5" class="td"><title>{y}: #{r:,}</title></circle>'
+                   f'<text x="{xs(i):.1f}" y="{yv(r) - 10:.1f}" class="tv" text-anchor="middle">#{r:,}</text>'
                    f'<text x="{xs(i):.1f}" y="{H - 12}" class="tl" text-anchor="middle">{y}</text>' for i, (y, r) in enumerate(data))
     oy = yv(s["r"])
     overall = (f'<line x1="{L}" x2="{W - R}" y1="{oy:.1f}" y2="{oy:.1f}" class="to"/>'
-               f'<text x="{W - R}" y="{oy - 7:.1f}" class="tol" text-anchor="end">Overall #{s["r"]:,}</text>')
+               f'<text x="{W - R}" y="{oy + 16:.1f}" class="tol" text-anchor="end">Overall #{s["r"]:,}</text>')
     svg = (f'<svg class="tr-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Rank in B.C. by year">{grid}'
            f'<text x="{L - 10}" y="{T - 14}" class="tl" text-anchor="end">Rank</text>'
            f'<polyline points="{pts}" class="tp"/>{dots}</svg>')
@@ -473,13 +478,88 @@ def tips_html(s):
     tips = STIPS.get(s["slug"]) or []
     shown = "".join(f'<blockquote class="sp-tip"><p>{html.escape(t["text"])}</p><cite>{html.escape(t.get("who") or "A parent")}, {html.escape(t.get("when", ""))}</cite></blockquote>' for t in tips)
     subj = f"Parent tip: {s['n']} ({s['slug']})"
-    return (f'<h2 id="tips">Parent tips for {html.escape(s["n"])}</h2>'
-            + (shown or f'<p>No tips yet. If your child goes to {html.escape(s["n"])}, what should a new family know?</p>')
-            + f'<form class="sp-tipform" onsubmit="var f=this,b=encodeURIComponent(f.tip.value+\'\\n\\nName to show: \'+(f.who.value||\'A parent\'));location.href=\'mailto:aanchal@nurturedbyaanchal.com?subject={html.escape(subj).replace(" ", "%20")}&body=\'+b;return false">'
-              '<label for="tip">Your tip</label><textarea id="tip" name="tip" rows="4" required maxlength="1200" placeholder="Drop-off, before-school care, the parent community, what you wish you knew..."></textarea>'
-              '<label for="who">First name to show (optional)</label><input id="who" name="who" maxlength="40" placeholder="A parent">'
-              '<p class="sp-sub">Please don\'t name teachers, staff or children. Tips are read before they appear here.</p>'
-              '<button class="btn" type="submit">Send my tip</button></form>')
+    form = (f'<form class="sp-tipform" onsubmit="var f=this,b=encodeURIComponent(f.tip.value+\'\\n\\nName to show: \'+(f.who.value||\'A parent\'));location.href=\'mailto:aanchal@nurturedbyaanchal.com?subject={html.escape(subj).replace(" ", "%20")}&body=\'+b;return false">'
+            '<label for="tip">Your tip</label><textarea id="tip" name="tip" rows="4" required maxlength="1200" placeholder="Drop-off, before-school care, the parent community, what you wish you knew..."></textarea>'
+            '<label for="who">First name to show (optional)</label><input id="who" name="who" maxlength="40" placeholder="A parent">'
+            '<p class="sp-sub">Please don\'t name teachers, staff or children. Tips are read before they appear here.</p>'
+            '<button class="btn" type="submit">Send my tip</button></form>')
+    if shown:
+        return f'<h2 id="tips">What parents say</h2>{shown}<details class="sp-tipbox"><summary>Share a tip</summary>{form}</details>'
+    return (f'<details class="sp-tipbox" id="tips"><summary>Know {html.escape(s["n"])}? Share a tip for families thinking about it.</summary>{form}</details>')
+
+NOTES = json.load(open(Path(__file__).parent / "school_notes.json", encoding="utf-8")) if (Path(__file__).parent / "school_notes.json").exists() else {}
+EN_YEAR = _yl(ENROL["meta"].get("year", "2025/2026")) if ENROL["meta"] else ""
+EN_CREDIT = (f'School size and grades: B.C. Data Catalogue, <a href="{ENROL["meta"]["url"]}" rel="noopener" target="_blank">{ENROL["meta"]["source"]}</a>, {EN_YEAR}. '
+             if ENROL["meta"] else "")
+_PROGS = [(r"international baccalaureate|\bIB\b", "International Baccalaureate (IB)"), (r"montessori", "Montessori"), (r"late french immersion", "Late French immersion"),
+          (r"mandarin", "Mandarin"), (r"spanish", "Spanish"), (r"punjabi", "Punjabi"), (r"reggio", "Reggio-inspired"), (r"\btraditional (school|program)", "Traditional program"),
+          (r"fine arts|arts[- ]focused", "Fine arts"), (r"\bband\b|strings|orchestra", "Band or strings"), (r"outdoor (learning|education|school)|nature[- ]based|forest school", "Outdoor learning"),
+          (r"\bste(a)?m\b|robotics|coding", "STEM or STEAM"), (r"challenge program|gifted", "Challenge or gifted program")]
+_CARE = re.compile(r"before[- ](and[- ]after[- ])?school care|after[- ]school (care|program|club)|before (and|&) after|out[- ]of[- ]school care|school[- ]age care|before[- ]care|after[- ]care", re.I)
+_NOCARE = re.compile(r"^the school (does not|doesn't) (provide|offer|have) (any )?(before|after)", re.I)
+_NEG = re.compile(r"does not|doesn't|\bno\b|not (offer|provide|available)", re.I)
+
+
+def programs(s):
+    out = []
+    if s["fi"]: out.append("French immersion")
+    if s["fr"]: out.append("Francophone program")
+    texts = " ".join(f["text"] for f in (FACTS.get(s["slug"]) or {}).get("facts", []) if f.get("topic") in ("programs", "french_immersion", "kindergarten"))
+    for rx, lab in _PROGS:
+        if re.search(rx, texts, re.I) and lab not in out and not (lab == "Late French immersion" and not s["fi"]):
+            out.append(lab)
+    return out[:5]
+
+
+def care(s):
+    ts = [f["text"] for f in (FACTS.get(s["slug"]) or {}).get("facts", []) if f.get("topic") in ("care", "before_after_care")]
+    if any(_NOCARE.search(x) for x in ts): return "No"
+    if any(_CARE.search(x) and not _NEG.search(x) for x in ts): return "Yes"
+    return None
+
+
+def tested(s):
+    return round(s["ex"] * s["p"] / 100) if s["p"] is not None else None
+
+
+def extra_row(s):
+    e = EN.get(s["id"]) or {}
+    return [e.get("gr"), e.get("en"), programs(s), care(s)]
+
+
+def remind_html(place, slug_=""):
+    subj = f"Kindergarten reminders for {place}".replace(" ", "%20")
+    body = f"Hi Aanchal, please email me kindergarten registration reminders for {place}.".replace(" ", "%20")
+    return (f'<div class="sp-remind"><p class="sp-remind-h">Get kindergarten registration reminders for {html.escape(place)}</p>'
+            f'<p>Registration dates are easy to miss. Email us and we\'ll remind you before registration opens.</p>'
+            f'<a class="btn" href="mailto:aanchal@nurturedbyaanchal.com?subject={subj}&amp;body={body}">Email me reminders</a></div>')
+
+
+def card_html(s):
+    e = EN.get(s["id"]) or {}
+    pr = programs(s); cr_ = care(s); tz = tested(s)
+    u = CATCH.get(str(int(s["dn"]))) if s.get("dn") and s["t"] == "P" else None
+    rank = f'#{s["r"]:,} of {META["n"]:,} in B.C.' + (f' · #{s["cr"]} of {s["cn"]} in {html.escape(s["c"])}' if (s.get("cn") or 0) > 1 and s.get("cr") else "")
+    cells = [("Type", "Independent" if s["t"] == "I" else "Public"),
+             ("Grades", html.escape(e["gr"]) if e.get("gr") else "Not listed"),
+             ("School size", f'{e["en"]:,} students' if e.get("en") else "Not published"),
+             ("Students tested", (f"{tz} in fall {META['last'][:4]}" if tz is not None else f"About {s['ex']} in fall {META['last'][:4]}")),
+             ("Programs", html.escape(", ".join(pr)) if pr else "None listed"),
+             ("Before and after school care", cr_ or "Not listed")]
+    grid = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in cells)
+    return (f'<div class="sc" id="summary"><div class="sc-top"><p class="sc-rate"><b>{rt(s)}</b><span>out of 10, compared with every B.C. school</span></p>'
+            f'<p class="sc-rank">{rank}</p></div><dl class="sc-grid">{grid}</dl>'
+            f'<p class="sc-act"><a class="btn" href="/schools/compare/?add={s["id"]}">Compare</a>'
+            + (f' <a class="sc-link" href="{html.escape(u)}" rel="noopener" target="_blank">Check the catchment ({html.escape(s["d"])})</a>' if u else "")
+            + '</p></div>')
+
+
+def note_html(s):
+    n = NOTES.get(s["slug"])
+    if not n or not (n.get("text") or "").strip():
+        return ""
+    return (f'<aside class="sp-note"><h2>Aanchal\'s note</h2><p>{html.escape(n["text"]).replace(chr(10), "<br>")}</p>'
+            + (f'<p class="sp-sub">{html.escape(n["date"])}</p>' if n.get("date") else "") + "</aside>")
 
 
 def school_page(s):
@@ -520,15 +600,13 @@ def school_page(s):
 {cr_html}
 <h1>{html.escape(s["n"])} ranking {NEXT}: FSA results</h1>
 <p class="sp-sub">{BASIS}. {"Independent" if s["t"] == "I" else "Public"} {"online school based" if s["ol"] else "school"} in {html.escape(s["c"])}{", " + html.escape(dist) if dist else ""}. {" ".join(tags)}</p>
-<div class="sp-stats">
-  <div><b>{rt(s)}<small>/10</small></b><span>rating out of 10</span></div>
-  <div><b>#{s["r"]:,}</b><span>of {META["n"]:,} in B.C. (3 years)</span></div>
-  {f'<div><b>#{s["cr"]}</b><span>of {s["cn"]} in {html.escape(s["c"])}</span></div>' if (s.get("cn") or 0) > 1 else ''}
-</div>
-<p class="sp-sub">{RATING_NOTE}{" Online schools are ranked in B.C. only, not within a city. <a href='/schools/online/'>All online schools</a>." if s["ol"] else ""}{" This school also teaches secondary grades, so it is kept out of the elementary top lists." if s["k12"] else ""}{" " + SMALL_NOTE if s["ex"] < RULES.SMALL else ""}</p>
+{card_html(s)}
+{tips_html(s)}
+{note_html(s)}
+{f'<p class="sp-sub">{" ".join(x for x in ("Online schools are ranked in B.C. only, not within a city. <a href=\'/schools/online/\'>All online schools</a>." if s["ol"] else "", "This school also teaches secondary grades, so it is kept out of the elementary top lists." if s["k12"] else "", SMALL_NOTE if s["ex"] < RULES.SMALL else "") if x)}</p>' if (s["ol"] or s["k12"] or s["ex"] < RULES.SMALL) else ''}
 {f'<p class="sp-intro">{html.escape(INTROS[s["slug"]])}</p>' if s["slug"] in INTROS else ''}
-{catch_html(s)}
 {reg_html(s['dn'], 3) if s['t'] == 'P' else ''}
+{remind_html(s["c"])}
 <p>{html.escape(s["n"])} is {"an" if kind == "independent" else "a"} {kind} elementary school {"in" if POBOX(s) else "at " + html.escape(s["a"]) + " in"} {html.escape(s["c"])}. In the province's {SY} Foundation Skills Assessment (FSA), written in fall {META["last"][:4]} by {"Grade 4 and Grade 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} students, its students averaged {s["cl"].get("L4", "n/a")} in Grade 4 reading and {s["cl"].get("N4", "n/a")} in Grade 4 math, against B.C. averages of {p["L4"]} and {p["N4"]}.{small}</p>
 {facts_html(s)}
 {news_html(s)}
@@ -540,12 +618,11 @@ def school_page(s):
 <h2>How many students wrote the test</h2>
 <p>{part}</p>
 {f'<h2>Nearby elementary schools</h2><div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">School</th><th scope="col">Rating</th><th scope="col">Rank in B.C.</th></tr></thead><tbody>{nrows}</tbody></table></div>' if nrows else ''}
-<p class="sp-links"><a class="btn" href="{TOOL}#school-{s["id"]}">Compare with other schools</a> <a href="{maps}" target="_blank" rel="noopener">Map and directions</a>{f' · <a href="/schools/{CSLUG[s["c"]]}/">All schools in {html.escape(s["c"])}</a>' if s["c"] in CSLUG else ''}</p>
+<p class="sp-links"><a class="btn" href="/schools/compare/?add={s["id"]}">Compare with other schools</a> <a href="{maps}" target="_blank" rel="noopener">Map and directions</a>{f' · <a href="/schools/{CSLUG[s["c"]]}/">All schools in {html.escape(s["c"])}</a>' if s["c"] in CSLUG else ''}</p>
 {'<p class="sr-warn">The Vancouver School Board listed this school as full for 2026-27 kindergarten. It names full schools for 2027-28 on January 31, 2027. Priority registration runs November 1, 2026 to January 31, 2027.</p>' if s["full"] else ''}
 <h2>Questions parents ask</h2>
 <div class="sr-faq">{"".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in faq)}</div>
-{tips_html(s)}
-<p><small>How we calculate this: the gap between the school's average FSA score and the B.C. average in each of the four tests, averaged over three school years. {BASIS}. Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. Not affiliated with the Fraser Institute. <a href="{METHOD}">More on the method</a>.</small></p>
+<p><small>How we calculate this: the gap between the school's average FSA score and the B.C. average in each of the four tests, averaged over three school years. {BASIS}. Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. {EN_CREDIT}Not affiliated with the Fraser Institute. <a href="{METHOD}">More on the method</a>.</small></p>
 </div></section>
 """
     ld_ = {"@context": "https://schema.org", "@type": "ElementarySchool", "name": s["n"],
@@ -630,10 +707,16 @@ def city_page(c):
     small = any(s["ex"] < RULES.SMALL for s in lst)
     k = slug(c)
     tabs = []
-    for key, label, rows in (("p", f"Public ({len(pub)})", ranked(list(pub))), ("i", f"Independent ({len(ind)})", ranked(list(ind))), ("a", f"All ({len(lst)})", lst)):
+    for key, label, rows in (("p", f"Public ({len(pub)})", pub), ("i", f"Independent ({len(ind)})", ind), ("a", f"All ({len(lst)})", lst)):
         if not rows:
             continue
-        tabs.append((key, label, city_table(rows, rank="_k" if key != "a" else "cr")))
+        ok = ranked([s for s in rows if RULES.top_ok(s)]); rest = [s for s in rows if not RULES.top_ok(s)]
+        tb = city_table(ok, rank="_k") if ok else ""
+        if rest:
+            for s in rest: s["_k"] = "–"
+            tb += (f'<p class="sp-sub ct-rest">Not ranked: {len(rest)} school{"s" if len(rest) != 1 else ""} with a small sample or secondary grades</p>'
+                   + city_table(rest, rank="_k"))
+        tabs.append((key, label, tb))
     first = tabs[0][0]
     tab_html = "".join(f'<input type="radio" name="ct-{k}" id="ct-{k}-{key}" class="ct-r"{" checked" if key == first else ""}><label for="ct-{k}-{key}" class="ct-l">{lab}</label>' for key, lab, _ in tabs)
     panels = "".join(f'<div class="ct-p ct-p-{key}">{tb}</div>' for key, _, tb in tabs)
@@ -648,6 +731,7 @@ def city_page(c):
 <div class="ct">{tab_html}{panels}</div>
 {f'<p class="sp-sub">{SMALL_NOTE}</p>' if small else ''}
 {"".join(sorted({reg_html(x["dn"]) for x in lst if x["t"] == "P" and x.get("dn")}))}
+{remind_html(c)}
 <h2>How these rankings work</h2>
 <p>{RATING_NOTE} Ratings come from each school's average score on the province's Grade 4 and 7 reading and math tests (FSA) over the last three years, compared with the B.C. average. {BASIS}. Online schools are listed separately on the <a href="/schools/online/">online schools page</a>.</p>
 <h2>Other cities</h2><p class="sp-cities">{others} · <a href="/schools/#all-cities">All cities A to Z</a></p>
@@ -717,6 +801,25 @@ SCHOOL_MOD = {}
 BASE_MOD = "2026-12-11"
 
 
+def compare_page():
+    body = f"""<section class="sp-sec"><div class="wrap sp">
+<p class="sp-crumbs"><a href="/schools/">School rankings</a> › Compare</p>
+<h1>Compare schools side by side</h1>
+<p class="sp-sub">Pick up to 3 B.C. elementary schools. {BASIS}. {RATING_NOTE}</p>
+<div class="cmp-pick"><label for="cmpQ" class="sr-lab">Add a school</label><input id="cmpQ" type="search" placeholder="Type a school name" autocomplete="off">
+<ul class="cmp-res" id="cmpRes"></ul>
+<p><button type="button" class="sr-chip" id="cmpNear">Show distance from me</button></p></div>
+<p class="sr-count" id="cmpCount" aria-live="polite">Loading schools...</p><p class="sr-warn-soft" id="cmpMsg" aria-live="polite"></p>
+<div class="cg" id="cmpGrid"></div>
+<p><a href="/schools/">Search all {META["n"]:,} schools</a></p>
+<p><small>Source: B.C. Ministry of Education and Child Care FSA open data. {EN_CREDIT}Contains information licensed under the Open Government Licence – British Columbia.</small></p>
+</div></section>
+<script>window.SR_DATA="/data/bc-schools-fsa.json?v={META['n']}{os.path.getmtime(os.path.join(ROOT, 'data', 'bc-schools-fsa.json')):.0f}";window.SR_EXTRA="/data/school-extra.json?v={os.path.getmtime(os.path.join(ROOT, 'data', 'school-extra.json')):.0f}";</script>
+<script src="/assets/compare.js?v={os.path.getmtime(os.path.join(ROOT, 'assets', 'compare.js')):.0f}" defer></script>
+"""
+    return "Compare B.C. schools side by side", "Compare up to 3 B.C. elementary schools: rating, students tested, grades, size, programs and care.", '', body
+
+
 def school_mod(s):
     d = [BASE_MOD, (FACTS.get(s["slug"]) or {}).get("on") or "", (SNEWS.get(s["slug"]) or {}).get("checked") or ""]
     return max(x for x in d if x)
@@ -733,4 +836,8 @@ def build_all(write, head, header, footer, tail):
     for path, (t, d, x, b) in [("/schools/", index_page()), ("/schools/online/", online_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
         write(path, head(t, d, path, x) + header("/schools/") + b + tail + footer())
         paths.append(path)
+    json.dump({s["id"]: extra_row(s) for s in SCHOOLS}, open(os.path.join(ROOT, "data", "school-extra.json"), "w"), separators=(",", ":"))
+    t, d, x, b = compare_page()          # noindex, left out of the sitemap
+    h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">', head(t, d, "/schools/compare/", x))
+    write("/schools/compare/", h + header("/schools/") + b + tail + footer())
     return paths

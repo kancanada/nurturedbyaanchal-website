@@ -45,7 +45,7 @@
       '<p><b>District:</b> ' + esc(s.dn ? 'SD' + parseInt(s.dn, 10) + ' ' + s.d : 'Independent school') + (s.fi ? ' · Offers French immersion' : '') + (s.fr ? ' · Francophone program' : '') + '</p>' +
       (s.full ? '<p class="sr-warn">The VSB listed this school as full for 2026-27. Full schools for 2027-28 are named January 31, 2027.</p>' : '') +
       '<p class="sr-links"><a href="/schools/' + s.slug + '/">Full school page</a><a href="' + maps + '" target="_blank" rel="noopener">Map and directions</a>' +
-      '<label class="sr-cmpbox"><input type="checkbox" data-cmp="' + s.id + '"' + (cmp.indexOf(s.id) > -1 ? ' checked' : '') + '> Compare</label></p></div>';
+      '<label class="sr-cmpbox"><input type="checkbox" data-cmp="' + s.id + '"' + (cmp.indexOf(s.id) > -1 ? ' checked' : '') + '> Add to compare</label></p></div>';
   }
 
   function card(s) {
@@ -84,10 +84,11 @@
     var k = SORT.value;
     out.sort(k === 'n' ? function (a, b) { return a.n.localeCompare(b.n); } :
              k === 'imp' ? function (a, b) { return (b.imp == null ? -999 : b.imp) - (a.imp == null ? -999 : a.imp); } :
-             (k === 'near' || byAddr) && me ? function (a, b) { return a._d - b._d; } : function (a, b) { return b.s - a.s; });
+             (k === 'near' || byAddr) && me ? function (a, b) { return a._d - b._d; } : function (a, b) { return ok(b) - ok(a) || b.s - a.s; });
     return out;
   }
 
+  function ok(s) { return s.ol || s.k12 || s.ex < 20 ? 0 : 1; }   // small samples, online and secondary campuses go after the ranked schools
   function render() {
     if (!D) { want = true; return; }
     var list = current();
@@ -110,11 +111,14 @@
     } catch (e) {}
   }
 
+  try { cmp = (JSON.parse(localStorage.getItem('nba-cmp') || '[]') || []).slice(0, 3); } catch (e) { cmp = []; }
   function cmpBar() {
+    try { localStorage.setItem('nba-cmp', JSON.stringify(cmp)); } catch (e) {}
     var b = $('srCmp'); b.hidden = cmp.length === 0;
     $('srCmpN').textContent = cmp.length + ' of 3 schools picked';
   }
   function compare() {
+    location.href = '/schools/compare/?ids=' + cmp.join(','); return;
     var rows = cmp.map(function (id) { return byId[id]; }), p = D.meta.prov;
     var h = '<h2>Compare schools</h2><div class="sr-table-wrap"><table class="sr-ctable"><thead><tr><th></th>' + rows.map(function (s) { return '<th scope="col">' + esc(s.n) + '</th>'; }).join('') + '</tr></thead><tbody>';
     h += '<tr><th scope="row">Rating</th>' + rows.map(function (s) { return '<td><b>' + s.rt.toFixed(1) + '</b>/10</td>'; }).join('') + '</tr>';
@@ -188,6 +192,7 @@
   });
   $('srCmpGo').onclick = compare;
   $('srCmpX').onclick = function () { cmp = []; cmpBar(); render(); };
+  cmpBar();
   $('srMapBtn').onclick = toggleMap;
   $('srMap').addEventListener('click', function (e) { if (e.target.closest('.sr-mapload')) loadMap(); });
   MORE.onclick = function () { shown += 25; render(); };
