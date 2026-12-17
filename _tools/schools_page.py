@@ -414,42 +414,32 @@ def trend_html(s):
     ys = [y for y in META["years"] if y in s["tr"]]
     if not ys:
         return ""
-    data = [(f"{y}-{str(int(y) + 1)[2:]}", year_rating(y, s["tr"][y])[1]) for y in ys]   # school year label, that year's rank
-    rs = [r for _, r in data] + [s["r"]]
-    lo, hi = min(rs), max(rs)
-    pad = max(20, (hi - lo) * 0.25)
-    top, bot = max(1, lo - pad), hi + pad
-    W, H, L, R, T, B = 460, 240, 62, 30, 40, 38
-    xs = lambda i: L + (W - L - R) * (i / (len(data) - 1) if len(data) > 1 else 0.5)
-    yv = lambda r: T + (H - T - B) * (r - top) / ((bot - top) or 1)
-    step = max(1, round((bot - top) / 4 / 10) * 10) or 1
-    ticks, t = [], (int(top) // step + 1) * step
-    while t < bot:
-        ticks.append(t); t += step
-    grid = "".join(f'<line x1="{L}" x2="{W - R}" y1="{yv(t):.1f}" y2="{yv(t):.1f}" class="tg"/><text x="{L - 10}" y="{yv(t) + 4:.1f}" class="tl" text-anchor="end">#{t:,}</text>' for t in ticks)
-    pts = " ".join(f"{xs(i):.1f},{yv(r):.1f}" for i, (_, r) in enumerate(data))
-    dots = "".join(f'<circle cx="{xs(i):.1f}" cy="{yv(r):.1f}" r="5" class="td"><title>{y}: #{r:,}</title></circle>'
-                   f'<text x="{xs(i):.1f}" y="{yv(r) - 10:.1f}" class="tv" text-anchor="middle">#{r:,}</text>'
-                   f'<text x="{xs(i):.1f}" y="{H - 12}" class="tl" text-anchor="middle">{y}</text>' for i, (y, r) in enumerate(data))
-    oy = yv(s["r"])
-    overall = (f'<line x1="{L}" x2="{W - R}" y1="{oy:.1f}" y2="{oy:.1f}" class="to"/>'
-               f'<text x="{W - R}" y="{oy + 16:.1f}" class="tol" text-anchor="end">Overall #{s["r"]:,}</text>')
-    svg = (f'<svg class="tr-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Rank in B.C. by year">{grid}'
-           f'<text x="{L - 10}" y="{T - 14}" class="tl" text-anchor="end">Rank</text>'
-           f'<polyline points="{pts}" class="tp"/>{dots}</svg>')
-    (y0, r0), (y1, r1) = data[0], data[-1]
+    data = []
+    for y in ys:
+        sc, r, n = year_rating(y, s["tr"][y])
+        data.append((f"{y}-{str(int(y) + 1)[2:]}", sc, r))
+    band = lambda v: "b4" if v >= 8 else "b3" if v >= 6 else "b2" if v >= 4 else "b1"
+    cols = "".join(
+        f'<li class="rc-col{" rc-now" if i == len(data) - 1 else ""}"><span class="rc-val">{v:.1f}</span>'
+        f'<span class="rc-bar {band(v)}" style="height:{max(v, 0.3) * 8.5:.0f}%" title="{y}: {v:.1f} out of 10, #{r:,} in B.C."></span>'
+        f'<span class="rc-yr">{y}</span><span class="rc-rk">#{r:,}</span></li>'
+        for i, (y, v, r) in enumerate(data))
+    chart = (f'<figure class="rchart"><ol class="rc-cols" aria-label="Rating out of 10 by school year">{cols}'
+             f'<li class="rc-mid" aria-hidden="true"><span>5.0 = B.C. middle</span></li></ol>'
+             f'<figcaption>Bars show the rating out of 10 for each year; the number under the year is that year\'s rank in B.C.</figcaption></figure>')
+    (y0, v0, r0), (y1, v1, r1) = data[0], data[-1]
     nm = html.escape(s["n"])
     if len(data) == 1:
-        txt = f"{nm} ranked #{r0:,} in B.C. in {y0}."
-    elif r1 < r0:
-        txt = f"{nm} moved up from #{r0:,} in {y0} to #{r1:,} in {y1} among B.C. elementary schools."
-    elif r1 > r0:
-        txt = f"{nm} went from #{r0:,} in {y0} to #{r1:,} in {y1} among B.C. elementary schools."
+        txt = f"{nm} rated {v1:.1f} out of 10 in {y1} (#{r1:,} in B.C.)."
+    elif abs(v1 - v0) < 0.5:
+        txt = f"{nm} has held steady, from {v0:.1f} in {y0} to {v1:.1f} in {y1}."
+    elif v1 > v0:
+        txt = f"{nm} has climbed from {v0:.1f} in {y0} to {v1:.1f} in {y1} (#{r0:,} to #{r1:,} in B.C.)."
     else:
-        txt = f"{nm} ranked #{r0:,} in B.C. in both {y0} and {y1}."
-    return (f'<h2>Rank in B.C. each year</h2><p>{txt} Higher on the chart is better.</p>{svg}'
-            f'<p class="tr-avg"><strong>Overall rank: #{s["r"]:,}</strong> (the last three years of scores combined, so one unusual year doesn\'t swing it). On {y1} results alone it ranked #{r1:,}.</p>'
-            f'<p class="sp-sub">Each dot is that year\'s rank on its own, from the {"Grade 4 and 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} reading and math tests written in the fall.</p>')
+        txt = f"{nm} has slipped from {v0:.1f} in {y0} to {v1:.1f} in {y1} (#{r0:,} to #{r1:,} in B.C.)."
+    return (f'<h2>How the rating changed each year</h2><p>{txt}</p>{chart}'
+            f'<p class="tr-avg"><strong>Overall: {rt(s)} out of 10, #{s["r"]:,} in B.C.</strong> This combines the last three years, so one unusual year doesn\'t swing it.</p>'
+            f'<p class="sp-sub">Each year uses that year\'s {"Grade 4 and 7" if ("L7" in s["cl"] or "N7" in s["cl"]) else "Grade 4"} reading and math tests, written in the fall.</p>')
 
 
 _ROOT = Path(__file__).parent.parent
@@ -520,6 +510,22 @@ def care(s):
     return None
 
 
+_SS = re.compile(r"strong ?start", re.I)
+_PRE = re.compile(r"\bpre-?school\b|\bpre-?k\b|pre-?kindergarten", re.I)
+_JK = re.compile(r"junior kindergarten", re.I)
+_GONE = re.compile(r"relocat|moved|no longer|nearby|neighbouring|neighboring|closed", re.I)
+
+
+def early(s):
+    """Early-years programs the school's or district's own pages list for this school."""
+    ts = [f["text"] for f in (FACTS.get(s["slug"]) or {}).get("facts", []) if not _NEG.search(f["text"]) and not _GONE.search(f["text"])]
+    out = []
+    if any(_JK.search(x) for x in ts): out.append("Junior kindergarten")
+    if any(_SS.search(x) for x in ts): out.append("StrongStart")
+    if any(_PRE.search(x) for x in ts): out.append("Preschool")
+    return out
+
+
 def tested(s):
     return round(s["ex"] * s["p"] / 100) if s["p"] is not None else None
 
@@ -548,6 +554,9 @@ def card_html(s):
              ("Students tested", (f"{tz} in fall {META['last'][:4]}" if tz is not None else f"About {s['ex']} in fall {META['last'][:4]}")),
              ("Programs", html.escape(", ".join(pr)) if pr else "None listed"),
              ("Before and after school care", cr_ or "Not listed")]
+    ey = early(s)
+    if ey:
+        cells.append(("Under 5s", ", ".join(ey)))
     grid = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in cells)
     return (f'<div class="sc" id="summary"><div class="sc-top"><p class="sc-rate"><b>{rt(s)}</b><span>out of 10, compared with every B.C. school</span></p>'
             f'<p class="sc-rank">{rank}</p></div><dl class="sc-grid">{grid}</dl>'
@@ -647,7 +656,7 @@ def school_page(s):
 
 
 def _a(u, t): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
-# Kindergarten 2027-28 key dates by school district number, from each district's own site (checked Dec 12, 2026)
+# Kindergarten 2027-28 key dates by school district number, from each district's own site (checked Dec 12 and Dec 17, 2026)
 REG = {
     41: ("Burnaby", ['Registration for 2027-28, including kindergarten, opens February 1, 2027, online. Every registration received in February gets equal priority, so there is no need to apply on day one (' + _a("https://burnabyschools.ca/registration/", "burnabyschools.ca") + ').',
                      'French immersion applications are accepted in February, with a lottery in early March (' + _a("https://burnabyschools.ca/french-immersion/", "burnabyschools.ca") + ').']),
@@ -661,7 +670,24 @@ REG = {
                     'Early French immersion and other programs of choice are filled by a district lottery each February (' + _a("https://www.surreyschools.ca/page/1051/school-registration", "surreyschools.ca") + ').']),
     45: ("West Vancouver", ['The early French immersion kindergarten lottery period for 2027-28 opened October 15, 2026, with placements in early December (' + _a("https://westvancouverschools.ca/admissions/admissions-timelines/", "westvancouverschools.ca") + ').',
                             'Admissions applications for all grades open January 15, 2027 at 8 a.m. (' + _a("https://westvancouverschools.ca/admissions/admissions-timelines/", "westvancouverschools.ca") + ').']),
+    73: ("Kamloops-Thompson", ['Kindergarten registration week for catchment schools is February 1 to 5, 2027 (' + _a("https://www.sd73.bc.ca/register-for-school", "sd73.bc.ca") + ').',
+                               'Schools of Choice registration week, including French immersion, is January 18 to 22, 2027, until noon on the 22nd. It is not first come, first served: if there are more children than seats, there is a random draw (' + _a("https://www.sd73.bc.ca/register-for-school", "sd73.bc.ca") + ').']),
+    23: ("Central Okanagan", ['Registration for 2027-28 opens February 1, 2027 at 7 a.m., with an online enrolment application for your catchment school (' + _a("https://sd23.bc.ca/school-enrollment", "sd23.bc.ca") + ').',
+                              'A French immersion kindergarten information session is on January 12, 2027, online (' + _a("https://sd23.bc.ca/school-enrollment", "sd23.bc.ca") + ').']),
+    68: ("Nanaimo Ladysmith", ['2027-28 registration is listed as coming soon. Early French immersion registration (kindergarten and Grade 1) runs January 6 at 8 a.m. to January 31, 2027 (' + _a("https://www.sd68.bc.ca/registration-information/", "sd68.bc.ca") + ').']),
+    57: ("Prince George", ['Online kindergarten registration for September 2027 opens in January 2027; the district will post the exact date. Children who turn 5 on or before December 31, 2027 can start (' + _a("https://sd57.bc.ca/families-communities/registrations/", "sd57.bc.ca") + ').']),
+    61: ("Greater Victoria", ['Early French immersion registration (kindergarten and Grade 1) is January 11 to 15, 2027 (' + _a("https://www.sd61.bc.ca/registration/", "sd61.bc.ca") + ').',
+                             'English kindergarten registration is January 25 to 29, 2027 (' + _a("https://www.sd61.bc.ca/registration/", "sd61.bc.ca") + ').']),
+    62: ("Sooke", ['Nature kindergarten and French immersion kindergarten registration is January 11 to 15, 2027. Nature kindergarten needs a mandatory in-person session first (' + _a("https://www.sd62.bc.ca/node/71", "sd62.bc.ca") + ').',
+                   'Regular kindergarten registration is January 25 to 29, 2027, at your in-catchment school, and stays open after that (' + _a("https://www.sd62.bc.ca/node/71", "sd62.bc.ca") + ').']),
+    42: ("Maple Ridge-Pitt Meadows", ['Kindergarten registration for 2027-28 runs in phases that open at noon: siblings January 5 to 9, choice programs January 13 to 18, and general registration January 27 to February 2, 2027 (' + _a("https://www.sd42.ca/kindergarten-registration", "sd42.ca") + ').']),
+    33: ("Chilliwack", ['Online registration for 2027-28 opened December 1, 2026 (' + _a("https://sd33.bc.ca/node/1288", "sd33.bc.ca") + ').']),
+    67: ("Okanagan Skaha", ['Kindergarten registration for 2027-28 opens January 4, 2027, for children born in 2022 (' + _a("https://www.sd67.bc.ca/apps/pages/kindergartenregistration", "sd67.bc.ca") + ').']),
+    8: ("Kootenay Lake", ['Kindergarten registration opens January 4, 2027. Apply at your catchment school before February 26, 2027 at 4 p.m. (' + _a("https://sd8.bc.ca/kindergarten", "sd8.bc.ca") + ').']),
 }
+
+
+METRO_SD = {35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 48}
 
 
 def reg_html(dn, h=2):
@@ -669,13 +695,13 @@ def reg_html(dn, h=2):
     if not r:
         return ""
     lis = "".join(f"<li>{x}</li>" for x in r[1])
-    return f'<h{h}>Kindergarten 2027-28: key dates in {html.escape(r[0])} schools</h{h}><ul class="sp-facts">{lis}</ul><p class="sp-sub">Dates come from the school district\'s website. Always confirm with the district before you apply. <a href="/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/">All Metro Vancouver dates</a>.</p>'
+    return f'<h{h}>Kindergarten 2027-28: key dates in {html.escape(r[0])} schools</h{h}><ul class="sp-facts">{lis}</ul><p class="sp-sub">Dates come from the school district\'s website. Always confirm with the district before you apply.' + (' <a href="/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/">All Metro Vancouver dates</a>.' if int(dn) in METRO_SD else '') + '</p>'
 
 
 
 NEXTREG = {41: "Burnaby kindergarten registration opens February 1, 2027.", 38: "Richmond's priority registration period ends January 15, 2027.",
            39: "Vancouver priority kindergarten registration closes January 31, 2027.", 43: "Coquitlam kindergarten registration is February 1 to 4, 2027.",
-           36: "Surrey registration for September 2027 begins in January.", 45: "West Vancouver admissions open January 15, 2027."}
+           36: "Surrey registration for September 2027 begins in January.", 73: "Kamloops-Thompson catchment kindergarten registration week is February 1 to 5, 2027.", 23: "Central Okanagan registration opens February 1, 2027.", 61: "Greater Victoria kindergarten registration is January 25 to 29, 2027.", 62: "Sooke regular kindergarten registration is January 25 to 29, 2027.", 67: "Okanagan Skaha kindergarten registration opens January 4, 2027.", 8: "Kootenay Lake kindergarten registration opens January 4, 2027.", 42: "Maple Ridge-Pitt Meadows general kindergarten registration is January 27 to February 2, 2027.", 45: "West Vancouver admissions open January 15, 2027."}
 
 
 def main_district(lst):

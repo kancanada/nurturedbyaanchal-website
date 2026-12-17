@@ -809,3 +809,10 @@ ul.sources li{margin:6px 0}
 .sr-catch-warn{font-size:.88rem;margin:6px 0;padding:6px 10px;background:#EEF5C2;border-radius:8px}
 .sr-catch-near{margin:0;padding-left:1.2rem}.sr-catch-near li{margin:3px 0}.sr-catch-near small{opacity:.75}
 .sr-catch-src{font-size:.75rem;opacity:.75;margin:8px 0 0}
+.rchart{margin:14px 0 6px}.rc-cols{list-style:none;margin:0;padding:22px 0 0;display:flex;gap:10px;align-items:flex-end;height:200px;position:relative;border-bottom:1.5px solid #cfd6db}
+.rc-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;z-index:1}
+.rc-bar{width:100%;max-width:56px;border-radius:8px 8px 3px 3px;display:block}.rc-bar.b4{background:#4C6474}.rc-bar.b3{background:#5F7A8B}.rc-bar.b2{background:#9DAFBB}.rc-bar.b1{background:#C9A227}
+.rc-col:not(.rc-now) .rc-bar{opacity:.55}.rc-val{font-weight:600;font-size:.95rem;margin-bottom:4px}.rc-now .rc-val{font-size:1.15rem}
+.rc-yr,.rc-rk{position:absolute;top:100%;font-size:.78rem;color:#5b5b4d;white-space:nowrap}.rc-yr{margin-top:6px}.rc-rk{margin-top:24px;color:#8a8a78}
+.rc-mid{position:absolute;left:0;right:0;bottom:calc((100% - 22px) * .425);border-top:1.5px dashed #8a8a78;z-index:2;pointer-events:none}.rc-mid span{position:absolute;left:0;top:-1.3em;font-size:.72rem;color:#8a8a78;background:#fff;padding:0 4px}
+.rchart figcaption{margin-top:52px;font-size:.85rem;color:#6b6b5a}
