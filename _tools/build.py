@@ -38,7 +38,7 @@ from picks import PICKS, DISCLOSURE as PICKS_DISCLOSURE
 for _r in RECIPES:
     if RECIPE_PHOTOS.get(_r["slug"]) and not _r.get("image"):
         _r["image"] = RECIPE_PHOTOS[_r["slug"]] + "?w=1200&h=900&fit=crop&crop=entropy&q=80&auto=format"
-        _r["credit"] = "Photo via Unsplash"
+        _r["credit"] = 'Photo via <a href="https://unsplash.com/" rel="noopener">Unsplash</a>, <a href="https://unsplash.com/license" rel="noopener license">Unsplash License</a>'
 from recipe_cards import make_all as _make_cards
 _make_cards(RECIPES)
 
@@ -47,16 +47,27 @@ def absurl(u):
 
 
 # ---- article metadata shared by news, blog and picks ----
-TZ = "-08:00"  # Vancouver (PST); stories are published by the morning run
+TZ = "-07:00"  # Vancouver: B.C. stays on Pacific time (UTC-7) all year since Nov 1, 2026
 PUBLISHER = {"@type": "Organization", "name": "Nurtured by Aanchal", "url": SITE + "/",
              "logo": {"@type": "ImageObject", "url": SITE + "/favicon.png", "width": 192, "height": 192}}
 AUTHOR = {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/",
           "jobTitle": "Content creator and working mom", "sameAs": [IG, YT, THREADS]}
 
-def iso(item, key="published"):
-    """Full ISO datetime for an item: its own `published`/`updated` field if set, else its date at 6 AM Vancouver."""
-    v = item.get(key) or item.get("date")
+def _iso1(v):
     return v if "T" in v else f"{v}T06:00:00{TZ}"
+
+def iso(item, key="published"):
+    """Full ISO datetime. "published": its own field, else its date at 6 AM Vancouver.
+    "updated": the real edit time when there is one, never earlier than the publish time; else the publish time."""
+    pub = _iso1(item.get("published") or item.get("date"))
+    if key != "updated":
+        return pub
+    upd = item.get("updated")
+    if not upd:
+        return pub
+    upd = _iso1(upd)
+    from datetime import datetime as _dt
+    return upd if _dt.fromisoformat(upd) >= _dt.fromisoformat(pub) else pub
 
 def article_meta(item, section):
     pub, mod = iso(item), iso(item, "updated")
@@ -80,10 +91,25 @@ def photo(key, alt):
 
 CSSV = hashlib.md5(open("assets/site.css","rb").read()).hexdigest()[:8]
 
+def clean_desc(d, n=155):
+    """Meta description that ends as a complete sentence (or clause) under about n characters, never with '...'."""
+    d = " ".join(re.sub(r"<[^>]+>", "", d).split())
+    if len(d) <= n:
+        return d
+    cut = d[:n]
+    i = cut.rfind(". ")
+    if i > n * 0.5:
+        return cut[:i + 1]
+    for sep in ("; ", ", ", " - ", ": "):
+        i = cut.rfind(sep)
+        if i > n * 0.55:
+            return cut[:i].rstrip(",;:") + "."
+    return cut.rsplit(" ", 1)[0].rstrip(",;:") + "."
+
+
 def head(title, desc, path, extra=""):
     full = title if path == "/" else (f"{title} | Nurtured by Aanchal" if len(title) <= 42 else title)
-    if len(desc) > 160:
-        desc = desc[:157].rsplit(" ", 1)[0].rstrip(",.;:") + "..."
+    desc = clean_desc(desc)
     og_img = "" if "og:image" in extra else f'<meta property="og:image" content="{SITE}/images/aanchal-hero.jpg">\n'
     return f"""<!DOCTYPE html>
 <html lang="en-CA">
@@ -267,21 +293,47 @@ write("/about/", head("About Aanchal", "Aanchal Bathija is a working mom in Vanc
 """ + NEWS + footer())
 
 # ================= RECIPES =================
+RECIPE_CATS = [("Weeknight dinners", "weeknight-dinners"), ("Toddler meals", "toddler"), ("Lunchbox", "lunchbox"),
+               ("Breakfast", "breakfast"), ("Weekend", "weekend")]
+CAT_SLUG = dict(RECIPE_CATS)
+CAT_INTRO = {}   # Aanchal's 2-3 line intro per category slug; the page shows it only once she writes it
+def r_card(r, lazy=True):
+    alt = f"{EXTRAS_NAME(r)} (finished dish)"
+    ing = " ".join(re.sub(r"[^a-z ]", " ", i.lower()) for i in r.get("ingredients", []))
+    return (f'<a class="r-card" href="/recipes/{r["slug"]}/" data-s="{html.escape(r["title"].lower() + " " + ing)}" data-t="{r["prep"] + r["cook"]}">'
+            f'<img src="{r["image"]}" alt="{html.escape(alt)}"{" loading=\"lazy\"" if lazy else ""}><span class="r-meta">{r["prep"] + r["cook"]} min · serves 4</span>'
+            f'<h3>{html.escape(r["title"])}</h3></a>')
+def EXTRAS_NAME(r):
+    try:
+        from recipe_extras import EXTRAS as _EX
+        return _EX.get(r["slug"], {}).get("name", r["title"]).capitalize()
+    except Exception:
+        return r["title"]
+def cat_chips(cur=None):
+    return '<nav class="chips" aria-label="Recipe categories">' + "".join(
+        f'<a class="chip{" on" if s == cur else ""}" href="/recipes/{s}/"{" aria-current=\"page\"" if s == cur else ""}>{html.escape(c)}</a>' for c, s in RECIPE_CATS) + "</nav>"
+
 def recipe_grid(items):
     cats = []
     for r in items:
         if r.get("cat") and r["cat"] not in cats:
             cats.append(r["cat"])
-    chips = "".join(f'<a class="chip" href="#{c.lower().replace(" ", "-")}">{html.escape(c)}</a>' for c in cats)
-    out = f'<nav class="chips" aria-label="Recipe categories">{chips}</nav>'
+    out = ""
     for c in cats:
-        cards = "".join(
-            f'''<a class="r-card" href="/recipes/{r["slug"]}/"><img src="{r["image"]}" alt="{html.escape(r["title"])}" loading="lazy"><span class="r-meta">{r["prep"] + r["cook"]} min · serves {r["servings"]}</span><h3>{html.escape(r["title"])}</h3></a>'''
-            for r in items if r.get("cat") == c)
-        out += f'<h2 class="r-cat" id="{c.lower().replace(" ", "-")}">{html.escape(c)}</h2><div class="r-grid">{cards}</div>'
+        cards = "".join(r_card(r) for r in items if r.get("cat") == c)
+        s = CAT_SLUG.get(c, c.lower().replace(" ", "-"))
+        out += f'<h2 class="r-cat" id="{c.lower().replace(" ", "-")}"><a href="/recipes/{s}/">{html.escape(c)}</a></h2><div class="r-grid">{cards}</div>'
     return out
 
-recipes_body = recipe_grid(RECIPES) if RECIPES else """<div class="soon">
+_quick = sorted([r for r in RECIPES if r["prep"] + r["cook"] <= 30], key=lambda r: r["prep"] + r["cook"])[:6]
+_recipe_search = ('<div class="r-search"><label for="rQ" class="sr-lab">Search recipes by name or ingredient</label>'
+                  '<input id="rQ" type="search" placeholder="e.g. paneer, dal, 15 minutes" autocomplete="off"><p class="r-none" id="rNone" hidden>No recipe matches that yet.</p></div>')
+_recipe_search_js = """<script>(function(){var q=document.getElementById('rQ');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;
+document.querySelectorAll('.r-all .r-card').forEach(function(c){var ok=!v||c.dataset.s.indexOf(v)>-1;c.hidden=!ok;if(ok)n++});
+document.querySelectorAll('.r-all .r-cat').forEach(function(h){var g=h.nextElementSibling,any=[].some.call(g.children,function(c){return !c.hidden});h.hidden=g.hidden=!any});
+document.getElementById('rNone').hidden=n>0;document.querySelector('.r-quick').hidden=!!v})})();</script>"""
+recipes_body = (cat_chips() + _recipe_search + f'<div class="r-quick"><h2 class="r-cat">Tonight in 30 minutes</h2><div class="r-grid">{"".join(r_card(r, lazy=(i > 1)) for i, r in enumerate(_quick))}</div></div>'
+                + f'<div class="r-all">{recipe_grid(RECIPES)}</div>') if RECIPES else """<div class="soon">
       <h3>The first recipes are on their way</h3>
       <p>Each one will have prep and cook times, ingredients, steps and the Reel where I make it.</p>
       <a class="btn" href="#newsletter">Get them by email</a>
@@ -289,8 +341,8 @@ recipes_body = recipe_grid(RECIPES) if RECIPES else """<div class="soon">
 write("/recipes/", head("Recipes", "Weeknight South Asian dinners and toddler meals from a working mom in Vancouver.", "/recipes/")
       + header("/recipes/") + page_title("Recipes", "The South Asian dinners and toddler meals we actually make after work.")
       + f"""<section><div class="wrap">
-    <div class="r-intro"><img src="/images/album/lunch.jpg" alt="Aanchal smiling at lunch" loading="lazy"><p>Food in our house is simple, quick and mostly South Asian. These are the dishes I lean on during a busy work week, plus a few my toddler actually eats. When we eat out, it's usually dosa.</p></div>
     {recipes_body}
+    <div class="r-intro"><img src="/images/album/lunch.jpg" alt="Aanchal smiling at lunch" loading="lazy"><p>Food in our house is simple, quick and mostly South Asian. These are the dishes I lean on during a busy work week, plus a few my toddler actually eats. When we eat out, it's usually dosa.</p></div>
     <div class="table-life">
       <h2 class="r-cat" style="margin-top:8px">Real life at our table</h2>
       <p class="tl-sub">Not every night is dal and roti. Here's how we actually eat, toddler and all.</p>
@@ -301,15 +353,60 @@ write("/recipes/", head("Recipes", "Weeknight South Asian dinners and toddler me
       </div>
     </div>
 </div></section>
+""" + NEWS + footer(_recipe_search_js))
+
+for _c, _s in RECIPE_CATS:
+    _items = [r for r in RECIPES if r.get("cat") == _c]
+    _ld = "".join('<script type="application/ld+json">' + json.dumps(x) + '</script>\n' for x in (
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Recipes", "item": SITE + "/recipes/"},
+            {"@type": "ListItem", "position": 3, "name": _c, "item": f"{SITE}/recipes/{_s}/"}]},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": f"{_c} recipes", "itemListElement": [
+            {"@type": "ListItem", "position": i, "url": f'{SITE}/recipes/{r["slug"]}/'} for i, r in enumerate(_items, 1)]}))
+    _intro = CAT_INTRO.get(_s, "")
+    write(f"/recipes/{_s}/", head(f"{_c} recipes", f"{len(_items)} South Asian {_c.lower()} recipes from a working mom in Vancouver, with a mild portion for toddlers.", f"/recipes/{_s}/", _ld)
+          + header("/recipes/") + page_title(f"{html.escape(_c)} recipes", f"{len(_items)} recipe{'s' if len(_items) != 1 else ''}")
+          + f"""<section><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/recipes/">Recipes</a> › {html.escape(_c)}</nav>
+    {f'<p class="r-cat-intro">{_intro}</p>' if _intro else '<!-- Intro for this category: Aanchal to write (2-3 lines) -->'}
+    {cat_chips(_s)}
+    <div class="r-grid">{"".join(r_card(r) for r in _items)}</div>
+    <p><a href="/recipes/">All recipes</a></p>
+</div></section>
 """ + NEWS + footer())
 
 # ================= BLOG =================
-blog_body = ('<div class="b-grid">' + ''.join(f'<a class="b-card" href="/blog/{p["slug"]}/"><img src="{p.get("image","/images/aanchal-hero.jpg")}" alt="" loading="lazy"><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["summary"])}</p></a>' for p in POSTS) + '</div>') if POSTS else """<div class="soon">
+ALBUM_ALT = {
+    "eat-coconut.jpg": "Aanchal with fresh coconuts", "eat-pizza.jpg": "Aanchal smiling over pizza night",
+    "swing.jpg": "Aanchal on a playground swing with her baby son on her lap", "wedding-veil.jpg": "Aanchal and Anuj on their wedding day",
+    "sunglasses-son.jpg": "Aanchal in sunglasses holding her son, both smiling", "aanchal-kitchen.jpg": "Aanchal with her son",
+    "family-beach.jpg": "Aanchal, Anuj and their son by the water in Vancouver", "seattle-baby.jpg": "Aanchal lifting her baby son on a Seattle street by the Great Wheel",
+    "brooklyn-bridge.jpg": "Aanchal holding her son on the Brooklyn Bridge", "pregnant-market.jpg": "Aanchal pregnant, in a green dress at an outdoor market",
+    "sweater-portrait.jpg": "Aanchal smiling in a cozy sweater at a cafe table", "family-festive.jpg": "Aanchal, Anuj and their son dressed up for a festival at home",
+    "couple-mountains.jpg": "Aanchal and Anuj with mountains and forest behind them", "newborn-forest.jpg": "Aanchal holding her newborn son in a forest",
+    "aanchal-hero.jpg": "Aanchal Bathija", "statue-of-liberty.jpg": "Aanchal in front of the Statue of Liberty",
+    "maternity-profile.jpg": "Aanchal in a white dress during her maternity shoot by the sea", "cozy-sweater.jpg": "Aanchal in a cozy sweater",
+    "lunch.jpg": "Aanchal and her son at lunch", "maternity-white.jpg": "Aanchal in a white dress during her maternity shoot on a Mexican beach",
+}
+def img_alt(src, fallback=""):
+    return ALBUM_ALT.get(os.path.basename(src.split("?")[0]), fallback)
+import social_images as _SOC
+POSTS_BY_DATE = sorted(POSTS, key=lambda p: iso(p), reverse=True)
+def b_row(p, base="/blog/"):
+    img = p.get("image", "/images/aanchal-hero.jpg")
+    return (f'<li class="b-row"><a href="{base}{p["slug"]}/"><img src="{img}" alt="{html.escape(img_alt(img, p["title"]))}" loading="lazy" width="88" height="88">'
+            f'<span><strong>{html.escape(p["title"])}</strong><small><time datetime="{iso(p)[:10]}">{html.escape(p["date_label"])}</time> · {html.escape(p.get("read", "5 min read"))}</small></span></a></li>')
+blog_body = ('<ul class="b-list">' + ''.join(b_row(p) for p in POSTS_BY_DATE) + '</ul>') if POSTS else """<div class="soon">
       <h3>First posts coming soon</h3>
       <p>Our mornings, how I fit workouts around a full-time job, and family life as it really goes.</p>
       <a class="btn" href="#newsletter">Get them by email</a>
     </div>"""
-write("/blog/", head("Blog", "Working-mom routines, fitness and South Asian family life in Vancouver.", "/blog/")
+_blog_ld = "".join('<script type="application/ld+json">' + json.dumps(x) + '</script>\n' for x in (
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}]},
+    {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Blog by Aanchal Bathija", "url": SITE + "/blog/",
+     "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{SITE}/blog/{x["slug"]}/', "name": x["title"]} for i, x in enumerate(POSTS_BY_DATE, 1)]}}))
+write("/blog/", head("Blog", "Working-mom routines, fitness and South Asian family life in Vancouver.", "/blog/", _blog_ld)
       + header("/blog/") + page_title("Blog", "The parts of the week that don't fit in a Reel.")
       + f"""<section><div class="wrap">{blog_body}</div></section>
 """ + NEWS + footer())
@@ -456,12 +553,26 @@ write("/privacy/", head("Privacy policy", "What Nurtured by Aanchal collects whe
 # ================= BLOG POST PAGES =================
 FOLLOW_BOX = (f'<div class="ask"><h3>Want more like this?</h3><p>I share the real side of being a working mom every week on Instagram.</p>'
               f'<p><a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a></p></div>')
+def bullets_html(val):
+    """A paragraph whose lines start with '•' becomes a lead paragraph plus a real list (same wording)."""
+    if "•" not in val:
+        return f"<p>{val}</p>"
+    parts = [x.strip() for x in re.split(r"<br\s*/?>", val)]
+    if not any(x.startswith("•") for x in parts):
+        return f"<p>{val}</p>"
+    lead = [x for x in parts if x and not x.startswith("•")]
+    items = [x.lstrip("•").strip() for x in parts if x.startswith("•")]
+    if lead and parts[0].startswith("•"):
+        return f"<p>{val}</p>"    # mixed order: leave as written
+    return (f"<p>{' '.join(lead)}</p>" if lead else "") + '<ul class="bul">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+
 def render_blocks(blocks):
     out = []
     for b in blocks:
         kind, val = b[0], b[1]
         if kind == "p":
-            out.append(f"<p>{val}</p>")
+            out.append(bullets_html(val))
         elif kind == "h":
             out.append(f"<h2>{html.escape(val)}</h2>")
         elif kind == "quote":
@@ -469,7 +580,7 @@ def render_blocks(blocks):
         elif kind == "yt":
             out.append(f'<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{val}" title="{html.escape(b[2])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="credit">{b[2]}</p>')
         elif kind == "img":
-            out.append(f'<figure class="post-img"><img src="{val}" alt="{html.escape(b[2])}" loading="lazy"></figure>')
+            out.append(f'<figure class="post-img"><img src="{val}" alt="{html.escape(b[2] or img_alt(val))}" loading="lazy"></figure>')
         elif kind == "ig":
             out.append(ig_embed(val, html.escape(b[2])))
         elif kind == "table":
@@ -490,20 +601,27 @@ def crumbs(section, sec_path, title, path):
         {"@type": "ListItem", "position": 2, "name": section, "item": SITE + sec_path},
         {"@type": "ListItem", "position": 3, "name": title, "item": SITE + path}]}) + '</script>\n'
 
+AUTHOR_BOX = f"""<aside class="author-box"><img src="/{PHOTOS['about']}" alt="Aanchal Bathija" loading="lazy" width="72" height="72">
+      <div><p><strong>Aanchal Bathija</strong> is a working mom in Vancouver who writes about family, marriage and South Asian family life, with the research behind it.</p>
+      <p><a href="/about/">About me</a> · <a href="{IG}" rel="noopener">Instagram</a> · <a href="{YT}" rel="noopener">YouTube</a></p></div></aside>"""
 for p in POSTS:
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
           "description": p["summary"], "datePublished": iso(p), "dateModified": iso(p, "updated"),
           "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en-CA",
           "mainEntityOfPage": f'{SITE}/blog/{p["slug"]}/'}
-    if p.get("image"):
-        ld["image"] = [SITE + p["image"]]
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + article_meta(p, "Blog") + crumbs("Blog", "/blog/", p["title"], f'/blog/{p["slug"]}/')
+    _soc = _SOC.make(p["slug"], p["title"], p.get("image"))
+    ld["image"] = [SITE + _soc] + ([SITE + p["image"]] if p.get("image", "").startswith("/") else [])
+    extra = (f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + article_meta(p, "Blog") + crumbs("Blog", "/blog/", p["title"], f'/blog/{p["slug"]}/')
+             + f'<meta property="og:image" content="{SITE}{_soc}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
+    _disc = (f'<p class="disclosure">{html.escape(p["disclosure"])} <a href="/disclosure/">Disclosure</a>.</p>' if p.get("disclosure") else "")
     write(f'/blog/{p["slug"]}/', head(p["title"], p["summary"], f'/blog/{p["slug"]}/', extra)
           + header("/blog/") + page_title(html.escape(p["title"]), html.escape(p["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post">
     {byline(p, p.get("read","5 min read"))}
+    {_disc}
     {render_blocks(p["blocks"])}
     {"" if any(b[0] == "ask" for b in p["blocks"]) else FOLLOW_BOX}
+    {AUTHOR_BOX}
   </div></section>
 """ + DEALS_CTA + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
 
@@ -522,14 +640,50 @@ for p in DRAFT_POSTS:
 
 # ================= NEWS =================
 from news import NEWS as _NEWS_RAW
+NEWS_TOPICS = ["Recalls", "Money and benefits", "Schools and child care", "Things to do", "Health and safety", "Work and leave"]
+_TOPIC_SLUGS = {
+    "Money and benefits": ("bank-of-canada", "icbc-", "canada-child-benefit", "education-savings-grant", "hunger-report"),
+    "Schools and child care": ("kindergarten", "sex-ed", "school-rankings", "child-care", "west-heights"),
+    "Things to do": ("christmas-markets", "mount-seymour", "obounce", "robson-square", "langley-christmas", "surrey-civic",
+                     "outdoor-activities", "things-to-do", "washington-permanent-standard-time"),
+    "Health and safety": ("earthquakes", "e-scooter", "pacific-blue-cross", "nicu"),
+    "Work and leave": ("ei-maternity",),
+}
+def news_topic(n):
+    """One topic per story: explicit 'topic' field first, then recalls by slug, then the lists above."""
+    if n.get("topic"):
+        return n["topic"]
+    if "recall" in n["slug"]:
+        return "Recalls"
+    for tp, keys in _TOPIC_SLUGS.items():
+        if any(k in n["slug"] for k in keys):
+            return tp
+    return "Health and safety"
+NEWS_SIGNUP = f"""<section class="news" id="newsletter">
+  <div class="wrap">
+    <h2>The Sunday brief for B.C. parents</h2>
+    <p>Recalls to check, dates to know and what to do with the kids this weekend. One email every Sunday.</p>
+    <p>To join, email me with "Subscribe" in the subject line and I'll add you. You can unsubscribe any time by replying "Unsubscribe".</p>
+    <p><a class="btn" href="mailto:{EMAIL}?subject=Subscribe%20to%20the%20Sunday%20brief&amp;body=Hi%20Aanchal%2C%20please%20add%20me%20to%20the%20Sunday%20brief.">Get the Sunday brief</a></p>
+  </div>
+</section>
+"""
+def news_crumb(topic=None):
+    return ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/news/">News</a></nav>'
+            + (f'<p class="topic-label">{html.escape(topic)}</p>' if topic else ""))
 NEWS_ITEMS = sorted(_NEWS_RAW, key=lambda n: n.get("published") or n["date"], reverse=True)  # newest first
 picks_cards = ''.join(f'<a class="b-card" href="/news/{pg["slug"]}/"><img src="{pg["products"][0]["image"]}" alt="{html.escape(pg["products"][0]["image_alt"])}" loading="lazy" style="object-fit:contain;background:#fff"><h3><span class="tag-picks">Picks</span> {html.escape(pg["title"])}</h3><p>{html.escape(pg["date_label"])} · {html.escape(pg["summary"])}</p></a>' for pg in PICKS)
 picks_block = f'<h2 class="d-group" id="picks">Product picks</h2><p class="note">{html.escape(PICKS_DISCLOSURE)}</p><div class="b-grid">{picks_cards}</div>' if PICKS else ''
-news_body = ('<div class="b-grid">' + ''.join(f'<a class="b-card" href="/news/{n["slug"]}/"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}" loading="lazy"><h3>{html.escape(n["title"])}</h3><p>{html.escape(n["date_label"])} · {html.escape(n["summary"])}</p></a>' for n in NEWS_ITEMS) + '</div>') if NEWS_ITEMS else '<div class="soon"><h3>First stories coming soon</h3></div>'
-write("/news/", head("News for moms in Canada", "Recalls, childcare, parental leave and new launches for families in Vancouver and across Canada, in plain words.", "/news/")
+news_body = ('<div class="b-grid">' + ''.join(f'<a class="b-card" href="/news/{n["slug"]}/"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}" loading="lazy"><span class="topic-label">{html.escape(news_topic(n))}</span><h3>{html.escape(n["title"])}</h3><p>{html.escape(n["date_label"])} · {html.escape(n["summary"])}</p></a>' for n in NEWS_ITEMS) + '</div>') if NEWS_ITEMS else '<div class="soon"><h3>First stories coming soon</h3></div>'
+_news_hub_ld = "".join('<script type="application/ld+json">' + json.dumps(x) + '</script>\n' for x in (
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "News", "item": SITE + "/news/"}]},
+    {"@context": "https://schema.org", "@type": "CollectionPage", "name": "News for B.C. parents", "url": SITE + "/news/",
+     "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{SITE}/news/{n["slug"]}/'} for i, n in enumerate(NEWS_ITEMS[:30], 1)]}}))
+write("/news/", head("News for moms in Canada", "Recalls, childcare, parental leave and new launches for families in Vancouver and across Canada, in plain words.", "/news/", _news_hub_ld)
       + header("/news/") + page_title("News", "What moms in B.C. and across Canada should know this week, with every source linked.")
       + f"""<section><div class="wrap">{news_body}{picks_block}</div></section>
-""" + NEWS + footer())
+""" + NEWS_SIGNUP + footer())
 # ================= GUIDE LAYOUT (card-based holiday guide) =================
 GUIDE_LABELS = {  # defaults = the Christmas guide's wording; a guide module overrides any of these in LABELS
     "kicker": "December 2026 &middot; Metro Vancouver", "picks_h": "My top 5 for families",
@@ -568,7 +722,7 @@ def guide_html(n):
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in G.FAQ)
     return IG_SCRIPT + f"""<div class="guide">
   <header class="g-hero"><img src="{n['image']}" alt="{html.escape(n['image_alt'])}"><div class="g-hero-txt">
-    <p class="g-kicker">{L['kicker']}</p><h1>{html.escape(n['title'])}</h1>
+    {news_crumb()}<p class="g-kicker">{L['kicker']}</p><h1>{html.escape(n['title'])}</h1>
     <p class="g-by">By <a href="/about/">Aanchal Bathija</a> &middot; Updated {n['date_label']} &middot; {n.get('read','')}</p></div>
     <p class="g-hero-credit">{n['credit']}</p></header>
   <div class="wrap g-wrap">
@@ -589,7 +743,7 @@ for n in NEWS_ITEMS:
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"],
           "description": n["summary"], "datePublished": iso(n), "dateModified": iso(n, "updated"),
           "image": [absurl(n["image"])], "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en-CA",
-          "articleSection": "News", "isAccessibleForFree": True,
+          "articleSection": news_topic(n), "isAccessibleForFree": True,
           "citation": [u for _, u in n["sources"]],
           "mainEntityOfPage": f'{SITE}/news/{n["slug"]}/'}
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{absurl(n["image"])}">\n' + article_meta(n, "News") + crumbs("News", "/news/", n["title"], f'/news/{n["slug"]}/')
@@ -601,7 +755,7 @@ for n in NEWS_ITEMS:
     if n.get("layout") == "schools":
         import schools_page as _SP
         write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra + _SP.ld(n, SITE)) + header("/news/")
-              + _SP.page(n) + NEWS + footer())
+              + _SP.page(n).replace('<h1', news_crumb(news_topic(n)) + '<h1', 1) + NEWS_SIGNUP + footer())
         SCHOOL_PATHS = _SP.build_all(write, head, header, footer, NEWS)
         continue
     if n.get("layout") == "guide":
@@ -628,10 +782,10 @@ for n in NEWS_ITEMS:
             {"@type": "ListItem", "position": i, "item": _item(e)} for i, e in enumerate(_G.EVENTS, 1)]}
         extra += f'<script type="application/ld+json">{json.dumps(_evld)}</script>\n'
         write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra) + header("/news/")
-              + guide_html(n) + f'<section><div class="wrap prose"><h2>Sources</h2><ul class="sources">{srcs}</ul></div></section>' + NEWS + footer())
+              + guide_html(n) + f'<section><div class="wrap prose"><h2>Sources</h2><ul class="sources">{srcs}</ul></div></section>' + NEWS_SIGNUP + footer())
         continue
     write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra)
-          + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"')
+          + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"').replace('<h1>', news_crumb(news_topic(n)) + '<h1>', 1)
           + f"""<section><div class="wrap prose post">
     {byline(n, n.get("read","4 min read"))}
     <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"><figcaption class="credit">{n["credit"]}</figcaption></figure>
@@ -639,7 +793,7 @@ for n in NEWS_ITEMS:
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
     <p><small>This is a summary in my own words of reporting by the outlets above. Check the original sources and official notices for full details. Nothing here is legal, financial or medical advice.</small></p>
   </div></section>
-""" + NEWS + footer())
+""" + NEWS_SIGNUP + footer())
 
 # ================= PRODUCT PICKS PAGES =================
 for pg in PICKS:
@@ -675,7 +829,7 @@ for pg in PICKS:
     rel = "".join(f'<li><a href="{u}">{html.escape(l)}</a></li>' for l, u in pg["related"])
     srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in pg.get("sources", []))
     write(f'/news/{pg["slug"]}/', head(pg["title"], pg["summary"], f'/news/{pg["slug"]}/', extra)
-          + header("/news/") + page_title(html.escape(pg["title"]), html.escape(pg["summary"])).replace('class="page-title"', 'class="page-title post-title"')
+          + header("/news/") + page_title(html.escape(pg["title"]), html.escape(pg["summary"])).replace('class="page-title"', 'class="page-title post-title"').replace('<h1>', news_crumb("Product picks") + '<h1>', 1)
           + f"""<section><div class="wrap prose post picks-page">
     <p class="meta-line"><span class="tag-picks">Picks</span> By <a href="/about/" rel="author">Aanchal Bathija</a> · Last updated <time datetime="{iso(pg, 'updated')}">{html.escape(pg["updated_label"])}</time> · {pg.get("read", "6 min read")}</p>
     <p class="note">{html.escape(PICKS_DISCLOSURE)}</p>
@@ -691,7 +845,7 @@ for pg in PICKS:
     <aside class="from-a"><img src="/images/aanchal-hero.jpg" alt="Aanchal Bathija"><div><strong>About me</strong><p>I'm Aanchal, a working mom in Vancouver with a full-time job in home insurance and a 2-year-old son. <a href="/about/">Read my story</a>.</p></div></aside>
     <p><small>Product details come from the Amazon.ca listings and customer reviews as of the date above and can change. Prices are not shown; check the current price on Amazon.</small></p>
   </div></section>
-""" + NEWS + footer())
+""" + NEWS_SIGNUP + footer())
 
 # ================= RECIPE PAGES (Google recipe rich results) =================
 from recipe_extras import EXTRAS
@@ -835,6 +989,32 @@ def tip_html(tips, base, target):
 def method_of(r):
     """[(stage title, [sub-steps])]; old recipes without 'method' get one untitled stage."""
     return r.get("method") or [("", r["steps"])]
+def _dlabel(d):
+    from datetime import date as _d
+    y, m, dd = map(int, d.split("-"))
+    return _d(y, m, dd).strftime("%B %-d, %Y")
+def unit_toggle():
+    return ('<div class="unit-toggle" role="group" aria-label="Units"><span>Units</span>'
+            '<button type="button" data-u="cups" aria-pressed="true">Cups</button>'
+            '<button type="button" data-u="metric" aria-pressed="false">Metric</button></div>')
+UNIT_JS = """<script>
+(function(){
+var ML={cup:250,cups:250,tbsp:15,tsp:5},metric=false;
+function num(t){var fr={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3},m=t.match(/\\d+(\\.\\d+)?/),v=m?parseFloat(m[0]):0,c=t.slice(-1);return v+(fr[c]||0)}
+function ml(v){return v>=100?Math.round(v/25)*25:(v>=10?Math.round(v/5)*5:Math.round(v*4)/4)}
+function apply(){document.querySelectorAll('.recipe-card .q').forEach(function(s){var r=s.nextElementSibling;if(!r)return;
+ if(s.dataset.cups===undefined){s.dataset.cups=s.textContent;r.dataset.cupsr=r.textContent}
+ if(!metric){s.textContent=s.dataset.cups;r.textContent=r.dataset.cupsr;return}
+ var u=(r.dataset.cupsr.trim().split(/\\s+/)[0]||'').toLowerCase();if(!ML[u])return;
+ var parts=s.dataset.cups.split(/\u2013| to /);s.textContent=parts.map(function(p){return ml(num(p.trim())*ML[u])}).join('\u2013');
+ r.textContent=r.dataset.cupsr.replace(/^(\\s*)(cups?|tbsp|tsp)\\b/i,'$1ml')})}
+document.querySelectorAll('.serve-toggle button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.recipe-card .q').forEach(function(s){delete s.dataset.cups;var r=s.nextElementSibling;if(r)delete r.dataset.cupsr});
+ if(metric)setTimeout(apply,0)})});
+document.querySelectorAll('.unit-toggle button').forEach(function(b){b.addEventListener('click',function(){metric=b.dataset.u==='metric';
+ document.querySelectorAll('.unit-toggle button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});apply()})});
+})();
+</script>"""
 def serve_toggle():
     return ('<div class="serve-toggle" role="group" aria-label="Servings"><span>Servings</span>'
             '<button type="button" data-n="2" aria-pressed="false">2</button>'
@@ -842,7 +1022,8 @@ def serve_toggle():
 
 for r in RECIPES:
     ld = {"@context": "https://schema.org", "@type": "Recipe", "name": r["title"],
-          "author": {"@type": "Person", "name": "Aanchal Bathija"}, "description": r["summary"],
+          "author": {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/"}, "description": r["summary"],
+          "datePublished": iso(r), "dateModified": iso(r, "updated"),
           "recipeCuisine": "Indian", "prepTime": mins(r["prep"]), "cookTime": mins(r["cook"]),
           "totalTime": mins(r["prep"] + r["cook"]), "recipeYield": "4 servings",
           "recipeIngredient": [ing_text(i, r["servings"], 4) for i in r["ingredients"]],
@@ -854,7 +1035,12 @@ for r in RECIPES:
                                   [{"@type": "HowToStep", "position": i, "name": f"Step {i}", "text": s, "url": f"{SITE}/recipes/{r['slug']}/#recipe",
                                   **({"image": absurl(r["image"])} if r.get("image") else {})} for i, s in enumerate(r["steps"], 1)])}
     if r.get("image"):
-        ld["image"] = [absurl(r["image"])]
+        _im = absurl(r["image"])
+        if "images.unsplash.com" in _im:    # Unsplash serves any crop: give Google 1:1, 4:3 and 16:9
+            _b = _im.split("?")[0]
+            ld["image"] = [f"{_b}?w={w}&h={h}&fit=crop&crop=entropy&q=80&auto=format" for w, h in ((1200, 1200), (1200, 900), (1200, 675))]
+        else:
+            ld["image"] = [_im]
     if r.get("reel"):
         ld["video"] = {"@type": "VideoObject", "name": r["title"], "description": r["summary"], "embedUrl": r["reel"],
                        "contentUrl": r["reel"], "thumbnailUrl": [absurl(r["image"])] if r.get("image") else [], "uploadDate": r.get("date", "2026-11-24")}
@@ -887,21 +1073,19 @@ for r in RECIPES:
     related = "".join(
         f'<a class="r-card" href="/recipes/{o["slug"]}/"><img src="{o["image"]}" alt="{html.escape(o["title"])}" loading="lazy"><span class="r-meta">{o["prep"] + o["cook"]} min</span><h3>{html.escape(o["title"])}</h3></a>'
         for o in [o for o in RECIPES if o["slug"] != r["slug"] and o.get("cat") == r.get("cat")][:3] or [o for o in RECIPES if o["slug"] != r["slug"]][:3])
-    toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in [("about", "What is it"), ("ingredients", "Ingredients"), ("how", "How to make it"), ("tips", "Expert tips"), ("faqs", "FAQs"), ("recipe", "Recipe card")])
+    toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in [("about", "What is it"), ("tips", "Expert tips"), ("faqs", "FAQs"), ("ingredients", "Ingredients"), ("how", "How to make it")])
+    _dates = f'Published <time datetime="{iso(r)[:10]}">{html.escape(r.get("date_label") or _dlabel(r["date"]))}</time>' + (
+        f' · Updated <time datetime="{iso(r, "updated")[:10]}">{html.escape(r["updated_label"])}</time>' if r.get("updated") and r.get("updated_label") else "")
     write(f'/recipes/{r["slug"]}/', head(r["title"], r["summary"], f'/recipes/{r["slug"]}/', extra + crumbs("Recipes", "/recipes/", r["title"], f'/recipes/{r["slug"]}/') + f'<meta property="og:image" content="{absurl(r["image"])}">\n')
           + header("/recipes/") + page_title(html.escape(r["title"]), html.escape(r["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post rp">
-    <p class="meta-line">By Aanchal Bathija · {html.escape(r.get("cat",""))} · {r["prep"] + r["cook"]} min · serves 2 or 4</p>
+    <p class="meta-line">By Aanchal Bathija · <a href="/recipes/{CAT_SLUG.get(r.get("cat",""), "")}/">{html.escape(r.get("cat",""))}</a> · {r["prep"] + r["cook"]} min · Serves 4 (switch to 2 in the card)<br>{_dates}</p>
     <p class="jump"><a class="btn" href="#recipe">Jump to recipe</a> <button class="btn btn-ghost-dark" onclick="window.print()">Print recipe</button></p>
-    <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(r["title"])}">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
+    <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(EXTRAS_NAME(r))} (finished dish)">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
     {aff}
     <nav class="rp-toc" aria-label="On this page"><strong>On this page</strong><ul>{toc}</ul></nav>
     <h2 id="about">What is {html.escape(x.get("name", r["title"]))}?</h2><p>{html.escape(x.get("about",""))}</p>
     <h2>{"About this recipe" if r.get("source") == "researched" else "About my recipe"}</h2>{story}{reel}
-    <h2 id="ingredients">Ingredients</h2>
-    <div data-base="{base_n}">{serve_toggle()}<ul class="ing ing-main">{ing}</ul></div>
-    <h2 id="how">How to make it</h2>
-    <ol class="howto{' staged' if r.get('method') else ''}">{howto}</ol>
     <h2 id="tips">Expert tips</h2><ul class="tips">{tips}</ul>
     <h2 id="faqs">FAQs</h2><div class="faqs">{faqs}</div>
     <aside class="from-a"><img src="/images/aanchal-kitchen.jpg" alt="Aanchal with her son"><div><strong>A note from me</strong><p>I cook for a full-time job, a toddler and a husband who's always hungry, so everything here is tested on real weeknights. Make it your own, and tell me how it went.</p></div></aside>
@@ -909,14 +1093,15 @@ for r in RECIPES:
       <h2>{html.escape(r["title"])}</h2>
       <p class="rc-sum">{html.escape(r["summary"])}</p>
       <dl class="r-facts"><div><dt>Prep</dt><dd>{r["prep"]} min</dd></div><div><dt>Cook</dt><dd>{r["cook"]} min</dd></div><div><dt>Total</dt><dd>{r["prep"] + r["cook"]} min</dd></div><div><dt>Serves</dt><dd class="serves-n">4</dd></div></dl>
-      <h3>Ingredients</h3>{serve_toggle()}<ul class="ing">{ing}</ul>
-      <h3>Method</h3><ol class="method">{steps}</ol>
+      <div class="rc-tools" data-base="{base_n}">{serve_toggle()}{unit_toggle()}</div>
+      <h3 id="ingredients">Ingredients</h3><ul class="ing">{ing}</ul>
+      <h3 id="how">Method</h3><ol class="howto{' staged' if r.get('method') else ''}">{howto}</ol>
       <p class="r-note">Made this? Tag <a href="{IG}" rel="noopener">@nurturedbyaanchal</a> on Instagram, I'd love to see it.</p>
       <button class="btn btn-ghost-dark print-btn" onclick="window.print()">Print recipe</button>
     </div>
     <h2>More recipes you'll like</h2>
   </div><div class="wrap"><div class="r-grid">{related}</div></div></section>
-""" + DEALS_CTA + NEWS + footer(IG_SCRIPT + SERVE_JS))
+""" + DEALS_CTA + NEWS + footer(IG_SCRIPT + SERVE_JS + UNIT_JS))
 
 # ================= NEWSLETTER (weekly web issues, added 2026-11-29) =================
 from newsletter import ISSUES
@@ -952,14 +1137,16 @@ if ISSUES:
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
-paths += [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
+paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
 if ADSENSE:
     open("ads.txt", "w").write(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     _mod = {f"/blog/{x['slug']}/": iso(x, "updated") for x in POSTS}
     _mod.update({f"/news/{x['slug']}/": iso(x, "updated") for x in list(NEWS_ITEMS) + list(PICKS)})
-    _mod.update({f"/recipes/{x['slug']}/": x["date"] for x in RECIPES if x.get("date")})
+    _mod.update({f"/recipes/{x['slug']}/": iso(x, "updated") for x in RECIPES if x.get("date")})
+    for _c, _s in RECIPE_CATS:
+        _mod[f"/recipes/{_s}/"] = max(iso(x, "updated") for x in RECIPES if x.get("cat") == _c)
     try:
         _mod.update(_SP.SCHOOL_MOD)
     except NameError:

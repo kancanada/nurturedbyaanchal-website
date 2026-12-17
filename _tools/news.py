@@ -139,7 +139,7 @@ NEWS = [
              'Each district has its own list, but Vancouver\'s is typical: proof that you live in the district, your child\'s birth certificate, immigration documents if they apply, immunization '
              'records, and any court orders about custody. Find your catchment school first with your district\'s school locator, because in every district above, catchment comes first.'),
             ('p',
-             'Choosing a school? Our <a href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">B.C. school rankings</a> have test results, French immersion, before and after school care, '
+             'Choosing a school? Our <a href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">B.C. school rankings</a> (or <a href="/schools/">compare schools in your city</a>) have test results, French immersion, before and after school care, '
              'and a link to your district\'s catchment lookup for every elementary school.'),
             ('think',
              'Put the date in your phone today. In Vancouver and Richmond the early window is open right now, and in Coquitlam the programs of choice window is only one week long.'),

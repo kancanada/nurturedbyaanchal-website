@@ -1533,6 +1533,7 @@ POSTS = [
              'How do you and your partner split things?',
              'Do you keep it 50-50, or does it flip week to week? Tell me what works in your home, and share this with your partner if it got you talking.')]},
 {'slug': 'hana-baby-adventure-world-new-westminster-screen-free-play',
+     'disclosure': 'Our visit was hosted by Hana Baby Adventure World. My opinions are my own.',
  'title': 'Hana Baby Adventure World: a screen-free weekend plan for toddlers in New Westminster',
  'summary': 'We took Azai to Hana Baby Adventure World, an indoor playground for kids 1 to 10 in New Westminster. What is there, where it is, and why screen-free play spaces help on busy weekends.',
  'date': '2026-12-10',
