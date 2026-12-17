@@ -674,7 +674,10 @@ def news_crumb(topic=None):
 NEWS_ITEMS = sorted(_NEWS_RAW, key=lambda n: n.get("published") or n["date"], reverse=True)  # newest first
 picks_cards = ''.join(f'<a class="b-card" href="/news/{pg["slug"]}/"><img src="{pg["products"][0]["image"]}" alt="{html.escape(pg["products"][0]["image_alt"])}" loading="lazy" style="object-fit:contain;background:#fff"><h3><span class="tag-picks">Picks</span> {html.escape(pg["title"])}</h3><p>{html.escape(pg["date_label"])} · {html.escape(pg["summary"])}</p></a>' for pg in PICKS)
 picks_block = f'<h2 class="d-group" id="picks">Product picks</h2><p class="note">{html.escape(PICKS_DISCLOSURE)}</p><div class="b-grid">{picks_cards}</div>' if PICKS else ''
-news_body = ('<div class="b-grid">' + ''.join(f'<a class="b-card" href="/news/{n["slug"]}/"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}" loading="lazy"><span class="topic-label">{html.escape(news_topic(n))}</span><h3>{html.escape(n["title"])}</h3><p>{html.escape(n["date_label"])} · {html.escape(n["summary"])}</p></a>' for n in NEWS_ITEMS) + '</div>') if NEWS_ITEMS else '<div class="soon"><h3>First stories coming soon</h3></div>'
+def card_img(u):
+    """Smaller image for list cards (Wikimedia and Unsplash resize on request)."""
+    return u.replace("?width=1200", "?width=640").replace("w=1200", "w=640")
+news_body = ('<div class="b-grid">' + ''.join(f'<a class="b-card" href="/news/{n["slug"]}/"><img src="{card_img(n["image"])}" alt="{html.escape(n["image_alt"])}" {"fetchpriority=" + chr(34) + "high" + chr(34) if i == 0 else "loading=" + chr(34) + "lazy" + chr(34)}><span class="topic-label">{html.escape(news_topic(n))}</span><h3>{html.escape(n["title"])}</h3><p>{html.escape(n["date_label"])} · {html.escape(n["summary"])}</p></a>' for i, n in enumerate(NEWS_ITEMS)) + '</div>') if NEWS_ITEMS else '<div class="soon"><h3>First stories coming soon</h3></div>'
 _news_hub_ld = "".join('<script type="application/ld+json">' + json.dumps(x) + '</script>\n' for x in (
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "News", "item": SITE + "/news/"}]},
