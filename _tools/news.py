@@ -3,6 +3,86 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'nutribullet-600-900-blender-cup-recall-canada',
+ 'title': 'NutriBullet recall Canada: 600 and 900 Series cups to check',
+ 'summary': 'Nearly 783,000 NutriBullet 600 and 900 Series blending cups are recalled in Canada over burn and cut risks. How to check the cup rim and get a free replacement.',
+ 'date': '2026-12-13',
+ 'date_label': 'December 13, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-13T06:10:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Magic_Bullet_and_Nutribullet_Blenders.jpg?width=1200',
+ 'image_alt': 'A grey NutriBullet personal blender on the right, next to a smaller silver Magic Bullet blender, on a granite kitchen counter',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Magic_Bullet_and_Nutribullet_Blenders.jpg" rel="noopener">Anna Powell</a>, '
+           '<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons (for illustration, not a photo of a damaged cup)',
+ 'blocks': [('p',
+             'If you have a NutriBullet personal blender, check the rim of every blending cup before you use it again. On December 10, '
+             '<a href="https://recalls-rappels.canada.ca/en/alert-recall/nutribullet-600-and-900-series-personal-blending-cups-recalled-due-burn-and-laceration" rel="noopener">Health Canada</a> '
+             'recalled NutriBullet 600 and 900 Series personal blending cups, because a cup with a damaged rim can build up pressure and burst apart, which can cause burns and cuts. '
+             'The company reported <strong>782,914 units sold in Canada</strong> between January 2016 and November 2026.'),
+            ('p',
+             'These little blenders are in a lot of family kitchens, for smoothies, purées and chutneys, so this one is worth two minutes today. You do not need to throw your blender out. '
+             'Here is how to check it and what to do.'),
+            ('h', 'Which NutriBullet blenders are recalled'),
+            ('p',
+             'The recall covers the personal blending cups used with NutriBullet 600 and 900 Series blenders. They come in many colours, with a 600-watt or 900-watt motor. The '
+             '<a href="https://www.cpsc.gov/Recalls/2027/Capital-Brands-Recalls-About-31-5-Million-Nutribullet-600-and-900-Series-Blenders-Due-to-Laceration-and-Burn-Hazards" rel="noopener">U.S. '
+             'Consumer Product Safety Commission</a>, which announced the recall jointly with Health Canada, says "Nutribullet" is printed on the front of the base and "600W" or "900W" is embossed on '
+             'the underside. The company\'s recall website has the full list of models with photos.'),
+            ('table',
+             ['What', 'Details'],
+             [['Product', 'NutriBullet 600 and 900 Series personal blending cups'],
+              ['How to spot it', '"Nutribullet" on the front of the base; "600W" or "900W" on the underside'],
+              ['Sold in Canada', '782,914 units, January 2016 to November 2026'],
+              ['Hazard', 'A cup with a dented or notched rim can over-pressurize and separate from the blade, a burn and laceration hazard'],
+              ['Reports in Canada', '5 incidents, all with injuries (as of December 9, 2026)'],
+              ['Reports in the U.S.', '1,350 incidents, including 330 injuries'],
+              ['Importer', 'Capital Brands Distribution, LLC, Los Angeles'],
+              ['Recall date', 'December 10, 2026']],
+             'The NutriBullet cup recall at a glance'),
+            ('h', 'How to check your cup'),
+            ('p',
+             '• <strong>Look closely at the rim</strong> of each cup, where it screws onto the blade. Health Canada says to look for any visible indentations or notches.<br>'
+             '• <strong>If you see damage, stop using that cup.</strong> Take a photo of the damage, register on the company\'s '
+             '<a href="https://www.600-900w-blenderrecall.expertinquiry.com" rel="noopener">recall website</a> and upload the photo to get a <strong>free replacement cup</strong>.<br>'
+             '• <strong>Keep the damaged cup until your photo is approved.</strong> The CPSC notice says not to throw it away before then.<br>'
+             '• <strong>Read the new warnings.</strong> Owners will also get an updated instruction sheet and warning sticker. Health Canada says they stress blending only in one-minute bursts and '
+             'never blending hot or carbonated ingredients.'),
+            ('p',
+             'That last point matters in an Indian kitchen, where we often blend warm tomato and onion masala, dal or soup. The warning is clear: '
+             'do not put hot ingredients in these cups. If a recipe like our <a href="/recipes/tomato-shorba-recipe-indian-tomato-soup/">tomato shorba</a> calls for blending, let it cool first.'),
+            ('h', 'Questions and contacts'),
+            ('p',
+             'You can reach Capital Brands Distribution at 1-866-204-6110, Monday to Friday, 8 a.m. to 5 p.m. Eastern (5 a.m. to 2 p.m. in B.C.), or by email at CapitalBrands5077@sedgwick.com. '
+             'Health Canada reminds Canadians that it is illegal to sell or give away recalled products, so a recalled cup should not go on Facebook Marketplace or into a donation bag. '
+             'If something happened with your blender, you can tell Health Canada through its '
+             '<a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/advisories-warnings-recalls/report-incident-involving-consumer-product.html" rel="noopener">incident report form</a>.'),
+            ('p',
+             '<a href="https://www.ctvnews.ca/health/article/more-than-31-million-nutribullet-blenders-recalled-due-to-burn-and-laceration-hazards/" rel="noopener">CTV News</a> '
+             'also reported the recall. For more recalls that matter to parents this month, see the '
+             '<a href="/news/orb-funkee-stretchee-toys-recall-asbestos-canada/">Orb Funkee toy recall</a> and the '
+             '<a href="/news/shein-baby-rattle-teether-set-recall-choking-canada/">SHEIN baby rattle recall</a>.'),
+            ('think',
+             'A blender is one of those things we use every day without looking at it. Two minutes with the cups tonight is worth it, especially if little hands are around the counter. '
+             'Check the rims, keep hot food out of these cups, and share this with a friend who makes smoothies or baby food.'),
+            ('faq',
+             [('Which NutriBullet models are recalled in Canada?',
+               'The personal blending cups for NutriBullet 600 and 900 Series blenders, sold in Canada from January 2016 to November 2026. Look for "600W" or "900W" on the underside of the base. '
+               'The full model list is on the company\'s recall website.'),
+              ('Do I have to stop using my NutriBullet?',
+               'Health Canada says to stop using the recalled cups right away and inspect the rims. Do not use any cup with a dented or notched rim. Follow the company\'s instructions for the rest.'),
+              ('How do I get a free NutriBullet replacement cup?',
+               'Photograph the damage on the rim, register on the company\'s recall website and upload the photo. Keep the cup until the photo is approved.'),
+              ('Can I blend hot food in a NutriBullet?',
+               'The updated warnings for the recalled 600 and 900 Series blenders say never to blend hot or carbonated ingredients, and to blend in one-minute increments only.')]),
+            ('ask', 'Do you have one at home?', 'Check your cups and tell me if yours had a damaged rim. And send this to a friend who uses theirs every morning.')],
+ 'sources': [('Health Canada, December 10, 2026: NutriBullet 600 and 900 Series Personal Blending Cups recalled due to burn and laceration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/nutribullet-600-and-900-series-personal-blending-cups-recalled-due-burn-and-laceration'),
+             ('U.S. Consumer Product Safety Commission, December 10, 2026: Capital Brands recalls about 31.5 million Nutribullet 600 and 900 Series blenders',
+              'https://www.cpsc.gov/Recalls/2027/Capital-Brands-Recalls-About-31-5-Million-Nutribullet-600-and-900-Series-Blenders-Due-to-Laceration-and-Burn-Hazards'),
+             ('Capital Brands: NutriBullet 600W and 900W recall website', 'https://www.600-900w-blenderrecall.expertinquiry.com'),
+             ('CTV News, December 2026: More than 31 million Nutribullet blenders recalled', 'https://www.ctvnews.ca/health/article/more-than-31-million-nutribullet-blenders-recalled-due-to-burn-and-laceration-hazards/'),
+             ('Health Canada: Report an incident involving a consumer product',
+              'https://www.canada.ca/en/health-canada/services/consumer-product-safety/advisories-warnings-recalls/report-incident-involving-consumer-product.html')]},
 {'slug': 'kindergarten-registration-2027-metro-vancouver-dates-by-district',
  'title': 'Kindergarten registration 2027 in Metro Vancouver: dates by school district',
  'summary': 'Is your child born in 2022? Kindergarten registration for September 2027 is opening across Metro Vancouver. The dates for Vancouver, Burnaby, Coquitlam, Surrey, Richmond and West Vancouver.',
@@ -76,6 +156,78 @@ NEWS = [
              ('Surrey Schools: School Registration', 'https://surreyschools.ca/school-registration'),
              ('Burnaby Schools: Registration', 'https://burnabyschools.ca/registration/'),
              ('West Vancouver Schools: Admissions timelines', 'https://westvancouverschools.ca/admissions/admissions-timelines/')]},
+{'slug': 'presidents-choice-gluten-free-chicken-nuggets-recall-wheat',
+ 'title': 'PC gluten-free chicken nuggets recall: wheat not on label',
+ 'summary': "President's Choice Gluten Free Chicken Nuggets, Strips and Burgers are recalled across Canada because they contain wheat. The codes to check in your freezer and what to do.",
+ 'date': '2026-12-16',
+ 'date_label': 'December 16, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-16T10:30:00-07:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_nuggets_20160918_181323.jpg?width=1200',
+ 'image_alt': 'Golden breaded chicken nuggets on a white plate next to a green salad with grated carrot, corn and cucumber',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Chicken_nuggets_20160918_181323.jpg" rel="noopener">Kim Holger Kelting</a>, <a href="https://creativecommons.org/licenses/by/4.0/" '
+           'rel="noopener license">CC BY 4.0</a>, via Wikimedia Commons (for illustration, not the recalled product)',
+ 'blocks': [('p',
+             'If your family eats gluten-free, check the freezer today. On December 14, the <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and" rel="noopener">Canadian Food Inspection '
+             "Agency (CFIA)</a> recalled three President's Choice frozen chicken products labelled gluten-free, because they contain wheat that is not on the label. They were sold across Canada, "
+             'including B.C.'),
+            ('p',
+             'Frozen nuggets and strips are an easy weeknight dinner for a lot of families with little kids, and a family that buys the gluten-free version usually has a reason to. This recall '
+             'matters for anyone in your home with celiac disease, a wheat allergy or another gluten-related condition. It does not affect people without those conditions.'),
+            ('h', 'Which PC gluten-free products are recalled'),
+            ('table',
+             ['Product', 'Size', 'UPC', 'Best before'],
+             [['PC Gluten Free Chicken Nuggets', '600 g', '0 60383 20490 7', '2027 MA 23'],
+              ['PC Gluten Free Chicken Strips', '600 g', '0 60383 20488 4', '2027 MA 22'],
+              ['PC Gluten Free Chicken Burgers', '600 g', '0 60383 20492 1', '2027 JN 07']],
+             "The recalled President's Choice products (source: CFIA, December 14, 2026)"),
+            ('p',
+             'The CFIA lists the recall as Class 1, its highest-risk category, with national distribution. The recalling company is Loblaw Companies Limited. The agency says the problem was found '
+             'through its own test results and that no reactions had been reported when the notice was posted. It is running a food safety investigation, which it says may lead to more products '
+             'being recalled.'),
+            ('h', 'What to do if you have them'),
+            ('p',
+             '• <strong>Check the UPC and best-before date</strong> on any PC gluten-free chicken in your freezer against the table above.<br>• <strong>Do not eat or serve them</strong> if anyone '
+             'eating has celiac disease, a wheat allergy or gluten sensitivity. The CFIA warns they may cause a serious or life-threatening reaction.<br>• <strong>Throw them out or return '
+             'them</strong> to the store where you bought them.<br>• <strong>Check lunchboxes and leftovers too</strong>, and tell grandparents, babysitters or daycare if they keep the same products '
+             "for your child.<br>• <strong>Questions?</strong> Loblaw's customer line is 1-888-495-5111, and the CFIA takes enquiries at 1-800-442-2342."),
+            ('h', 'What "gluten-free" is supposed to mean in Canada'),
+            ('p',
+             'Families with celiac disease rely on the gluten-free claim on the front of the box. The CFIA explains on its <a '
+             'href="https://inspection.canada.ca/en/food-labels/labelling/industry/allergens-and-gluten/gluten-free-claims" rel="noopener">gluten-free claims page</a> that any gluten in a food '
+             'labelled gluten-free, from cross-contamination, must not go above 20 parts per million, a level Health Canada considers protective for most people with celiac disease. Undeclared wheat '
+             'is a different problem: if wheat is in the food, it has to be listed on the label in the first place.'),
+            ('h', 'Another undeclared wheat recall: Paras Wheat Free Flour'),
+            ('p',
+             'If you shop at South Asian grocery stores, there is a second recall worth knowing about. On December 11, the CFIA <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/paras-brand-wheat-free-flour-recalled-due-undeclared-wheat-0" rel="noopener">expanded its recall</a> of Paras brand Wheat Free '
+             'Flour (800 g, UPC 8 42388 00071 1, and 4 lb, UPC 8 42388 00106 0) to all codes where wheat is not declared on the label. That recall lists Ontario as the distribution area, so it is less likely to be on B.C. shelves, but it is worth knowing if family send groceries from Ontario. Earlier this month we also covered a <a href="/news/amrit-organic-natural-hing-recall-undeclared-wheat-bc/">hing recall '
+             'for undeclared wheat</a>, a reminder that wheat can show up in spices and flours too.'),
+            ('p',
+             'You can sign up for recall emails on the <a href="https://recalls-rappels.canada.ca/en" rel="noopener">Government of Canada recalls site</a>. For more recalls that matter to parents '
+             'this month, see the <a href="/news/cadbury-oreo-treat-bars-noras-dessert-allergy-recall/">Cadbury Oreo bars and Nora\'s desserts allergy recall</a>.'),
+            ('think',
+             'When you buy the gluten-free box, you have already done the careful part. A label that is wrong is the hardest kind of recall for a family that reads every label. Take two minutes '
+             'tonight to check the freezer, and share this with a friend whose child eats gluten-free.'),
+            ('faq',
+             [("Which President's Choice gluten-free products are recalled?",
+               'PC Gluten Free Chicken Nuggets (best before 2027 MA 23), Gluten Free Chicken Strips (2027 MA 22) and Gluten Free Chicken Burgers (2027 JN 07), all 600 g. The UPCs are in the table '
+               'above.'),
+              ('Why are PC gluten-free chicken nuggets recalled?', 'The CFIA says they contain wheat that is not declared on the label. It was found through CFIA test results.'),
+              ('Were they sold in B.C.?', 'Yes. The CFIA lists the distribution as national.'),
+              ('Can I get a refund?', 'The CFIA says to throw the products out or return them to the store where you bought them. Loblaw can be reached at 1-888-495-5111.'),
+              ('Is the Paras Wheat Free Flour recall in B.C.?',
+               'The CFIA notice lists Ontario as the distribution area. It covers the 800 g and 4 lb bags, all codes where wheat is not declared on the label.')]),
+            ('ask', 'Does your family eat gluten-free?', 'Tell me which brands you trust for quick dinners. Other parents are always looking for safe options.')],
+ 'sources': [("Canadian Food Inspection Agency, December 14, 2026: President's Choice brand Gluten Free Chicken Strips, Gluten Free Chicken Burgers and Gluten Free Chicken Nuggets recalled due to "
+              'undeclared wheat',
+              'https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and'),
+             ('Canadian Food Inspection Agency, December 11, 2026: Paras brand Wheat Free Flour recalled due to undeclared wheat',
+              'https://recalls-rappels.canada.ca/en/alert-recall/paras-brand-wheat-free-flour-recalled-due-undeclared-wheat-0'),
+             ('Canadian Food Inspection Agency: Compliance and enforcement of gluten-free claims',
+              'https://inspection.canada.ca/en/food-labels/labelling/industry/allergens-and-gluten/gluten-free-claims'),
+             ('Government of Canada: Recalls and safety alerts', 'https://recalls-rappels.canada.ca/en')]},
 {'slug': 'mount-seymour-day-use-pass-winter-2026-how-to-book',
  'title': 'Mount Seymour day-use passes start Dec. 18: how to book',
  'summary': 'From Dec. 18, you need a free BC Parks day-use pass to park at Mount Seymour. When passes open, the new waiting room, AM and PM slots, and tips for families.',
@@ -824,6 +976,147 @@ NEWS = [
              ('CBC B.C.: Make the Season Kind, December 4, 2026', 'https://www.cbc.ca/kind/bc'),
              ('CBC: What\'s happening at CBC Vancouver on December 4', 'https://www.cbc.ca/kind/vancouver/whats-happening-at-cbc-vancouver')]},
 
+{'slug': 'new-st-pauls-hospital-nicu-parents-stay-24-7-february-2027',
+ 'title': "New St. Paul's NICU: parents can stay with babies 24/7",
+ 'summary': "The new St. Paul's Hospital in Vancouver opens in late February 2027 with a NICU of private family rooms, where parents can sleep beside their baby. What changes for B.C. families.",
+ 'date': '2026-12-15',
+ 'date_label': 'December 15, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-15T22:30:00-07:00',
+ 'image': 'https://helpstpauls.com/app/uploads/2025/06/Goehring-StPaulsHospitalFoundation-9159-scaled-e1749854587515.jpg',
+ 'image_alt': "Pediatrician Dr. Judy Wolfe and nurse Clara Vuong walking down a bright hospital corridor at St. Paul's Hospital",
+ 'credit': 'Photo: <a href="https://helpstpauls.com/promise/2025/nicu/" rel="noopener">St. Paul\'s Foundation</a> (Dr. Judy Wolfe and nurse Clara Vuong of the St. Paul\'s Hospital NICU team)',
+ 'blocks': [('p',
+             "When the new St. Paul's Hospital opens in Vancouver in late February 2027, parents of newborns who need intensive care will be able to stay with their babies around the clock, <a "
+             'href="https://www.ctvnews.ca/vancouver/article/new-st-pauls-hospital-nicu-designed-to-keep-families-together-247/" rel="noopener">CTV News reported</a> on December 14. The new neonatal '
+             'intensive care unit (NICU) is built as private family rooms, with space for an incubator and a parent bed in each one.'),
+            ('p', "If you are expecting and your care is at St. Paul's, or you know a family with a baby in the NICU right now, here is what changes, and when."),
+            ('h', "What is different about the new St. Paul's NICU"),
+            ('p',
+             'Today, the St. Paul\'s NICU is one large open room. According to the <a href="https://helpstpauls.com/promise/2025/nicu/" rel="noopener">St. Paul\'s Foundation</a>, it holds up to nine '
+             'babies at once. Parents can sit in a chair beside their baby but cannot sleep there, so they stay in their own hospital rooms, and once they are discharged they travel from home to '
+             'visit. There is no washroom, laundry or isolation space in the unit.'),
+            ('table',
+             ['', 'Current NICU (Burrard Street)', 'New NICU (Station Street)'],
+             [['Layout', 'One open room for up to 9 babies', '10 private family rooms'],
+              ['Can parents sleep there?', 'No, they sleep in separate rooms or at home', 'Yes, each room has a parent bed'],
+              ['Twins', 'Shared open space', '2 rooms fit two incubators and a parent bed'],
+              ['Washroom and laundry', 'None in the unit', 'A washroom in every room, plus a shared laundry room'],
+              ['Isolation rooms', 'No isolation space', '2, sealed with negative pressure']],
+             "The St. Paul's NICU, before and after the move (source: St. Paul's Foundation)"),
+            ('p',
+             "The foundation says most parents will be able to stay in the NICU for their baby's whole stay, and that birthing parents can receive their own postpartum care in the same room as their "
+             'baby, even when the baby needs specialized care. Pediatrician Dr. Judy Wolfe, who has worked at St. Paul\'s for 25 years, describes the current unit as "very small and very crowded." '
+             'She says having parents in the room makes it easier for staff to teach skills like feeding, diapering and safe sleep, and gives more time for skin-to-skin care.'),
+            ('h', "When does the new St. Paul's Hospital open?"),
+            ('p',
+             'Providence Health Care says on its <a href="https://www.providencehealthcare.org/en/sph-move" rel="noopener">hospital move page</a> (last reviewed November 16, 2026) that the move is '
+             'targeted for late February 2027. The exact day has not been announced. The <a '
+             'href="https://www.nsnews.com/highlights/st-pauls-hospital-will-transfer-all-400-patients-to-its-new-vancouver-location-in-1-day-heres-how-13130965" rel="noopener">North Shore News</a> '
+             'reports that up to 400 patients, along with staff and equipment, will move in a single day from 1081 Burrard Street to the new hospital at 1002 Station Street.'),
+            ('p',
+             'The new hospital is on the Jim Pattison Medical Campus in the False Creek Flats, near Main Street and Terminal Avenue, east of Science World and north of Pacific Central Station. '
+             'Providence says the site is not open to the public yet.'),
+            ('h', 'What expecting parents can do now'),
+            ('p',
+             '• <strong>Wait for your care team.</strong> Providence says that if your next appointment is at the new hospital, your care team will contact you directly about where to go.<br>• '
+             '<strong>Ask at your next prenatal visit</strong> which site you are likely to deliver at if your due date is in late February or March 2027.<br>• <strong>Plan the new route.</strong> '
+             'The new campus is a short walk from Main Street-Science World SkyTrain station, which is a very different trip from downtown Burrard Street.<br>• <strong>Have questions?</strong> '
+             "Providence asks patients to contact their St. Paul's clinic, program or department."),
+            ('p',
+             'If you are thinking about the weeks after birth, our posts on <a href="/blog/mother-in-law-is-not-your-postpartum-plan/">making a real postpartum plan</a> and the <a '
+             'href="/blog/kiara-advani-postpartum-identity-shift/">postpartum identity shift</a> are a good next read.'),
+            ('think',
+             'Having a baby in the NICU is one of the hardest starts a family can have. Letting parents sleep in the same room as their baby, and letting a new mom get her own care right there, is '
+             'the kind of change that matters. Share this with a friend who is due in the new year.'),
+            ('faq',
+             [("When does the new St. Paul's Hospital open?", 'Providence Health Care is targeting late February 2027. The exact date has not been announced yet.'),
+              ("Can parents stay overnight in the new St. Paul's NICU?",
+               "Yes. Each of the 10 private rooms has space for an incubator and a parent bed, and the St. Paul's Foundation says most parents can stay for their baby's whole stay."),
+              ("Where is the new St. Paul's Hospital?", "At 1002 Station Street in Vancouver's False Creek Flats, near Main Street and Terminal Avenue, on the Jim Pattison Medical Campus."),
+              ("I'm due in February or March 2027. Where will I deliver?",
+               'Ask your care team. Providence says patients with appointments at the new hospital will be contacted directly with where to go.')]),
+            ('ask', 'Did your baby spend time in a NICU?', 'Tell me what helped your family most in those first days. Your story could help another parent who is there right now.')],
+ 'sources': [("CTV News, December 14, 2026: New St. Paul's Hospital NICU designed to keep families together 24/7",
+              'https://www.ctvnews.ca/vancouver/article/new-st-pauls-hospital-nicu-designed-to-keep-families-together-247/'),
+             ("St. Paul's Foundation, Promise magazine: Where healing begins together: The new NICU at St. Paul's Hospital", 'https://helpstpauls.com/promise/2025/nicu/'),
+             ("Providence Health Care: St. Paul's Hospital is moving (last reviewed November 16, 2026)", 'https://www.providencehealthcare.org/en/sph-move'),
+             ("North Shore News, December 2026: St. Paul's Hospital will transfer all 400 patients to its new Vancouver location in 1 day",
+              'https://www.nsnews.com/highlights/st-pauls-hospital-will-transfer-all-400-patients-to-its-new-vancouver-location-in-1-day-heres-how-13130965')]},
+{'slug': 'washington-permanent-standard-time-bill-bc-hour-ahead',
+ 'title': 'Washington time bill could keep B.C. an hour ahead of Seattle all year',
+ 'summary': 'A new Washington state bill would keep it on standard time year-round from November 2027. With B.C. on permanent daylight time, that would mean a one-hour gap with Seattle for good.',
+ 'date': '2026-12-15',
+ 'date_label': 'December 15, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-15T22:35:00-07:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Peace_Arch_(4034697479).jpg?width=1200',
+ 'image_alt': 'The white Peace Arch monument on the B.C.-Washington border, on a green lawn under a cloudy sky',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Peace_Arch_(4034697479).jpg" rel="noopener">US Embassy Canada</a>, public domain, via Wikimedia Commons',
+ 'blocks': [('p',
+             'If you drive to Bellingham for groceries, fly out of Seattle or video-call family in Washington, the clock difference you have noticed since November could become permanent. Two '
+             'Washington state senators have filed a bill to keep the state on Pacific standard time all year. Because B.C. now stays on daylight time all year, B.C. would then be one hour ahead of '
+             'Washington in every season.'),
+            ('h', 'What the Washington bill says'),
+            ('p',
+             'Senate Bill 5031 was prefiled on December 7, 2026 by senators Jeff Wilson and Manka Dhingra, <a '
+             'href="https://komonews.com/news/local/new-bill-exempts-washington-from-daylight-saving-time-keeps-state-on-standard-year-round-standard-pacific-spring-forward-fall-back-law-clock-change-traffic-crime-health-consistency-congress-travel-time-zone" '
+             'rel="noopener">KOMO News reported</a>. It would stop Washington from switching to daylight saving time, so the state would stay on standard time year-round. If it passes, it would take '
+             'effect on November 3, 2027.'),
+            ('p',
+             'According to <a href="https://cheknews.ca/b-c-could-find-itself-an-hour-ahead-of-washington-state-permanently-1368621/" rel="noopener">The Canadian Press</a>, the bill says the state '
+             'would benefit from consistent time throughout the year, and points to research linking clock changes to harm to public health, more traffic accidents and slower economic growth.'),
+            ('p',
+             'Washington already passed a law in 2019 for permanent daylight time, but it cannot take effect unless the U.S. Congress changes federal law, <a '
+             'href="https://www.ctvnews.ca/vancouver/article/bc-could-soon-wind-up-an-hour-ahead-of-washington-statepermanently/" rel="noopener">CTV News</a> explains. States are allowed to stay on '
+             'standard time on their own, which is why this bill takes that route. The same two senators filed a similar bill, <a '
+             'href="https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Senate%20Bills/5001.htm" rel="noopener">Senate Bill 5001</a>, two years ago, and Washington still changes its clocks '
+             'today, so this one is far from certain.'),
+            ('h', 'Where B.C. stands'),
+            ('p',
+             'B.C. changed its clocks for the last time on March 8, 2026. On November 1, when clocks would normally have gone back an hour, they stayed put. The province now uses one year-round time '
+             'zone called Pacific time, or PCT, according to the <a href="https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time" rel="noopener">B.C. '
+             'government</a>. The Canadian Press reports that Premier Lorne Doerkson has said his government is looking into the impacts of staying on daylight time year-round.'),
+            ('table',
+             ['Dates', 'B.C. vs Washington today', 'If the Washington bill passes'],
+             [['Now to March 13, 2027', 'B.C. is 1 hour ahead', 'B.C. is 1 hour ahead'],
+              ['March 14 to November 6, 2027', 'Same time (Washington springs forward)', 'Same time'],
+              ['From November 7, 2027', 'B.C. 1 hour ahead every winter, same time every summer', 'B.C. 1 hour ahead all year']],
+             'The B.C.-Washington time gap, with and without Senate Bill 5031'),
+            ('h', 'What it means for families'),
+            ('p',
+             '• <strong>Cross-border trips:</strong> when you plan a day in Seattle or Bellingham, check whether times on tickets and bookings are in Washington time.<br>• <strong>Flights from '
+             'Seattle or Bellingham:</strong> departure times are local Washington time, so count the hour when you plan the drive and the border wait.<br>• <strong>Border hours:</strong> the Canada '
+             'Border Services Agency now shifts the opening hours at nine smaller B.C. crossings in spring and fall to stay in line with the U.S. side, <a '
+             'href="https://www.ctvnews.ca/vancouver/article/permanent-daylight-time-in-bc-prompts-adjustment-to-border-crossing-schedules/" rel="noopener">CTV News reported</a>. Check the CBSA '
+             'hours before you go.<br>• <strong>Calls with family:</strong> anyone in Washington, Oregon or California is an hour behind you right now.'),
+            ('p',
+             "Nothing changes yet. Washington's legislative session starts in January, and the bill still has to pass both houses and be signed. We will update this page if it moves forward. "
+             'Meanwhile, the extra evening light is a good excuse to get out: our guide to <a href="/news/outdoor-activities-for-kids-vancouver/">outdoor activities for kids in Vancouver</a> has '
+             'ideas.'),
+            ('think',
+             'For families, the best time zone is the one that stays the same. Routines, bedtimes and school mornings are hard enough without the clock moving. Whatever Washington decides, a quick '
+             'double-check of times before a cross-border day will save a lot of stress.'),
+            ('faq',
+             [('Is B.C. an hour ahead of Washington now?',
+               'Yes. Since November 1, 2026, B.C. has stayed on its year-round Pacific time while Washington fell back to standard time, so B.C. is one hour ahead until Washington springs forward on '
+               'March 14, 2027.'),
+              ('What is Washington Senate Bill 5031?',
+               'A bill prefiled on December 7, 2026 by senators Jeff Wilson and Manka Dhingra that would keep Washington on Pacific standard time all year, starting November 3, 2027, if it passes.'),
+              ("What is B.C.'s new time zone called?", 'Pacific time, abbreviated PCT. It replaced PST and PDT when B.C. stopped changing its clocks in 2026.'),
+              ('Will B.C. go back to changing its clocks?',
+               'There is no decision to do that. The Canadian Press reports that the new provincial government is looking into the impacts of staying on daylight time year-round.')]),
+            ('ask', 'Does the time difference affect your family?', 'Tell me if you cross the border often or have family down south. I would love to hear how you are managing it.')],
+ 'sources': [('KOMO News, December 2026: New bill exempts Washington from daylight saving time, keeps state on standard year-round',
+              'https://komonews.com/news/local/new-bill-exempts-washington-from-daylight-saving-time-keeps-state-on-standard-year-round-standard-pacific-spring-forward-fall-back-law-clock-change-traffic-crime-health-consistency-congress-travel-time-zone'),
+             ('The Canadian Press via CHEK News, December 11, 2026: B.C. could find itself an hour ahead of Washington state permanently',
+              'https://cheknews.ca/b-c-could-find-itself-an-hour-ahead-of-washington-state-permanently-1368621/'),
+             ('CTV News, December 10, 2026: B.C. could soon wind up an hour ahead of Washington state, permanently',
+              'https://www.ctvnews.ca/vancouver/article/bc-could-soon-wind-up-an-hour-ahead-of-washington-statepermanently/'),
+             ("Government of B.C.: B.C.'s new time zone (Pacific time)", 'https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time'),
+             ('Washington State Legislature: Senate Bill 5001 (2025), the earlier version by the same sponsors', 'https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Senate%20Bills/5001.htm'),
+             ('CTV News: Permanent daylight time in B.C. prompts adjustment to border crossing schedules',
+              'https://www.ctvnews.ca/vancouver/article/permanent-daylight-time-in-bc-prompts-adjustment-to-border-crossing-schedules/')]},
 {'slug': 'robson-square-ice-rink-free-skating-2026',
  'title': 'Robson Square ice rink opens: free skating until Feb. 28',
  'summary': "Vancouver's outdoor rink at Robson Square is open daily, free with your own skates. Hours, the $5 rental, holiday hours and the helmet rule for kids.",
@@ -967,9 +1260,9 @@ NEWS = [
               'https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-planning-resources/children.html')]},
 {'slug': 'pacific-blue-cross-cyber-incident-what-bc-families-should-do',
  'title': 'Pacific Blue Cross down: cyber incident update for B.C. families',
- 'summary': "Is Pacific Blue Cross still down? Pharmacies and dentists can direct bill again, but other claims are on hold. What it means for receipts, appointments and scam calls.",
- 'updated': '2026-12-10T06:40:00-08:00',
- 'updated_label': 'December 10, 2026',
+ 'summary': "Is Pacific Blue Cross still down? Dentists and pharmacies direct bill again and some member claims are being paid, but online access and other claims are still on hold.",
+ 'updated': '2026-12-13T06:20:00-08:00',
+ 'updated_label': 'December 13, 2026',
  'date': '2026-11-30',
  'date_label': 'November 30, 2026',
  'read': '4 min read',
@@ -984,18 +1277,20 @@ NEWS = [
             ('p',
              "For parents, this lands in the middle of a busy season: kids' dental cleanings, cold and flu prescriptions, and the year-end rush to use up benefits before December 31. Here is what "
              'the company has said so far, and what you can do in the meantime.'),
-            ('h', 'Is Pacific Blue Cross still down? (Update, December 10)'),
+            ('h', 'Is Pacific Blue Cross still down? (Update, December 13)'),
             ('p',
-             'Partly, and it has been since November 25. Pharmacies and dentists can direct bill again, but other claims are still on hold. In its <a href="https://www.pac.bluecross.ca/" rel="noopener">latest notice</a>, last updated December 9 at 1:25 p.m., '
-             'Pacific Blue Cross says <strong>direct billing resumed for dental offices on December 2</strong> and <strong>for pharmacies on December 3</strong>, so both can once again send '
-             'claims to Pacific Blue Cross electronically. That means you can fill a prescription at the counter the usual way. The company says claims that need a manual review may be delayed, '
-             'and that claim payments will be processed once normal services resume.'),
+             'Partly, and it has been since November 25. Dentists and pharmacies can direct bill again, and some member claims are now being paid, but online access and other claims are still on hold. '
+             'In its <a href="https://www.pac.bluecross.ca/service-updates/" rel="noopener">service updates page</a>, last updated December 13 at 2:35 p.m., Pacific Blue Cross says '
+             '<strong>direct billing resumed for dental offices on December 2</strong> and <strong>for pharmacies in B.C. and Yukon on December 3</strong>. Claims that need a manual review may still be delayed.'),
             ('p',
-             'For other providers, such as physiotherapists and massage therapists, Pacific Blue Cross says it is working to resume all other services as quickly as possible and '
-             'has not given a date. Members are still asked to hold on to other claims and receipts until then.'),
+             '<strong>New this week: payments.</strong> The company says member claims processed up to and including November 24 have been paid, and that member claims sent in by dental offices up to December 1 '
+             'are being processed, with payments now going out. For providers, it says the normal payment schedule resumes December 11 for health and pharmacy providers and December 12 for dental providers.'),
+            ('p',
+             '<strong>Still not back:</strong> online access is paused while the company runs more technical checks, and it says some features may stay limited when it returns. Members cannot check claim status '
+             'online yet. For other providers, such as physiotherapists and massage therapists, there is still no date. Keep holding on to those receipts until then.'),
             ('h', 'How long has Pacific Blue Cross been down, and how long will it be?'),
             ('p',
-             'The disruption began on Wednesday, November 25, so as of December 10 it has gone on for more than two weeks. There is no official end date yet: the December 9 notice still does not give one. Pacific Blue Cross says restoring services is a complex process, and that it will share updates as more information becomes available. '
+             'The disruption began on Wednesday, November 25, so as of December 13 it has gone on for almost three weeks. There is no official end date yet: the December 13 update still does not give one. Pacific Blue Cross says restoring services is a complex process, and that it will share updates as more information becomes available. '
              'Dental direct billing (December 2) and pharmacy direct billing (December 3) are the services it has said are back since the disruption began on November 25.'),
             ('p', "Answers from the company's updated FAQ that matter most for families:"),
             ('p',
@@ -1035,7 +1330,8 @@ NEWS = [
              'I work in insurance, so I know how much people count on their coverage working when they need it. Paying out of pocket, even for a week, is hard on a family budget, especially in '
              "December. Keep your receipts safe, don't share your details with anyone who calls or texts you about this, and check the official notice for updates. Has the outage affected you or "
              'your clinic? Tell me in the comments.')],
- 'sources': [('Pacific Blue Cross: website notice and member FAQ about the cyber incident, last updated December 4, 2026', 'https://www.pac.bluecross.ca/'),
+ 'sources': [('Pacific Blue Cross: service updates on the cyber incident, last updated December 13, 2026', 'https://www.pac.bluecross.ca/service-updates/'),
+             ('Pacific Blue Cross: website notice and member FAQ about the cyber incident', 'https://www.pac.bluecross.ca/'),
              ('CBC News, November 29, 2026: Pacific Blue Cross outage leaves patients, health-care providers without services',
               'https://www.cbc.ca/news/canada/british-columbia/pacific-blue-cross-outage-9.7441242')]},
 {'slug': 'langley-christmas-village-free-family-market-2026',
@@ -1154,8 +1450,8 @@ NEWS = [
     {'slug': 'canada-child-benefit-december-11-2026-payment-early',
  'title': 'Canada Child Benefit December 2026 date: paid early on Dec. 11',
  'summary': 'When is the Canada Child Benefit paid in December 2026? Friday, December 11, with the B.C. family benefit in the same deposit. All 2026 dates, amounts and FAQs.',
- 'updated': '2026-12-06T06:45:00-08:00',
- 'updated_label': 'December 6, 2026',
+ 'updated': '2026-12-14T09:35:00-08:00',
+ 'updated_label': 'December 14, 2026',
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '4 min read',
@@ -1166,6 +1462,10 @@ NEWS = [
              'The December 2026 Canada Child Benefit (CCB) payment is on <strong>Friday, December 11</strong>, more than a week before the usual 20th of the month. That date is listed on the '
              '<a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html" rel="noopener">Canada Revenue Agency\'s CCB payment dates '
              'page</a>, and in B.C. the B.C. family benefit arrives in the same deposit.'),
+            ('p',
+             '<strong>Update, December 14:</strong> the December payment went out on Friday, December 11. When is the next one? The CRA has not posted its 2027 CCB payment dates yet '
+             '(we checked its payment dates pages on December 14). The CCB is normally paid on the 20th of each month, or the business day before when the 20th falls on a weekend or holiday. '
+             'January 20, 2027 is a Wednesday, so that is the date to watch for, but treat it as expected, not confirmed, until the CRA lists it. We will update this page when it does.'),
             ('p', 'For families planning holiday shopping, travel or just the extra grocery bills that December brings, that timing can make a real difference.'),
             ('h', 'The dates'),
             ('p',
@@ -1180,7 +1480,7 @@ NEWS = [
              'Canada Child Benefit payment dates 2026'),
             ('p',
              'Source: the <a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html" rel="noopener">CRA\'s CCB payment dates '
-             'page</a>, checked December 5, 2026. We will add the 2027 dates here once the CRA posts them.'),
+             'page</a>, checked December 14, 2026. We will add the 2027 dates here once the CRA posts them.'),
             ('h', 'How much families can get'),
             ('p',
              'The CCB is a tax-free monthly payment for families raising children under 18. The amount depends on your adjusted family net income from your last tax return, how many children you '
@@ -1226,6 +1526,9 @@ NEWS = [
               ('Is there a $1,350 CRA benefit in December?',
                'We could not find any $1,350 December payment on the CRA\'s official payment dates pages. Your CCB amount depends on your family income and how many children you have and '
                'how old they are. Check the exact amount in CRA My Account, and be careful with posts that promise one fixed amount for everyone.'),
+              ('When is the next CCB payment after December 11, 2026?',
+               'The CRA has not posted its 2027 dates yet (checked December 14). The CCB is normally paid on the 20th, and January 20, 2027 is a Wednesday, so that is the expected date. '
+               'Check the CRA payment dates page to confirm.'),
               ('What if my December payment does not arrive?',
                'The CRA says to wait five working days after the payment date before contacting it.')]),
             ('think',
@@ -1958,3 +2261,87 @@ NEWS.append({
  'sources': [(e['name'], e['url'] if e['url'].startswith('http') else 'https://nurturedbyaanchal.com' + e['url']) for e in _WK1211.EVENTS],
  'blocks': [('faq', _WK1211.FAQ)],
 })
+
+NEWS.append({'slug': 'west-heights-elementary-mission-kindergarten-students-walked-home-unnoticed',
+ 'title': 'West Heights Elementary: 2 kindergartners walked home unnoticed',
+ 'summary': 'Two kindergarten students left West Heights Elementary in Mission during the school day and got home before staff noticed. What happened, what the district says, and what to ask.',
+ 'date': '2026-12-14',
+ 'date_label': 'December 14, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-14T09:30:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Calgary_Science_School_playground_1.jpg?width=1200',
+ 'image_alt': 'An empty wooden school playground in a snowy field, with evergreen trees behind it',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Calgary_Science_School_playground_1.jpg" rel="noopener">Thivierr</a>, '
+           '<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, via Wikimedia Commons (a school playground in Calgary, for illustration, not West Heights)',
+ 'blocks': [('p',
+             'Two kindergarten students walked away from <a href="/schools/west-heights-elementary-mission/">West Heights Elementary</a> in Mission during the school day on Monday, December 7, '
+             'and made it to one of their family homes nearby before any staff noticed they were gone, '
+             '<a href="https://globalnews.ca/news/12188287/two-kindergarten-students-walk-home-mission-school/" rel="noopener">Global News reported</a>. Both children were safe. '
+             'The Mission Public School District says it is looking into what happened, and that changes are coming at the school.'),
+            ('p',
+             'If you have a five-year-old in kindergarten anywhere in B.C., this is the kind of story that makes your stomach drop. It is also a good moment to know how supervision works at your '
+             'own child\'s school, and what you can ask.'),
+            ('h', 'What happened at West Heights Elementary'),
+            ('p',
+             'West Heights is a kindergarten to Grade 6 public school on the west side of Mission, in School District 75. According to Global News, a five-year-old girl and a classmate left the school grounds and '
+             'walked to the girl\'s family home close by. Her parents told Global News the children were missing for about 30 minutes, and that the school only realized they were gone when the '
+             'family walked both of them back to the office.'),
+            ('p',
+             'The <a href="https://missioncityrecord.com/2026/12/11/kindergarten-students-walk-home-unnoticed-from-mission-school/" rel="noopener">Mission City Record</a> reported that the girl\'s mother '
+             'shared what happened in a social media post on December 9. She wrote that her call to the school went unanswered, that the office has one secretary so the phone is not always covered, '
+             'and that the same two children had also stayed outside after the recess bell earlier that day.'),
+            ('p',
+             'Her husband told Global News that most of the supervising staff were standing together in one part of the playground, that none wore a high-visibility vest, and that two had their phones '
+             'out while watching more than 100 children. The family says they are not trying to shame anyone. They want to know whether there are enough staff, the right safety measures and proper '
+             'training in place.'),
+            ('h', 'What the Mission school district says'),
+            ('p',
+             'The district declined an interview with Global News. In a statement, superintendent Angus Wilson said the district is working closely with the principal, district administration and '
+             'staff to make sure students have the support they need.'),
+            ('p',
+             'Speaking to the Mission City Record, Wilson said the children left during "collab time", not recess or lunch. That is a block when the principal and education assistants supervise '
+             'several classes outdoors so teachers can meet and plan together. He said the district has an elopement protocol (the plan for when a student leaves without permission), and that changes '
+             'are coming at West Heights to limit future incidents, including a protocol for supervisors to wear vests. He also said clerical staffing at the school is similar to other elementary '
+             'schools in the Fraser Valley and Lower Mainland, and that more resources would be welcome.'),
+            ('h', 'What the parents are asking for'),
+            ('p',
+             'According to the Mission City Record, the girl\'s mother is calling for accountability, transparency and prevention. Her list includes clear playground supervision standards, '
+             'supervisors who are easy to spot, limits on personal phone use while supervising, a reliable way to count students after every break, enough staff, and better communication with '
+             'parents in an emergency.'),
+            ('h', "Questions you can ask your child's school"),
+            ('p',
+             'You don\'t need to wait for something to go wrong to ask. Most schools are happy to explain how they keep young children safe. A few questions worth asking at drop-off or at the next '
+             'parent meeting:<br>'
+             '• <strong>Who watches the kindergarten class outside</strong> at recess, lunch and any other outdoor time, and how many adults are out there?<br>'
+             '• <strong>How are students counted</strong> when they come back in after a break?<br>'
+             '• <strong>Can children easily tell who is supervising?</strong> For example, do supervisors wear vests?<br>'
+             '• <strong>What happens if a child is missing</strong>, and how quickly are parents called?<br>'
+             '• <strong>Who answers the office phone</strong> when the secretary is away, and what number should a parent call in an emergency?<br>'
+             '• <strong>Are the gates and exits</strong> near the kindergarten play area closed during the day?'),
+            ('p',
+             'If your child starts kindergarten next September, the <a href="/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/">2027 registration dates by district</a> are '
+             'already out, and our <a href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">B.C. school rankings</a> have a page for every elementary school in the province.'),
+            ('think',
+             'Dropping your child at school is an act of trust. I am so glad both little girls are safe, and I respect how calmly these parents spoke up without blaming one person. '
+             'Asking how your child is supervised is never being difficult. It is our job. Share this with a friend whose little one just started kindergarten.'),
+            ('faq',
+             [('What happened at West Heights Elementary in Mission?',
+               'On Monday, December 7, 2026, two kindergarten students left the school during the school day and walked to a family home nearby without staff noticing, according to Global News. '
+               'Both children were safe.'),
+              ('Where is West Heights Elementary?',
+               'West Heights Elementary is at 32065 Van Velzen Avenue in Mission, B.C., in the Mission Public School District (School District 75). It is a public elementary school with a StrongStart '
+               'program for preschoolers and their parents.'),
+              ('What is the Mission school district doing about it?',
+               'Superintendent Angus Wilson told the Mission City Record that the district has an elopement protocol and that changes are coming at the school, including a protocol for supervisors to '
+               'wear vests.'),
+              ('What should I ask my child\'s school about supervision?',
+               'Ask who supervises young children outside and how many adults are out there, how children are counted after breaks, what happens if a child goes missing, and who answers the office '
+               'phone in an emergency.')]),
+            ('ask', 'Has your school talked to you about this?',
+             'If your child\'s school has a good system for supervision, tell me what it is. Other parents can learn from it.')],
+ 'sources': [('Global News, December 10, 2026: Two kindergarten students walk home unnoticed from Mission elementary school',
+              'https://globalnews.ca/news/12188287/two-kindergarten-students-walk-home-mission-school/'),
+             ('Mission City Record, December 11, 2026: Kindergarten students walk home unnoticed from Mission school',
+              'https://missioncityrecord.com/2026/12/11/kindergarten-students-walk-home-unnoticed-from-mission-school/'),
+             ('Province of B.C.: West Heights Elementary school reports (address and district)', 'https://studentsuccess.gov.bc.ca/school/07575018'),
+             ('Mission Public School District: West Heights Community Elementary', 'https://www.mpsd.ca/westheights')]})

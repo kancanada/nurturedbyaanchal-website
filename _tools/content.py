@@ -92,15 +92,61 @@ RECIPES = [
         "ingredients": ["1 cup besan (chickpea flour)", "¾ cup water (approx.)", "¼ cup grated carrot", "¼ cup finely chopped spinach", "2 tbsp finely chopped onion (optional)", "¼ tsp turmeric", "¼ tsp ajwain (carom seeds)", "Pinch of salt", "Oil or ghee for the pan"],
         "steps": ["Whisk the besan with water to a smooth pouring batter, like pancake batter.", "Stir in the vegetables, turmeric, ajwain and salt. Rest for 5 minutes.", "Heat a non-stick pan and brush with a little oil.", "Pour small spoonfuls of batter (about 3 inches across) and cook for 2 minutes until the edges lift.", "Flip and cook another 1–2 minutes until golden. Serve warm with yogurt."],
     },
-    {
-        "slug": "sunday-rajma-chawal", "image": 'https://commons.wikimedia.org/wiki/Special:FilePath/Rajma,_kidney_beans,_served_with_chawal,_rice.jpg?width=1200', "credit": 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Rajma,_kidney_beans,_served_with_chawal,_rice.jpg" rel="noopener">rovingI</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons', "title": "Sunday rajma chawal", "cat": "Weekend",
-        "summary": "Slow-simmered kidney beans in an onion-tomato gravy. The weekend comfort meal, with enough left for Monday.",
-        "prep": 15, "cook": 45, "servings": 5, "date": "2026-11-24", "colour": "#9B2226",
-        "story": ["Rajma chawal is a Sunday tradition in a lot of Punjabi homes. It takes a little longer, but most of that time is hands-off simmering while you get on with the day.",
-                  "Short on time? Canned kidney beans work. Just reduce the simmering to 15–20 minutes."],
-        "ingredients": ["1 cup dried rajma (kidney beans), soaked overnight", "2 tbsp oil or ghee", "1 bay leaf", "1 tsp cumin seeds", "2 onions, finely chopped", "1 tbsp ginger-garlic paste", "3 tomatoes, puréed", "1 tsp coriander powder", "½ tsp turmeric", "1 tsp Kashmiri chilli powder", "1 tsp garam masala", "1½ tsp salt", "3 cups water", "Coriander to serve", "Steamed basmati rice to serve"],
-        "steps": ["If using dried rajma, drain the soaked beans and pressure cook with fresh water for 6–7 whistles until completely soft. Kidney beans must be fully cooked.", "Heat oil, add bay leaf and cumin, then onions. Cook for 10–12 minutes until deep golden.", "Add ginger-garlic paste for 1 minute, then tomato purée and dry spices except garam masala. Cook until the oil separates.", "Add the cooked beans with their liquid and salt. Simmer for 20 minutes, mashing a few beans to thicken.", "Stir in garam masala and coriander. Serve over hot rice."],
-    },
+    {'slug': 'sunday-rajma-chawal',
+     'title': 'Sunday rajma chawal: rajma recipe for toddlers and the whole family',
+     'cat': 'Weekend',
+     'summary': "Soft kidney beans slow-simmered in a ghee, onion and fresh tomato gravy, served over rice. The Sunday comfort meal, with the chilli added after the kids' bowl is served.",
+     'prep': 15,
+     'cook': 60,
+     'servings': 4,
+     'date': '2026-11-24',
+     'colour': '#9B2226',
+     'source': 'researched',
+     'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Rajma,_kidney_beans,_served_with_chawal,_rice.jpg?width=1200',
+     'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Rajma,_kidney_beans,_served_with_chawal,_rice.jpg" rel="noopener">rovingI</a>, <a '
+               'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons',
+     'story': ['Sunday rajma chawal is red kidney beans (rajma) soaked overnight, cooked until they melt in the mouth, then simmered in a thick onion and tomato gravy and served over rice (chawal). '
+               'It is the Sunday lunch of many Punjabi and North Indian homes because most of the cooking time is hands-off, and it tastes even better the next day.',
+               'What we learned from the top versions: <a href="https://www.vegrecipesofindia.com/rajma-masala-recipe-restaurant-style/" rel="noopener">Veg Recipes of India</a> (Dassana) soaks the '
+               'beans for 8 to 9 hours, pressure cooks them until completely soft, and thickens the gravy by mashing a few beans. Her answer to the most common problem, beans that will not soften, '
+               'is that old beans or a short soak are usually to blame, and that beans cooked with tomato from the start can stay firm, so cook them in plain water first. '
+               '<a href="https://www.cookwithmanali.com/rajma-masala/" rel="noopener">Cook With Manali</a> soaks overnight, cooks the onion for 7 to 8 minutes so the gravy has no raw onion taste, '
+               'cooks the tomatoes for about 15 minutes before the beans go in, and simmers for 20 to 30 minutes. Both say rajma freezes well.',
+               'Kidney beans need proper cooking. <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html" '
+               'rel="noopener">Health Canada</a> advises soaking dry red kidney beans for at least 5 hours, throwing out the soaking water, and cooking them at a vigorous boil for at least 10 minutes. '
+               'It also says not to use a slow cooker for dry red kidney beans, because it does not get hot enough. The method below follows that.',
+               "For a toddler, rajma is soft, mild and easy to share from the family pot. The chilli goes into the grown-ups' rajma only, after the kids' bowl is spooned out. "
+               '<a href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> advises offering young '
+               "children food in textures that are safe for them and always supervising them while they eat, so the kids' beans are cooked very soft and mashed lightly with a fork. "
+               'HealthLinkBC also suggests giving children ages 1 to 3 '
+               '<a href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">the same foods the family eats</a>, with little or no added salt, '
+               'so the salt is kept modest. It is one of the dinners in our <a href="/blog/vegetarian-indian-dinners-kids-enjoy-week-plan/">vegetarian Indian dinners kids enjoy</a> week plan.'],
+     'ingredients': ['1 cup dried rajma (red kidney beans)',
+                     '4 cups water, for cooking the beans',
+                     '3 tbsp ghee',
+                     '1 bay leaf',
+                     '1 tsp cumin seeds',
+                     '2 medium onions, finely chopped',
+                     '1 tsp ginger, finely grated',
+                     '4 cloves garlic, finely grated',
+                     '3 medium tomatoes, puréed',
+                     '½ tsp turmeric',
+                     '1½ tsp coriander powder',
+                     '1 tsp salt',
+                     '1½ cups hot water, for the gravy',
+                     '½ tsp garam masala',
+                     '1 tsp kasuri methi (dried fenugreek leaves), crushed (optional)',
+                     '½ tsp Kashmiri chilli powder, for the grown-ups',
+                     '1 green chilli, slit, for the grown-ups (optional)',
+                     '2 tbsp chopped coriander',
+                     'Steamed basmati rice, to serve'],
+     'steps': ['Soak the rajma for at least 8 hours, then drain and throw out the soaking water.',
+               'Pressure cook the beans in fresh water until they mash easily between your fingers.',
+               'Cook the onions in ghee until deep golden, then ginger, garlic, tomato and ground spices until thick.',
+               'Simmer the beans in the masala for 20 minutes, mashing a few to thicken the gravy.',
+               "Spoon out the kids' portion, then add chilli to the grown-ups' rajma and serve over rice."],
+     'updated': '2026-12-14T09:30:00-08:00',
+     'updated_label': 'December 14, 2026'},
     {'slug': 'kanda-poha-15-minute-breakfast',
      'title': '15-minute kanda poha',
      'cat': 'Breakfast',
@@ -308,42 +354,65 @@ RECIPES = [
   'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_Sambar.jpg" rel="noopener">Sannidhishetty</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener '
             'license">CC BY-SA 4.0</a>, via Wikimedia Commons'},
  {'slug': 'matar-paneer-recipe-punjabi-style',
-  'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Matar_Panir_mit_Chapati_-_Mutter_Paneer_with_chapati.jpg?width=1200',
-  'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Matar_Panir_mit_Chapati_-_Mutter_Paneer_with_chapati.jpg" rel="noopener">Sonja Pauen (Stanhopea)</a>, <a '
-            'href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, via Wikimedia Commons',
-  'title': 'Matar paneer, Punjabi style',
-  'cat': 'Weeknight dinners',
-  'summary': "Soft paneer and green peas in a creamy onion-tomato gravy. A Punjabi-style matar paneer recipe that's ready in 35 minutes and mild enough for kids.",
-  'prep': 10,
-  'cook': 25,
-  'servings': 4,
-  'date': '2026-11-27',
-  'colour': '#D2691E',
-  'story': ['Matar paneer is one of those dishes that feels like a restaurant dinner but uses things most of us already have: a block of paneer, a bag of frozen peas and a couple of tomatoes.',
-            'The Punjabi-style gravy here is built on browned onions, tomatoes and a little cream. For kids, take out a portion before adding the chilli powder, and cut the paneer into small cubes.'],
-  'ingredients': ['200 g paneer, cut into cubes',
-                  '1 cup green peas (frozen is fine)',
-                  '2 tbsp oil or ghee',
-                  '1 tsp cumin seeds',
-                  '1 bay leaf (optional)',
-                  '1 large onion, finely chopped',
-                  '1 tbsp ginger-garlic paste',
-                  '2 medium tomatoes, puréed',
-                  '½ tsp turmeric',
-                  '1½ tsp coriander powder',
-                  '1 tsp Kashmiri chilli powder',
-                  '1 tsp salt (adjust)',
-                  '1 cup hot water',
-                  '2 tbsp cream or 1 tbsp cashew paste',
-                  '½ tsp garam masala',
-                  '½ tsp kasuri methi, crushed',
-                  '2 tbsp chopped coriander'],
-  'steps': ['Soak the paneer cubes in hot water for 10 minutes so they stay soft. If you like, pan-fry them first in a little oil until lightly golden, then soak.',
-            'Heat oil in a pan. Add cumin and bay leaf. When the cumin sizzles, add the onion and cook for 8 to 10 minutes until golden brown.',
-            'Add ginger-garlic paste and cook for 1 minute. Add the tomato purée, turmeric, coriander powder, chilli powder and salt.',
-            'Cook for 6 to 8 minutes, stirring, until the masala thickens and the oil starts to separate.',
-            'Add the peas and hot water. Simmer for 5 minutes until the peas are tender.',
-            'Drain the paneer and add it with the cream. Simmer for 2 to 3 minutes. Stir in garam masala, kasuri methi and coriander. Serve with roti, naan or rice.']},
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Matar_Panir_mit_Chapati_-_Mutter_Paneer_with_chapati.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Matar_Panir_mit_Chapati_-_Mutter_Paneer_with_chapati.jpg" rel="noopener">Sonja Pauen (Stanhopea)</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, via Wikimedia Commons',
+ 'title': 'Matar paneer recipe, Punjabi style: mild for toddlers',
+ 'cat': 'Weeknight dinners',
+ 'summary': "Soft paneer and green peas in a smooth ghee, onion, tomato and cashew gravy. Punjabi-style matar paneer in 45 minutes, with the kids' bowl served before the chilli goes in.",
+ 'prep': 15,
+ 'cook': 30,
+ 'servings': 4,
+ 'date': '2026-11-27',
+ 'colour': '#D2691E',
+ 'source': 'researched',
+ 'story': ['Matar paneer is soft paneer cubes and green peas simmered in a spiced onion and tomato gravy. To make it Punjabi style, cook the onion, tomato and a few cashews in ghee, blend them '
+           'smooth, fry that paste with the spices until the ghee shines at the edges, then simmer the peas in it and add the paneer for the last 2 minutes only.',
+           'What we learned from the top versions: the three popular recipes we read all blend the gravy. <a href="https://www.vegrecipesofindia.com/matar-paneer/" rel="noopener">Veg Recipes of '
+           'India</a> (Dassana Amit) grinds raw onion, tomato, cashews and whole spices into a paste and fries it for 10 to 12 minutes until it looks glossy. <a '
+           'href="https://www.indianhealthyrecipes.com/matar-paneer-mutter-masala/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) cooks the onion, tomato and cashews first, then blends them, '
+           'and simmers the peas in the gravy for 10 to 12 minutes. <a href="https://www.cookwithmanali.com/matar-paneer/" rel="noopener">Cook With Manali</a> also cooks then blends, and soaks '
+           'store-bought paneer in warm water for 20 minutes. All three agree on one thing: paneer goes in at the end and only simmers for a minute or two, because longer cooking makes it rubbery. '
+           'This version uses fresh tomatoes only.',
+           'In the reader comments on those pages (more than 100 on Veg Recipes of India alone), the same questions came up again and again: how to make it without cashews, without onion and garlic, '
+           'or ahead of time for a party, and why the gravy can taste sour or the cream can split. The answers are in the FAQs below. On Cook With Manali, one reader wrote that the mild version was '
+           'a hit with her child.',
+           "For a toddler, matar paneer is soft and easy to share from the family pot. The chilli goes into the grown-ups' curry only, after the kids' bowl is spooned out. <a "
+           'href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> advises offering young children '
+           "food in textures that are safe for them and always supervising them while they eat, so the kids' paneer is cut small and the peas can be squashed lightly with a fork. HealthLinkBC also "
+           'suggests giving children ages 1 to 3 <a href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">the same foods the family '
+           'eats</a>, with little or no added salt, so the salt is kept modest. Serve it with <a href="/recipes/soft-roti-recipe-whole-wheat-chapati/">soft roti</a>, or try our <a '
+           'href="/recipes/homemade-paneer-recipe-soft-paneer-toddlers/">homemade paneer</a> for the softest cubes.'],
+ 'ingredients': ['250 g paneer, cut into ¾-inch cubes',
+                 '2 cups hot water, for soaking the paneer',
+                 '1 tbsp ghee, for the base',
+                 '1 medium onion, roughly chopped',
+                 '1 tsp ginger, finely grated',
+                 '3 cloves garlic, finely grated',
+                 '3 medium tomatoes, roughly chopped',
+                 '10 cashews',
+                 '2 green cardamom pods (optional)',
+                 '2 tbsp ghee, for the curry',
+                 '1 bay leaf',
+                 '1 tsp cumin seeds',
+                 '½ tsp turmeric',
+                 '1½ tsp coriander powder',
+                 '1 cup green peas (frozen is fine)',
+                 '1¼ cups hot water, for the gravy',
+                 '¾ tsp salt',
+                 '1 tsp kasuri methi (dried fenugreek leaves), crushed',
+                 '½ tsp garam masala',
+                 '2 tbsp heavy cream (optional)',
+                 '½ tsp Kashmiri chilli powder, for the grown-ups',
+                 '1 green chilli, slit, for the grown-ups (optional)',
+                 '2 tbsp chopped coriander'],
+ 'steps': ['Soak the paneer cubes in hot water for 15 to 20 minutes so they stay soft.',
+           'Cook onion, ginger, garlic, tomato and cashews in ghee until soft, cool, then blend smooth.',
+           'Fry the paste with cumin, bay leaf and ground spices in ghee until thick and glossy.',
+           'Simmer the peas in the gravy, then add the paneer, kasuri methi and garam masala for 2 minutes.',
+           "Spoon out the kids' portion, then add chilli to the grown-ups' matar paneer and serve."],
+ 'updated': '2026-12-15T22:30:00-07:00',
+ 'updated_label': 'December 15, 2026'},
  {'slug': 'dal-palak-recipe-spinach-dal',
   'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Dal_Palak_Spinach_and_lentil_curry_(15914333462).jpg?width=1200',
   'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dal_Palak_Spinach_and_lentil_curry_(15914333462).jpg" rel="noopener">Yummy O Yummy</a>, <a '
@@ -1156,6 +1225,60 @@ RECIPES = [
            'Hang for 30 minutes, then press under a light weight for 45 minutes to 1 hour for soft paneer, or longer for firm cubes.',
            "Crumble or cut the kids' portion small, chill the rest and cut into cubes."]}
 ,
+{'slug': 'potato-curry-indian-style-aloo-tamatar-toddlers',
+ 'title': 'Potato curry, Indian style (aloo tamatar): mild for toddlers',
+ 'cat': 'Toddler meals',
+ 'summary': "A homestyle Indian potato curry: soft potatoes simmered in a ghee, onion and fresh tomato gravy, thin enough for puri or rice. The kids' bowl comes out before the chilli goes in.",
+ 'prep': 15,
+ 'cook': 35,
+ 'servings': 4,
+ 'date': '2026-12-16',
+ 'colour': '#C4561E',
+ 'source': 'researched',
+ 'image': 'https://images.unsplash.com/photo-1789990642036-e10c2df4fc81?w=1200&h=900&fit=crop&crop=focalpoint&fp-x=0.45&fp-y=0.68&q=80&auto=format',
+ 'credit': 'Photo: <a href="https://unsplash.com/photos/poori-and-potato-curry-breakfast-LBknd0DOoRk" rel="noopener">Zoshua Colah</a> via Unsplash',
+ 'ingredients': ['600 g potatoes, peeled and cut into ¾-inch cubes',
+                 '3 tbsp ghee',
+                 '1 tsp cumin seeds',
+                 'Pinch of hing (asafoetida)',
+                 '1 medium onion, finely chopped',
+                 '1 tsp ginger, finely grated',
+                 '3 cloves garlic, finely grated',
+                 '4 medium ripe tomatoes, finely chopped',
+                 '½ tsp turmeric',
+                 '1½ tsp coriander powder',
+                 '1 tsp salt',
+                 '2½ cups hot water',
+                 '½ cup green peas (frozen is fine, optional)',
+                 '½ tsp garam masala',
+                 '1 tsp kasuri methi (dried fenugreek leaves), crushed (optional)',
+                 '½ tsp Kashmiri chilli powder, for the grown-ups',
+                 '1 green chilli, slit, for the grown-ups (optional)',
+                 '2 tbsp chopped coriander'],
+ 'steps': ['Peel and cube the potatoes and keep them in a bowl of water.',
+           'Cook cumin, hing and onion in ghee until golden, then ginger, garlic and fresh tomatoes until soft and jammy.',
+           'Stir in the ground spices, then the potatoes, salt and hot water.',
+           'Simmer covered until the potatoes are fork-tender, then mash a few to thicken the gravy.',
+           "Spoon out the kids' portion, then add chilli to the grown-ups' curry and finish with coriander."],
+ 'story': ['Indian potato curry, or aloo tamatar, is cubes of potato simmered in a thin, spiced onion and tomato gravy until they are soft enough to break with a spoon. To make it, cook onion, '
+           'ginger, garlic and fresh tomatoes in ghee until jammy, stir in turmeric and coriander powder, then simmer raw potato cubes in hot water for about 20 minutes and mash a few to thicken the '
+           'gravy. "Potato curry" is a breakout topic on Google Trends in Canada this week, under searches for Indian recipes (when we checked on December 16).',
+           'What we learned from the top versions: <a href="https://www.vegrecipesofindia.com/potato-curry-recipe/" rel="noopener">Veg Recipes of India</a> (Dassana Amit) cooks the tomatoes covered '
+           'until mushy, then simmers raw potato cubes in 2 cups of water for 15 to 20 minutes, and says to use less water for roti and more for rice. <a '
+           'href="https://www.indianhealthyrecipes.com/potato-curry-aloo-sabzi/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) keeps the cut potatoes in water until they go in, cooks them raw '
+           'in the gravy for about 25 minutes, and only parboils them when the potatoes are old. <a href="https://www.whiskaffair.com/aloo-tamatar-ki-sabji-recipe/" rel="noopener">Whisk Affair</a> '
+           '(Neha Mathur) does it the way it is served with puri at festivals: boiled potatoes crushed by hand into a thin tomato gravy with hing and mustard oil. All three thicken the gravy the '
+           'same way, by mashing a few potatoes, with no cream or flour.',
+           'We read the 29 reader comments visible on those three pages. Most were thanks, but the same questions came up: what to do when tomatoes are out of season, which spices you can skip if '
+           'you are missing some, why the curry looked orange instead of red, and whether the potatoes need peeling (Veg Recipes of India says the skin can stay on). This version uses fresh tomatoes '
+           'only; the FAQs below cover the rest.',
+           "For a toddler, potato curry is one of the easiest family dinners to share: soft, mild and easy to mash. The chilli goes into the grown-ups' pot only, after the kids' bowl is spooned out. "
+           '<a href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> advises offering young children '
+           "food in textures that are safe for them and always supervising them while they eat, so the kids' potatoes are cooked very soft and mashed lightly with a fork. HealthLinkBC also suggests "
+           'giving children ages 1 to 3 <a href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">the same foods the family eats</a>, with '
+           'little or no added salt, so the salt is kept modest. Serve it with <a href="/recipes/puri-recipe-soft-puffy-whole-wheat-poori/">soft puri</a> for a weekend breakfast or with <a '
+           'href="/recipes/soft-roti-recipe-whole-wheat-chapati/">soft roti</a> on a weeknight.']}
+,
 {'slug': 'bhindi-masala-recipe-toddlers-indian-okra-not-slimy',
  'title': 'Bhindi masala for toddlers: Indian okra recipe, not slimy',
  'cat': 'Toddler meals',
@@ -1207,6 +1330,66 @@ RECIPES = [
            'href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">the same foods the family eats</a>, made with little or no added salt, '
            'so the salt here is kept modest. Serve it with <a href="/recipes/soft-roti-recipe-whole-wheat-chapati/">soft roti</a> and <a href="/recipes/weeknight-moong-dal-tadka/">moong dal tadka</a> '
            'for a full weeknight plate.']}
+,
+{'slug': 'chilli-chicken-recipe-indian-style-mild-toddlers',
+ 'title': 'Chilli chicken recipe, Indian style: mild for toddlers, pan-fried',
+ 'cat': 'Toddler meals',
+ 'summary': "Indo-Chinese chilli chicken, pan-fried in ghee with onion and capsicum in a light soy and garlic sauce. The kids' portion comes out before the chillies go in.",
+ 'prep': 25,
+ 'cook': 20,
+ 'servings': 4,
+ 'date': '2026-12-14',
+ 'colour': '#A23B2A',
+ 'source': 'researched',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Chilli_1.jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Chicken_Chilli_1.jpg" rel="noopener">Gaurav Dhwaj Khadka</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'ingredients': ['500 g boneless chicken thighs',
+ '1 tsp low-sodium soy sauce, for the coating',
+ '1 tsp ginger, finely grated',
+ '2 cloves garlic, finely grated',
+ '¼ tsp black pepper',
+ '¼ tsp salt',
+ '1 organic free-run egg white',
+ '3 tbsp cornstarch, for the coating',
+ '2 tbsp all-purpose flour',
+ '3 tbsp ghee, for frying',
+ '1 tbsp ghee, for the stir-fry',
+ '4 cloves garlic, finely chopped',
+ '1 tsp ginger, finely chopped',
+ '2 medium onions, cut into 1-inch squares',
+ '1 large green capsicum (bell pepper), cut into 1-inch squares',
+ '1½ tbsp low-sodium soy sauce, for the sauce',
+ '1 tsp rice vinegar',
+ '1 tsp cornstarch, for the sauce',
+ '¼ cup water',
+ '½ tsp sugar (optional)',
+ '2 green chillies, slit, for the grown-ups',
+ '½ tsp Kashmiri chilli powder, for the grown-ups',
+ '¼ tsp black pepper, for the grown-ups',
+ '2 tbsp spring onion greens, chopped'],
+ 'steps': ['Cut the chicken into ¾-inch pieces and coat it in soy, ginger, garlic, egg white, cornstarch and flour.',
+           'Pan-fry the chicken in ghee in one layer, in batches, until golden and cooked through.',
+           'Stir-fry garlic, ginger, onion and capsicum on high heat until just tender.',
+           'Pour in the soy and vinegar sauce, let it turn glossy, then toss the chicken back in.',
+           "Spoon out the kids' portion, then add green chilli, Kashmiri chilli and pepper to the grown-ups' chilli chicken."],
+ 'story': ['Chilli chicken is the best-known dish of Indian Chinese cooking, the cuisine that grew out of the Chinese community in Kolkata: crisp-coated pieces of chicken tossed with onion, '
+           'capsicum, garlic, soy sauce and plenty of chilli. It is a restaurant favourite in every Indian city, eaten as a starter or with fried rice and noodles. '
+           '"Chilli chicken recipe indian style" is a breakout search on Google Trends in Canada this week (under rising searches for Indian recipes, when we checked on December 14).',
+           'What we learned from the top versions: the three popular recipes we read all coat the chicken in cornstarch and flour, fry it, and toss it in a quick soy sauce with onion and capsicum '
+           'at the end. <a href="https://www.indianhealthyrecipes.com/chilli-chicken-dry-recipe-indo-chinese-/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) binds the coating with egg white '
+           'or water, fries in about an inch of oil, and gives air-fryer and oven options. <a href="https://myfoodstory.com/easy-chinese-chilli-chicken-dry/" rel="noopener">My Food Story</a> '
+           'uses a whole egg, deep-fries for 5 to 6 minutes, and stresses having everything chopped before the high-heat stir-fry starts. '
+           '<a href="https://www.cookingandme.com/dry-indian-chilli-chicken-indo-chinese/" rel="noopener">Cooking and Me</a> makes a thick bajji-style batter and finishes the chicken covered on '
+           'very low heat for a few minutes. Where they differ: two of the three use bottled chilli sauce and ketchup in the sauce, and the batter ranges from a light dusting to a thick coat.',
+           'We read the 55 reader comments visible on those three pages. The questions that came up most were which chilli sauce to use, how to make it without egg, whether it can be shallow-fried '
+           'instead of deep-fried (Cooking and Me says yes), and whether the marinated chicken can wait overnight (My Food Story says yes). Several readers wrote that their kids liked it.',
+           "This version is made for a family table with a toddler. The chicken is pan-fried in a little ghee instead of deep-fried, the sauce is fresh garlic, ginger, low-sodium soy and vinegar "
+           "with no bottled chilli sauce or ketchup, and all the heat goes into the grown-ups' portion after the kids' plate is served. Chicken pieces should reach "
+           '<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html" rel="noopener">74°C (165°F)</a> inside, as Health Canada '
+           'lists for poultry pieces. For little ones, <a href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> '
+           "advises offering food in small amounts and always supervising young children while they eat, so the kids' chicken is cut into thin strips. Serve it with "
+           '<a href="/recipes/veg-fried-rice-indian-style-lunchbox/">Indian-style veg fried rice</a> for the full Indo-Chinese plate.']}
 ]
 
 POSTS = [

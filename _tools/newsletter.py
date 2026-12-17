@@ -2,6 +2,20 @@
 # Fields: date (YYYY-MM-DD), date_label, title, summary, note (list of paragraphs in her voice, no invented experiences),
 #   blogs / news / recipes (lists of slugs that exist on the site), brand (name from BRANDS in deals.py)
 ISSUES = [
+    {'date': '2026-12-13',
+     'date_label': 'December 13, 2026',
+     'title': 'Nurtured by Aanchal weekly: December 13, 2026',
+     'summary': 'This week: why a 50-50 marriage is accounting, women judging women, kindergarten registration dates, B.C. sex ed notice and two mild toddler dinners.',
+     'note': ['Hi, it\'s Aanchal.',
+              'This week on the blog kept coming back to how we treat each other: in a marriage, where keeping score never works, and between women, where the judgment so often comes from the people closest to us. '
+              'I\'d love to hear which one hit home for you.',
+              'If your child was born in 2022, kindergarten registration for September 2027 is already open in some Metro Vancouver districts, so check the dates below. '
+              'There is also an update on how B.C. schools will tell parents before sex ed lessons, starting in January.',
+              'Two mild dinners the whole family can share are below too. Pick one thing from this email, save the rest for later, and be gentle with yourself this week.'],
+     'blogs': ['50-50-marriage-is-accounting-not-companionship', 'aurat-hi-aurat-ki-dushman-hai-women-supporting-women', 'raise-your-girls-to-choose-raise-your-boys-to-respect-it'],
+     'news': ['kindergarten-registration-2027-metro-vancouver-dates-by-district', 'bc-sex-ed-two-weeks-notice-parents-january-2027', 'bank-of-canada-rate-hike-december-2026-bc-families'],
+     'recipes': ['bhindi-masala-recipe-toddlers-indian-okra-not-slimy', 'keema-matar-recipe-toddlers-mild-ground-meat-peas'],
+     'brand': 'Avee Health'},
     {'date': '2026-12-06',
      'date_label': 'December 6, 2026',
      'title': 'Nurtured by Aanchal weekly: December 6, 2026',
