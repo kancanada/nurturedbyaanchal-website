@@ -2262,6 +2262,20 @@ NEWS.append({
  'blocks': [('faq', _WK1211.FAQ)],
 })
 
+import guide_weekend_20261218 as _WK1218
+NEWS.append({
+ 'slug': 'things-to-do-in-vancouver-this-weekend-december-18-20-2026',
+ 'title': 'Things to do in Vancouver this weekend with kids: December 18 to 20, 2026',
+ 'summary': 'Things to do in Vancouver this weekend with kids, Dec 18 to 20: the free CPKC Holiday Train, a Muppet Christmas Carol concert, toddler storytime, free skating and lights.',
+ 'date': '2026-12-17', 'date_label': 'December 17, 2026', 'published': '2026-12-17T06:20:00-08:00', 'read': '5 min read',
+ 'layout': 'guide', 'guide': 'guide_weekend_20261218',
+ 'image': _WK1218.HERO[0], 'image_alt': 'Performers on the lit-up stage car of the CPKC Holiday Train at night, with a crowd in front',
+ 'credit': _WK1218.HERO[1],
+ 'sources': [(e['name'], e['url'] if e['url'].startswith('http') else 'https://nurturedbyaanchal.com' + e['url']) for e in _WK1218.EVENTS]
+            + [('City of Maple Ridge: CPKC Holiday Train at Port Haney Station', 'https://discover.mapleridge.ca/allevents/260220254')],
+ 'blocks': [('faq', _WK1218.FAQ)],
+})
+
 NEWS.append({'slug': 'west-heights-elementary-mission-kindergarten-students-walked-home-unnoticed',
  'title': 'West Heights Elementary: 2 kindergartners walked home unnoticed',
  'summary': 'Two kindergarten students left West Heights Elementary in Mission during the school day and got home before staff noticed. What happened, what the district says, and what to ask.',
