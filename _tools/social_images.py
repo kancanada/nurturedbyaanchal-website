@@ -3,7 +3,7 @@ Written to images/social/{slug}-{hash}.jpg; only rebuilt when the title or photo
 import hashlib, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-FONT = "/usr/share/fonts/truetype/google-fonts/Poppins-SemiBold.ttf"
+FONT = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
 FONT_SMALL = "/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf"
 HOLD = {"lunch.jpg", "newborn-forest.jpg", "maternity-white.jpg"}   # photos on hold: never used for sharing
 FALLBACK = "images/aanchal-hero.jpg"
@@ -34,7 +34,7 @@ def make(slug, title, photo, focal_y=0.3):
     src = photo.lstrip("/") if photo and photo.startswith("/") else FALLBACK
     if not os.path.exists(src) or os.path.basename(src) in HOLD:
         src = FALLBACK
-    key = hashlib.md5(f"{title}|{src}|v1".encode()).hexdigest()[:8]
+    key = hashlib.md5(f"{title}|{src}|v2".encode()).hexdigest()[:8]
     out = f"images/social/{slug}-{key}.jpg"
     if os.path.exists(out):
         return "/" + out
@@ -52,7 +52,7 @@ def make(slug, title, photo, focal_y=0.3):
     shade = Image.new("L", (W, H), 0)
     sd = ImageDraw.Draw(shade)
     for x in range(W):
-        sd.line([(x, 0), (x, H)], fill=int(205 * max(0, 1 - x / (W * 0.78))))
+        sd.line([(x, 0), (x, H)], fill=int(230 * min(1, max(0, 1.25 - x / (W * 0.62)))))
     im = Image.composite(Image.new("RGB", (W, H), (28, 30, 22)), im, shade)
     d = ImageDraw.Draw(im)
     size = 58
