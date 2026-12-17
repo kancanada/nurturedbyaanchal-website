@@ -71,7 +71,7 @@ for o in out:
 for c, lst in cityrank.items():
     for o in lst:
         o["cr"] = 1 + sum(1 for x in lst if x["s"] > o["s"]); o["cn"] = len(lst)
-import school_rules; school_rules.apply(out)  # online/K-12 flags and city ranks without online schools
+import school_rules; _ep = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "school-enrolment.json"); school_rules.apply(out, json.load(open(_ep))["schools"] if os.path.exists(_ep) else None)  # online/K-12 flags and city ranks without online schools
 meta = dict(years=[y[:4] for y in YEARS], last=LAST, rankyears=RANK, n=N,
             prov={f"{k[2][0]}{int(k[1])}": round(v) for k, v in P.items() if k[0] == LAST})
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
