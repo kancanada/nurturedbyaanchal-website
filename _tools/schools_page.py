@@ -211,6 +211,7 @@ def tool_html():
   </div>
   <div id="srMapWrap"><div id="srMap" class="sr-map"><button type="button" class="sr-mapload" onclick="this.textContent='Loading map...'">Tap to load the map</button></div>
   <p class="sr-legend" aria-label="Map key"><span><i style="background:#4C6474"></i>8 to 10</span><span><i style="background:#5F7A8B"></i>6 to 7.9</span><span><i style="background:#9DAFBB"></i>4 to 5.9</span><span><i style="background:#C9A227"></i>Under 4</span><span><i class="me"></i>You or your address</span> <small>Dot colour = rating out of 10</small></p></div>
+  <div class="sr-catch" id="srCatch" aria-live="polite" hidden></div>
   <p class="sr-count" id="srCount" aria-live="polite"><b>{META["n"]}</b> schools in B.C.</p>
   <ol class="sr-list" id="srList">{pre_cards()}</ol>
   <button type="button" class="btn sr-more" id="srMore">Show more schools</button>
@@ -219,6 +220,7 @@ def tool_html():
   <dialog class="sr-dlg" id="srDlg" aria-label="Compare schools"><div id="srDlgBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
 </section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
+<script>window.SR_LOCATORS={html.escape(json.dumps(CATCH), quote=False)};</script>
 <script>window.SR_DATA="/data/bc-schools-fsa.json?v={META['n']}{os.path.getmtime(os.path.join(ROOT, 'data', 'bc-schools-fsa.json')):.0f}";</script>
 <script src="/assets/schools.js?v={os.path.getmtime(os.path.join(ROOT, 'assets', 'schools.js')):.0f}" defer></script>"""
 
@@ -688,6 +690,17 @@ def ranked(lst):
     return lst
 
 
+def nb_links(c):
+    if c != "Vancouver":
+        return ""
+    import schools_neighbourhoods as NB
+    fs = NB.areas()
+    if not fs:
+        return ""
+    return ('<h2>Schools by Vancouver neighbourhood</h2><p class="sp-cities">'
+            + " · ".join(f'<a href="/schools/vancouver/{NB.slug(f["properties"]["name"])}/">{html.escape(f["properties"]["name"])}</a>' for f in fs) + "</p>")
+
+
 def city_page(c):
     lst = BYCITY[c]
     pub = [s for s in lst if s["t"] == "P"]; ind = [s for s in lst if s["t"] == "I"]; fi = [s for s in lst if s["fi"]]
@@ -734,6 +747,7 @@ def city_page(c):
 {remind_html(c)}
 <h2>How these rankings work</h2>
 <p>{RATING_NOTE} Ratings come from each school's average score on the province's Grade 4 and 7 reading and math tests (FSA) over the last three years, compared with the B.C. average. {BASIS}. Online schools are listed separately on the <a href="/schools/online/">online schools page</a>.</p>
+{nb_links(c)}
 <h2>Other cities</h2><p class="sp-cities">{others} · <a href="/schools/#all-cities">All cities A to Z</a></p>
 <p><small>Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. Not affiliated with the Fraser Institute.</small></p>
 </div></section>
@@ -836,6 +850,14 @@ def build_all(write, head, header, footer, tail):
     for path, (t, d, x, b) in [("/schools/", index_page()), ("/schools/online/", online_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
         write(path, head(t, d, path, x) + header("/schools/") + b + tail + footer())
         paths.append(path)
+    import schools_neighbourhoods as NB, sys as _s2
+    _H = _s2.modules[__name__]
+    for f in NB.areas():
+        path = f"/schools/vancouver/{NB.slug(f['properties']['name'])}/"
+        t_, d_, x_, b_ = NB.page(f, SCHOOLS, _H)
+        write(path, head(t_, d_, path, x_) + header("/schools/") + b_ + tail + footer())
+        paths.append(path)
+        SCHOOL_MOD[path] = SCHOOL_MOD["/schools/vancouver/"]
     json.dump({s["id"]: extra_row(s) for s in SCHOOLS}, open(os.path.join(ROOT, "data", "school-extra.json"), "w"), separators=(",", ":"))
     t, d, x, b = compare_page()          # noindex, left out of the sitemap
     h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">', head(t, d, "/schools/compare/", x))

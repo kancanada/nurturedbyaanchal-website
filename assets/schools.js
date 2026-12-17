@@ -141,6 +141,10 @@
       m.addTo(layer); pts.push([s.lat, s.lng]);
     });
     if (me) { L.circleMarker([me.lat, me.lng], {radius: 7, color: '#141414', fillColor: '#EEF5C2', fillOpacity: 1}).addTo(layer); pts.push([me.lat, me.lng]); }
+    if (catchF && addr) {
+      var g = L.geoJSON(catchF, {style: {color: '#2d2d1f', weight: 2, fillColor: '#EEF5C2', fillOpacity: .25}}).addTo(layer);
+      map.fitBounds(g.getBounds().extend([me.lat, me.lng]), {padding: [20, 20], maxZoom: 15}); return;
+    }
     if (pts.length) map.fitBounds(pts, {padding: [20, 20], maxZoom: 14});
   }
   function toggleMap() {
@@ -197,6 +201,53 @@
   $('srMap').addEventListener('click', function (e) { if (e.target.closest('.sr-mapload')) loadMap(); });
   MORE.onclick = function () { shown += 25; render(); };
   function looksLikeAddress(v) { return /\d/.test(v) && v.length >= 6; }
+  // ---- catchment lookup (Surrey: City of Surrey open data; other districts: link to the district's own locator) ----
+  var catchF = null, CATCH_DATA = {}, LOCATORS = window.SR_LOCATORS || {};
+  function inRing(pt, ring) { var x = pt[0], y = pt[1], ins = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) { var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if (((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins; } return ins; }
+  function inPoly(pt, geom) { var polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
+    return polys.some(function (p) { return inRing(pt, p[0]) && !p.slice(1).some(function (h) { return inRing(pt, h); }); }); }
+  function nearest5(exclude) {
+    return S.filter(function (s) { return s.lat != null && s.t === 'P' && !s.ol && s.id !== exclude; }).sort(function (a, b) { return a._d - b._d; }).slice(0, 5)
+      .map(function (s) { return '<li><a href="/schools/' + s.slug + '/">' + esc(s.n) + '</a> <small>' + s._d.toFixed(1) + ' km · ' + s.rt.toFixed(1) + '/10</small></li>'; }).join('');
+  }
+  function showCatch(html) { var b = $('srCatch'); b.innerHTML = html; b.hidden = !html; }
+  var CATCH_FILES = {
+    '36': {file: '/data/catchments/surrey-elementary.geojson', who: 'Surrey Schools',
+           src: 'Catchment boundaries: contains information licensed under the Open Government Licence – City of Surrey.'},
+    '39': {file: '/data/catchments/vancouver-elementary.geojson', who: 'the Vancouver School Board',
+           src: 'Catchment boundaries: Vancouver School Board, 2026 elementary catchment boundary files.'}
+  };
+  function nice(n) { return n === n.toUpperCase() ? n.replace(/\b\w+/g, function (w) { return w.charAt(0) + w.slice(1).toLowerCase(); }) : n; }
+  function catchment(locality) {
+    catchF = null; showCatch('');
+    var near = S.filter(function (s) { return s.lat != null && s.t === 'P' && !s.ol; }).sort(function (a, b) { return a._d - b._d; })[0];
+    var dn = /^surrey$/i.test(locality) ? '36' : /^vancouver$/i.test(locality) ? '39' : (near && near.dn ? String(parseInt(near.dn, 10)) : '');
+    var warn = '<p class="sr-catch-warn">Catchments change. Confirm with the school district before you register.</p>';
+    var cf = CATCH_FILES[dn], loc = LOCATORS[dn];
+    if (cf) {
+      var go = function (g) {
+        var hit = g.features.filter(function (f) { return inPoly([me.lng, me.lat], f.geometry); })[0];
+        if (!hit) { showCatch('<h3>Catchment school</h3><p>This address isn\'t inside an elementary catchment on our map.' + (loc ? ' Check with <a href="' + loc + '" rel="noopener" target="_blank">' + cf.who + '</a>.' : '') + '</p>'); return; }
+        catchF = hit; var p = hit.properties, s = p.id && byId[p.id];
+        var name = s ? '<a href="/schools/' + s.slug + '/">' + esc(s.n) + '</a> <small>' + s.rt.toFixed(1) + ' out of 10</small>' : esc(nice(p.SCHOOL_NAME)) + ' <small>(new school, no test results yet)</small>';
+        showCatch('<h3>Your catchment elementary school</h3><p class="sr-catch-name">' + name + '</p>' + warn +
+          (loc ? '<p><a href="' + loc + '" rel="noopener" target="_blank">Confirm your catchment with ' + cf.who + '</a></p>' : '') +
+          '<h4>5 nearest other public schools</h4><ol class="sr-catch-near">' + nearest5(s ? s.id : '') + '</ol>' +
+          '<p class="sr-catch-src">' + cf.src + '</p>');
+        if (map) plot(current());
+      };
+      if (CATCH_DATA[dn]) go(CATCH_DATA[dn]);
+      else fetch(cf.file).then(function (r) { return r.json(); }).then(function (g) { CATCH_DATA[dn] = g; go(g); })
+        .catch(function () { showCatch('<p>Catchment boundaries couldn\'t load.' + (loc ? ' Check with <a href="' + loc + '">' + cf.who + '</a>.' : '') + '</p>'); });
+      return;
+    }
+    if (loc && near) {
+      showCatch('<h3>Find your catchment school</h3><p>We don\'t show this district\'s catchment boundaries yet. Use the district\'s own tool: <a href="' + loc + '" rel="noopener" target="_blank">' + esc(near.d) + ' school district catchment lookup</a>.</p>' + warn +
+        '<h4>5 nearest public schools</h4><ol class="sr-catch-near">' + nearest5('') + '</ol>');
+    }
+  }
   function geocode(v) {
     COUNT.textContent = 'Finding that address...';
     fetch('https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&minScore=50&addressString=' + encodeURIComponent(v))
@@ -207,6 +258,7 @@
         S.forEach(function (s) { s._d = s.lat == null ? 9999 : km(me, s); });
         addr = {q: v, label: f.properties.fullAddress.replace(/, BC$/, '')};
         SORT.querySelector('[value=near]').disabled = false; SORT.value = 'near'; shown = 25; render();
+        catchment(f.properties.localityName || '');
         if (!map) loadMap(); else plot(current());
       }).catch(function () { COUNT.textContent = 'Address search isn\'t working right now. Try "Near me" or type a school name.'; });
   }
