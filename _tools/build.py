@@ -332,7 +332,7 @@ _recipe_search_js = """<script>(function(){var q=document.getElementById('rQ');i
 document.querySelectorAll('.r-all .r-card').forEach(function(c){var ok=!v||c.dataset.s.indexOf(v)>-1;c.hidden=!ok;if(ok)n++});
 document.querySelectorAll('.r-all .r-cat').forEach(function(h){var g=h.nextElementSibling,any=[].some.call(g.children,function(c){return !c.hidden});h.hidden=g.hidden=!any});
 document.getElementById('rNone').hidden=n>0;document.querySelector('.r-quick').hidden=!!v})})();</script>"""
-recipes_body = (cat_chips() + _recipe_search + f'<div class="r-quick"><h2 class="r-cat">Tonight in 30 minutes</h2><div class="r-grid">{"".join(r_card(r, lazy=(i > 1)) for i, r in enumerate(_quick))}</div></div>'
+recipes_body = (cat_chips() + _recipe_search + f'<div class="r-quick"><h2 class="r-cat">Tonight in 30 minutes</h2><div class="r-grid scroller">{"".join(r_card(r, lazy=(i > 1)) for i, r in enumerate(_quick))}</div></div>'
                 + f'<div class="r-all">{recipe_grid(RECIPES)}</div>') if RECIPES else """<div class="soon">
       <h3>The first recipes are on their way</h3>
       <p>Each one will have prep and cook times, ingredients, steps and the Reel where I make it.</p>
