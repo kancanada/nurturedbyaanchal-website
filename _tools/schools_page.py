@@ -209,7 +209,7 @@ def tool_html():
       <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="true">Hide map</button>
     </div>
   </div>
-  <div id="srMapWrap"><div id="srMap" class="sr-map"><button type="button" class="sr-mapload" onclick="this.textContent='Loading map...'">Tap to load the map</button></div>
+  <div id="srMapWrap"><div id="srMap" class="sr-map"><button type="button" class="sr-mapload" onclick="this.textContent='Loading map...'">Loading the map...</button></div>
   <p class="sr-legend" aria-label="Map key"><span><i style="background:#4C6474"></i>8 to 10</span><span><i style="background:#5F7A8B"></i>6 to 7.9</span><span><i style="background:#9DAFBB"></i>4 to 5.9</span><span><i style="background:#C9A227"></i>Under 4</span><span><i class="me"></i>You or your address</span> <small>Dot colour = rating out of 10</small></p></div>
   <div class="sr-catch" id="srCatch" aria-live="polite" hidden></div>
   <p class="sr-count" id="srCount" aria-live="polite"><b>{META["n"]}</b> schools in B.C.</p>

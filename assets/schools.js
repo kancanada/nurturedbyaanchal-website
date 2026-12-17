@@ -152,6 +152,11 @@
     wrap.hidden = !on; btn.textContent = on ? 'Hide map' : 'Show map'; btn.setAttribute('aria-expanded', on);
     if (on) { if (map) setTimeout(function () { map.invalidateSize(); }, 50); else loadMap(); }
   }
+  // map tiles from openstreetmap.org; re-measure the box once it has settled, so phones don't show a grey map
+  function tiles(m) {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(m);
+    [100, 600, 1500].forEach(function (ms) { setTimeout(function () { m.invalidateSize(); }, ms); });
+  }
   var mapLoading = false;
   function loadMap() {
     var box = $('srMap'), wrap = $('srMapWrap');
@@ -160,8 +165,9 @@
     var sc = document.createElement('script');
     sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
     sc.onload = function () {
+      var ph = box.querySelector('.sr-mapload'); if (ph) ph.remove();
       map = L.map(box, {scrollWheelZoom: false});
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+      tiles(map);
       layer = L.layerGroup().addTo(map); plot(current());
     };
     sc.onerror = function () { box.innerHTML = '<p class="sr-count">The map couldn\'t load. The list below still works.</p>'; };
@@ -284,6 +290,13 @@
   var auto = function (ev) { if (ev && ev.target && ev.target.closest && ev.target.closest('#srMapBtn')) return; ['scroll', 'pointerdown', 'keydown'].forEach(function (e) { removeEventListener(e, auto); });
     load(); if (!map && !$('srMapWrap').hidden) loadMap(); };
   ['scroll', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, auto, {passive: true}); });
+  // and load it by itself once the map is on screen, after the page has finished loading
+  function autoWhenSeen() {
+    var box = $('srMap'); if (!box || !('IntersectionObserver' in window)) { setTimeout(auto, 1500); return; }
+    var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); auto(); } });
+    io.observe(box);
+  }
+  if (document.readyState === 'complete') setTimeout(autoWhenSeen, 800); else addEventListener('load', function () { setTimeout(autoWhenSeen, 800); });
   // the first 25 schools are already in the page; the full list loads on first use (or at once for links with ?city=, ?q= or #school-)
   var loading = false;
   function load() {
