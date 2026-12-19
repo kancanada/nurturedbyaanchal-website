@@ -816,3 +816,5 @@ ul.sources li{margin:6px 0}
 .rc-yr,.rc-rk{position:absolute;top:100%;font-size:.78rem;color:#5b5b4d;white-space:nowrap}.rc-yr{margin-top:6px}.rc-rk{margin-top:24px;color:#8a8a78}
 .rc-mid{position:absolute;left:0;right:0;bottom:calc((100% - 22px) * .425);border-top:1.5px dashed #8a8a78;z-index:2;pointer-events:none}.rc-mid span{position:absolute;left:0;top:-1.3em;font-size:.72rem;color:#8a8a78;background:#fff;padding:0 4px}
 .rchart figcaption{margin-top:52px;font-size:.85rem;color:#6b6b5a}
+.sp-intro{font-size:1.05rem;line-height:1.6;margin:10px 0 14px}.sp-toplist{padding-left:1.4em;line-height:1.9}.sp-faq{border-top:1px solid #e3e3d8;padding:10px 0}.sp-faq summary{cursor:pointer;font-weight:600}.sp-faq p{margin:8px 0 2px}
+.sp-innews{background:#FFF6E0;border-left:4px solid #C9A227;padding:10px 12px;border-radius:6px;margin:10px 0}

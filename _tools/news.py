@@ -2526,3 +2526,6 @@ NEWS.append({'slug': 'west-heights-elementary-mission-kindergarten-students-walk
               'https://missioncityrecord.com/2026/12/11/kindergarten-students-walk-home-unnoticed-from-mission-school/'),
              ('Province of B.C.: West Heights Elementary school reports (address and district)', 'https://studentsuccess.gov.bc.ca/school/07575018'),
              ('Mission Public School District: West Heights Community Elementary', 'https://www.mpsd.ca/westheights')]})
+
+import news_specials as _SPEC
+NEWS.extend(_SPEC.ITEMS)
