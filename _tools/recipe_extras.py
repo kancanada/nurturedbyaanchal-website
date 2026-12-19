@@ -585,6 +585,33 @@ EXTRAS = {
            'Yes. Grease small steel bowls or a cake tin, set them on a trivet in a large pot with boiling water, cover and steam until a skewer comes out clean. Larger cakes take a few minutes '
            'longer.'),
           ('How do I store leftover rava idli?', 'Keep them in a covered container in the fridge for up to 2 days and re-steam for a few minutes until soft and hot.')]},
+ 'naan-bread-recipe-no-yeast-no-oven-tawa-naan-toddlers': {'name': 'naan',
+ 'about': 'Naan is a soft, leavened flatbread from the Indian subcontinent, traditionally slapped onto the wall of a hot clay tandoor. Home cooks make it on a tawa or skillet instead, often with '
+          'yogurt and baking powder or baking soda in place of yeast. It is usually served with butter chicken, dal or paneer curries.',
+ 'subs': [],
+ 'tips': ['Use yogurt at room temperature and mix it well with the leavening. Cold yogurt slows the dough down.',
+          'Keep the dough soft, a little softer than roti dough. A stiff dough makes a dense naan.',
+          'Get the pan really hot before the first naan goes in. A pan that is not hot enough gives you pale, flat naan.',
+          'Brush the underside with water so the naan grips the pan and puffs.',
+          'Stack the cooked naans under a towel. The steam keeps them soft.'],
+ 'faqs': [('How do you make naan without an oven?',
+           'Cook it on a very hot tawa or cast iron skillet. Lay the rolled naan on the pan, cover it until bubbles rise, then flip it and brown the second side. All four of the popular recipes we '
+           'read cook naan on the stovetop.'),
+          ('Can I make naan without yeast?',
+           'Yes. Yogurt with baking powder and baking soda leavens the dough, as in the Veg Recipes of India and My Food Story versions. Veg Recipes of India says you can use yeast instead if you '
+           'prefer.'),
+          ('Can toddlers eat naan?',
+           'Many families share naan with toddlers as part of the family meal. Keep their naans plain, take them off the pan before they char, tear them into soft strips and always sit with your '
+           'little one while they eat, as HealthLinkBC advises.'),
+          ('Can I make naan with whole wheat flour?', 'Yes. Indian Healthy Recipes suggests swapping half the all-purpose flour for whole wheat flour.'),
+          ('Can I make naan on an electric or induction stove?',
+           'Yes. My Food Story says its method works on a gas stove or an electric cooktop. Cook both sides in the pan and press the edges with a spatula, as Veg Recipes of India shows, instead of '
+           'using an open flame.'),
+          ('Why did my naan puff up like a phulka?',
+           'Veg Recipes of India says this happens sometimes and nothing is wrong. Toppings like garlic, sesame or kalonji pressed into the top stop it puffing as much.'),
+          ('Can I make the dough ahead?',
+           'Yes. Veg Recipes of India says you can keep the dough in the fridge, but not the freezer. To warm leftover naan, Cook with Kushi heats it in a skillet with a splash of water, or in a '
+           '350°F oven for about 10 minutes.')]},
  'potato-curry-indian-style-aloo-tamatar-toddlers': {'name': 'potato curry',
  'about': 'Indian potato curry (aloo curry, or aloo tamatar ki sabzi in North India) is potatoes cooked in a thin onion and tomato gravy with everyday spices. It is eaten across India with puri, '
           'roti, paratha or rice, and a thin version served with puri is a festival favourite in North India.',

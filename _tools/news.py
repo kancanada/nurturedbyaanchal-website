@@ -3,6 +3,74 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'vuly-seat-swing-v1-recall-canada-rope-can-break',
+ 'title': 'Recall: Vuly Seat Swing V1 in Canada, swing rope can break',
+ 'summary': 'The Vuly Seat Swing V1, sold alone and with Vuly Max 2.1 swing sets and Quest 2.1 monkey bars, is recalled in Canada because the rope can break. How to get a free V2 seat.',
+ 'date': '2026-12-18',
+ 'date_label': 'December 18, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-18T11:05:00-08:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Swingset_in_playground_(Unsplash).jpg?width=1200',
+ 'image_alt': 'Two empty swing seats hanging from a backyard swing set on a grassy lawn under tall trees',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Swingset_in_playground_(Unsplash).jpg" rel="noopener">Brandon Couch</a>, '
+           '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a>, via Wikimedia Commons (for illustration, not the recalled swing)',
+ 'blocks': [('p',
+             'If your kids got a Vuly swing set or monkey bar set this year, take the swing seat down before they use it again. On December 17, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/vuly-seat-swing-v1-recalled-due-fall-hazard" rel="noopener">Health Canada</a> recalled the Vuly Seat Swing V1 because the '
+             'swing cord can break while a child is on it, which is a fall hazard.'),
+            ('p',
+             'Vuly is a backyard play brand, and the company listed on the Canadian recall, Vuly Canada Operations Corp., is based in Vancouver. The recall says 1,278 of these swings were sold in '
+             'Canada and 9,236 in the United States, between April and September 2026.'),
+            ('h', 'Which Vuly swings are recalled'),
+            ('table',
+             ['What', 'Details'],
+             [['Product', 'Vuly Seat Swing V1: a swing seat hung from ropes with moulded connections'],
+              ['Sold', 'On its own, and as part of Vuly Max 2.1 swing sets and Vuly Quest 2.1 monkey bar playsets'],
+              ['When', 'April to September 2026'],
+              ['Units in Canada', '1,278'],
+              ['Fix', 'A free replacement Seat Swing V2, with shipping and swing removal instructions']],
+             'The recalled Vuly swing (source: Health Canada, December 17, 2026)'),
+            ('p',
+             'As of November 23, Vuly had received 10 reports in Canada of the rope breaking or of warranty claims, and no injuries. In the United States, the company had 230 reports of the rope '
+             'breaking and 1 report of injuries, according to the Health Canada notice. It is a joint recall with the <a '
+             'href="https://www.cpsc.gov/Recalls/2027/American-Play-Recalls-Vuly-Play-Childrens-Playground-Equipment-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard" rel="noopener">U.S. Consumer '
+             'Product Safety Commission</a>, whose notice says the seats can detach.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Stop using the swing seat now.</strong> Health Canada says to stop using it immediately. The rest of the swing set or monkey bars is not named in the recall; it is the '
+             'seat swing that gets replaced.<br>• <strong>Contact Vuly for a free Seat Swing V2.</strong> Call 1-866-866-8858 (9 a.m. to 5 p.m. PT, Monday to Friday), email recall@vulyplay.com, '
+             'or use the <a href="https://www.vulyplay.com/en-CA/seat-swing-recall" rel="noopener">Vuly seat swing recall page</a>. Shipping is included, and Vuly sends instructions for taking the '
+             'old swing down.<br>• <strong>Do not pass it on.</strong> Health Canada reminds families that recalled products cannot be sold, given away or redistributed in Canada, so do not list it '
+             'on Marketplace or hand it down.<br>• <strong>Report any problem</strong> with the <a '
+             'href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/advisories-warnings-recalls/report-incident-involving-consumer-product.html" rel="noopener">Consumer Product Incident Report Form</a>.'),
+            ('h', 'Also recalled this week: a SHEIN heated belt'),
+            ('p',
+             'If you bought a wireless heating pad from SHEIN, check this one too. Health Canada also <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/smart-warm-palace-belt-recalled-due-burn-hazard" rel="noopener">recalled the Smart Warm Palace Belt</a> (model JY-007A, sold '
+             'on the SHEIN Canada website from June 2025 to March 2026) because it may overheat and cause burns. 1,078 were sold in Canada. Stop using it, take it to your municipality\'s '
+             'lithium-ion battery drop-off rather than the garbage, and contact SHEIN Canada at 888-971-5568 for a refund. Earlier this month we covered a <a '
+             'href="/news/shein-baby-rattle-teether-set-recall-choking-canada/">SHEIN baby rattle and teether recall</a>.'),
+            ('think',
+             'Swing sets are the kind of thing you assemble once and then stop thinking about. If one arrived at your house this year, a five-minute check now is worth it, and the fix is free. '
+             'Forward this to the friend whose kids live on their backyard swing.'),
+            ('faq',
+             [('Which Vuly swing is recalled in Canada?',
+               'The Vuly Seat Swing V1, sold on its own and as part of Vuly Max 2.1 swing sets and Vuly Quest 2.1 monkey bar playsets between April and September 2026.'),
+              ('Why is the Vuly swing recalled?', 'Health Canada says the swing cord can break during use, so a child on the swing could fall.'),
+              ('How do I get the free Vuly replacement swing?',
+               'Contact Vuly at 1-866-866-8858 (9 a.m. to 5 p.m. PT, weekdays), at recall@vulyplay.com, or on its seat swing recall page. Vuly sends a free Seat Swing V2 with shipping included.'),
+              ('Do I need to stop using the whole Vuly swing set?',
+               'The recall names the Seat Swing V1. Stop using that seat right away; Health Canada does not list the frame or the other Vuly accessories as part of this recall.'),
+              ('Has anyone been hurt?',
+               'Vuly reported no injuries in Canada as of November 23, 2026, with 10 reports of the rope breaking or warranty claims. In the U.S. there were 230 reports of the rope breaking and '
+               '1 report of injuries.')]),
+            ('ask', 'Got a Vuly set at home?', 'Tell me how the replacement goes, and I will update this page with anything other parents should know.')],
+ 'sources': [('Health Canada, December 17, 2026: Vuly Seat Swing V1 recalled due to fall hazard', 'https://recalls-rappels.canada.ca/en/alert-recall/vuly-seat-swing-v1-recalled-due-fall-hazard'),
+             ('U.S. CPSC, December 17, 2026: Vuly Play Max 2.1 Swing Sets and Quest 2.1 Monkey Bar Playsets recall',
+              'https://www.cpsc.gov/Recalls/2027/American-Play-Recalls-Vuly-Play-Childrens-Playground-Equipment-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard'),
+             ('Vuly: Seat swing recall (Canada)', 'https://www.vulyplay.com/en-CA/seat-swing-recall'),
+             ('Health Canada, December 17, 2026: Smart Warm Palace Belt recalled due to burn hazard', 'https://recalls-rappels.canada.ca/en/alert-recall/smart-warm-palace-belt-recalled-due-burn-hazard')]},
+
 {'slug': 'nutribullet-600-900-blender-cup-recall-canada',
  'title': 'NutriBullet recall Canada: 600 and 900 Series cups to check',
  'summary': 'Nearly 783,000 NutriBullet 600 and 900 Series blending cups are recalled in Canada over burn and cut risks. How to check the cup rim and get a free replacement.',
@@ -83,6 +151,89 @@ NEWS = [
              ('CTV News, December 2026: More than 31 million Nutribullet blenders recalled', 'https://www.ctvnews.ca/health/article/more-than-31-million-nutribullet-blenders-recalled-due-to-burn-and-laceration-hazards/'),
              ('Health Canada: Report an incident involving a consumer product',
               'https://www.canada.ca/en/health-canada/services/consumer-product-safety/advisories-warnings-recalls/report-incident-involving-consumer-product.html')]},
+{'slug': 'hands-free-baby-bottle-holder-pillow-banned-canada',
+ 'title': 'Baby bottle holder pillows banned in Canada: Health Canada warning',
+ 'summary': 'Health Canada warned on December 18 about a hands-free baby feeding pillow sold on Wish.com. Bottle holders that let babies feed alone are banned in Canada. What to do.',
+ 'date': '2026-12-19',
+ 'date_label': 'December 19, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-19T12:55:00-07:00',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Baby_drinks_milk.jpg?width=1600',
+ 'image_alt': 'An adult holding a baby bottle while a baby drinks, resting against them on a sofa',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Baby_drinks_milk.jpg" rel="noopener">Ben Kerckx</a>, '
+           '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a>, via Wikimedia Commons (the safe way: an adult holds the bottle)',
+ 'blocks': [('p',
+             'Hands-free baby bottle holders, the pillows and stands that hold a bottle in a baby\'s mouth so nobody has to, are banned in Canada. On December 18, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-wishcom-may-pose" rel="noopener">Health Canada</a> '
+             'warned families to stop using a "Hands-Free Baby Feeding Pillow" that was sold on Wish.com, because these devices can cause choking and let milk get into a baby\'s lungs.'),
+            ('p',
+             'Only 2 of these pillows were sold in Canada, according to the warning. The bigger story is that this is not the first one. Feeding pillows and bottle holders keep turning up on '
+             'online marketplaces, and they are easy to buy as a gift or a clever newborn hack without knowing they are illegal here. If one is sitting in your nursery or your baby '
+             'registry, this is for you.'),
+            ('h', 'What Health Canada means by a self-feeding device'),
+            ('p',
+             'In its <a href="https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-amazonca-may-pose" rel="noopener">May 2026 '
+             'warning</a>, Health Canada describes an infant self-feeding device as anything that lets a caregiver set up a bottle so the baby feeds unattended. That includes a support that '
+             'holds the bottle beside or on top of the baby, and a device that keeps the nipple in the baby\'s mouth without the baby holding it.'),
+            ('p',
+             'They are banned under the <a href="https://laws-lois.justice.gc.ca/eng/acts/C-1.68/page-7.html" rel="noopener">Canada Consumer Product Safety Act</a>. Schedule 2 of the act, the '
+             'list of prohibited products, names structural devices that position bottles so babies can feed themselves while unattended (item 5).'),
+            ('h', 'Why they are banned'),
+            ('p',
+             'Health Canada says babies spit up small amounts of milk while they feed. If nobody is there, that milk can cause choking or go into the lungs, which can lead to illness or death. '
+             'It also says these devices let babies feed before they have the muscles to do it on their own, or hold the bottle so it is hard for the baby to stop.'),
+            ('p',
+             'B.C.\'s own advice says the same. The <a href="https://www.healthlinkbc.ca/healthlinkbc-files/feeding-your-baby-formula-you-start" rel="noopener">HealthLinkBC file on formula '
+             'feeding</a> tells parents not to prop the bottle or put a baby to bed with one, and lists choking, ear infections, tooth decay and drinking too much or too little as the reasons.'),
+            ('h', 'The warnings so far'),
+            ('p', 'We read the five Health Canada warnings about these devices that we could find. Together, the sellers reported 723 units sold in Canada.'),
+            ('table',
+             ['Warning date', 'Where it was sold', 'Units sold in Canada'],
+             [['January 24, 2025', 'AliExpress.ca', '60'],
+              ['January 31, 2025', 'Walmart.ca marketplace', '11'],
+              ['May 5, 2025', 'Amazon.ca', '105'],
+              ['May 11, 2026', 'Amazon.ca', '545'],
+              ['December 18, 2026', 'Wish.com', '2']],
+             'Health Canada warnings about infant self-feeding devices (source: the five Health Canada advisories linked below)'),
+            ('p',
+             'In each case the products were taken off the website, and Health Canada said no incidents or injuries had been reported. In the newest Wish.com case and the May 2026 Amazon.ca case, '
+             'Health Canada says the foreign sellers did not respond to its requests for a voluntary recall, which is why it went straight to warning families. Earlier this month we also covered a <a href="/news/shein-baby-rattle-teether-set-recall-choking-canada/">SHEIN baby rattle and teether recall</a>.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Stop using it now.</strong> Health Canada says to dispose of it so it cannot be used again.<br>'
+             '• <strong>Do not pass it on.</strong> Do not donate it, list it on Marketplace or add it to a hand-me-down bag.<br>'
+             '• <strong>Hold your baby and the bottle</strong> for every feed, as HealthLinkBC advises.<br>'
+             '• <strong>Check gifts and registries.</strong> Look out for listings called "bottle holder pillow", "hands-free feeding pillow" or "self-feeding" bottle stands, especially from '
+             'third-party sellers.<br>'
+             '• <strong>Report it.</strong> If you see one for sale or something has happened, use Health Canada\'s <a '
+             'href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html" rel="noopener">incident report form</a>.'),
+            ('think',
+             'The newborn months are exhausting, and anything that promises a free pair of hands is tempting, especially in a 3 a.m. scroll. That is exactly when these listings work. If you '
+             'are putting together a baby registry or shopping for a new mom, skip anything that holds a bottle for the baby. Share this with a friend who is expecting.'),
+            ('faq',
+             [('Are baby bottle holders legal in Canada?',
+               'Devices that hold a bottle so a baby can feed unattended are banned in Canada under the Canada Consumer Product Safety Act. Health Canada has warned about them on AliExpress.ca, '
+               'Walmart.ca, Amazon.ca and Wish.com.'),
+              ('Which product did Health Canada warn about on December 18, 2026?',
+               'The Hands-Free Baby Feeding Pillow with Adjustable Support for Newborns and Infants, sold in various colours on Wish.com. Wish.com reported 2 sold in Canada.'),
+              ('What should I do with a hands-free feeding pillow?', 'Stop using it right away and dispose of it so it cannot be used again, as Health Canada advises. Do not sell or give it away.'),
+              ('Why is propping a baby bottle dangerous?',
+               'Health Canada says milk a baby spits up during an unattended feed can cause choking or get into the lungs. HealthLinkBC also lists ear infections, tooth decay and drinking too much '
+               'or too little.'),
+              ('Has anyone been hurt by these products in Canada?', 'In all five warnings we read, Health Canada said no incidents or injuries had been reported.')]),
+            ('ask', 'Seen one of these for sale?', 'Tell me where, and I will add it to this page so other parents know what to look out for.')],
+ 'sources': [('Health Canada, December 18, 2026: Infant self-feeding devices previously available on Wish.com may pose choking and aspiration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-wishcom-may-pose'),
+             ('Health Canada, May 11, 2026: Infant self-feeding devices previously available on Amazon.ca may pose choking and aspiration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-amazonca-may-pose'),
+             ('Health Canada, May 5, 2025: Infant self-feeding devices sold on Amazon.ca pose choking and aspiration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-sold-amazonca-pose-choking-and'),
+             ('Health Canada, January 31, 2025: Infant self-feeding devices available on Walmart.ca marketplace',
+              'https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-available-walmartca-marketplace-pose'),
+             ('Health Canada, January 24, 2025: Infant self-feeding devices available on AliExpress.ca',
+              'https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-available-aliexpressca-pose-choking'),
+             ('Canada Consumer Product Safety Act, Schedule 2', 'https://laws-lois.justice.gc.ca/eng/acts/C-1.68/page-7.html'),
+             ('HealthLinkBC File #69a: Feeding your baby formula: before you start', 'https://www.healthlinkbc.ca/healthlinkbc-files/feeding-your-baby-formula-you-start')]},
 {'slug': 'kindergarten-registration-2027-metro-vancouver-dates-by-district',
  'title': 'Kindergarten registration 2027 in Metro Vancouver: dates by school district',
  'summary': 'Is your child born in 2022? Kindergarten registration for September 2027 is opening across Metro Vancouver. The dates for Vancouver, Burnaby, Coquitlam, Surrey, Richmond and West Vancouver.',
@@ -1714,8 +1865,8 @@ NEWS = [
     {'slug': 'bc-education-savings-grant-ending-2028',
      'title': "B.C. RESP grant (BCTESG): the free $1,200 is ending in 2028",
      'summary': 'The B.C. RESP grant (BCTESG) puts $1,200 into a child\'s RESP with no contribution needed, but it ends April 1, 2028. Who can still get it and how to apply.',
- 'updated': '2026-12-06T06:50:00-08:00',
- 'updated_label': 'December 6, 2026',
+ 'updated': '2026-12-19T12:50:00-07:00',
+ 'updated_label': 'December 19, 2026',
      'date': '2026-11-27',
      'date_label': 'November 27, 2026',
      'read': '4 min read',
@@ -1742,6 +1893,20 @@ NEWS = [
                  "You apply through a bank or other financial institution that offers RESPs and takes part in the program. The province says it has 56 partners, including most major banks. You don't "
                  "have to put any of your own money in to get the grant, and you can shop around for an RESP provider that doesn't require a contribution to open the account. If your child already has "
                  "an RESP with a provider that doesn't offer the grant, the province says you can open a second RESP with one that does."),
+                ('h', 'Can my child still get the B.C. RESP grant? Check by birth date'),
+                ('p',
+                 "The table below works this out from the two rules: a child can apply from their 6th birthday until the day before they turn 9, and Budget 2026 ends the grant on April 1, 2028. "
+                 "It assumes the last day to apply is March 31, 2028. Check the exact cut-off with your RESP provider, since applications go through them."),
+                ('table',
+                 ['Child born', 'Can they get the $1,200?', 'Apply by'],
+                 [['Before December 20, 2017', 'No, they have already turned 9', 'Too late'],
+                  ['December 20, 2017 to December 31, 2018', 'Yes, the window is open now', 'The day before their 9th birthday'],
+                  ['2019', 'Yes, the window is open now', 'The day before their 9th birthday or March 31, 2028, whichever comes first'],
+                  ['2020', 'Yes, the window is open now', 'March 31, 2028'],
+                  ['2021', 'Yes, from their 6th birthday in 2027', 'March 31, 2028'],
+                  ['January 1 to March 31, 2022', 'Only a short window, from their 6th birthday in early 2028', 'March 31, 2028'],
+                  ['April 1, 2022 or later', 'No, they will not turn 6 before the grant ends', 'Not eligible unless the province extends the grant']],
+                 'Who can still get the BCTESG, by birth date (our reading of the Province of B.C. rules and the Budget 2026 end date, December 19, 2026)'),
                 ('h', 'Who could miss out'),
                 ('p',
                  "Because children can only apply from age 6, the end date matters a lot for younger kids. If the program ends on April 1, 2028 as planned, a child who hasn't turned 6 by then won't be "
@@ -1766,8 +1931,10 @@ NEWS = [
                '$1,200 per eligible child, paid once into the child\'s RESP. The Province of B.C. says no matching or extra contribution is needed.'),
               ('Who can get the BC RESP grant?',
                'A child can apply between their 6th birthday and the day before they turn 9. The parent or guardian and the child must live in B.C. when applying.'),
-              ('When does the B.C. RESP grant end?',
-               'B.C.\'s Budget 2026 fiscal plan says the grant will be discontinued effective April 1, 2028. As of December 5, 2026, that date has not changed.'),
+              ('When does the B.C. RESP grant end? (BCTESG end date)',
+               'B.C.\'s Budget 2026 fiscal plan says the grant will be discontinued effective April 1, 2028. As of December 19, 2026, we found no announcement changing that date.'),
+              ('Is my child too young for the B.C. RESP grant?',
+               'If the end date stays April 1, 2028, a child born on or after April 1, 2022 will not turn 6 before the grant ends, so they could not apply under the current rules. Children born from January 1 to March 31, 2022 have a short window after their 6th birthday.'),
               ('How do I apply for the BCTESG?',
                'Through a bank or other RESP provider that takes part in the program. The province says it has 56 partners, including most major banks. Ask for the BCTESG when you open the RESP, '
                'or ask your current provider to apply if your child already has one.'),

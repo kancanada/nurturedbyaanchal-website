@@ -1225,6 +1225,45 @@ RECIPES = [
            'Hang for 30 minutes, then press under a light weight for 45 minutes to 1 hour for soft paneer, or longer for firm cubes.',
            "Crumble or cut the kids' portion small, chill the rest and cut into cubes."]}
 ,
+{'slug': 'naan-bread-recipe-no-yeast-no-oven-tawa-naan-toddlers',
+ 'title': 'Naan bread recipe without oven or yeast (tawa naan): soft for toddlers',
+ 'cat': 'Weeknight dinners',
+ 'summary': "A naan bread recipe with no oven and no yeast: a yogurt dough rested for 30 minutes and cooked on a hot tawa or skillet. The kids' naans stay plain, soft and easy to tear.",
+ 'prep': 45,
+ 'cook': 20,
+ 'servings': 4,
+ 'date': '2026-12-18',
+ 'colour': '#B7791F',
+ 'source': 'researched',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Naan_bread_(3170160310).jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Naan_bread_(3170160310).jpg" rel="noopener">Geoff Peters from Vancouver, BC, Canada</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons',
+ 'ingredients': ['2½ cups all-purpose flour, plus extra for dusting', '1 tsp sugar', '1 tsp baking powder', '¼ tsp baking soda', '¾ tsp salt', '½ cup plain yogurt, at room temperature', '2 tbsp ghee, melted', '⅓ cup lukewarm water, plus more as needed', '3 tbsp ghee or butter, melted, for brushing', '1 tsp kalonji (nigella seeds), for the grown-ups (optional)', '2 cloves garlic, finely chopped, for the grown-ups (optional)', '2 tbsp chopped coriander (optional)'],
+ 'steps': ['Mix flour, sugar, baking powder, baking soda and salt, then knead in yogurt, ghee and just enough lukewarm water for a soft dough.',
+           'Cover and rest the dough for 30 minutes in a warm spot.',
+           'Divide into 8 balls and roll each into an oval about ¼ inch thick.',
+           'Cook on a very hot tawa or cast iron skillet until bubbles rise, then flip and cook until golden spots appear.',
+           "Brush with ghee. Keep the kids' naans plain; top the grown-ups' with kalonji and garlic."],
+ 'story': ['To make naan bread without an oven or yeast, knead all-purpose flour with yogurt, a little baking powder and baking soda, sugar, salt, ghee and lukewarm water into a soft dough, rest it '
+           'for 30 minutes, then cook each rolled naan on a very hot tawa or cast iron skillet until it bubbles and gets golden spots on both sides. The yogurt and leavening do the job of the yeast, '
+           'and the hot pan stands in for the tandoor. "Naan bread recipe" is a breakout search on Google Trends in Canada this week, under searches for Indian recipes (when we checked on December '
+           '18).',
+           'What we learned from the top versions: <a href="https://www.vegrecipesofindia.com/naan-recipe/" rel="noopener">Veg Recipes of India</a> (Dassana Amit) mixes the yogurt with the sugar, '
+           'baking powder and baking soda first, rests the dough for 2 hours, cooks the naan on a hot tawa until air pockets show, then finishes it over the flame. <a '
+           'href="https://myfoodstory.com/instant-naan-in-under-30-minutes-recipe/" rel="noopener">My Food Story</a> (Richa) rests the dough for just 25 to 30 minutes in a warm place (1.5 to 2 hours '
+           'in a cold kitchen), brushes the naan with water so it grips the pan, and covers it with a lid for 45 seconds to help it puff. <a href="https://www.indianhealthyrecipes.com/naan-recipe/" '
+           'rel="noopener">Indian Healthy Recipes</a> (Swasthi) uses lukewarm milk instead of water and says you can cook the naan right away or rest the dough for 1 to 2 hours. <a '
+           'href="https://www.cookwithkushi.com/tava-naan/" rel="noopener">Cook with Kushi</a> uses yeast, and says that on a non-stick pan you can simply flip the naan instead of turning the pan '
+           'over the flame. This page follows the no-yeast route and the 30-minute rest, with ghee in the dough.',
+           'We read all 152 reader comments and replies on the Veg Recipes of India naan page. The questions that came up most were about yeast (18 comments), whole wheat flour (10), keeping the '
+           'dough or the naan for later (7), baking in the oven (6) and cooking on an electric or induction stove (4). A few readers said their dough was too sticky to roll, or that their naans '
+           'puffed up like phulkas. The method below cooks the naan entirely in the pan, so it works on any stove, and the FAQs cover the rest.',
+           "For a toddler, a plain naan torn into soft strips is an easy side to share with the family curry. The kids' naans skip the garlic and kalonji and are taken off the pan before they char. "
+           '<a href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" rel="noopener">HealthLinkBC</a> advises offering young children '
+           'food in textures that are safe for them and always supervising them while they eat. Serve it with <a href="/recipes/butter-chicken-recipe-mild-toddlers-fresh-tomatoes/">mild butter '
+           'chicken</a>, <a href="/recipes/paneer-butter-masala-recipe-fresh-tomatoes/">paneer butter masala</a> or <a href="/recipes/potato-curry-indian-style-aloo-tamatar-toddlers/">potato '
+           'curry</a>.']}
+,
 {'slug': 'potato-curry-indian-style-aloo-tamatar-toddlers',
  'title': 'Potato curry, Indian style (aloo tamatar): mild for toddlers',
  'cat': 'Toddler meals',
