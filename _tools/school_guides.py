@@ -293,6 +293,13 @@ def ratings_page(SP):
     rows = "".join(f'<tr><th scope="row">{l}</th><td>{a}</td><td>{b}</td><td>{SP.sgn(g)}</td></tr>' for l, a, b, g in gaps)
     yrows = "".join(f'<tr><th scope="row">{l}</th><td>{SP.sgn(v)}</td></tr>' for l, v in yr)
     nm = html.escape(ex["n"])
+    R = SP.RULES
+    _ok = [x for x in SP.SCHOOLS if x["ex"] >= R.SMALL]
+    _cnt = {k: sum(1 for x in _ok if R.band(x["s"]) == k) for _, k, *_ in R.BANDS}
+    _rng = {"wa": f"{R.BANDS[0][0]} points or more above", "a": f"{R.BANDS[1][0]} to {R.BANDS[0][0] - 1} points above",
+            "av": f"within {R.BANDS[1][0]} points either way", "b": f"{R.BANDS[1][0]} to {R.BANDS[0][0] - 1} points below", "wb": f"{R.BANDS[0][0]} points or more below"}
+    wrows = "".join(f'<tr><th scope="row"><span class="sr-v v-{k}">{w}</span></th><td>{_rng[k]}</td><td>{_cnt[k]:,}</td></tr>' for _, k, w, *_ in R.BANDS)
+    wrows += f'<tr><th scope="row"><span class="sr-v v-few">{R.FEW}</span></th><td>fewer than {R.SMALL} students expected to write</td><td>{len(SP.SCHOOLS) - len(_ok):,}</td></tr>'
     cr_html, cr_ld = SP.crumbs([("School rankings", "/schools/"), ("How ratings work", "")])
     body = f"""<section class="sp-sec"><div class="wrap sp">
 {cr_html}
@@ -316,6 +323,10 @@ def ratings_page(SP):
 <p>Averaging every test gap across the three years gives a school score of {SP.sgn(ex["s"])} points. (Averaging the three yearly numbers above gives almost the same result; small differences come from rounding.)</p>
 <p><strong>Step 3.</strong> {above:,} of the {N:,} ranked schools have a higher score, so {nm} ranks #{ex["r"]:,}.</p>
 <p><strong>Step 4.</strong> Rating = 10 × ({N:,} − {ex["r"]:,}) ÷ ({N:,} − 1) = {10 * (N - ex["r"]) / (N - 1):.2f}, which rounds to <strong>{SP.rt(ex)} out of 10</strong>. That is the number on <a href="{SP.surl(ex)}">{nm}'s page</a>.</p>
+<h2 id="words">The words on the school finder</h2>
+<p>On the <a href="/schools/">school finder</a> we describe each school in words instead of the number out of 10, because the number comes from rank and can make small differences look big. The words use the school score from the formula above: how far the school's average is from the B.C. average, over three school years.</p>
+<div class="sr-table-wrap"><table class="sr-table"><thead><tr><th scope="col">Words</th><th scope="col">School score</th><th scope="col">Schools</th></tr></thead><tbody>{wrows}</tbody></table></div>
+<p>Reading and math each get their own words from the latest year's Grade 4 and 7 results. "Improving" or "Slipping lately" means the last two years were at least {R.TREND_GAP} points better or worse than the first two of five; we show a trend only when all five years exist. When fewer than {R.LOW_TURNOUT}% of expected students wrote the tests, we add a caution. These cut-offs are our own choice, not the ministry's. The number out of 10 and the rank are still on each school page.</p>
 <h2>Each year's rating and the progress label</h2>
 <p>The yearly chart on each school page uses the same steps for one year at a time. The "climbing", "steady" or "slipping" label next to the rating comes from the straight-line trend of those yearly ratings: rising by 0.3 points a year or more is climbing, falling by 0.3 points a year or more is slipping, and anything in between is steady. A school needs at least three years of results for a label.</p>
 <h2>Small samples and other rules</h2>

@@ -22,6 +22,37 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-20: simpler schools finder /schools/ (address first, plain words)
+
+Anuj approved the design in "Schools page simplification" (website-designer channel): words only on the cards,
+independent schools in their own row.
+
+- **Address first:** `tool_html()` in `_tools/schools_page.py` now opens with one "Your home address" box and a
+  "Find my schools" button, plus "Use my location" and "Search a school by name". The name search, city and sort
+  menus, filters, map and full list fold behind "See all schools and filters" (ids `srQ`, `srMap`, `srList` kept).
+  New heading "Find a good elementary school near home"; "B.C. elementary school rankings 2026-27" stays in the
+  page title and the small line above. The top 10 lists, cities, guides and FAQ further down are unchanged.
+- **Answer panel** (`assets/schools.js`, `answer()` and `findSchools()`): your catchment school in Vancouver and
+  Surrey (boundary files as before), otherwise "Closest public school" with a link to the district's own lookup;
+  up to 5 good public schools (about average or better, within 3 km, or 5 km if fewer than 3), best first;
+  up to 3 independent schools in their own row marked tuition; a "Can my child get in?" box with that district's
+  kindergarten dates (from `REG` in `schools_page.py`, passed in as `window.SR_REG`); "See all schools on a map".
+  On computers a small map beside the answer shows home, the catchment outline and the picks.
+- **Plain rating words:** `BANDS` in `_tools/school_rules.py` is the one place for the cut-offs (40 and 15 points
+  from the B.C. average, 3-year school score; fewer than 20 students = too few to compare; trend 15 points; caution
+  under 60% wrote). It reaches the page as `window.SR_WORDS`, read by the new `assets/school-words.js`.
+- **Cards:** no number out of 10 or rank on the list. Each card shows a word chip; opened, it shows the 3-year words,
+  trend, the latest year's reading and math words, a caution line when few wrote, facts, "Open school page" and
+  Compare. Scores, ranks and the yearly chart sit behind "See test details". Map dots and legend use the words.
+- **How ratings work** (`ratings_page()` in `_tools/school_guides.py`): new section "The words on the school finder"
+  with the cut-offs and how many schools fall in each, made from the same `BANDS`.
+- `pre_cards()` matches the new card. `check_site.py` now also requires the address box and `school-words.js` on
+  /schools/. `SITE-RULES.md` has a short "School rating words" section.
+- Not changed: school pages (number out of 10 and rank stay there), city pages, the compare page.
+- Don't touch: `BANDS` wording or cut-offs without Anuj; keep the address box first.
+
+---
+
 ## 2026-12-20: site rules, automatic site check, safer publishing
 
 Anuj approved a new setup: Mikey (Content Bot) keeps writing, the Website Publisher keeps publishing, Ray's

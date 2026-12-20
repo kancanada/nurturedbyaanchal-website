@@ -28,6 +28,7 @@ for _s in SCHOOLS:
     _s["n"] = tidy_name(_s["n"])
 _yl = lambda y: f"{y[:4]}-{y[7:]}"                 # "2023/2024" -> "2023-24"
 BASIS = f"Based on FSA results from {_yl(META['rankyears'][0])} to {_yl(META['last'])}"
+WORDS_NOTE = "We describe each school by how its students did on the provincial reading and math tests compared with the B.C. average, over three school years: well above, above, about, below or well below. Schools where fewer than 20 students wrote the tests show as too few to compare."
 RATING_NOTE = "Rating out of 10, compared with every B.C. school. Several schools can share a 10."
 SMALL_NOTE = "Small sample: fewer than 20 students wrote the tests, so results can swing a lot from year to year. Kept out of top lists."
 
@@ -185,59 +186,69 @@ def pre_cards(n=25):
     """Same markup as card() in assets/schools.js, so the list is there before the script runs (no layout shift)."""
     out = []
     for s in sorted(SCHOOLS, key=lambda x: (not RULES.top_ok(x), -x["s"]))[:n]:
-        r = s["rt"]; tone = "hi" if r >= 8 else "up" if r >= 6 else "mid" if r >= 4 else "lo"
+        k = RULES.verdict(s)
         fl = []
         if s["fi"]: fl.append('<span class="sr-tag">French immersion</span>')
         if s["full"]: fl.append('<span class="sr-tag warn">Full 2026-27</span>')
         if s["ol"]: fl.append('<span class="sr-tag">Online school</span>')
         if s["k12"]: fl.append('<span class="sr-tag">Includes secondary grades</span>')
-        if s["ex"] < 20: fl.append(f'<span class="sr-tag">Small sample: {s["ex"]} tested</span>')
-        if s["p"] is not None and s["p"] < 70: fl.append(f'<span class="sr-tag">{s["p"]}% wrote</span>')
-        c = html.escape(s["c"])
-        where = f"Online · {c}" if s["ol"] else f'#{s["cr"]} of {s["cn"]} in {c}' if s.get("cr") and s["cn"] > 1 else c
-        out.append(f'<li class="sr-card t-{tone}" id="school-{s["id"]}"><button type="button" class="sr-head" aria-expanded="false" data-id="{s["id"]}">'
-                   f'<span class="sr-score"><b>{r:.1f}</b><small>out of 10</small></span><span class="sr-main"><span class="sr-name">{html.escape(s["n"])}</span>'
-                   f'<span class="sr-meta">{"Independent" if s["t"] == "I" else "Public"} · {where}</span>'
-                   f'<span class="sr-meta2">#{s["r"]} of {META["n"]:,} in B.C.{(" " + "".join(fl)) if fl else ""}</span></span>'
+        if s["p"] is not None and s["p"] < RULES.LOW_TURNOUT: fl.append('<span class="sr-tag">Fewer students wrote</span>')
+        out.append(f'<li class="sr-card" id="school-{s["id"]}"><button type="button" class="sr-head" aria-expanded="false" data-id="{s["id"]}">'
+                   f'<span class="sr-main"><span class="sr-name">{html.escape(s["n"])}</span><span class="sr-v v-{k}">{RULES.CHIP[k]}</span>'
+                   f'<span class="sr-meta">{"Independent" if s["t"] == "I" else "Public"} · {"Online · " if s["ol"] else ""}{html.escape(s["c"])}</span>'
+                   f'{("<span class=sr-meta2>" + "".join(fl) + "</span>") if fl else ""}</span>'
                    f'<span class="sr-chev" aria-hidden="true"></span></button></li>')
     return "".join(out)
 
 
+def _mt(*parts):
+    return f"{os.path.getmtime(os.path.join(ROOT, *parts)):.0f}"
+
+
 def tool_html(under_search=""):
+    """The schools hub tool: address first; the map, filters and full list fold behind "See all schools and filters"."""
     m = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in METRO if c in BYCITY)
     rest = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in sorted(CITY_PAGES) if c not in METRO)
     cities = (f'<option value="">All of B.C.</option><option value="metro">All Metro Vancouver</option><optgroup label="Metro Vancouver">{m}</optgroup>'
               f'<optgroup label="All cities A to Z">{rest}</optgroup><option value="online">Online schools</option>')
-    return f"""<section class="sr-tool" id="tool" aria-label="Compare B.C. elementary schools">
+    reg = {str(k): " ".join(v[1]) for k, v in REG.items()}
+    legend = "".join(f'<span><i class="v-{k}"></i>{RULES.CHIP[k]}</span>' for k in ("wa", "a", "av", "b", "wb", "few"))
+    return f"""<section class="sr-tool" id="tool" aria-label="Find a good elementary school near home">
+  <form class="sr-addr" id="srAForm" role="search"><label for="srA" class="sr-lab">Your home address</label>
+    <div class="sr-addr-row"><input id="srA" type="search" placeholder="e.g. 2550 W 10th Ave, Vancouver" autocomplete="street-address" enterkeyhint="search"><button type="submit" class="btn">Find my schools</button></div></form>
+  <p class="sr-amsg" id="srAMsg" aria-live="polite" hidden></p>
+  <p class="sr-alinks"><button type="button" class="sr-link" id="srNear">Use my location</button><a href="#srAll" id="srByName">Search a school by name</a></p>
+  <p class="sr-anote">We'll show your catchment school (Vancouver and Surrey), good schools near you, and how to get in.</p>{under_search}
+  <div class="sr-answer" id="srCatch" aria-live="polite" hidden></div>
+  <button type="button" class="sr-allbtn" id="srAllBtn" aria-expanded="false" aria-controls="srAll">See all schools and filters</button>
+  <div id="srAll" hidden>
   <div class="sr-controls">
-    <form class="sr-search" id="srForm" role="search"><label for="srQ" class="sr-lab">School name or your address</label><input id="srQ" type="search" placeholder="e.g. Sperling, or 123 Main St" autocomplete="off" enterkeyhint="search"></form>
+    <form class="sr-search" id="srForm" role="search"><label for="srQ" class="sr-lab">School name</label><input id="srQ" type="search" placeholder="e.g. Sperling" autocomplete="off" enterkeyhint="search"></form>
     <div class="sr-row">
       <label><span class="sr-vh">City</span><select id="srCity">{cities}</select></label>
-      <label><span class="sr-vh">Sort</span><select id="srSort"><option value="s">Highest rating</option><option value="near" disabled>Nearest to me</option><option value="n">A to Z</option></select></label>
+      <label><span class="sr-vh">Sort</span><select id="srSort"><option value="s">Best results first</option><option value="near" disabled>Nearest to you</option><option value="n">A to Z</option></select></label>
     </div>
     <div class="sr-chips" role="group" aria-label="Filters">
       <button type="button" class="sr-chip" data-f="P" aria-pressed="false">Public</button>
       <button type="button" class="sr-chip" data-f="I" aria-pressed="false">Independent</button>
       <button type="button" class="sr-chip" data-f="fi" aria-pressed="false">French immersion</button>
-      <button type="button" class="sr-chip sr-near" id="srNear">Near me</button>
       <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="true">Hide map</button>
-    </div>{under_search}
+    </div>
   </div>
   <div id="srMapWrap"><div id="srMap" class="sr-map"><button type="button" class="sr-mapload" onclick="this.textContent='Loading map...'">Loading the map...</button></div>
-  <p class="sr-legend" aria-label="Map key"><span><i style="background:#4C6474"></i>8 to 10</span><span><i style="background:#5F7A8B"></i>6 to 7.9</span><span><i style="background:#9DAFBB"></i>4 to 5.9</span><span><i style="background:#C9A227"></i>Under 4</span><span><i class="me"></i>You or your address</span> <small>Dot colour = rating out of 10</small></p></div>
-  <div class="sr-catch" id="srCatch" aria-live="polite" hidden></div>
-  <p class="sr-count" id="srCount" aria-live="polite"><b>{META["n"]}</b> schools in B.C.</p>
-  <p class="sr-note-small">Schools where fewer than 20 students wrote the tests keep their rank but are listed after the others.</p>
+  <p class="sr-legend" aria-label="Map key">{legend}<span><i class="me"></i>Your address</span></p></div>
+  <p class="sr-count" id="srCount" aria-live="polite"><b>{META["n"]:,}</b> schools in B.C.</p>
   <ol class="sr-list" id="srList">{pre_cards()}</ol>
   <button type="button" class="btn sr-more" id="srMore">Show more schools</button>
+  </div>
   <noscript><p>Turn on JavaScript to search and compare schools. Every city is listed below.</p></noscript>
   <div class="sr-cmp" id="srCmp" hidden><span id="srCmpN"></span><button type="button" class="btn" id="srCmpGo">Compare side by side</button><button type="button" class="sr-x" id="srCmpX" aria-label="Clear comparison">Clear</button></div>
-  <dialog class="sr-dlg" id="srDlg" aria-label="Compare schools"><div id="srDlgBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
 </section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
-<script>window.SR_LOCATORS={html.escape(json.dumps(CATCH), quote=False)};</script>
-<script>window.SR_DATA="/data/bc-schools-fsa.json?v={META['n']}{os.path.getmtime(os.path.join(ROOT, 'data', 'bc-schools-fsa.json')):.0f}";</script>
-<script src="/assets/schools.js?v={os.path.getmtime(os.path.join(ROOT, 'assets', 'schools.js')):.0f}" defer></script>"""
+<script>window.SR_LOCATORS={html.escape(json.dumps(CATCH), quote=False)};window.SR_WORDS={json.dumps(RULES.WORDS_JS)};window.SR_REG={json.dumps(reg).replace("</", "<\\/")};</script>
+<script>window.SR_DATA="/data/bc-schools-fsa.json?v={META['n']}{_mt('data', 'bc-schools-fsa.json')}";</script>
+<script src="/assets/school-words.js?v={_mt('assets', 'school-words.js')}" defer></script>
+<script src="/assets/schools.js?v={_mt('assets', 'schools.js')}" defer></script>"""
 
 
 def ld(n, site):
@@ -1113,12 +1124,11 @@ def index_page():
     lists, pub, ind = hub_lists()
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in HUB_FAQ)
     body = f"""<section class="sp-sec"><div class="wrap sp hub">
-<p class="sp-crumbs">School rankings</p>
-<h1>B.C. elementary school rankings {NEXT}</h1>
-<p class="hub-lead">Find your catchment school, see how every B.C. elementary school did on the provincial tests, and compare up to 3 side by side.</p>
-<p class="hub-trust">{META["n"]:,} schools · {len(CITY_PAGES)} cities · FSA results {_yl(META['rankyears'][0])} to {_yl(META['last'])} · Ratings updated {DATE_LABEL} · <a href="{METHOD}">How ratings work</a></p>
-{tool_html(f'<p class="hub-pop"><span>Or open a city:</span> {pop}</p>')}
-<p class="sp-sub">{RATING_NOTE}</p>
+<p class="sp-crumbs">B.C. elementary school rankings {NEXT}</p>
+<h1>Find a good elementary school near home</h1>
+<p class="hub-trust">{META["n"]:,} B.C. schools · FSA results {_yl(META['rankyears'][0])} to {_yl(META['last'])} · Updated {DATE_LABEL} · <a href="{METHOD}">How ratings work</a></p>
+{tool_html(f'<p class="hub-pop"><span>Or browse a city:</span> {pop}</p>')}
+<p class="sp-sub">{WORDS_NOTE}</p>
 {tasks}
 {lists}
 <h2 id="cities">Rankings by city</h2><ul class="sp-citylist">{cards}</ul>

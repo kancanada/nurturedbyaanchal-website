@@ -44,3 +44,40 @@ if __name__ == "__main__":
     apply(d["schools"], json.load(open(ep))["schools"] if os.path.exists(ep) else None)
     json.dump(d, open(p, "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False, allow_nan=False)
     print(sum(o["ol"] for o in d["schools"]), "online,", sum(o["k12"] for o in d["schools"]), "k12")
+
+
+# ---- Plain rating words (Claude, Dec 20, 2026; "Schools page simplification", approved by Anuj) ----
+# One place for the cut-offs and wording. The hub page, the school cards (assets/schools.js reads WORDS_JS via
+# window.SR_WORDS) and "How ratings work" all use these. The cut-offs are our own choice, not the ministry's.
+# Gap = school's average FSA score minus the B.C. average (overall: the 3-year score "s"; subjects: latest year).
+BANDS = [  # (lowest gap in band, key, words, short words, phrase in a sentence)
+    (40, "wa", "Well above B.C. average", "well above average", "well above the B.C. average"),
+    (15, "a", "Above B.C. average", "above average", "above the B.C. average"),
+    (-14.999, "av", "About the B.C. average", "about average", "about the B.C. average"),
+    (-39.999, "b", "Below B.C. average", "below average", "below the B.C. average"),
+    (-1e9, "wb", "Well below B.C. average", "well below average", "well below the B.C. average"),
+]
+CHIP = {"wa": "Well above average", "a": "Above average", "av": "About average", "b": "Below average", "wb": "Well below average", "few": "Too few to compare"}
+FEW = "Too few students to compare"
+TREND_GAP = 15        # points between the first two and last two years for "Improving" / "Slipping lately"
+LOW_TURNOUT = 60      # % of expected students who wrote; below this, add a caution line
+
+
+def band(gap):
+    for lo, k, *_ in BANDS:
+        if gap >= lo:
+            return k
+    return "wb"
+
+
+def words(k, i=2):
+    """i: 2 = words, 3 = short words, 4 = phrase."""
+    return next(b[i] for b in BANDS if b[1] == k)
+
+
+def verdict(o):
+    return "few" if o["ex"] < SMALL else band(o["s"])
+
+
+WORDS_JS = {"bands": [[b[0], b[1], b[2], b[3], b[4]] for b in BANDS], "chip": CHIP, "few": FEW,
+            "small": SMALL, "trend": TREND_GAP, "low": LOW_TURNOUT}

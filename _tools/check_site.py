@@ -85,7 +85,7 @@ for fn, keys in (("recalls.json", ["date", "product", "brand", "reason", "catego
 
 # ---------- 2. pages and features that must stay ----------
 MUST = {
-    "/": [], "/schools/": ['id="srQ"', 'id="srMap"', "Top 10 public elementary schools", "Questions parents ask"],
+    "/": [], "/schools/": ['id="srA"', 'Find my schools', 'id="srQ"', 'id="srMap"', 'school-words.js', "Top 10 public elementary schools", "Questions parents ask"],
     "/schools/compare/": ['id="cmpQ"'], "/schools/how-ratings-work/": [], "/schools/guides/kindergarten-registration-bc/": [],
     "/schools/vancouver/": [], "/news/": ["Recalls to check", "This week"], "/news/recalls/": ['id="tracker"'],
     "/news/key-dates/": [], "/news/this-weekend-vancouver-kids/": [], "/news/canada-child-benefit-payment-dates/": [],

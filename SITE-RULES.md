@@ -38,6 +38,10 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 
 The Publisher refuses any held-work patch that touches these. Schools pages are made from data by `school_news.py` and the Sunday workflow, not by hand.
 
+## School rating words
+
+The schools finder describes schools in words (well above, above, about, below, well below the B.C. average, or too few to compare), not the number out of 10. The cut-offs and wording live in one place: `BANDS` in `_tools/school_rules.py`. The finder (`assets/school-words.js`), the cards and "How ratings work" all read them from there. Change them only when Anuj asks, and only there. The number out of 10 and the rank stay on each school page.
+
 ## Where each kind of content goes (buckets)
 
 **Blog posts** (`POSTS` in `content.py`): set `"topic"` to one of these seven names, exactly as written:
@@ -76,7 +80,7 @@ Also checked:
 
 `python3 _tools/check_site.py` runs on every push to GitHub (workflow "Site check"). It checks:
 - the required fields and buckets above
-- that key pages and their main features are still there (schools search and map, top 10 lists, compare tool, recall tracker, This week, blog Start here and search, recipe filters, meal plan, the topic and collection pages, about, contact, privacy, disclosure)
+- that key pages and their main features are still there (schools address box, name search and map, top 10 lists, compare tool, recall tracker, This week, blog Start here and search, recipe filters, meal plan, the topic and collection pages, about, contact, privacy, disclosure)
 - every post, recipe and news story has a built page and is in `sitemap.xml`
 - every page has one H1, a title and a description, its internal links work and its structured data reads
 
