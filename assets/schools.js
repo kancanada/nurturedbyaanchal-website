@@ -15,6 +15,7 @@
   var BCOL = {wa: '#3F5A3A', a: '#6E8B5E', av: '#9DAFBB', b: '#D8B25A', wb: '#B8862F', few: '#C8C8C0'};
   function chip(s) { var k = SRW.key(s); return '<span class="sr-v v-' + k + '">' + esc(W.chip[k]) + '</span>'; }
   var W = window.SR_WORDS;
+  function yl(y) { var m = String(y).match(/^(\d{4})\/\d{2}(\d{2})$/); return m ? m[1] + '-' + m[2] : y; }  // 2025/2026 -> 2025-26
 
   function spark(tr) {
     var ys = D.meta.years, pts = ys.map(function (y) { return tr[y]; });
@@ -33,8 +34,8 @@
     var p = D.meta.prov, x = SRW.subj(s, p), tr = SRW.trend(s, D.meta.years), few = SRW.few(s);
     var rows = few ? '' : '<ul class="sr-plain">' +
       '<li><b>Overall, last 3 school years:</b> ' + esc(SRW.label(s)) + '</li>' +
-      '<li><b>Reading, ' + D.meta.last + ':</b> ' + (x.r ? x.r[3].charAt(0).toUpperCase() + x.r[3].slice(1) : 'Not reported') + '</li>' +
-      '<li><b>Math, ' + D.meta.last + ':</b> ' + (x.m ? x.m[3].charAt(0).toUpperCase() + x.m[3].slice(1) : 'Not reported') + '</li>' +
+      '<li><b>Reading, ' + yl(D.meta.last) + ':</b> ' + (x.r ? x.r[3].charAt(0).toUpperCase() + x.r[3].slice(1) : 'Not reported') + '</li>' +
+      '<li><b>Math, ' + yl(D.meta.last) + ':</b> ' + (x.m ? x.m[3].charAt(0).toUpperCase() + x.m[3].slice(1) : 'Not reported') + '</li>' +
       '<li><b>Trend:</b> ' + (tr ? tr + (tr === 'Steady' ? ' over five years' : ' over five years') : 'Not enough years to show one') + '</li></ul>';
     var facts = [s.t === 'I' ? 'Independent (tuition)' : 'Public'];
     if (s.k12) facts.push('Includes secondary grades');
@@ -45,14 +46,14 @@
       var v = s.cl[t[0]]; return '<li>' + t[1] + ': ' + (v == null ? 'not reported' : SRW.testWords(v, p[t[0]]) + ' <small>(' + v + ', B.C. ' + p[t[0]] + ')</small>') + '</li>'; }).join('');
     var part = s.p == null ? 'Not reported (small numbers are hidden)' : s.p + '% of ' + s.ex + ' expected students';
     var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.n + ', ' + s.a + ', ' + s.c + ' BC');
-    return '<div class="sr-detail"><p class="sr-sent">' + esc(SRW.sentence(s, p, D.meta.last)) + '</p>' + rows +
+    return '<div class="sr-detail"><p class="sr-sent">' + esc(SRW.sentence(s, p, yl(D.meta.last))) + '</p>' + rows +
       (SRW.low(s) ? '<p class="sr-caution">Only ' + s.p + '% of expected students wrote the tests, so treat these results with care.</p>' : '') +
       (s.full ? '<p class="sr-warn">The VSB listed this school as full for 2026-27. Full schools for 2027-28 are named January 31, 2027.</p>' : '') +
       '<p class="sr-facts">' + facts.join(' · ') + '</p>' +
       '<p class="sr-links"><a class="btn" href="/schools/' + s.slug + '/">Open school page</a><a href="' + maps + '" target="_blank" rel="noopener">Map and directions</a>' +
       '<label class="sr-cmpbox"><input type="checkbox" data-cmp="' + s.id + '"' + (cmp.indexOf(s.id) > -1 ? ' checked' : '') + '> Compare</label></p>' +
       '<details class="sr-more-d"><summary>See test details</summary><ul class="sr-testw">' + cells + '</ul>' +
-      '<p class="sr-sub">What this shows: the FSA is a provincial reading and math test in Grades 4 and 7. It\'s a snapshot, not the whole school. Results are for ' + D.meta.last + '.</p>' +
+      '<p class="sr-sub">What this shows: the FSA is a provincial reading and math test in Grades 4 and 7. It\'s a snapshot, not the whole school. Results are for ' + yl(D.meta.last) + '.</p>' +
       '<p class="sr-trend">' + spark(s.tr) + '<span>Gap from the B.C. average by year: ' + D.meta.years.map(function (y) { return s.tr[y] == null ? '' : '<b>' + y + '</b> ' + sg(s.tr[y]); }).filter(Boolean).join(' · ') + '</span></p>' +
       '<p class="sr-sub">Wrote the tests: ' + part + '. Rank: #' + s.r + ' of ' + D.meta.n.toLocaleString() + ' in B.C.' + (s.cr && s.cn > 1 ? ', #' + s.cr + ' of ' + s.cn + ' in ' + esc(s.c) : '') + '. <a href="/schools/how-ratings-work/">How ratings work</a></p></details></div>';
   }
@@ -252,7 +253,7 @@
     if (!s) return '';
     return '<div class="sr-mine"><p class="sr-badge">' + badge + '</p><p class="sr-catch-name"><a href="/schools/' + s.slug + '/">' + esc(s.n) + '</a></p>' + chip(s) +
       '<p class="sr-facts"><b>Last 3 school years:</b> ' + esc(SRW.label(s)) + (SRW.trend(s, D.meta.years) ? ' · ' + SRW.trend(s, D.meta.years) : '') + '</p>' +
-      '<p class="sr-sent">' + esc(SRW.sentence(s, D.meta.prov, D.meta.last)) + '</p>' +
+      '<p class="sr-sent">' + esc(SRW.sentence(s, D.meta.prov, yl(D.meta.last))) + '</p>' +
       '<p class="sr-facts">' + s._d.toFixed(1) + ' km from your address' + (s.fi ? ' · French immersion' : '') + (s.full ? ' · <span class="sr-tag warn">Full for 2026-27</span>' : '') + '</p>' +
       (SRW.low(s) ? '<p class="sr-caution">Only ' + s.p + '% of expected students wrote the tests, so treat these results with care.</p>' : '') + '</div>';
   }

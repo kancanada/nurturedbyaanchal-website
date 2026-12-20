@@ -940,3 +940,6 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
 .sr-more-d summary{cursor:pointer;font-weight:600;color:var(--slate-dark)}
 .sr-testw{margin:8px 0;padding-left:1.1rem}.sr-testw li{margin:3px 0}.sr-testw small{color:var(--muted)}
 @media (max-width:480px){.sr-head{grid-template-columns:1fr 14px}.sr-addr-row .btn{width:100%}.sr-answer{padding:14px 12px;margin-left:-4px;margin-right:-4px}}
+.sr-addr .sr-lab{position:static;left:auto}
+.sr-answer .sr-ans-h{margin:0 0 12px;font-size:1.2rem}
+.sr-answer h3{font-weight:600;font-size:1.02rem}
