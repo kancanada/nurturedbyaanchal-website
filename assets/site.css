@@ -818,3 +818,15 @@ ul.sources li{margin:6px 0}
 .rchart figcaption{margin-top:52px;font-size:.85rem;color:#6b6b5a}
 .sp-intro{font-size:1.05rem;line-height:1.6;margin:10px 0 14px}.sp-toplist{padding-left:1.4em;line-height:1.9}.sp-faq{border-top:1px solid #e3e3d8;padding:10px 0}.sp-faq summary{cursor:pointer;font-weight:600}.sp-faq p{margin:8px 0 2px}
 .sp-innews{background:#FFF6E0;border-left:4px solid #C9A227;padding:10px 12px;border-radius:6px;margin:10px 0}
+/* School score card: plain-words rating, progress label, small-sample note (Claude, Dec 20, 2026) */
+.sc-plain{margin:0 0 4px;font-weight:600;line-height:1.35}
+.sc-what{margin:0 0 8px;font-size:.85rem;color:var(--muted);line-height:1.4}
+.sc-prog{margin:0 0 8px;font-size:.88rem}.sc-prog-lab{display:inline-block;font-weight:600;font-size:.78rem;padding:2px 10px;border-radius:999px;background:var(--lime);color:var(--ink);margin-right:4px}
+.sc-prog-slipping .sc-prog-lab{background:#F6E3C9}.sc-prog-steady .sc-prog-lab{background:#E8ECEF}
+.sc-small{margin:0 0 10px;font-size:.85rem;background:#FFF6E8;border-radius:10px;padding:8px 10px;line-height:1.4}
+.sc-grid dd a{word-break:break-word}
+/* School guides (Claude, Dec 20, 2026) */
+.sp-check{list-style:none;padding-left:0}.sp-check li{position:relative;padding-left:30px;margin:0 0 8px}
+.sp-check li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border:2px solid var(--slate);border-radius:5px}
+.sp-cols{columns:2 14em;column-gap:20px;padding-left:18px}.sp-cols li{break-inside:avoid;margin:0 0 6px}
+.sp-guides{list-style:none;padding:0}.sp-guide{border:1.5px solid var(--mist);border-radius:14px;padding:12px 14px;margin:0 0 10px}.sp-guide a{display:block;margin-bottom:4px}

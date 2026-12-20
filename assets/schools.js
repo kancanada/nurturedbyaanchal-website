@@ -166,7 +166,7 @@
     sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
     sc.onload = function () {
       var ph = box.querySelector('.sr-mapload'); if (ph) ph.remove();
-      map = L.map(box, {scrollWheelZoom: false});
+      map = L.map(box, {scrollWheelZoom: false}).setView([49.2, -122.95], 9);  // start on Metro Vancouver so tiles show before the school list arrives
       tiles(map);
       layer = L.layerGroup().addTo(map); plot(current());
     };
@@ -303,6 +303,7 @@
     if (loading) return; loading = true;
     fetch(window.SR_DATA).then(function (r) { return r.json(); }).then(function (d) {
     D = d; S = d.schools; S.forEach(function (s) { byId[s.id] = s; });
+    if (map && layer) plot(current());  // the map may have opened before the list arrived: add the dots now
     try { var p = new URLSearchParams(location.search);
       if (p.get('city') != null) CITY.value = p.get('city');
       if (p.get('q')) Q.value = p.get('q');

@@ -49,7 +49,7 @@ def page(feature, schools, H):
         e = H.EN.get(s["id"]) or {}
         rows.append(f'<tr><td><a href="{H.surl(s)}">{html.escape(s["n"])}</a><span class="sr-sub">{"Independent" if s["t"] == "I" else "Public"}'
                     f'{" · French immersion" if s["fi"] else ""}{" · " + format(e["en"], ",") + " students" if e.get("en") else ""}</span></td>'
-                    f'<td class="sr-num"><b>{H.rt(s)}</b></td><td>{cr or "Not listed"}</td></tr>')
+                    f'<td class="sr-num"><b>{H.rt(s)}</b></td><td>{cr or "Ask the school"}</td></tr>')
     table = ('<div class="tbl-scroll" role="region" aria-label="Schools" tabindex="0"><table class="sr-table"><thead><tr><th>School</th><th>Rating</th><th>Before and after school care</th></tr></thead><tbody>'
              + "".join(rows) + "</tbody></table></div>") if rows else "<p>No elementary schools with test results are inside this neighbourhood's boundary.</p>"
     top = next((s for s in pub if H.RULES.top_ok(s)), None)

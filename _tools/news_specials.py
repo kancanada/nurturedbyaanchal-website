@@ -103,6 +103,7 @@ ITEMS.append({
  'blocks': [
   ('p', 'If your child was born in 2022, they can start kindergarten in September 2027. Every B.C. school district sets its own registration dates, and several open in January, '
         'so now is the time to check yours. Here are the dates for ' + str(len(_rows)) + ' districts, each straight from the district\'s own website (checked December 12 to 17, 2026).'),
+  ('p', 'We keep the <a href="/schools/guides/kindergarten-registration-bc/">kindergarten registration guide</a> up to date as districts post new dates, with catchment and French immersion tips. This story is the December 19 snapshot.'),
   ('h', 'Registration dates by district'),
   ('table', ['District', 'Key dates for 2027-28'], _rows, 'Kindergarten 2027-28 registration dates by B.C. school district (sources: each district\'s website, linked in the table)'),
   ('h', 'Before you register'),

@@ -10,11 +10,11 @@
     var L = [['Rating', function (s) { return '<b>' + s.rt.toFixed(1) + '</b> out of 10'; }],
       ['Rank in B.C.', function (s) { return '#' + s.r.toLocaleString() + ' of ' + S.length.toLocaleString(); }],
       ['Students tested', function (s) { return s.p == null ? 'About ' + s.ex : Math.round(s.ex * s.p / 100); }],
-      ['Grades', function (s) { return (X[s.id] || [])[0] || 'Not listed'; }],
+      ['Grades', function (s) { return (X[s.id] || [])[0] || 'Ask the school'; }],
       ['School size', function (s) { var n = (X[s.id] || [])[1]; return n ? n.toLocaleString() + ' students' : 'Not published'; }],
       ['Type', function (s) { return s.t === 'I' ? 'Independent' : 'Public'; }],
-      ['Programs', function (s) { var p = (X[s.id] || [])[2] || []; return p.length ? esc(p.join(', ')) : 'None listed'; }],
-      ['Before and after school care', function (s) { return (X[s.id] || [])[3] || 'Not listed'; }]];
+      ['Programs', function (s) { var p = (X[s.id] || [])[2] || []; return p.length ? esc(p.join(', ')) : 'Ask the school'; }],
+      ['Before and after school care', function (s) { return (X[s.id] || [])[3] || 'Ask the school'; }]];
     if (me) L.push(['Distance from you', function (s) { return s.lat == null ? 'Not mapped' : km(me, s).toFixed(1) + ' km'; }]);
     return L;
   }
