@@ -3447,3 +3447,299 @@ RECIPES += [{'slug': 'masoor-dal-recipe-red-lentil-dal-toddlers',
             'Stir in the sugar (and milk powder) and cook, stirring, until the liquid is gone. Add the rest of the ghee and roast for 8 to 10 '
             'minutes until glossy and deep orange.',
             "Stir in cardamom, top the grown-ups' halwa with nuts and raisins, and serve warm."]}]
+
+
+# Creator-inspired recipes, batch 1 (Dec 20, 2026): our own write-ups of Canadian creators' Instagram videos, credited and embedded.
+# Photos are freely licensed Wikimedia Commons photos of the same dish, credited on the page (not the creators' photos).
+RECIPES += [{'slug': 'jeow-som-steak-salad-recipe-tiffy-cooks',
+  'title': 'Jeow som steak salad: seared steak with a lime, garlic and chilli dressing',
+  'seo_title': 'Jeow som steak salad (inspired by Tiffy Cooks)',
+  'cat': 'Weeknight dinners',
+  'summary': 'A quick sear on a steak, a bowl of tomatoes, cucumber and herbs, and jeow som, the sharp Lao dressing of '
+             'lime, fish sauce, garlic and chilli. Inspired by Vancouver creator Tiffy Cooks.',
+  'prep': 15,
+  'cook': 10,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#B5452F',
+  'source': 'researched',
+  'cuisine': 'Lao',
+  'reel': 'https://www.instagram.com/reel/DfZ99gEucK-/',
+  'creator': {'name': 'Tiffy Cooks',
+              'handle': 'tiffy.cooks',
+              'profile': 'https://www.instagram.com/tiffy.cooks/',
+              'reel_date': '2026-11-06',
+              'views_note': 'more than 6 million views on Instagram (Dec 20, 2026)'},
+  'story': ['Inspired by <a href="https://www.instagram.com/tiffy.cooks/" rel="noopener">Tiffy Cooks '
+            '(@tiffy.cooks)</a>, a Vancouver home cook with 2.3 million Instagram followers. The November Reel of this '
+            'salad passed 6 million views on Instagram, and it is easy to see why: it is a steak dinner that feels '
+            "light, and the dressing does all the work. The video is below, and the full recipe is Tiffy's to share; "
+            'this is our own write-up of the idea.',
+            'Jeow som is a Lao dipping sauce: garlic and fresh chilli crushed or blitzed, then loosened with lime '
+            'juice and fish sauce and balanced with a little sugar. In the video, Tiffy blitzes garlic, red chillies '
+            'and a big handful of cilantro, stirs lime juice, fish sauce and sugar until the sugar dissolves, and '
+            'spoons it over a bowl of tomatoes, cucumber, red onion and mint before the steak goes on top.',
+            "How we wrote this recipe: we took the steps from Tiffy's video and checked the sauce against <a "
+            'href="https://hungryinthailand.com/jeow-som-recipe/" rel="noopener">Hungry in Thailand\'s jeow som</a>, '
+            'which uses equal parts lime juice and fish sauce (2 tablespoons each) with 1 tablespoon sugar and 4 '
+            'cloves garlic. We doubled it so there is enough to dress a salad for four. Steak doneness follows <a '
+            'href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html" '
+            'rel="noopener">Health Canada</a>: 63°C (145°F) in the thickest part for medium-rare.',
+            'For little ones: set aside plain steak strips, cucumber sticks and cherry tomatoes cut into quarters '
+            'before the dressing goes on. Cut round foods like cherry tomatoes into quarters for young children so '
+            "they are easier to chew. Serve the grown-ups' bowls with sticky rice or plain jasmine rice."],
+  'ingredients': ['2 striploin or rib-eye steaks (about 700 g in total), 2.5 cm thick',
+                  '1 tsp salt',
+                  '½ tsp black pepper',
+                  '1 tbsp neutral oil',
+                  '8 cloves garlic',
+                  '2 to 4 red Thai chillies (to taste)',
+                  '1 cup cilantro, leaves and tender stems',
+                  '¼ cup lime juice (2 to 3 limes)',
+                  '¼ cup fish sauce',
+                  '2 tbsp sugar',
+                  '2 cups cherry tomatoes, halved',
+                  '1 English cucumber, chopped',
+                  '½ small red onion, thinly sliced',
+                  '½ cup mint leaves'],
+  'steps': ['Take the steaks out of the fridge 20 minutes before cooking, pat them dry and season both sides with salt '
+            'and pepper.',
+            'Make the jeow som: blitz the garlic, chillies and cilantro in a small chopper until finely chopped. Stir '
+            'the lime juice, fish sauce and sugar in a bowl until the sugar dissolves, then stir in the garlic '
+            'mixture.',
+            'Heat the oil in a heavy pan over high heat. Sear the steaks about 3 minutes a side for medium-rare, until '
+            'a thermometer in the thickest part reads 63°C. Rest them on a board for 5 minutes.',
+            'Put the tomatoes, cucumber, red onion and mint in a large bowl. Take out any plain portions for the kids '
+            'now.',
+            'Cut the steak into bite-size cubes, add it to the bowl, spoon over the jeow som and toss. Serve right '
+            'away with rice.'],
+  'image': 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Thai_Beef_Salad_%2828321669714%29.jpg',
+  'credit': 'A Thai beef salad, close to this one. Photo: <a '
+            'href="https://commons.wikimedia.org/wiki/File:Thai_Beef_Salad_(28321669714).jpg" rel="noopener">Sharon '
+            'Chen</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, '
+            "via Wikimedia Commons. Not the creator's photo."},
+ {'slug': 'mango-sago-recipe-4-ingredients-tiffy-cooks',
+  'title': 'Mango sago: 4-ingredient mango coconut tapioca dessert',
+  'seo_title': 'Mango sago in 4 ingredients (inspired by Tiffy Cooks)',
+  'cat': 'Weekend',
+  'summary': 'Ripe mango blended with coconut milk and a little condensed milk, stirred through chewy little tapioca '
+             'pearls. A cool, creamy dessert inspired by Vancouver creator Tiffy Cooks.',
+  'prep': 15,
+  'cook': 25,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#E8A317',
+  'source': 'researched',
+  'cuisine': 'Hong Kong',
+  'reel': 'https://www.instagram.com/reel/C87OgQEpzwG/',
+  'creator': {'name': 'Tiffy Cooks',
+              'handle': 'tiffy.cooks',
+              'profile': 'https://www.instagram.com/tiffy.cooks/',
+              'reel_date': '2024-07-02',
+              'views_note': 'more than 3.5 million views on Instagram (Dec 20, 2026)'},
+  'story': ['Inspired by <a href="https://www.instagram.com/tiffy.cooks/" rel="noopener">Tiffy Cooks '
+            "(@tiffy.cooks)</a>, the Vancouver creator who made this one summer for Tiffy's dad, who wanted something "
+            'cool and easy to eat. The Reel has more than 3.5 million views. Watch it below; this is our own write-up.',
+            'Mango sago is a Hong Kong dessert-shop favourite: small tapioca pearls (sago) cooked until clear and '
+            'chewy, then folded into a cold mango and coconut cream. In the video, Tiffy boils the pearls until '
+            'see-through, blends mango with coconut milk, condensed milk and ice, and tops each glass with mango '
+            'cubes. Tiffy notes you can swap the condensed milk for any sweetener you like.',
+            'How we wrote this recipe: amounts and pearl cooking times are checked against <a '
+            'href="https://thewoksoflife.com/mango-sago/" rel="noopener">The Woks of Life</a>, which simmers ½ cup '
+            'small tapioca pearls in 4 cups of boiling water for about 20 minutes, rests them covered if the centres '
+            'are still white, then rinses them in cold water. We use the same pearl amount for four glasses.',
+            'For little ones: it is mango and coconut, so most kids love it. Make sure every pearl is fully clear and '
+            'soft, use less condensed milk (or none, if the mangoes are sweet), and stay with your child while they '
+            'eat. Alphonso or Ataulfo (honey) mangoes from the South Asian grocery give the brightest colour.'],
+  'ingredients': ['½ cup small tapioca pearls (sago)',
+                  '8 cups water, for boiling',
+                  '3 ripe mangoes',
+                  '1 cup coconut milk (about ½ a 400 mL can)',
+                  '¼ cup sweetened condensed milk, or to taste',
+                  '1 cup ice'],
+  'steps': ["Bring a large pot of water to a full boil. Pour in the tapioca pearls while stirring so they don't stick.",
+            'Simmer for about 20 minutes, stirring now and then, until the pearls are almost clear. If they still have '
+            'white centres, turn off the heat, cover and let them sit 10 minutes more.',
+            'Drain the pearls, rinse them under cold water and leave them in a bowl of cold water while you make the '
+            'mango cream.',
+            'Cut the mangoes. Set aside about 1 cup of small cubes for the top and put the rest in a blender with the '
+            'coconut milk, condensed milk and ice. Blend until smooth and taste for sweetness.',
+            'Drain the pearls well and stir them into the mango cream. Spoon into glasses, top with the mango cubes '
+            'and serve cold. Eat it the same day, as the pearls firm up in the fridge.'],
+  'image': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Mango_Sago%2C_June_2025.jpg/1280px-Mango_Sago%2C_June_2025.jpg',
+  'credit': 'Mango sago. Photo: <a href="https://commons.wikimedia.org/wiki/File:Mango_Sago,_June_2025.jpg" '
+            'rel="noopener">Ralff Nestor Nacor</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+            'rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons. Not the creator\'s photo.'},
+ {'slug': 'japanese-egg-sando-recipe-fried-bread-eating-with-kirby',
+  'title': 'Japanese egg sando with golden pan-fried bread',
+  'seo_title': 'Japanese egg sando, crispy fried bread (inspired by Eating with Kirby)',
+  'cat': 'Lunchbox',
+  'summary': 'Creamy Japanese-style egg salad stuffed into thick white bread that has been pan-fried until crisp and '
+             'golden. A viral Tokyo-style sando, inspired by Vancouver creator Kirby Ip.',
+  'prep': 15,
+  'cook': 20,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#D4A017',
+  'source': 'researched',
+  'cuisine': 'Japanese',
+  'reel': 'https://www.instagram.com/reel/DgSxE7uPhm9/',
+  'creator': {'name': 'Kirby Ip (Eating with Kirby)',
+              'handle': 'eatingwithkirby',
+              'profile': 'https://www.instagram.com/eatingwithkirby/',
+              'reel_date': '2026-11-28',
+              'views_note': 'about 258,000 views and 2,700 comments on Instagram (Dec 20, 2026)'},
+  'story': ['Inspired by <a href="https://www.instagram.com/eatingwithkirby/" rel="noopener">Kirby Ip '
+            '(@eatingwithkirby)</a>, a Vancouver food creator with more than 500,000 followers. Kirby says this one '
+            'video brought 10,000 new followers. The Reel is below; this is our own write-up of the sandwich.',
+            'In the video, Kirby recreates a Tokyo-style egg sando: eggs boiled and chilled in ice water, mashed into '
+            'a creamy egg salad, and packed into a thick slice of white bread that has been fried in a pan until it is '
+            'crisp and deep golden all over, then slit open into a pocket. The crunch of the bread against the soft '
+            'filling is the whole point.',
+            'How we wrote this recipe: the egg salad follows the classic Japanese ratio from <a '
+            'href="https://www.justonecookbook.com/japanese-egg-sandwich/" rel="noopener">Just One Cookbook</a>, which '
+            'boils eggs for 12 minutes, cools them in ice water and mixes 3 eggs with 2 tablespoons Kewpie mayonnaise, '
+            '2 teaspoons milk and a pinch each of sugar, salt and pepper. We scaled it to 8 eggs for four sandwiches.',
+            'For lunchboxes: pack the egg salad cold with an ice pack and eat it within a few hours, or fill the bread '
+            'just before eating so it stays crisp. For toddlers, skip the frying, use soft bread with the crusts off '
+            'and cut it into small strips.'],
+  'ingredients': ['8 large eggs',
+                  '⅓ cup Kewpie (Japanese) mayonnaise',
+                  '2 tbsp milk',
+                  '½ tsp sugar (optional)',
+                  '½ tsp salt',
+                  '¼ tsp black pepper',
+                  '4 thick slices white bread or shokupan (about 3 cm thick)',
+                  '3 tbsp neutral oil or butter, for frying',
+                  '1 tbsp chopped chives or parsley, to finish'],
+  'steps': ['Put the eggs in a pot, cover them with cold water by 2.5 cm and bring to a boil over medium heat. Boil '
+            'for 12 minutes, then move them to a bowl of ice water until cold.',
+            'Peel the eggs. Mash the yolks with the mayonnaise, milk, sugar, salt and pepper until smooth, then chop '
+            'the whites and fold them in.',
+            'Heat half the oil or butter in a frying pan over medium heat. Fry the bread slices until crisp and '
+            'golden, about 2 to 3 minutes a side, adding the rest of the oil as you flip. Let them cool for a minute.',
+            'Cut each slice in half on the diagonal and use a small knife to cut a pocket into the cut side of each '
+            'half.',
+            'Spoon the egg salad into the pockets, sprinkle with chives and eat while the bread is still crisp.'],
+  'image': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Egg_Sandwich_001.jpg/1280px-Egg_Sandwich_001.jpg',
+  'credit': 'A classic Japanese egg sandwich (this recipe pan-fries the bread). Photo: <a '
+            'href="https://commons.wikimedia.org/wiki/File:Egg_Sandwich_001.jpg" rel="noopener">Ocdp</a>, <a '
+            'href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a>, via Wikimedia '
+            "Commons. Not the creator's photo."},
+ {'slug': 'magic-bars-recipe-6-ingredients-basics-with-bails',
+  'title': '6-ingredient magic bars (Christmas magic cookie bars)',
+  'seo_title': '6-ingredient magic bars (inspired by Basics with Bails)',
+  'cat': 'Weekend',
+  'summary': 'A buttery crumb base, walnuts, coconut and chocolate chips, all held together by a can of sweetened '
+             "condensed milk. An old-fashioned holiday bar inspired by B.C. creator Bailey Campbell's grandmother's "
+             'recipe.',
+  'prep': 10,
+  'cook': 30,
+  'servings': 16,
+  'yield': '16 bars',
+  'date': '2026-12-20',
+  'colour': '#5C3A21',
+  'source': 'researched',
+  'freezer': True,
+  'cuisine': 'Canadian',
+  'reel': 'https://www.instagram.com/reel/De3Ab5FzMNw/',
+  'creator': {'name': 'Bailey Campbell (Basics with Bails)',
+              'handle': 'basicswithbails',
+              'profile': 'https://www.instagram.com/basicswithbails/',
+              'reel_date': '2026-10-23',
+              'views_note': 'more than 200,000 views on Instagram (Dec 20, 2026)'},
+  'story': ['Inspired by <a href="https://www.instagram.com/basicswithbails/" rel="noopener">Bailey Campbell '
+            '(@basicswithbails)</a>, a B.C. creator with more than 660,000 followers who shares simple, high-protein '
+            "and holiday recipes. The video calls these bars one of Bailey's grandmother's famous holiday recipes. The "
+            'Reel is below; this is our own write-up.',
+            'Magic bars (also called magic cookie bars or seven-layer bars) have been a Canadian holiday-tray staple '
+            'for decades. In the video, Bailey stirs crumbs with melted butter, presses them into a lined square pan, '
+            'scatters walnuts, coconut and chocolate chips on top, pours over sweetened condensed milk and bakes it '
+            'until golden. Bailey uses a gluten-free crumb; any graham or digestive crumb works.',
+            'How we wrote this recipe: we checked the layers and baking against <a '
+            'href="https://www.robinhood.ca/En/Recipes/Magic-Cookie-Bars" rel="noopener">Robin Hood\'s Magic Cookie '
+            'Bars</a>, which uses 2 cups graham crumbs, ¾ cup melted butter, a can of condensed milk and 1⅓ cups each '
+            'of nuts, chocolate chips and coconut in a 9 by 13 inch pan at 350°F (180°C) for 25 to 30 minutes. Ours is '
+            'sized for a 9 inch square pan and stays at 6 ingredients.',
+            'For little ones: whole nuts are a choking risk for children under 4, so leave out the walnuts (or chop '
+            'them very finely) if small children will be eating them, and check for nut allergies before bringing a '
+            'tray to school or daycare.'],
+  'ingredients': ['1½ cups graham or digestive cookie crumbs (gluten-free if needed)',
+                  '½ cup butter, melted',
+                  '1 cup walnuts, chopped',
+                  '1 cup sweetened shredded coconut',
+                  '1 cup semi-sweet chocolate chips',
+                  '1 can (300 mL) sweetened condensed milk'],
+  'steps': ['Heat the oven to 350°F (180°C). Line a 9 inch square pan with parchment, leaving some hanging over the '
+            'sides.',
+            'Stir the crumbs and melted butter together and press firmly into the pan with the back of a spoon.',
+            'Scatter the walnuts, then the coconut, then the chocolate chips evenly over the base.',
+            'Pour the condensed milk evenly over the top, getting it right to the edges.',
+            'Bake for 25 to 30 minutes, until the edges are golden. Cool completely in the pan (chill 1 hour for neat '
+            'edges), lift out and cut into 16 bars.',
+            'To freeze: wrap the cut bars well and freeze for up to 3 months. Thaw at room temperature.'],
+  'image': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Layered_bar.jpg/1280px-Layered_bar.jpg',
+  'credit': 'A magic cookie bar, similar to these. Photo: <a href="https://commons.wikimedia.org/wiki/File:Layered_bar.jpg" '
+            'rel="noopener">ChildofMidnight</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" '
+            'rel="noopener license">CC BY-SA 3.0</a>, via Wikimedia Commons. Not the creator\'s photo.'},
+ {'slug': 'mysore-masala-dosa-red-chutney-recipe-spiced-up-by-shikha',
+  'title': 'Mysore masala dosa red chutney: no-cook garlic chilli chutney',
+  'seo_title': 'Mysore masala dosa chutney (inspired by Spiced Up by Shikha)',
+  'cat': 'Breakfast',
+  'summary': 'The spicy, tangy, slightly sweet red chutney that gets spread inside a Mysore masala dosa. Soaked dried '
+             'chillies, garlic and roasted chana dal, blended smooth in minutes. Inspired by Ontario creator Shikha.',
+  'prep': 25,
+  'cook': 2,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#C1381A',
+  'source': 'researched',
+  'cuisine': 'South Indian',
+  'reel': 'https://www.instagram.com/reel/DCanEL5udDG/',
+  'creator': {'name': 'Shikha (Spiced Up by Shikha)',
+              'handle': 'spicedup_by_shikha',
+              'profile': 'https://www.instagram.com/spicedup_by_shikha/',
+              'reel_date': '2024-11-15',
+              'views_note': 'more than 14 million views on Instagram (Dec 20, 2026)'},
+  'story': ['Inspired by <a href="https://www.instagram.com/spicedup_by_shikha/" rel="noopener">Shikha '
+            '(@spicedup_by_shikha)</a>, a Kitchener, Ontario home cook who shares Gujarati and South Indian recipes. '
+            'The Reel of this chutney has more than 14 million views. Watch it below; this is our own write-up.',
+            'Mysore masala dosa is a crisp dosa with a fiery red chutney spread on the inside before the potato '
+            'filling goes in. In the video, Shikha blends soaked dried red chillies with garlic, coriander and cumin '
+            'seeds, curry leaves, roasted chana dal, tamarind, a little jaggery and salt into a thick, smooth paste, '
+            'then spreads it over a dosa on the tawa.',
+            'How we wrote this recipe: amounts are checked against <a '
+            'href="https://www.vegrecipesofindia.com/red-chutney-for-dosa/" rel="noopener">Veg Recipes of India\'s red '
+            'dosa chutney</a> (Dassana Amit), which uses mild Kashmiri chillies for colour, soaks them 20 to 30 '
+            'minutes in hot water, and keeps the chutney in the fridge for 1 to 2 days. We use a mix of Kashmiri and '
+            'Byadgi chillies so it is red but not overpowering, and we toast the coriander and cumin seeds for a '
+            'minute first (Shikha blends them straight in), which takes the raw edge off the spices.',
+            'For little ones: this chutney is hot and raw-garlicky, so it is one for the grown-ups. Give the kids a '
+            'plain dosa with coconut chutney or the potato filling.'],
+  'ingredients': ['10 dried red chillies (Kashmiri or Byadgi, or a mix), stems and most seeds removed',
+                  '1 cup hot water, for soaking',
+                  '7 cloves garlic',
+                  '1 tbsp coriander seeds',
+                  '1 tsp cumin seeds',
+                  '8 curry leaves',
+                  '2 tbsp roasted chana dal (dalia)',
+                  '1 tsp tamarind (seedless), or 1 tsp tamarind paste',
+                  '1 tsp jaggery, grated',
+                  '½ tsp salt, or to taste',
+                  '3 to 4 tbsp water, for blending'],
+  'steps': ['Soak the dried chillies in the hot water for 20 to 30 minutes, until soft. Drain, keeping a little of the '
+            'soaking water.',
+            'Toast the coriander and cumin seeds in a dry pan over medium heat for 1 to 2 minutes, until fragrant. Let '
+            'them cool.',
+            'Put the chillies, toasted seeds, garlic, curry leaves, roasted chana dal, tamarind, jaggery and salt in a '
+            'small blender jar.',
+            'Blend to a thick, smooth paste, adding water a spoon at a time (use the soaking water for a deeper '
+            'colour). It should spread like soft butter.',
+            'Taste and adjust the salt, jaggery or tamarind so it is spicy, tangy and a little sweet.',
+            'Spread a thin layer inside a dosa on the hot pan before adding the potato filling. Keep leftovers covered '
+            'in the fridge for up to 2 days.'],
+  'image': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Mysore_masala_dosa_in_Mysuru%2C_July_2013.jpg/1280px-Mysore_masala_dosa_in_Mysuru%2C_July_2013.jpg',
+  'credit': 'A Mysore masala dosa in Mysuru, India. Photo: <a '
+            'href="https://commons.wikimedia.org/wiki/File:Mysore_masala_dosa_in_Mysuru,_July_2013.jpg" '
+            'rel="noopener">Sunnya343</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener '
+            'license">CC BY-SA 4.0</a>, via Wikimedia Commons. Not the creator\'s photo.'}]

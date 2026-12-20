@@ -852,3 +852,193 @@ EXTRAS.update({'masoor-dal-recipe-red-lentil-dal-toddlers': {'name': 'masoor dal
                                                                     "Keep it covered in the fridge for up to 4 days, in line with Health Canada's "
                                                                     'advice on leftovers, or freeze it for up to a month, as Veg Recipes of India '
                                                                     'suggests. Thaw it in the fridge and warm it before serving.')]}})
+
+
+# Creator-inspired recipes, batch 1 (Dec 20, 2026)
+EXTRAS.update({'jeow-som-steak-salad-recipe-tiffy-cooks': {'name': 'jeow som steak salad',
+                                             'about': 'Jeow som (also spelled jaew som) is a sour, spicy dipping sauce '
+                                                      'from Laos made with garlic, chilli, lime juice and fish sauce. '
+                                                      'It is traditionally served with sticky rice and grilled meat. '
+                                                      'Tossed through seared steak, tomatoes, cucumber and herbs, it '
+                                                      'becomes a fresh, fast main-course salad.',
+                                             'subs': [('Fish sauce',
+                                                       'Light soy sauce with a pinch more salt, for a fish-free '
+                                                       'dressing'),
+                                                      ('Steak', 'Grilled chicken thighs or firm tofu'),
+                                                      ('Thai chillies', '1 red jalapeño for a milder heat')],
+                                             'tips': ['Dry the steak well with paper towel before seasoning. A dry '
+                                                      'surface browns; a wet one steams.',
+                                                      'Use a thermometer: 63°C in the thickest part is medium-rare, as '
+                                                      'Health Canada advises for whole cuts of beef.',
+                                                      'Rest the steak for 5 minutes before cutting so the juices stay '
+                                                      'in the meat.',
+                                                      "Stir the dressing until you can't feel any sugar on the spoon, "
+                                                      'then taste. It should be sour first, then salty, then hot.'],
+                                             'faqs': [('What is jeow som made of?',
+                                                       'Garlic, fresh chillies, lime juice, fish sauce and a little '
+                                                       'sugar. Many cooks add cilantro, as Tiffy Cooks does in the '
+                                                       'video.'),
+                                                      ('What cut of steak is best?',
+                                                       'A well-marbled steak that cooks fast, such as striploin, '
+                                                       'rib-eye or flank. Flank should be sliced thinly across the '
+                                                       'grain.'),
+                                                      ('Can I make the dressing ahead?',
+                                                       'Yes. It keeps covered in the fridge for a day. The garlic gets '
+                                                       'stronger as it sits, so add the cilantro just before serving '
+                                                       'if you make it early.'),
+                                                      ('Is this salad gluten-free?',
+                                                       'Fish sauce is usually gluten-free, but check the label. The '
+                                                       'salad has no other gluten.')]},
+ 'mango-sago-recipe-4-ingredients-tiffy-cooks': {'name': 'mango sago',
+                                                 'about': 'Mango sago is a chilled Hong Kong-style dessert of small '
+                                                          'tapioca pearls folded into a blended mango and coconut milk '
+                                                          'cream. Sago and tapioca pearls are often used as the same '
+                                                          'name in Canadian grocery stores. Look for small white '
+                                                          'pearls, about 2 mm across.',
+                                                 'subs': [('Sweetened condensed milk',
+                                                           'Maple syrup or sugar, or leave it out if the mangoes are '
+                                                           'very sweet'),
+                                                          ('Coconut milk', 'Evaporated milk or whole milk'),
+                                                          ('Fresh mango', 'Frozen mango chunks, thawed')],
+                                                 'tips': ['Add the pearls only once the water is at a full rolling '
+                                                          'boil, and stir straight away, or they clump.',
+                                                          'Rinsing the cooked pearls in cold water washes off the '
+                                                          'extra starch and stops them sticking together.',
+                                                          'Taste the mango cream cold. Cold food tastes less sweet, so '
+                                                          'you may want a little more condensed milk.',
+                                                          'Serve it on the day you make it. Tapioca pearls turn firm '
+                                                          'and chalky after a night in the fridge.'],
+                                                 'faqs': [('Is sago the same as tapioca pearls?',
+                                                           'True sago comes from the sago palm, but in most Canadian '
+                                                           'stores the small white pearls sold as sago are tapioca, '
+                                                           'made from cassava. Either works here.'),
+                                                          ('Why are my tapioca pearls still white in the middle?',
+                                                           'They need more time. Turn off the heat, cover the pot and '
+                                                           'let them sit in the hot water for 10 more minutes, as The '
+                                                           'Woks of Life suggests.'),
+                                                          ('Can I make mango sago ahead?',
+                                                           'Make the mango cream up to a day ahead and keep it in the '
+                                                           'fridge. Cook the pearls and mix them in a few hours before '
+                                                           'serving.'),
+                                                          ('Is mango sago dairy-free?',
+                                                           'Only if you swap the condensed milk for a non-dairy '
+                                                           'sweetener. Coconut milk itself is dairy-free.')]},
+ 'japanese-egg-sando-recipe-fried-bread-eating-with-kirby': {'name': 'Japanese egg sando',
+                                                             'about': 'A tamago sando is a Japanese egg salad '
+                                                                      'sandwich, made famous by Japanese convenience '
+                                                                      'stores. The filling is rich and creamy thanks '
+                                                                      'to Kewpie mayonnaise, which is made with egg '
+                                                                      'yolks and rice vinegar. This version stuffs it '
+                                                                      'into thick white bread that has been pan-fried '
+                                                                      'until crisp.',
+                                                             'subs': [('Kewpie mayonnaise',
+                                                                       'Regular mayonnaise with a few drops of rice '
+                                                                       'vinegar and a pinch of sugar'),
+                                                                      ('Shokupan',
+                                                                       'Thick-sliced white sandwich bread or brioche'),
+                                                                      ('Milk', 'A little more mayonnaise')],
+                                                             'tips': ['Eggs that are about a week old peel more easily '
+                                                                      'than very fresh ones.',
+                                                                      'Mash the yolks into the mayonnaise first, then '
+                                                                      'fold in the chopped whites. This gives the '
+                                                                      'creamy-and-chunky texture of a Japanese egg '
+                                                                      'sando.',
+                                                                      'Fry the bread over medium heat, not high, so it '
+                                                                      'turns golden all the way through without '
+                                                                      'burning.',
+                                                                      'Fill the bread right before eating so it stays '
+                                                                      'crisp.'],
+                                                             'faqs': [('How long should I boil eggs for egg salad?',
+                                                                       'About 12 minutes from when the water boils, '
+                                                                       'then straight into ice water, as Just One '
+                                                                       'Cookbook does. This gives a fully set but '
+                                                                       'still tender yolk.'),
+                                                                      ('Can I make the egg salad ahead?',
+                                                                       'Yes. Keep it covered in the fridge for up to 2 '
+                                                                       "days and don't leave it out at room "
+                                                                       'temperature for more than 2 hours.'),
+                                                                      ('Is store-bought mayonnaise safe in pregnancy?',
+                                                                       'Most store-bought mayonnaise is made with '
+                                                                       'pasteurized eggs, but check the label, and ask '
+                                                                       "your doctor or midwife if you're unsure."),
+                                                                      ('Can I bake the bread instead of frying it?',
+                                                                       'Yes. Brush both sides with melted butter and '
+                                                                       'bake at 400°F (200°C) for about 10 minutes, '
+                                                                       'turning once.')]},
+ 'magic-bars-recipe-6-ingredients-basics-with-bails': {'name': 'magic bars',
+                                                       'about': 'Magic bars, also called magic cookie bars or '
+                                                                'seven-layer bars, are a no-mix bar made by layering a '
+                                                                'buttery crumb crust with nuts, coconut and chocolate, '
+                                                                'then pouring sweetened condensed milk over the top. '
+                                                                'As they bake, the condensed milk caramelizes and '
+                                                                'glues the layers together.',
+                                                       'subs': [('Walnuts',
+                                                                 'Pecans, or leave them out for a nut-free tray'),
+                                                                ('Graham crumbs',
+                                                                 'Gluten-free graham-style crumbs, digestive biscuits '
+                                                                 'or vanilla wafer crumbs'),
+                                                                ('Chocolate chips',
+                                                                 'Half chocolate chips and half butterscotch chips')],
+                                                       'tips': ['Press the crumb base down firmly so the bars hold '
+                                                                'together when you cut them.',
+                                                                'Pour the condensed milk slowly and right to the '
+                                                                'edges. Dry patches of coconut on top will toast and '
+                                                                'burn.',
+                                                                'Let the bars cool completely, then chill them, before '
+                                                                'cutting. Warm magic bars fall apart.',
+                                                                'Wipe the knife clean between cuts for neat squares.'],
+                                                       'faqs': [('Why are they called magic bars?',
+                                                                 'Because you just layer everything in the pan, with '
+                                                                 'no mixing, and the condensed milk turns it into '
+                                                                 'chewy bars in the oven.'),
+                                                                ('Can I make magic bars in a 9 by 13 pan?',
+                                                                 'Yes. Use about 1⅓ times every amount, as in Robin '
+                                                                 "Hood's version, and bake 25 to 30 minutes."),
+                                                                ('Do magic bars need to be refrigerated?',
+                                                                 'They keep in an airtight container at room '
+                                                                 'temperature for 3 to 4 days, or in the fridge for '
+                                                                 'about a week.'),
+                                                                ('Can I freeze magic bars?',
+                                                                 'Yes. Wrap the cut bars well and freeze for up to 3 '
+                                                                 'months. They thaw in about 30 minutes.')]},
+ 'mysore-masala-dosa-red-chutney-recipe-spiced-up-by-shikha': {'name': 'Mysore masala dosa red chutney',
+                                                               'about': 'Mysore chutney (Mysore masala dosa chutney or '
+                                                                        'red chutney) is a thick, spicy paste of dried '
+                                                                        'red chillies, garlic and roasted chana dal '
+                                                                        'from Karnataka. It is spread on the inside of '
+                                                                        'a dosa as it cooks, which is what turns a '
+                                                                        'masala dosa into a Mysore masala dosa. Some '
+                                                                        'families add onion, coconut or tamarind.',
+                                                               'subs': [('Kashmiri chillies',
+                                                                         'Byadgi chillies, or a few hotter chillies '
+                                                                         'plus paprika for colour'),
+                                                                        ('Jaggery', 'Brown sugar'),
+                                                                        ('Roasted chana dal',
+                                                                         'Unsalted roasted peanuts, for a nuttier '
+                                                                         'chutney')],
+                                                               'tips': ['Remove most of the chilli seeds before '
+                                                                        'soaking. The seeds hold much of the heat and '
+                                                                        'turn the chutney gritty.',
+                                                                        'Blend with as little water as you can. A '
+                                                                        'thick chutney spreads on the dosa without '
+                                                                        'making it soggy.',
+                                                                        'Kashmiri chillies give a deep red colour with '
+                                                                        'gentle heat. Use them as the base and add a '
+                                                                        'few hotter chillies if you like it spicy.'],
+                                                               'faqs': [('What is the difference between Mysore masala '
+                                                                         'dosa and masala dosa?',
+                                                                         'A Mysore masala dosa has a layer of spicy '
+                                                                         'red chutney spread inside it before the '
+                                                                         'potato filling goes in. A plain masala dosa '
+                                                                         'has only the potato filling.'),
+                                                                        ('Can I make this chutney less spicy?',
+                                                                         'Yes. Use only Kashmiri chillies and remove '
+                                                                         'all the seeds, or add 2 tablespoons of '
+                                                                         'grated coconut to soften the heat.'),
+                                                                        ('How long does Mysore chutney keep?',
+                                                                         'Keep it covered in the fridge for 1 to 2 '
+                                                                         'days, as Veg Recipes of India advises. Raw '
+                                                                         "garlic chutneys don't keep long."),
+                                                                        ('Can I use this chutney with other dishes?',
+                                                                         'Yes. It works as a spicy spread for uttapam, '
+                                                                         'idli and toast, or stirred into upma.')]}})

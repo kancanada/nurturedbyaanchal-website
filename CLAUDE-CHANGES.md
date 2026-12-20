@@ -22,6 +22,30 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-20: 5 creator-inspired recipes, with a "yield" field and creator credit
+
+Anuj asked for recipe pages that react to popular Canadian creators' Instagram recipe videos, in our own words and
+our recipe format, crediting and linking each creator, and with real photos ("Recipe pages without any pictures don't make sense").
+
+- **New recipes** (appended at the end of `_tools/content.py` as `RECIPES += [...]`, plus `EXTRAS.update(...)` in
+  `recipe_extras.py`): jeow som steak salad and mango sago (@tiffy.cooks), Japanese egg sando (@eatingwithkirby),
+  6-ingredient magic bars (@basicswithbails), Mysore masala dosa red chutney (@spicedup_by_shikha).
+  Written from the drafts in the project folder (recipes-redesign/creator-batch-1). `source` is `researched`.
+- **New optional recipe fields, read by `build.py`:**
+  - `creator`: `{name, handle, profile, reel_date, views_note}`. The meta line reads "Inspired by @handle ·
+    Researched recipe from Nurtured by Aanchal", the embed link reads "Watch @handle's video on Instagram", keywords
+    name the creator, and no VideoObject is added (the video is theirs, not ours). JSON-LD author stays the site.
+  - `cuisine`: sets `recipeCuisine` (default "Indian"). "Indian recipe, South Asian" keywords only for Indian or South Indian.
+  - `yield`: e.g. `"16 bars"`. Fixed batch: no 2/4 servings switch, amounts shown as written, "Makes 16 bars" in
+    the meta line and card, `recipeYield` "16 bars". Use it for baking and anything cut into pieces.
+- **Photos:** each page uses a freely licensed Wikimedia Commons photo of the same kind of dish, credited in the
+  caption with photographer and licence and "Not the creator's photo". Alt text says "photo of a similar dish".
+  No screenshots or downloads of the creators' posts; their own post is shown with Instagram's embed.
+- **Don't touch:** the credit lines, captions and "Inspired by" bylines. No claim that Aanchal made or tested these.
+- Files: `_tools/build.py` (recipe loop), `_tools/content.py`, `_tools/recipe_extras.py`.
+
+---
+
 ## 2026-12-20: 5 new researched recipes (batch 1) and honest recipe bylines
 
 Anuj asked for the first batch to go live without his review ("take them live once you are done").

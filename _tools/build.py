@@ -334,7 +334,7 @@ CAT_SLUG = dict(RECIPE_CATS)
 import recipe_extra as _RX   # Claude Dec 20: filters, collections, meal plan, toddler box (see CLAUDE-CHANGES.md)
 CAT_INTRO = {}   # Aanchal's 2-3 line intro per category slug; the page shows it only once she writes it
 def r_card(r, lazy=True):
-    alt = f"{EXTRAS_NAME(r)}: recipe title card" if r["image"].startswith("/images/recipes/") else f"{EXTRAS_NAME(r)} (finished dish)"
+    alt = f"{EXTRAS_NAME(r)}: recipe title card" if r["image"].startswith("/images/recipes/") else (f"{EXTRAS_NAME(r)}: photo of a similar dish" if r.get("creator") else f"{EXTRAS_NAME(r)} (finished dish)")
     ing = " ".join(re.sub(r"[^a-z ]", " ", i.lower()) for i in r.get("ingredients", []))
     return (f'<a class="r-card" href="/recipes/{r["slug"]}/" data-s="{html.escape(r["title"].lower() + " " + ing)}" data-t="{r["prep"] + r["cook"]}" data-g="{" ".join(_RX.tags(r))}">'
             f'<img src="{r["image"]}" alt="{html.escape(alt)}"{" loading=\"lazy\"" if lazy else ""}><span class="r-meta">{r["prep"] + r["cook"]} min · serves 4</span>'
@@ -1065,16 +1065,20 @@ def serve_toggle():
             '<button type="button" data-n="4" aria-pressed="true">4</button></div>')
 
 for r in RECIPES:
+    _yield = r.get("yield")                      # e.g. "16 bars": fixed batch, no 2/4 servings switch
+    _tgt = r["servings"] if _yield else 4
+    _cz = r.get("cuisine", "Indian")
+    _cr = r.get("creator")                       # creator-inspired recipe: credit them, keep the site as author
     ld = {"@context": "https://schema.org", "@type": "Recipe", "name": r["title"],
           "author": ({"@type": "Organization", "name": "Nurtured by Aanchal", "url": SITE + "/"} if r.get("source") == "researched" else {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/"}), "description": r["summary"],
           "datePublished": iso(r), "dateModified": iso(r, "updated"),
-          "recipeCuisine": "Indian", "prepTime": mins(r["prep"]), "cookTime": mins(r["cook"]),
-          "totalTime": mins(r["prep"] + r["cook"]), "recipeYield": "4 servings",
-          "recipeIngredient": [ing_text(i, r["servings"], 4) for i in r["ingredients"]],
+          "recipeCuisine": _cz, "prepTime": mins(r["prep"]), "cookTime": mins(r["cook"]),
+          "totalTime": mins(r["prep"] + r["cook"]), "recipeYield": _yield or "4 servings",
+          "recipeIngredient": [ing_text(i, r["servings"], _tgt) for i in r["ingredients"]],
           "recipeCategory": r.get("cat", "Main course"),
-          "keywords": ", ".join(k for k in dict.fromkeys([EXTRAS.get(r["slug"], {}).get("name", r["title"]), r.get("cat", ""), "Indian recipe", "South Asian", "weeknight dinner", "toddler friendly", "working mom recipes"]) if k),
+          "keywords": ", ".join(k for k in dict.fromkeys([EXTRAS.get(r["slug"], {}).get("name", r["title"]), r.get("cat", ""), *(["Indian recipe", "South Asian"] if _cz in ("Indian", "South Indian") else [f"{_cz} recipe"]), *([f"{_cr['name'].split(' (')[0]} recipe", "Instagram recipe"] if _cr else ["weeknight dinner", "toddler friendly", "working mom recipes"])]) if k),
           "recipeInstructions": ([{"@type": "HowToSection", "name": t, "position": si, "itemListElement": [
-                                      {"@type": "HowToStep", "position": i, "text": step_plain(x, r["servings"], 4), "url": f"{SITE}/recipes/{r['slug']}/#step-{si}-{i}"}
+                                      {"@type": "HowToStep", "position": i, "text": step_plain(x, r["servings"], _tgt), "url": f"{SITE}/recipes/{r['slug']}/#step-{si}-{i}"}
                                       for i, (x, _t) in enumerate(with_tips(sub), 1)]} for si, (t, sub) in enumerate(r["method"], 1)] if r.get("method") else
                                   [{"@type": "HowToStep", "position": i, "name": f"Step {i}", "text": s, "url": f"{SITE}/recipes/{r['slug']}/#recipe",
                                   **({"image": absurl(r["image"])} if r.get("image") else {})} for i, s in enumerate(r["steps"], 1)])}
@@ -1085,18 +1089,18 @@ for r in RECIPES:
             ld["image"] = [f"{_b}?w={w}&h={h}&fit=crop&crop=entropy&q=80&auto=format" for w, h in ((1200, 1200), (1200, 900), (1200, 675))]
         else:
             ld["image"] = [_im]
-    if r.get("reel"):
+    if r.get("reel") and not _cr:   # a creator's video is theirs, not ours: no VideoObject
         ld["video"] = {"@type": "VideoObject", "name": r["title"], "description": r["summary"], "embedUrl": r["reel"],
                        "contentUrl": r["reel"], "thumbnailUrl": [absurl(r["image"])] if r.get("image") else [], "uploadDate": r.get("date", "2026-11-24")}
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
     base_n = r["servings"]
-    ing = "".join(f"<li>{ing_html(i, base_n, 4)}</li>" for i in r["ingredients"])
+    ing = "".join(f"<li>{ing_html(i, base_n, _tgt)}</li>" for i in r["ingredients"])
     if r.get("method"):
-        steps = "".join(f'<li><strong>{html.escape(t)}</strong><ol class="sub">' + "".join(f"<li>{step_html(x, r['servings'], 4)}{tip_html(tp, r['servings'], 4)}</li>" for x, tp in with_tips(sub)) + "</ol></li>" for t, sub in r["method"])
+        steps = "".join(f'<li><strong>{html.escape(t)}</strong><ol class="sub">' + "".join(f"<li>{step_html(x, r['servings'], _tgt)}{tip_html(tp, r['servings'], _tgt)}</li>" for x, tp in with_tips(sub)) + "</ol></li>" for t, sub in r["method"])
     else:
         steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
     story = "".join(f"<p>{p if '<a ' in p else html.escape(p)}</p>" for p in r.get("story", []))  # stories may carry source links
-    reel = ig_embed(r["reel"], "Watch the Reel") if r.get("reel") else ""
+    reel = ig_embed(r["reel"], f"Watch @{html.escape(_cr['handle'])}'s video on Instagram" if _cr else "Watch the Reel") if r.get("reel") else ""
     aff = '<p class="note">This post has affiliate links. See the <a href="/disclosure/">disclosure</a>.</p>' if r.get("affiliate") else ""
     ing_count = len(r["ingredients"])
     x = EXTRAS.get(r["slug"], {})
@@ -1108,7 +1112,7 @@ for r in RECIPES:
     if r.get("method"):
         howto = "".join(
             f'<li class="stage"><h3><span class="hs-n">{si}</span>{html.escape(t)}</h3><ol class="sub">'
-            + "".join(f'<li id="step-{si}-{i}"><span class="sub-n">{si}.{i}</span><p>{step_html(x, r["servings"], 4)}{tip_html(tp, r["servings"], 4)}</p></li>' for i, (x, tp) in enumerate(with_tips(sub), 1))
+            + "".join(f'<li id="step-{si}-{i}"><span class="sub-n">{si}.{i}</span><p>{step_html(x, r["servings"], _tgt)}{tip_html(tp, r["servings"], _tgt)}</p></li>' for i, (x, tp) in enumerate(with_tips(sub), 1))
             + "</ol></li>" for si, (t, sub) in enumerate(r["method"], 1))
     else:
         howto = "".join(f'<li><span class="hs-n">{i}</span><p>{html.escape(st)}</p></li>' for i, st in enumerate(r["steps"], 1))
@@ -1120,12 +1124,14 @@ for r in RECIPES:
     toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in [("about", "What is it"), ("tips", "Expert tips"), ("faqs", "FAQs"), ("ingredients", "Ingredients"), ("how", "How to make it")])
     _dates = f'Published <time datetime="{iso(r)[:10]}">{html.escape(r.get("date_label") or _dlabel(r["date"]))}</time>' + (
         f' · Updated <time datetime="{iso(r, "updated")[:10]}">{html.escape(r["updated_label"])}</time>' if r.get("updated") and r.get("updated_label") else "")
+    _credit = (f'Inspired by <a href="{html.escape(_cr["profile"])}" rel="noopener">@{html.escape(_cr["handle"])}</a> · ' if _cr else "")
+    _serves = f"Makes {html.escape(_yield)}" if _yield else "Serves 4 (switch to 2 in the card)"
     write(f'/recipes/{r["slug"]}/', head(r.get("seo_title") or r["title"], r["summary"], f'/recipes/{r["slug"]}/', extra + crumbs("Recipes", "/recipes/", r["title"], f'/recipes/{r["slug"]}/') + f'<meta property="og:image" content="{absurl(r["image"])}">\n')
           + header("/recipes/") + page_title(html.escape(r["title"]), html.escape(r["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post rp">
-    <p class="meta-line">{"Researched recipe from Nurtured by Aanchal" if r.get("source") == "researched" else "By Aanchal Bathija"} · <a href="/recipes/{CAT_SLUG.get(r.get("cat",""), "")}/">{html.escape(r.get("cat",""))}</a> · {r["prep"] + r["cook"]} min · Serves 4 (switch to 2 in the card)<br>{_dates}</p>
+    <p class="meta-line">{_credit}{"Researched recipe from Nurtured by Aanchal" if r.get("source") == "researched" else "By Aanchal Bathija"} · <a href="/recipes/{CAT_SLUG.get(r.get("cat",""), "")}/">{html.escape(r.get("cat",""))}</a> · {r["prep"] + r["cook"]} min · {_serves}<br>{_dates}</p>
     <p class="jump"><a class="btn" href="#recipe">Jump to recipe</a> <button class="btn btn-ghost-dark" onclick="window.print()">Print recipe</button></p>
-    <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(EXTRAS_NAME(r))}{': recipe title card' if r['image'].startswith('/images/recipes/') else ' (finished dish)'}">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
+    <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(EXTRAS_NAME(r))}{': recipe title card' if r['image'].startswith('/images/recipes/') else (': photo of a similar dish' if _cr else ' (finished dish)')}">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
     {aff}
     {_RX.toddler_box(r)}
     <nav class="rp-toc" aria-label="On this page"><strong>On this page</strong><ul>{toc}</ul></nav>
@@ -1137,8 +1143,8 @@ for r in RECIPES:
     <div class="recipe-card" id="recipe">
       <h2>{html.escape(r["title"])}</h2>
       <p class="rc-sum">{html.escape(r["summary"])}</p>
-      <dl class="r-facts"><div><dt>Prep</dt><dd>{r["prep"]} min</dd></div><div><dt>Cook</dt><dd>{r["cook"]} min</dd></div><div><dt>Total</dt><dd>{r["prep"] + r["cook"]} min</dd></div><div><dt>Serves</dt><dd class="serves-n">4</dd></div></dl>
-      <div class="rc-tools" data-base="{base_n}">{serve_toggle()}{unit_toggle()}</div>
+      <dl class="r-facts"><div><dt>Prep</dt><dd>{r["prep"]} min</dd></div><div><dt>Cook</dt><dd>{r["cook"]} min</dd></div><div><dt>Total</dt><dd>{r["prep"] + r["cook"]} min</dd></div>{f"<div><dt>Makes</dt><dd>{html.escape(_yield)}</dd></div>" if _yield else '<div><dt>Serves</dt><dd class="serves-n">4</dd></div>'}</dl>
+      <div class="rc-tools" data-base="{base_n}">{"" if _yield else serve_toggle()}{unit_toggle()}</div>
       <h3 id="ingredients">Ingredients</h3><ul class="ing">{ing}</ul>
       <h3 id="how">Method</h3><ol class="howto{' staged' if r.get('method') else ''}">{_RX.highlight_step(howto, r)}</ol>
       {_RX.card_tools(r, SITE)}
