@@ -297,11 +297,12 @@ write("/about/", head("About Aanchal", "Aanchal Bathija is a working mom in Vanc
 RECIPE_CATS = [("Weeknight dinners", "weeknight-dinners"), ("Toddler meals", "toddler"), ("Lunchbox", "lunchbox"),
                ("Breakfast", "breakfast"), ("Weekend", "weekend")]
 CAT_SLUG = dict(RECIPE_CATS)
+import recipe_extra as _RX   # Claude Dec 20: filters, collections, meal plan, toddler box (see CLAUDE-CHANGES.md)
 CAT_INTRO = {}   # Aanchal's 2-3 line intro per category slug; the page shows it only once she writes it
 def r_card(r, lazy=True):
     alt = f"{EXTRAS_NAME(r)} (finished dish)"
     ing = " ".join(re.sub(r"[^a-z ]", " ", i.lower()) for i in r.get("ingredients", []))
-    return (f'<a class="r-card" href="/recipes/{r["slug"]}/" data-s="{html.escape(r["title"].lower() + " " + ing)}" data-t="{r["prep"] + r["cook"]}">'
+    return (f'<a class="r-card" href="/recipes/{r["slug"]}/" data-s="{html.escape(r["title"].lower() + " " + ing)}" data-t="{r["prep"] + r["cook"]}" data-g="{" ".join(_RX.tags(r))}">'
             f'<img src="{r["image"]}" alt="{html.escape(alt)}"{" loading=\"lazy\"" if lazy else ""}><span class="r-meta">{r["prep"] + r["cook"]} min · serves 4</span>'
             f'<h3>{html.escape(r["title"])}</h3></a>')
 def EXTRAS_NAME(r):
@@ -333,7 +334,7 @@ _recipe_search_js = """<script>(function(){var q=document.getElementById('rQ');i
 document.querySelectorAll('.r-all .r-card').forEach(function(c){var ok=!v||c.dataset.s.indexOf(v)>-1;c.hidden=!ok;if(ok)n++});
 document.querySelectorAll('.r-all .r-cat').forEach(function(h){var g=h.nextElementSibling,any=[].some.call(g.children,function(c){return !c.hidden});h.hidden=g.hidden=!any});
 document.getElementById('rNone').hidden=n>0;document.querySelector('.r-quick').hidden=!!v})})();</script>"""
-recipes_body = (cat_chips() + _recipe_search + f'<div class="r-quick"><h2 class="r-cat">Tonight in 30 minutes</h2><div class="r-grid scroller">{"".join(r_card(r, lazy=(i > 1)) for i, r in enumerate(_quick))}</div></div>'
+recipes_body = (cat_chips() + _recipe_search + _RX.filter_bar() + _RX.collection_links() + _RX.season_row(RECIPES, r_card) + f'<div class="r-quick"><h2 class="r-cat">Tonight in 30 minutes</h2><div class="r-grid scroller">{"".join(r_card(r, lazy=(i > 1)) for i, r in enumerate(_quick))}</div></div>'
                 + f'<div class="r-all">{recipe_grid(RECIPES)}</div>') if RECIPES else """<div class="soon">
       <h3>The first recipes are on their way</h3>
       <p>Each one will have prep and cook times, ingredients, steps and the Reel where I make it.</p>
@@ -354,7 +355,7 @@ write("/recipes/", head("Recipes", "Weeknight South Asian dinners and toddler me
       </div>
     </div>
 </div></section>
-""" + NEWS + footer(_recipe_search_js))
+""" + NEWS + footer(_RX.FILTER_JS))
 
 for _c, _s in RECIPE_CATS:
     _items = [r for r in RECIPES if r.get("cat") == _c]
@@ -372,9 +373,12 @@ for _c, _s in RECIPE_CATS:
     {f'<p class="r-cat-intro">{_intro}</p>' if _intro else '<!-- Intro for this category: Aanchal to write (2-3 lines) -->'}
     {cat_chips(_s)}
     <div class="r-grid">{"".join(r_card(r) for r in _items)}</div>
+    {'<p>Starting kindergarten in September? <a href="/schools/guides/kindergarten-registration-bc/">Kindergarten registration dates in B.C.</a></p>' if _s == "lunchbox" else ""}
+    {_RX.collection_links()}
     <p><a href="/recipes/">All recipes</a></p>
 </div></section>
 """ + NEWS + footer())
+_RX.build(globals())
 
 # ================= BLOG =================
 ALBUM_ALT = {
@@ -1079,25 +1083,27 @@ for r in RECIPES:
     <p class="jump"><a class="btn" href="#recipe">Jump to recipe</a> <button class="btn btn-ghost-dark" onclick="window.print()">Print recipe</button></p>
     <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(EXTRAS_NAME(r))} (finished dish)">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
     {aff}
+    {_RX.toddler_box(r)}
     <nav class="rp-toc" aria-label="On this page"><strong>On this page</strong><ul>{toc}</ul></nav>
     <h2 id="about">What is {html.escape(x.get("name", r["title"]))}?</h2><p>{html.escape(x.get("about",""))}</p>
     <h2>{"About this recipe" if r.get("source") == "researched" else "About my recipe"}</h2>{story}{reel}
     <h2 id="tips">Expert tips</h2><ul class="tips">{tips}</ul>
     <h2 id="faqs">FAQs</h2><div class="faqs">{faqs}</div>
-    <aside class="from-a"><img src="/images/aanchal-kitchen.jpg" alt="Aanchal with her son"><div><strong>A note from me</strong><p>I cook for a full-time job, a toddler and a husband who's always hungry, so everything here is tested on real weeknights. Make it your own, and tell me how it went.</p></div></aside>
+    {_RX.note_box(r)}
     <div class="recipe-card" id="recipe">
       <h2>{html.escape(r["title"])}</h2>
       <p class="rc-sum">{html.escape(r["summary"])}</p>
       <dl class="r-facts"><div><dt>Prep</dt><dd>{r["prep"]} min</dd></div><div><dt>Cook</dt><dd>{r["cook"]} min</dd></div><div><dt>Total</dt><dd>{r["prep"] + r["cook"]} min</dd></div><div><dt>Serves</dt><dd class="serves-n">4</dd></div></dl>
       <div class="rc-tools" data-base="{base_n}">{serve_toggle()}{unit_toggle()}</div>
       <h3 id="ingredients">Ingredients</h3><ul class="ing">{ing}</ul>
-      <h3 id="how">Method</h3><ol class="howto{' staged' if r.get('method') else ''}">{howto}</ol>
+      <h3 id="how">Method</h3><ol class="howto{' staged' if r.get('method') else ''}">{_RX.highlight_step(howto, r)}</ol>
+      {_RX.card_tools(r, SITE)}
       <p class="r-note">Made this? Tag <a href="{IG}" rel="noopener">@nurturedbyaanchal</a> on Instagram, I'd love to see it.</p>
       <button class="btn btn-ghost-dark print-btn" onclick="window.print()">Print recipe</button>
     </div>
     <h2>More recipes you'll like</h2>
   </div><div class="wrap"><div class="r-grid">{related}</div></div></section>
-""" + DEALS_CTA + NEWS + footer(IG_SCRIPT + SERVE_JS + UNIT_JS))
+""" + DEALS_CTA + NEWS + footer(IG_SCRIPT + SERVE_JS + UNIT_JS + _RX.WAKE_JS))
 
 # ================= NEWSLETTER (weekly web issues, added 2026-11-29) =================
 from newsletter import ISSUES
@@ -1133,7 +1139,7 @@ if ISSUES:
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
-paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS if n['slug'] not in _NX.REDIRECTED] + [f"/news/{pg['slug']}/" for pg in PICKS] + _NX.PATHS + _BX.PATHS
+paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS if n['slug'] not in _NX.REDIRECTED] + [f"/news/{pg['slug']}/" for pg in PICKS] + _NX.PATHS + _BX.PATHS + _RX.PATHS
 if ADSENSE:
     open("ads.txt", "w").write(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
 with open("sitemap.xml", "w") as f:
@@ -1143,7 +1149,7 @@ with open("sitemap.xml", "w") as f:
     _mod.update({f"/recipes/{x['slug']}/": iso(x, "updated") for x in RECIPES if x.get("date")})
     for _c, _s in RECIPE_CATS:
         _mod[f"/recipes/{_s}/"] = max(iso(x, "updated") for x in RECIPES if x.get("cat") == _c)
-    _mod.update(_NX.MOD); _mod.update(_BX.MOD)
+    _mod.update(_NX.MOD); _mod.update(_BX.MOD); _mod.update(_RX.MOD)
     try:
         _mod.update(_SP.SCHOOL_MOD)
     except NameError:

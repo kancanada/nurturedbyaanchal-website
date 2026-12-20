@@ -20,6 +20,38 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-20: recipes section (filters, collections, meal plan page, toddler box, cooking tools)
+
+- **New file `_tools/recipe_extra.py`** builds this. `build.py` imports it as `_RX`.
+- **Filters on /recipes/:** 30 minutes or less, Vegetarian, Pressure cooker or Instant Pot, Freezer-friendly. They combine with the
+  search box. Each recipe card now has a `data-g` attribute with its tags; the grid still shows in full with JavaScript off.
+  Vegetarian and 30 minutes are worked out from each recipe. Pressure cooker and freezer-friendly are fixed lists (`PRESSURE`,
+  `FREEZER`) taken from what each recipe's own method, tips and FAQs say. **When you add a recipe that uses a pressure cooker or says
+  it freezes well, add its slug to that list.**
+- **No nut-free or gluten-free filter on purpose:** a wrong allergen tag could hurt a child. Aanchal checks those first.
+- **Collection pages:** `/recipes/30-minute/`, `/recipes/vegetarian/`, `/recipes/instant-pot/`, `/recipes/freezer-friendly/` (ItemList +
+  BreadcrumbList JSON-LD, in the sitemap). Neutral one-line intros until Aanchal writes hers (`COLLECTION_INTRO_AANCHAL`).
+- **Meal plan page `/recipes/meal-plan/`:** the week from the free PDF, each dinner linked, the PDF's tips and a download button.
+  `PLAN` in `recipe_extra.py` copies the list in `_tools/make_guide.py`; if you change the PDF's week, change both.
+- **"This season" row** on /recipes/ (now: "Cook once, eat twice this winter", the freezer-friendly recipes). Switch it with one value,
+  `SEASON` in `recipe_extra.py` (`"freezer"`, `"lunchbox"`, `"diwali"` or `None`).
+- **Every recipe page:** a "Keep screen on" button in the card (only where the browser supports it) and "Email me this recipe"
+  (opens the reader's email app with the link). The shared "A note from me" text is gone; a note shows only once Aanchal writes one
+  for that recipe in `NOTE`.
+- **Toddler plate box:** ready but hidden. It shows on a recipe only after its row in `TODDLER` is filled in (age, the step to take the
+  toddler portion out, which then gets highlighted, texture, allergens), with the Health Canada line under it.
+- **Cross-links:** the kindergarten registration guide links to lunchbox recipes; the lunchbox page links back to it. Category pages
+  list the collections.
+- **Tracking:** filters push `recipe_filter` and the email button pushes `recipe_save` to the GTM dataLayer.
+- All recipe and category URLs are unchanged. The live sitemap now lists every recipe, category and collection page.
+
+**Waiting on Aanchal:** the toddler plate details and allergen check for each recipe (table sent to Anuj), her own notes, collection
+intros, her photos (shot list sent to Anuj), and the guide pages (starting Indian food with a toddler, lunchbox, freezer prep,
+spices), which aren't built because they would be empty without her advice.
+**Waiting on Anuj:** an email tool for the signup form, and a yes before any ratings or reviews service.
+
+---
+
 ## 2026-12-20: blog section (topics, new hub, Keep reading, search, post extras)
 
 - **New file `_tools/blog_extra.py`** builds this. `build.py` imports it as `_BX`: the old `/blog/` hub code is replaced by

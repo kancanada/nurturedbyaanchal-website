@@ -76,7 +76,8 @@ def guides(SP):
         ],
         sources=[("Province of B.C.: Full-day kindergarten", GOV_K), ("Each school district's registration page (linked in the table)", "/schools/")],
         related=[("Kindergarten registration 2027: news story", "/news/kindergarten-registration-2027-bc-dates-by-school-district/"),
-                 ("Metro Vancouver kindergarten dates", "/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/")],
+                 ("Metro Vancouver kindergarten dates", "/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/"),
+                 ("Packing lunch for kindergarten? Lunchbox recipes", "/recipes/lunchbox/")],
         aanchal="")))
 
     # ---------- 2. French immersion ----------
