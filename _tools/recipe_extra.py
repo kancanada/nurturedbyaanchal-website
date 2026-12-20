@@ -29,8 +29,8 @@ def tags(r):
     t = []
     if total(r) <= 30: t.append("30")
     if is_veg(r): t.append("veg")
-    if r["slug"] in PRESSURE: t.append("pc")
-    if r["slug"] in FREEZER: t.append("freezer")
+    if r.get("pressure") or r["slug"] in PRESSURE: t.append("pc")   # new recipes: set "pressure": True (see SITE-RULES.md)
+    if r.get("freezer") or r["slug"] in FREEZER: t.append("freezer")  # new recipes: set "freezer": True
     return t
 
 

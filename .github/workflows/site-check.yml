@@ -1,0 +1,49 @@
+# Site check: runs _tools/check_site.py (the rules in SITE-RULES.md) on every push to main.
+# Added by Claude on Dec 20, 2026 at Anuj's request. See CLAUDE-CHANGES.md.
+# GitHub Pages still publishes every push, so this check warns; it can't stop a push going live.
+# On failure it opens (or comments on) an issue titled "Site check failed", which emails the repo owner.
+name: Site check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: site-check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the site against SITE-RULES.md
+        run: python3 _tools/check_site.py 2>&1 | tee check-output.txt; exit ${PIPESTATUS[0]}
+      - name: Tell the owner it failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          {
+            echo "@${OWNER} the site check failed after commit ${GITHUB_SHA::7} by ${GITHUB_ACTOR}."
+            echo
+            echo "The change is probably already live (GitHub Pages publishes every push). Fix it, or undo that commit."
+            echo "Rules: SITE-RULES.md. Run: ${RUN_URL}"
+            echo
+            echo '```'
+            tail -n 60 check-output.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+          } > body.md
+          num=$(gh api "repos/${REPO}/issues?state=open&per_page=100" --jq '[.[] | select(.title=="Site check failed" and (.pull_request|not))][0].number // empty')
+          if [ -n "$num" ]; then
+            gh api "repos/${REPO}/issues/${num}/comments" -F body=@body.md > /dev/null
+          else
+            gh api "repos/${REPO}/issues" -f title="Site check failed" -F body=@body.md > /dev/null
+          fi

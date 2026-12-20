@@ -1,0 +1,26 @@
+# Held-work patches already applied and pushed, one doc name per line. apply_held.py adds to this list.
+# Every patch dated on or before 2026-12-19 was already live on Dec 20, 2026 (apply_held.py treats those as published).
+Content Bot - Held work 2026-11-29.patch
+Content Bot - Held work 2026-11-30.patch
+Content Bot - Held work 2026-11-30 Christmas guide.patch
+Content Bot - Held work 2026-12-01.patch
+Content Bot - Held work 2026-12-01 Outdoor guide.patch
+Content Bot - Held work 2026-12-02.patch
+Content Bot - Held work 2026-12-03.patch
+Content Bot - Held work 2026-12-04.patch
+Content Bot - Held work 2026-12-05.patch
+Content Bot - Held work 2026-12-06.patch
+Content Bot - Held work 2026-12-07.patch
+Content Bot - Held work 2026-12-08.patch
+Content Bot - Held work 2026-12-09.patch
+Content Bot - Held work 2026-12-10.patch
+Content Bot - Held work 2026-12-10 Search refresh.patch
+Content Bot - Held work 2026-12-11.patch
+Content Bot - Held work 2026-12-12.patch
+Content Bot - Held work 2026-12-13.patch
+Content Bot - Held work 2026-12-14.patch
+Content Bot - Held work 2026-12-15.patch
+Content Bot - Held work 2026-12-16.patch
+Content Bot - Held work 2026-12-17.patch
+Content Bot - Held work 2026-12-18.patch
+Content Bot - Held work 2026-12-19.patch

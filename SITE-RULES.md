@@ -1,0 +1,103 @@
+# Site rules for nurturedbyaanchal.com
+
+Set up Dec 20, 2026, at Anuj's request. Read this before you change anything in this repo.
+Every writer, bot and person follows it: the Content Bot (Mikey), the Website Publisher, Ray, and any Claude.
+
+## Who does what
+
+| Who | Job | Touches |
+|---|---|---|
+| Mikey (Content Bot, runs on Anuj's Mac) | Writes new articles, news, recipes, guides, This week lines | Only the content files listed below. Hands the work over as a held-work patch. Never pushes. |
+| Website Publisher (scheduled) | Publishes Mikey's held work | Runs `_tools/apply_held.py`, then commits and pushes. Writes no content and changes no design. |
+| website-designer channel (Claude) | Design, page layouts, new features | Everything, but only when Anuj asks. Logs every change in `CLAUDE-CHANGES.md`. |
+| Ray | Retired from the daily workflow on Dec 20, 2026 | Design changes now come through the website-designer channel. |
+
+Signup forms stay as "email me to subscribe" links (Anuj, Dec 19, 2026). Don't add an email tool unless he asks.
+
+## Files a writer may change
+
+Only these. Anything else is a design or code file (see the next section).
+
+- `_tools/content.py`: blog posts (`POSTS`) and recipes (`RECIPES`)
+- `_tools/news.py`: news stories (`NEWS`)
+- `_tools/recipe_extras.py`, `_tools/recipe_methods.py`: extra recipe details
+- `_tools/photos.py`, `_tools/picks.py`, `_tools/newsletter.py`
+- `_tools/guide_<name>.py`: a new weekend or seasonal guide, copied from `guide_template.py` (never edit the template)
+- `_tools/recalls.json`, `_tools/key_dates.json`, `_tools/news_this_week.json`, `_tools/focal.json`
+- New image files under `images/` (not `images/pins/`, which the pins workflow makes)
+
+Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page or `data/blog-search.json`. `python3 _tools/build.py` makes all of them.
+
+## Files nobody changes without Anuj asking
+
+- `_tools/build.py`, `_tools/*_extra.py`, `_tools/news_specials.py`, `_tools/home_story.py`, `_tools/deals.py`, `_tools/recipe_cards.py`, `_tools/make_guide.py`, `_tools/xmas_guide.py`, `_tools/guide_template.py`
+- Everything for schools: `_tools/school*.py`, `_tools/schools_*.py`, `_tools/school_*.json`, `data/`
+- `_tools/drafts.py` (drafts wait for Aanchal's approval; the Content Bot never edits, publishes or lists them)
+- `_tools/check_site.py`, `_tools/apply_held.py`, `_tools/qa.py`, `_tools/pins*.py`, `_tools/social_images.py`
+- `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, this file
+
+The Publisher refuses any held-work patch that touches these. Schools pages are made from data by `school_news.py` and the Sunday workflow, not by hand.
+
+## Where each kind of content goes (buckets)
+
+**Blog posts** (`POSTS` in `content.py`): set `"topic"` to one of these seven names, exactly as written:
+`Working mom life`, `Marriage and partnership`, `Desi family life`, `Postpartum and early motherhood`, `Women, choice and self-worth`, `Fitness for moms`, `Family life in Vancouver`.
+
+**News stories** (`NEWS` in `news.py`): set `"topic"` to one of these six:
+`Recalls`, `Money and benefits`, `Schools and child care`, `Things to do`, `Health and safety`, `Work and leave`.
+A recall story also gets a row in `recalls.json` (under `"rows"`: `date`, `product`, `brand`, `reason`, `category`, `link` to the story).
+A dated deadline (benefit payment, school registration) also gets a row in `key_dates.json` (under `"dates"`: `date`, `label`, `source`, `source_url`).
+
+**This week** on the news page: `news_this_week.json`. Set `"updated"` to today and keep 3 to 5 `"lines"` (`text`, `href` to a page on the site).
+
+**Recipes** (`RECIPES` in `content.py`): set `"cat"` to one of these five:
+`Weeknight dinners`, `Toddler meals`, `Lunchbox`, `Breakfast`, `Weekend`.
+Collections fill themselves: 30-minute (prep + cook), vegetarian (from the ingredients). For the other two, add `"pressure": True` if it cooks in a pressure cooker or Instant Pot, and `"freezer": True` if it freezes well and the steps say how.
+
+**Weekend guide**: a new `guide_weekend_<YYYYMMDD>.py` copied from `guide_template.py`. The one lasting weekend page links to the newest guide by itself.
+
+**Schools pages**: not a writer's job. Don't add or edit them.
+
+## Required fields
+
+The site check fails if any of these is missing or empty.
+
+- **Blog post**: `slug`, `title`, `summary`, `date`, `date_label`, `blocks`, and a `topic` from the list above.
+- **News story**: `slug`, `title`, `summary`, `date`, `date_label`, `blocks` (unless it uses a `layout`), `published` (full time, like `2026-12-21T06:00:00-08:00`), and if set, a `topic` from the list above.
+- **Recipe**: `slug`, `title`, `summary`, `date`, `cat`, `prep`, `cook`, `servings`, `ingredients`. Also give it `steps`, `story` and `colour`, like the others.
+
+Also checked:
+- `slug` is lowercase letters, numbers and hyphens, and is unique. Never change a slug or the `date` of something already published (it breaks links).
+- `date` is `YYYY-MM-DD`.
+- No placeholders left in: `[NEEDS ...]`, `TODO`, `lorem ipsum`, `[insert ...]`.
+- Never invent Aanchal's experiences. Write "I tried" or "we use" only when her creator profile says so.
+
+## What the automatic check looks for
+
+`python3 _tools/check_site.py` runs on every push to GitHub (workflow "Site check"). It checks:
+- the required fields and buckets above
+- that key pages and their main features are still there (schools search and map, top 10 lists, compare tool, recall tracker, This week, blog Start here and search, recipe filters, meal plan, the topic and collection pages, about, contact, privacy, disclosure)
+- every post, recipe and news story has a built page and is in `sitemap.xml`
+- every page has one H1, a title and a description, its internal links work and its structured data reads
+
+If it fails, GitHub opens an issue titled "Site check failed", which emails the repo owner. Fix it before anything else.
+
+**Important:** GitHub Pages publishes every push straight away, so a failing check does not stop a bad push going live. That is why the Publisher runs the same check before it pushes, and pushes only on PASS.
+
+## Before every push
+
+1. `python3 _tools/build.py`
+2. `python3 _tools/check_site.py` must print PASS
+3. `python3 _tools/qa.py` where it works (needs Playwright's browser)
+4. Pull first: `git pull --rebase origin main`, then push.
+5. Add a dated entry at the top of `CLAUDE-CHANGES.md` for any change that isn't routine daily content. Daily content is logged by its commit message ("Publish held work YYYY-MM-DD: ...").
+
+## Publishing held work (the Publisher's steps)
+
+1. List the held-work patch docs named `Content Bot - Held work <date>.patch`, oldest first.
+2. `python3 _tools/apply_held.py --pending "<name 1>" "<name 2>" ...` prints the ones not published yet. It skips anything already in `_tools/published_patches.txt`, anything dated on or before Dec 19, 2026, and anything marked DRAFT.
+3. For each one, oldest first: save the doc to a file and run `python3 _tools/apply_held.py <file> "<doc name>"`.
+   - Exit 0: applied, built, checked and recorded. Commit "Publish held work <date>: <short list>" (include `_tools/published_patches.txt`) and push.
+   - Exit 2: it touches design or code files. Don't publish it. Tell Anuj.
+   - Exit 3 or 4: it didn't apply, or the build or check failed. Undo with `git checkout -- . && git clean -fd _tools`, don't push, and tell Anuj which patch and why.
+4. If nothing is pending, stop. Don't make an empty commit.

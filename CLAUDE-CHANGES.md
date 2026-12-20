@@ -4,7 +4,9 @@ Anuj asked Claude, working from his "website-designer" channel, to build and pub
 schools, news, blog and recipes redesign directly in this repo. Ray (the "Website manager - Ray" chat)
 and the daily Website Publisher keep working on the same code, so every change Claude makes is logged here.
 
-**Ray: read the newest entries below before each day's work.**
+**Dec 20, 2026: Ray's daily workflow is retired (Anuj's decision).** Mikey writes content, the Website Publisher
+publishes it, and design changes come through the website-designer channel. The rules for everyone are in
+`SITE-RULES.md`. Ray: if you work on the site again, read that file and the newest entries below first.
 
 - Build on these changes. Don't undo or rewrite them without asking Anuj first.
 - Each entry lists the source files Claude changed (mostly under `_tools/`). If you also need to edit one of
@@ -17,6 +19,36 @@ and the daily Website Publisher keep working on the same code, so every change C
 - Signup forms: on Dec 19, 2026 Anuj chose to keep the current "email me to subscribe" links. Don't add an email tool or form unless he asks.
 
 Newest entries go at the top.
+
+---
+
+## 2026-12-20: site rules, automatic site check, safer publishing
+
+Anuj approved a new setup: Mikey (Content Bot) keeps writing, the Website Publisher keeps publishing, Ray's
+daily workflow is retired, and design changes come through the website-designer channel.
+
+- **`SITE-RULES.md`** (new, repo root): who does what, the files a writer may change, the files nobody changes
+  without Anuj asking, the buckets (7 blog topics, 6 news topics, 5 recipe categories, recalls, key dates,
+  This week, weekend guides), the required fields, and the steps before every push.
+- **`_tools/check_site.py`** (new): checks the rules: required fields, valid buckets, key pages and features
+  still there, every post/recipe/news story built and in `sitemap.xml`, one H1, title, description, working
+  internal links and valid structured data on every page. Prints PASS or a list of problems (exit 1).
+- **`.github/workflows/site-check.yml`** (new): runs `check_site.py` on every push to `main`. On failure it
+  opens (or comments on) an issue titled "Site check failed", which emails the repo owner.
+  GitHub Pages still publishes every push, so this warns after the fact; it can't block a push.
+- **`_tools/apply_held.py`** (new) and **`_tools/published_patches.txt`** (new): the Publisher's safe way to
+  publish Mikey's held-work patches. Applies only content files, drops the generated files (sitemaps,
+  `llms.txt`, HTML) that the build remakes, refuses patches that touch design or code, builds, runs the
+  site check and records the patch so it is never applied twice. `--pending` lists the ones not published yet,
+  so a missed day is caught up the next morning. Every patch dated on or before Dec 19 counts as published.
+- **`_tools/recipe_extra.py`**: `tags()` also reads `"pressure": True` and `"freezer": True` on a recipe, so new
+  recipes join the Instant Pot and freezer-friendly collections without code changes.
+- Why the Publisher stopped: it runs at about 5:30 AM Vancouver (13:31 UTC) and only looks for that day's patch. Since
+  Dec 13 Mikey's patches have landed later in the day (Dec 18's at about 10 AM, Dec 19's at about noon), so
+  the Publisher found nothing and never went back. Those days were published by hand on Dec 17 and Dec 19.
+  The fix on the schedule side is Anuj's (run the Publisher later or twice, or Mikey earlier); the new
+  `--pending` step means a late patch goes out on the next run instead of being skipped.
+- Don't touch: `check_site.py`, `apply_held.py`, `site-check.yml` and `SITE-RULES.md` change only when Anuj asks.
 
 ---
 
