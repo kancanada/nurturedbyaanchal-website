@@ -36,7 +36,7 @@
       '<li><b>Overall, last 3 school years:</b> ' + esc(SRW.label(s)) + '</li>' +
       '<li><b>Reading, ' + yl(D.meta.last) + ':</b> ' + (x.r ? x.r[3].charAt(0).toUpperCase() + x.r[3].slice(1) : 'Not reported') + '</li>' +
       '<li><b>Math, ' + yl(D.meta.last) + ':</b> ' + (x.m ? x.m[3].charAt(0).toUpperCase() + x.m[3].slice(1) : 'Not reported') + '</li>' +
-      '<li><b>Trend:</b> ' + (tr ? tr + (tr === 'Steady' ? ' over five years' : ' over five years') : 'Not enough years to show one') + '</li></ul>';
+      '<li><b>Trend:</b> ' + (tr ? tr + ' (five years of results)' : 'Not enough years to show one') + '</li></ul>';
     var facts = [s.t === 'I' ? 'Independent (tuition)' : 'Public'];
     if (s.k12) facts.push('Includes secondary grades');
     if (me && s.lat != null) facts.push(s._d.toFixed(1) + ' km away');
