@@ -22,7 +22,7 @@ PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jp
 # When set, the AdSense script goes on news and school ranking pages, and ads.txt is written.
 ADSENSE = "ca-pub-9184005560609133"
 
-NAV = [("Home", "/"), ("About", "/about/"), ("Blog", "/blog/"), ("Recipes", "/recipes/"), ("News", "/news/"), ("Brands", "/brands/"), ("Contact", "/contact/")]
+NAV = [("Schools", "/schools/"), ("News", "/news/"), ("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About", "/about/"), ("Work with me", "/work-with-me/")]   # Dec 20, 2026: Schools first; Brands and Contact in the footer
 
 try:
     from content import RECIPES, POSTS, SHOP
@@ -185,18 +185,26 @@ def footer(scripts=""):
       </div>
     </div>
     <div>
-      <h4>Vancouver, BC</h4>
-      <p><a href="/disclosure/">Disclosure</a></p>
-      <p><a href="/privacy/">Privacy policy</a></p>
-      <p><a href="/blog/">Blog</a></p>
-      <p><a href="/news/">News</a></p>
-      <p class="foot-topics"><a href="/news/recalls/">Recalls</a> · <a href="/news/money-and-benefits/">Money and benefits</a> · <a href="/news/schools-and-child-care/">Schools and child care</a> · <a href="/news/things-to-do/">Things to do</a> · <a href="/news/health-and-safety/">Health and safety</a> · <a href="/news/work-and-leave/">Work and leave</a> · <a href="/news/key-dates/">Key dates</a></p>
+      <h4>Read</h4>
       <p><a href="/schools/">B.C. school rankings</a></p>
-      <p><a href="/work-with-me/">Work with me (brands)</a></p>
+      <p><a href="/news/">News for B.C. parents</a></p>
+      <p><a href="/recipes/">Recipes</a></p>
+      <p><a href="/blog/">Blog</a></p>
+      <p><a href="/newsletter/">Newsletter</a></p>
     </div>
     <div>
-      <h4><a href="/contact/">Contact</a></h4>
+      <h4>About</h4>
+      <p><a href="/about/">About Aanchal</a></p>
+      <p><a href="/brands/">Brands I love</a></p>
+      <p><a href="/work-with-me/">Work with me</a></p>
+      <p><a href="/contact/">Contact</a></p>
       <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    </div>
+    <div>
+      <h4>The small print</h4>
+      <p><a href="/disclosure/">Disclosure</a></p>
+      <p><a href="/privacy/">Privacy policy</a></p>
+      <p>Vancouver, BC</p>
       <p>© {date.today().year} Aanchal Bathija</p>
     </div>
   </div>
@@ -271,7 +279,8 @@ home = head("Nurtured by Aanchal | Working mom, real conversations",
 write("/", home)
 
 # ================= ABOUT =================
-write("/about/", head("About Aanchal", "Aanchal Bathija is a working mom in Vancouver sharing fitness, family life and real routines.", "/about/")
+ABOUT_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/about/", "mainEntity": {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/", "image": SITE + "/images/aanchal-kitchen.jpg", "description": "Working mom in Vancouver talking motherhood, marriage, feminism, fitness and South Asian family life.", "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"}, "sameAs": [IG, YT, THREADS]}}) + "</script>\n"
+write("/about/", head("About Aanchal", "Aanchal Bathija is a working mom in Vancouver talking motherhood, marriage, feminism, fitness and South Asian family life, and the person behind this site.", "/about/", ABOUT_LD)
       + header("/about/") + page_title("My story", "A working mom in Vancouver, trying to look after everyone, including herself.")
       + f"""<section><div class="wrap about-grid">
     {photo("about", "Aanchal with her son")}
@@ -287,11 +296,36 @@ write("/about/", head("About Aanchal", "Aanchal Bathija is a working mom in Vanc
         <img src="/images/album/lunch.jpg" alt="Aanchal and her son at lunch" loading="lazy">
         <img src="/images/album/cozy-sweater.jpg" alt="Aanchal in a cozy sweater" loading="lazy">
       </div>
+      <h2>How this site is made</h2>
+      <ul>
+        <li><strong>News:</strong> each story sums up an official announcement or recall in plain words, with the original sources linked at the end.</li>
+        <li><strong>School rankings:</strong> made from the B.C. Ministry of Education's public FSA test results. <a href="/schools/how-ratings-work/">How the ratings work</a>.</li>
+        <li><strong>Product picks:</strong> based on research, product listings and reviews, not personal testing unless a page says so. <a href="/disclosure/">Disclosure</a>.</li>
+        <li><strong>Mistakes:</strong> if you spot one, email <a href="mailto:{EMAIL}">{EMAIL}</a> and it gets fixed.</li>
+      </ul>
+      <p>On this site: <a href="/schools/">school rankings</a> · <a href="/news/">news for B.C. parents</a> · <a href="/recipes/">recipes</a> · <a href="/blog/">blog</a></p>
       <h2>Find me</h2>
       <p><a href="{IG}" rel="noopener">Instagram @nurturedbyaanchal</a><br><a href="{YT}" rel="noopener">YouTube @NurturedByAanchal</a><br><a href="{THREADS}" rel="noopener">Threads</a></p>
     </div>
   </div></section>
 """ + NEWS + footer())
+
+# ================= 404 (GitHub Pages serves /404.html for any address that doesn't exist; Dec 20, 2026) =================
+with open("404.html", "w") as _f:
+    _f.write(_focal(head("Page not found", "This page doesn't exist on Nurtured by Aanchal. Try the school rankings, news, recipes or the home page.", "/404.html", '<meta name="robots" content="noindex">\n')
+      + header("/404/") + page_title("This page isn't here", "The link may be old, or the address may have a typo.")
+      + '''<section><div class="wrap prose">
+    <p>Here's where most people are headed:</p>
+    <ul class="nf-links">
+      <li><a href="/schools/">B.C. school rankings</a>: find your catchment school and good schools near you</li>
+      <li><a href="/news/">News for B.C. parents</a>: recalls, benefits and key dates</li>
+      <li><a href="/recipes/">Recipes</a>: quick Indian dinners and toddler meals</li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/">Home page</a></li>
+    </ul>
+    <p>Looking for something you saw before? Email <a href="mailto:''' + EMAIL + '''">''' + EMAIL + '''</a> and I'll point you to it.</p>
+  </div></section>
+''' + footer()))
 
 # ================= RECIPES =================
 RECIPE_CATS = [("Weeknight dinners", "weeknight-dinners"), ("Toddler meals", "toddler"), ("Lunchbox", "lunchbox"),
@@ -457,12 +491,21 @@ open("deals/index.html", "w").write(f'''<!DOCTYPE html><html lang="en-CA"><head>
 <body><p>This page has moved to <a href="/brands/">Brands I love</a>.</p></body></html>''')
 
 # ================= WORK WITH ME =================
+from work_with_me import WWM   # Aanchal's own numbers; each part below shows only once it is filled in
+_W = WWM
+wwm_kit = f' <a class="btn btn-ghost-dark" href="/{_W["media_kit"]}" download>Download my media kit</a>' if _W["media_kit"] and os.path.exists(_W["media_kit"]) else ""
+wwm_rates = html.escape(_W["rates_line"]) if _W["rates_line"] else "Rates are shared by email."
+_reach = [(v, n) for v, n in ((_W["site_visitors"], _W["site_visitors_note"]), (_W["subscribers"], _W["subscribers_note"])) if v and n]
+wwm_reach = ("".join(f'<div><dt>{html.escape(v)}</dt><dd>{html.escape(n)}</dd></div>' for v, n in _reach)) if _reach else ""
+wwm_aud = (f'<section><div class="wrap"><h2 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:16px">Who you reach</h2><ul class="wwm-aud">'
+           + "".join(f"<li>{html.escape(x)}</li>" for x in _W["audience"]) + f'</ul><p class="asof">{html.escape(_W["audience_asof"])}</p></div></section>') if _W["audience"] and _W["audience_asof"] else ""
+wwm_photo = (f'<div class="wwm-photo"><img src="/{_W["photo"]}" alt="{html.escape(_W["photo_alt"] or "Aanchal Bathija")}" loading="lazy"></div>') if _W["photo"] and os.path.exists(_W["photo"]) else ""
 write("/work-with-me/", head("Work with me", "UGC videos, Reels and posts for brands that fit a busy family's week.", "/work-with-me/")
       + header("/work-with-me/") + page_title("Work with me", "UGC videos, Reels and posts, made from the real moments in my life where your product fits.")
       + f"""<section style="padding:0"><div class="offers">
     <article><h3>UGC video</h3><p class="meta">For your ads</p><p>An ad-ready video for your own ads, plus one bonus post on my page.</p></article>
     <article><h3>Video &amp; post</h3><p class="meta">Video + blog or recipe post</p><p>The video, plus a post on this site featuring your product, with the video embedded.</p></article>
-    <article><h3>Video, post &amp; newsletter</h3><p class="meta">Full package</p><p>Everything in the video and post package, plus a mention in my monthly email.</p></article>
+    <article><h3>Video, post &amp; newsletter</h3><p class="meta">Full package</p><p>Everything in the video and post package, plus a mention in my Sunday newsletter.</p></article>
   </div></section>
 
 <section class="olive"><div class="wrap">
@@ -471,18 +514,19 @@ write("/work-with-me/", head("Work with me", "UGC videos, Reels and posts for br
       <div><dt>12M+</dt><dd>total views across 382 Instagram Reels</dd></div>
       <div><dt>3.6M</dt><dd>views on my most-watched Reel</dd></div>
       <div><dt>23</dt><dd>Reels with more than 100K views each</dd></div>
-      <div><dt>4.2K</dt><dd>Instagram followers, growing with every viral Reel</dd></div>
+      <div><dt>4.2K</dt><dd>Instagram followers, growing with every viral Reel</dd></div>{wwm_reach}
     </dl>
     <p class="asof">Public counts as of November 2026.</p>
   </div></section>
+{wwm_aud}
 
 <section><div class="wrap about-grid">
     <div>
-      <h2 style="font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;margin-bottom:20px">A good fit</h2>
+      {wwm_photo}<h2 style="font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;margin-bottom:20px">A good fit</h2>
       <p>Mom and baby, postpartum recovery, women's health and period care, activewear and fitness, healthy food, family travel, South Asian fashion and beauty, home organization for busy parents, and Vancouver and Canadian brands.</p>
       <p>I only share products I'd actually use, and I don't make health claims about any of them.</p>
-      <p style="margin-top:28px"><a class="btn" href="mailto:{EMAIL}?subject=Collaboration">Email me</a></p>
-      <p>Rates are shared by email.</p>
+      <p style="margin-top:28px"><a class="btn" href="mailto:{EMAIL}?subject=Brand%20collaboration&body=Hi%20Aanchal%2C%0A%0ABrand%3A%20%0AProduct%3A%20%0AWhat%20we%20have%20in%20mind%3A%20%0ATimeline%2Fbudget%3A%20%0A%0AThanks!">Email me about a collab</a>{wwm_kit}</p>
+      <p>{wwm_rates}</p>
     </div>
     <div>
       <h3 style="font-size:1.4rem;font-weight:600;margin-bottom:10px">Recent work: Avee Health</h3>
@@ -536,7 +580,7 @@ write("/privacy/", head("Privacy policy", "What Nurtured by Aanchal collects whe
     <h2>What I collect</h2>
     <p>This site uses Google Analytics to count visits and see which pages people read, how long they stay and where they come from. Google Analytics sets cookies and collects anonymous usage data such as pages viewed, approximate location and device type; it doesn't tell us who you are. You can opt out with Google's <a href=\"https://tools.google.com/dlpage/gaoptout\">browser add-on</a>. Embedded videos from YouTube and Instagram may also set their own cookies under their own privacy policies.</p>
     <p>News articles and school ranking pages show ads from Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other sites. You can turn off personalised ads in <a href=\"https://www.google.com/settings/ads\">Google's Ads Settings</a>, and learn more at <a href=\"https://policies.google.com/technologies/ads\">how Google uses data from sites that use its services</a>.</p>
-    <p>When the newsletter launches, you'll be able to sign up with your email address. I'll only email you once you confirm your sign-up, every email will have an unsubscribe link, and I'll never sell or share your address.</p>
+    <p>To get my Sunday newsletter, you email me and ask to join. I keep your email address only to send you the newsletter. To stop getting it, reply \"Unsubscribe\" to any issue and I'll take you off the list. I'll never sell or share your address.</p>
     <p>If you email me, I keep your message so I can reply.</p>
     <h2>Questions or removal</h2>
     <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> and I'll tell you what I hold about you or delete it.</p>
@@ -1182,7 +1226,7 @@ News stories are summaries in Aanchal's own words with every original source lin
 
 ## Key pages
 - [About Aanchal]({SITE}/about/): who she is, her story and background
-- [Work with me]({SITE}/work-with-me/): brand partnerships and media kit
+- [Work with me]({SITE}/work-with-me/): brand partnerships: UGC videos, Reels, posts and newsletter mentions
 - [Recipes]({SITE}/recipes/): all recipes
 - [News]({SITE}/news/): news for moms in Canada
 - [Brands I love]({SITE}/brands/): brands her family uses and brands she has worked with

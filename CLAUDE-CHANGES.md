@@ -22,6 +22,33 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-20: rest of the site (menu, 404, footer, home on phones, Work with me, About, privacy)
+
+From the "Rest of site review" (website-designer channel), approved by Anuj ("continue working on the rest of the site redesign").
+
+- **Menu** (`NAV` in `_tools/build.py`): Schools, News, Recipes, Blog, About, Work with me. Brands and Contact moved to the footer.
+- **Footer** (`footer()` in `build.py`): columns Read (schools, news, recipes, blog, newsletter), About (About, Brands I love, Work with me,
+  Contact, email) and The small print (disclosure, privacy). The news topic list left the footer (it's on the news pages).
+- **404 page:** new `404.html` at the repo root (written by `build.py` after About), with the normal header and footer and links
+  to schools, news, recipes, blog and home. GitHub Pages shows it for any address that doesn't exist. `check_site.py` requires it.
+- **Home** (`_tools/home_story.py`): the top photo now loads as a 600 or 1000 px WebP (`images/aanchal-hero-600.webp`,
+  `-1000.webp`, made from `aanchal-hero.jpg`) with width, height and high priority, and is shorter on phones so the headline shows.
+  The hero no longer fades in (it waited for a script). New "Start here" row (school rankings, recalls, key dates, recipes) and the
+  schools band moved up under it, pointing at `/schools/` ("Find my schools"). Stats show their real numbers (no count-up).
+- **Work with me:** "monthly email" is now "Sunday newsletter"; the button opens the same filled-in brief as the Contact page.
+  New `_tools/work_with_me.py` holds Aanchal's audience lines, site visitors, newsletter subscribers, photo, media kit and an
+  optional rates line. Each part stays hidden until it is filled in with real figures. `llms.txt` no longer mentions a media kit.
+- **Privacy:** the newsletter paragraph now matches how it works (email to join, reply "Unsubscribe" to leave, never sold).
+- **About:** new "How this site is made" section (news sources, school ratings method, product picks, how to report a mistake),
+  links to the main sections, ProfilePage/Person structured data, and a description that matches the home page.
+- **School pages:** when a school name exists in more than one place, the title adds the city ("Hillcrest Elementary, Surrey:
+  2026-27 ranking"). No duplicate page titles are left on the site.
+- **News links:** three story links that pointed to the old rankings article now go to `/schools/` (`_tools/news.py`).
+- Not done, waiting on Aanchal: Work with me numbers, photo and media kit; brand logos and corrected brand links on Brands I love.
+  Later: per-school share pictures (about 1,200 images; worth planning first).
+
+---
+
 ## 2026-12-20: simpler schools finder /schools/ (address first, plain words)
 
 Anuj approved the design in "Schools page simplification" (website-designer channel): words only on the cards,

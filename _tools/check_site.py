@@ -102,7 +102,7 @@ for path, marks in MUST.items():
     for m in marks:
         if m not in t:
             bad(f"page {path}: lost '{m}'")
-for f in ("CLAUDE-CHANGES.md", "SITE-RULES.md", "CNAME", "robots.txt", "ads.txt", "data/blog-search.json", "data/bc-schools-fsa.json"):
+for f in ("CLAUDE-CHANGES.md", "SITE-RULES.md", "CNAME", "404.html", "robots.txt", "ads.txt", "data/blog-search.json", "data/bc-schools-fsa.json"):
     if not os.path.isfile(os.path.join(ROOT, f)):
         bad(f"file {f} is missing")
 

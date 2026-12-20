@@ -29,19 +29,38 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
     return f"""
 <section class="s-hero">
   <div class="wrap s-hero-grid">
-    <div class="s-hero-text reveal">
+    <div class="s-hero-text">
       <h1>Strong mama.<br>Soft heart.<br><em>Loud opinions.</em></h1>
       <p class="s-lede">I'm Aanchal: a working mom in Vancouver, raising a toddler, lifting weights and saying the things South Asian women are told to keep quiet.</p>
       <div class="s-proof">
-        <div><b data-count="12" data-suffix="M+">12M+</b><span>Reel views</span></div>
-        <div><b data-count="382">382</b><span>Reels posted</span></div>
-        <div><b data-count="23">23</b><span>Reels past 100K</span></div>
+        <div><b>12M+</b><span>Reel views</span></div>
+        <div><b>382</b><span>Reels posted</span></div>
+        <div><b>23</b><span>Reels past 100K</span></div>
       </div>
       <p class="s-ctas"><a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me on Instagram</a> <a class="btn btn-ghost-dark" href="#story">Read my story</a></p>
     </div>
-    <div class="s-hero-photo reveal">{photo("hero", "Aanchal Bathija in a red jacket under winter lights")}</div>
+    <div class="s-hero-photo"><div class="photo"><picture><source type="image/webp" srcset="/images/aanchal-hero-600.webp 600w, /images/aanchal-hero-1000.webp 1000w" sizes="(max-width: 760px) 100vw, 45vw"><img src="/images/aanchal-hero.jpg" width="1200" height="1600" fetchpriority="high" decoding="async" alt="Aanchal Bathija in a red jacket under winter lights"></picture></div></div>
   </div>
   <a class="scroll-cue" href="#story" aria-label="Scroll to my story">Scroll</a>
+</section>
+
+<nav class="start-here" aria-label="Start here">
+  <div class="wrap"><p class="start-h">Start here</p>
+    <ul>
+      <li><a href="/schools/"><strong>B.C. school rankings</strong><span>Your catchment school and good schools near you</span></a></li>
+      <li><a href="/news/recalls/"><strong>Recalls</strong><span>Baby, kids' and food recalls in Canada</span></a></li>
+      <li><a href="/news/key-dates/"><strong>Key dates</strong><span>Benefit payments and registration deadlines</span></a></li>
+      <li><a href="/recipes/"><strong>Recipes</strong><span>Quick Indian dinners and toddler meals</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="sr-band">
+  <div class="wrap sr-band-in">
+    <div><p class="sr-band-k">For B.C. parents</p><h2>Find a good school near home</h2>
+    <p>Type your address to see your catchment school in Vancouver and Surrey, good public schools near you, and how to get in. Every B.C. elementary school is included.</p></div>
+    <p class="sr-band-cta"><a class="btn" href="/schools/">Find my schools</a><a href="/schools/vancouver/">Vancouver schools</a></p>
+  </div>
 </section>
 
 <section class="chapters" id="story">
@@ -76,14 +95,6 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   <div class="wrap"><p class="reels-foot"><a class="btn btn-light" href="{IG}" rel="noopener">Watch on Instagram</a></p></div>
 </section>
 
-<section class="sr-band">
-  <div class="wrap sr-band-in">
-    <div><p class="sr-band-k">New for B.C. parents</p><h2>School rankings 2026-27</h2>
-    <p>Compare FSA results for 1,238 B.C. elementary schools, including every Vancouver school. Filter by city or French immersion, or find schools near you.</p></div>
-    <p class="sr-band-cta"><a class="btn" href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">Compare schools</a><a href="/schools/">Rankings by city</a></p>
-  </div>
-</section>
-
 <section class="latest">
   <div class="wrap">
     <div class="latest-head reveal"><h2>The longer version</h2><a href="/blog/">All posts</a></div>
@@ -111,9 +122,9 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
       <a class="btn btn-light" href="/work-with-me/">Work with me</a>
     </div>
     <div class="brand-stats reveal">
-      <div><b data-count="3.6" data-suffix="M" data-dec="1">3.6M</b><span>views on my top Reel</span></div>
-      <div><b data-count="12" data-suffix="M+">12M+</b><span>total Reel views</span></div>
-      <div><b data-count="42">42</b><span>Reels past 10K views</span></div>
+      <div><b>3.6M</b><span>views on my top Reel</span></div>
+      <div><b>12M+</b><span>total Reel views</span></div>
+      <div><b>42</b><span>Reels past 10K views</span></div>
       <div><b>YVR</b><span>Vancouver-based, working across Canada &amp; the US</span></div>
     </div>
   </div>

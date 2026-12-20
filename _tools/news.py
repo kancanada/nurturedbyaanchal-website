@@ -290,7 +290,7 @@ NEWS = [
              'Each district has its own list, but Vancouver\'s is typical: proof that you live in the district, your child\'s birth certificate, immigration documents if they apply, immunization '
              'records, and any court orders about custody. Find your catchment school first with your district\'s school locator, because in every district above, catchment comes first.'),
             ('p',
-             'Choosing a school? Our <a href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">B.C. school rankings</a> (or <a href="/schools/">compare schools in your city</a>) have test results, French immersion, before and after school care, '
+             'Choosing a school? Our <a href="/schools/">B.C. school rankings</a> (or <a href="/schools/">compare schools in your city</a>) have test results, French immersion, before and after school care, '
              'and a link to your district\'s catchment lookup for every elementary school.'),
             ('think',
              'Put the date in your phone today. In Vancouver and Richmond the early window is open right now, and in Coquitlam the programs of choice window is only one week long.'),
@@ -602,7 +602,7 @@ NEWS = [
              'Is Awesome</a>, said the library review raises questions about whether B.C. could follow Alberta in removing school library books.'),
             ('p',
              'Rallies supporting SOGI 123 were held in several communities this week, including Victoria, Ladner and Kelowna. If you are weighing schools for your family, our '
-             '<a href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">B.C. school rankings</a> have results for every elementary school, and our story on the '
+             '<a href="/schools/">B.C. school rankings</a> have results for every elementary school, and our story on the '
              '<a href="/news/bc-child-care-mandate-letter-10-a-day-plan-2026/">new child care plan</a> covers the rest of the minister\'s to-do list.'),
             ('think',
              "Whatever you think of this change, the practical part is the same for every parent: when the notice comes home, read it, ask the school what will be taught and how, and keep talking "
@@ -2501,7 +2501,7 @@ NEWS.append({'slug': 'west-heights-elementary-mission-kindergarten-students-walk
              '• <strong>Are the gates and exits</strong> near the kindergarten play area closed during the day?'),
             ('p',
              'If your child starts kindergarten next September, the <a href="/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/">2027 registration dates by district</a> are '
-             'already out, and our <a href="/news/vancouver-school-rankings-2027-bc-elementary-schools/">B.C. school rankings</a> have a page for every elementary school in the province.'),
+             'already out, and our <a href="/schools/">B.C. school rankings</a> have a page for every elementary school in the province.'),
             ('think',
              'Dropping your child at school is an act of trust. I am so glad both little girls are safe, and I respect how calmly these parents spoke up without blaming one person. '
              'Asking how your child is supervised is never being difficult. It is our job. Share this with a friend whose little one just started kindergarten.'),

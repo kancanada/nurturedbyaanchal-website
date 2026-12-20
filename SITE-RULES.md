@@ -34,7 +34,9 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 - Everything for schools: `_tools/school*.py`, `_tools/schools_*.py`, `_tools/school_*.json`, `data/`
 - `_tools/drafts.py` (drafts wait for Aanchal's approval; the Content Bot never edits, publishes or lists them)
 - `_tools/check_site.py`, `_tools/apply_held.py`, `_tools/qa.py`, `_tools/pins*.py`, `_tools/social_images.py`
-- `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, this file
+- `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, `404.html` (made by `build.py`), this file
+- The main menu (`NAV` in `build.py`) and the footer
+- `_tools/work_with_me.py`: filled only through the website-designer channel, with Aanchal's own real figures, photo or media kit (never estimates). Each part stays hidden on the site until it is filled.
 
 The Publisher refuses any held-work patch that touches these. Schools pages are made from data by `school_news.py` and the Sunday workflow, not by hand.
 

@@ -870,10 +870,17 @@ def school_page(s):
     title = f'{s["n"]} ranking {NEXT}: FSA results'
     if len(title) > 60:
         title = f'{s["n"]} ranking {NEXT}'
+    if _NAME_COUNT.get(s["n"].lower(), 0) > 1:   # Dec 20, 2026: the same name in more than one place gets the city, so titles differ
+        title = f'{s["n"]}, {s["c"]}: {NEXT} ranking'
     _nw = re.search(r'">([^<]+)</a>', in_news(s))
     desc = md(((html.unescape(_nw.group(1)) + ". Also: ") if _nw else "") + (f'{s["n"]} ({s["c"]}) ranking {NEXT}: rated {rt(s)}/10, #{s["r"]:,} of {META["n"]:,} B.C. elementary schools by FSA results. '
             + ('Tuition and how to apply, ' if s["slug"] in ADM else ('Catchment check, ' if catch_html(s) else '')) + 'trend, nearby schools.'))
     return title, desc, extra, body
+
+
+_NAME_COUNT = {}
+for _s in SCHOOLS:
+    _NAME_COUNT[_s['n'].lower()] = _NAME_COUNT.get(_s['n'].lower(), 0) + 1
 
 
 def _a(u, t): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
