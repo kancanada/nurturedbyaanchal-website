@@ -20,6 +20,42 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-20: news section (new hub, topic pages, recall tracker, weekend page, key dates)
+
+- **New file `_tools/news_extra.py`** builds all of this. `build.py` now imports it as `_NX`: the old `/news/` hub code is
+  replaced by `_NX.build(globals())`, which runs after the story pages.
+- **Hub /news/:** H1 "News for B.C. parents", topic chips, "This week", "Recalls to check" (5 newest rows from the tracker),
+  "Coming up" (next 3 key dates), a "This weekend with kids" card, "Latest" as compact cards (96 px thumbnail), 20 a page
+  with real `/news/page/2/` links, a Picks row, then the Sunday brief signup (still an email link).
+- **Topic pages:** `/news/recalls/`, `/news/money-and-benefits/`, `/news/schools-and-child-care/`, `/news/things-to-do/`,
+  `/news/health-and-safety/`, `/news/work-and-leave/` (20 a page, CollectionPage + BreadcrumbList JSON-LD). Topics still come
+  from `news_topic()` in `build.py`; nothing changed there.
+- **Recall tracker** on `/news/recalls/`, from `_tools/recalls.json` (26 rows seeded from every recall story so far, including the
+  second and third recalls in bundled stories). Search box and category buttons on top; the plain table works without JavaScript.
+- **Every h2 in news and blog posts now has an id** (`render_blocks`), so the tracker can link to the exact recall in a bundled story.
+- **Weekend page `/news/this-weekend-vancouver-kids/`:** always shows the newest `guide_weekend_*.py`. Keep making the weekly guide
+  module and its `news.py` entry exactly as before. Once a weekend is over, its dated story URL becomes a redirect to this page and
+  leaves the sitemap and hub (the Dec 11-13 one already has). GitHub Pages can't send real 301s, so these are the same
+  meta-refresh + canonical redirects the site already uses.
+- **Key dates `/news/key-dates/`** from `_tools/key_dates.json`: CCB and grocery benefit days, kindergarten registration windows,
+  rink, pass and RESP grant dates, each with source and checked date. Past dates drop off at build time.
+- **CCB page `/news/canada-child-benefit-payment-dates/`** (year-free, next payment first). The Dec 11 story now links to it and shows
+  "This ended on Dec 11, 2026"; the 2027 story links to it too. These lines are added at build time in `_NX.prepare()`, so `news.py`
+  is unchanged.
+- **Articles:** breadcrumb Home > News > Topic (visible and JSON-LD), "More on {topic}" with 3 stories before the signup,
+  "How we report" link in the small print, optional `ends` / `ended_link` and `author_note` story fields.
+- **`/news/how-we-report/`** uses only what the site already says (sources, updates, contact, AdSense, Amazon.ca, /disclosure/).
+- **Footer:** one line of news topic links plus Key dates (every page changed because of this and the CSS).
+- **Editable without code:** `_tools/news_this_week.json` (Sundays), `_tools/recalls.json` (each recall story), `_tools/key_dates.json`
+  (monthly). The weekly routine is in `_tools/news_checklist.md`.
+- **Also:** the Surrey/Vancouver catchment result no longer calls a school with no FSA results a "new school" (`assets/schools.js`).
+- **Not built (on purpose):** the email form and recall alert emails (no email tool yet); the seasonal pages (spring break, summer
+  camps, a year-free Christmas markets page) because they would be empty. Keep the 2026 Christmas markets page live.
+- **Waiting on Aanchal:** two-line topic intros if she wants her own (`TOPIC_INTRO_AANCHAL` in `news_extra.py`; neutral one-liners
+  show until then), an author note per story (`author_note`), and confirming the "How we report" wording.
+- **Ray, please:** add a row to `_tools/recalls.json` whenever you publish a recall story, and don't make new dated weekend URLs
+  without the weekly guide module (the weekend page depends on it).
+
 ## 2026-12-20: schools section (clearer school pages, guides, ratings page, map fix)
 
 - **School pages (all 1,238):**

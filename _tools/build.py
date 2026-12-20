@@ -190,6 +190,7 @@ def footer(scripts=""):
       <p><a href="/privacy/">Privacy policy</a></p>
       <p><a href="/blog/">Blog</a></p>
       <p><a href="/news/">News</a></p>
+      <p class="foot-topics"><a href="/news/recalls/">Recalls</a> · <a href="/news/money-and-benefits/">Money and benefits</a> · <a href="/news/schools-and-child-care/">Schools and child care</a> · <a href="/news/things-to-do/">Things to do</a> · <a href="/news/health-and-safety/">Health and safety</a> · <a href="/news/work-and-leave/">Work and leave</a> · <a href="/news/key-dates/">Key dates</a></p>
       <p><a href="/schools/">B.C. school rankings</a></p>
       <p><a href="/work-with-me/">Work with me (brands)</a></p>
     </div>
@@ -574,7 +575,7 @@ def render_blocks(blocks):
         if kind == "p":
             out.append(bullets_html(val))
         elif kind == "h":
-            out.append(f"<h2>{html.escape(val)}</h2>")
+            out.append(f'<h2 id="{re.sub(r"[^a-z0-9]+", "-", val.lower().replace(chr(39), "").replace(chr(8217), "")).strip("-")[:60]}">{html.escape(val)}</h2>')
         elif kind == "quote":
             out.append(f'<blockquote class="pull">{html.escape(val)}</blockquote>')
         elif kind == "yt":
@@ -668,9 +669,9 @@ NEWS_SIGNUP = f"""<section class="news" id="newsletter">
   </div>
 </section>
 """
+import news_extra as _NX   # news hub, topic pages, recall tracker, weekend page, key dates (Claude, Dec 20, 2026)
 def news_crumb(topic=None):
-    return ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/news/">News</a></nav>'
-            + (f'<p class="topic-label">{html.escape(topic)}</p>' if topic else ""))
+    return _NX.crumb_html(topic)
 NEWS_ITEMS = sorted(_NEWS_RAW, key=lambda n: n.get("published") or n["date"], reverse=True)  # newest first
 picks_cards = ''.join(f'<a class="b-card" href="/news/{pg["slug"]}/"><img src="{pg["products"][0]["image"]}" alt="{html.escape(pg["products"][0]["image_alt"])}" loading="lazy" style="object-fit:contain;background:#fff"><h3><span class="tag-picks">Picks</span> {html.escape(pg["title"])}</h3><p>{html.escape(pg["date_label"])} · {html.escape(pg["summary"])}</p></a>' for pg in PICKS)
 picks_block = f'<h2 class="d-group" id="picks">Product picks</h2><p class="note">{html.escape(PICKS_DISCLOSURE)}</p><div class="b-grid">{picks_cards}</div>' if PICKS else ''
@@ -683,10 +684,8 @@ _news_hub_ld = "".join('<script type="application/ld+json">' + json.dumps(x) + '
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "News", "item": SITE + "/news/"}]},
     {"@context": "https://schema.org", "@type": "CollectionPage", "name": "News for B.C. parents", "url": SITE + "/news/",
      "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{SITE}/news/{n["slug"]}/'} for i, n in enumerate(NEWS_ITEMS[:30], 1)]}}))
-write("/news/", head("News for moms in Canada", "Recalls, childcare, parental leave and new launches for families in Vancouver and across Canada, in plain words.", "/news/", _news_hub_ld)
-      + header("/news/") + page_title("News", "What moms in B.C. and across Canada should know this week, with every source linked.")
-      + f"""<section><div class="wrap">{news_body}{picks_block}</div></section>
-""" + NEWS_SIGNUP + footer())
+# /news/ hub is written by news_extra.build() below, after the story pages.
+
 # ================= GUIDE LAYOUT (card-based holiday guide) =================
 GUIDE_LABELS = {  # defaults = the Christmas guide's wording; a guide module overrides any of these in LABELS
     "kicker": "December 2026 &middot; Metro Vancouver", "picks_h": "My top 5 for families",
@@ -742,6 +741,7 @@ def guide_html(n):
   </div></div>
 <script>(function(){{var b=document.querySelector('.g-free-toggle');if(!b)return;b.addEventListener('click',function(){{var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelectorAll('.g-card').forEach(function(c){{c.hidden=on&&c.dataset.free!=='1';}});}});}})();</script>"""
 
+_NX.prepare(NEWS_ITEMS)
 for n in NEWS_ITEMS:
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"],
           "description": n["summary"], "datePublished": iso(n), "dateModified": iso(n, "updated"),
@@ -749,7 +749,7 @@ for n in NEWS_ITEMS:
           "articleSection": news_topic(n), "isAccessibleForFree": True,
           "citation": [u for _, u in n["sources"]],
           "mainEntityOfPage": f'{SITE}/news/{n["slug"]}/'}
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{absurl(n["image"])}">\n' + article_meta(n, "News") + crumbs("News", "/news/", n["title"], f'/news/{n["slug"]}/')
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{absurl(n["image"])}">\n' + article_meta(n, "News") + _NX.crumb_ld(SITE, [("Home", "/"), ("News", "/news/")] + ([(news_topic(n), f"/news/{_NX.TOPIC_SLUG[news_topic(n)]}/")] if news_topic(n) in _NX.TOPIC_SLUG else []) + [(n["title"], f'/news/{n["slug"]}/')])
     _faq = [q for b in n["blocks"] if b[0] == "faq" for q in b[1]]
     if _faq:
         extra += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -785,19 +785,20 @@ for n in NEWS_ITEMS:
             {"@type": "ListItem", "position": i, "item": _item(e)} for i, e in enumerate(_G.EVENTS, 1)]}
         extra += f'<script type="application/ld+json">{json.dumps(_evld)}</script>\n'
         write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra) + header("/news/")
-              + guide_html(n) + f'<section><div class="wrap prose"><h2>Sources</h2><ul class="sources">{srcs}</ul></div></section>' + NEWS_SIGNUP + footer())
+              + guide_html(n) + f'<section><div class="wrap prose"><h2>Sources</h2><ul class="sources">{srcs}</ul></div></section>' + _NX.related_html(n, globals()) + NEWS_SIGNUP + footer())
         continue
     write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra)
           + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"').replace('<h1>', news_crumb(news_topic(n)) + '<h1>', 1)
           + f"""<section><div class="wrap prose post">
-    {byline(n, n.get("read","4 min read"))}
+    {_NX.ended_html(n)}{byline(n, n.get("read","4 min read"))}{_NX.author_note(n)}
     <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"><figcaption class="credit">{n["credit"]}</figcaption></figure>
     {render_blocks(n["blocks"])}
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
-    <p><small>This is a summary in my own words of reporting by the outlets above. Check the original sources and official notices for full details. Nothing here is legal, financial or medical advice.</small></p>
+    <p><small>This is a summary in my own words of reporting by the outlets above. Check the original sources and official notices for full details. Nothing here is legal, financial or medical advice. <a href="/news/how-we-report/">How we report</a>.</small></p>
   </div></section>
-""" + NEWS_SIGNUP + footer())
+""" + _NX.related_html(n, globals()) + NEWS_SIGNUP + footer())
 
+_NX.build(globals())          # /news/ hub + pages, topic pages, recall tracker, weekend page, key dates, CCB dates, how we report
 # ================= PRODUCT PICKS PAGES =================
 for pg in PICKS:
     url = f'{SITE}/news/{pg["slug"]}/'
@@ -1140,7 +1141,7 @@ if ISSUES:
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
-paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS] + [f"/news/{pg['slug']}/" for pg in PICKS]
+paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS if n['slug'] not in _NX.REDIRECTED] + [f"/news/{pg['slug']}/" for pg in PICKS] + _NX.PATHS
 if ADSENSE:
     open("ads.txt", "w").write(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
 with open("sitemap.xml", "w") as f:
@@ -1150,6 +1151,7 @@ with open("sitemap.xml", "w") as f:
     _mod.update({f"/recipes/{x['slug']}/": iso(x, "updated") for x in RECIPES if x.get("date")})
     for _c, _s in RECIPE_CATS:
         _mod[f"/recipes/{_s}/"] = max(iso(x, "updated") for x in RECIPES if x.get("cat") == _c)
+    _mod.update(_NX.MOD)
     try:
         _mod.update(_SP.SCHOOL_MOD)
     except NameError:
@@ -1162,7 +1164,7 @@ with open("sitemap.xml", "w") as f:
 # ---- news sitemap: only stories from the last 2 days (Google's rule) ----
 from datetime import datetime, timedelta, timezone
 now = datetime.now(timezone.utc)
-recent = [n for n in NEWS_ITEMS if now - datetime.fromisoformat(iso(n)) <= timedelta(hours=48)]
+recent = [n for n in NEWS_ITEMS if now - datetime.fromisoformat(iso(n)) <= timedelta(hours=48) and n["slug"] not in _NX.REDIRECTED]
 with open("news-sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n')
     for n in recent:
@@ -1189,7 +1191,7 @@ News stories are summaries in Aanchal's own words with every original source lin
 - [Contact]({SITE}/contact/): {EMAIL}
 
 ## Latest news
-{_ll(NEWS_ITEMS, "/news/")}
+{_ll([n for n in NEWS_ITEMS if n["slug"] not in _NX.REDIRECTED], "/news/")}
 
 ## Product picks
 {_ll(PICKS, "/news/")}

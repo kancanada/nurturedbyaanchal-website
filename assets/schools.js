@@ -237,7 +237,7 @@
         var hit = g.features.filter(function (f) { return inPoly([me.lng, me.lat], f.geometry); })[0];
         if (!hit) { showCatch('<h3>Catchment school</h3><p>This address isn\'t inside an elementary catchment on our map.' + (loc ? ' Check with <a href="' + loc + '" rel="noopener" target="_blank">' + cf.who + '</a>.' : '') + '</p>'); return; }
         catchF = hit; var p = hit.properties, s = p.id && byId[p.id];
-        var name = s ? '<a href="/schools/' + s.slug + '/">' + esc(s.n) + '</a> <small>' + s.rt.toFixed(1) + ' out of 10</small>' : esc(nice(p.SCHOOL_NAME)) + ' <small>(new school, no test results yet)</small>';
+        var name = s ? '<a href="/schools/' + s.slug + '/">' + esc(s.n) + '</a> <small>' + s.rt.toFixed(1) + ' out of 10</small>' : esc(nice(p.SCHOOL_NAME)) + ' <small>(no provincial test results in our data yet)</small>';
         showCatch('<h3>Your catchment elementary school</h3><p class="sr-catch-name">' + name + '</p>' + warn +
           (loc ? '<p><a href="' + loc + '" rel="noopener" target="_blank">Confirm your catchment with ' + cf.who + '</a></p>' : '') +
           '<h4>5 nearest other public schools</h4><ol class="sr-catch-near">' + nearest5(s ? s.id : '') + '</ol>' +

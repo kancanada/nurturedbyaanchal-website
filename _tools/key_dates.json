@@ -1,0 +1,354 @@
+{
+ "note": "Dates B.C. parents act on. Each needs a source, source_url and checked date. end = last day for a date range. Past dates drop off by themselves. Check these in the last week of each month.",
+ "dates": [
+  {
+   "date": "2027-01-20",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-02-19",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-03-19",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-04-20",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-05-20",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-06-18",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-07-20",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-08-20",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-09-20",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-10-20",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-11-19",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-12-13",
+   "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "date": "2027-01-05",
+   "label": "Canada Groceries and Essentials Benefit payment",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates-2027-bc/"
+  },
+  {
+   "date": "2027-04-05",
+   "label": "Canada Groceries and Essentials Benefit payment",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates-2027-bc/"
+  },
+  {
+   "date": "2027-07-05",
+   "label": "Canada Groceries and Essentials Benefit payment",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates-2027-bc/"
+  },
+  {
+   "date": "2027-10-05",
+   "label": "Canada Groceries and Essentials Benefit payment",
+   "source": "Government of Canada benefits calendar",
+   "source_url": "https://www.canada.ca/en/services/benefits/calendar.html",
+   "checked": "Dec 19, 2026",
+   "link": "/news/canada-child-benefit-payment-dates-2027-bc/"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Free BC Parks day-use pass needed to park at Mount Seymour every day, then on weekends and holidays until March 28, 2027",
+   "source": "Province of B.C. news release",
+   "source_url": "https://news.gov.bc.ca/releases/2026ENV0042-001171",
+   "checked": "Dec 11, 2026",
+   "link": "/news/mount-seymour-day-use-pass-winter-2026-how-to-book/",
+   "end": "2027-01-03"
+  },
+  {
+   "date": "2027-01-01",
+   "label": "Parents get two weeks' notice before sexual health lessons in B.C. public schools",
+   "source": "Province of B.C. news release",
+   "source_url": "https://news.gov.bc.ca/releases/2026ECC0026-001177",
+   "checked": "Dec 12, 2026",
+   "link": "/news/bc-sex-ed-two-weeks-notice-parents-january-2027/"
+  },
+  {
+   "date": "2027-01-04",
+   "label": "Kindergarten registration opens in Okanagan Skaha (Penticton, Summerland)",
+   "source": "Okanagan Skaha School District",
+   "source_url": "https://www.sd67.bc.ca/apps/pages/kindergartenregistration",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/"
+  },
+  {
+   "date": "2027-01-04",
+   "label": "Kindergarten registration opens in Kootenay Lake; apply before February 26 at 4 p.m.",
+   "source": "Kootenay Lake School District",
+   "source_url": "https://sd8.bc.ca/kindergarten",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/"
+  },
+  {
+   "date": "2027-01-05",
+   "label": "Maple Ridge-Pitt Meadows kindergarten registration for siblings (opens at noon)",
+   "source": "Maple Ridge-Pitt Meadows School District",
+   "source_url": "https://www.sd42.ca/kindergarten-registration",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-09"
+  },
+  {
+   "date": "2027-01-06",
+   "label": "Nanaimo Ladysmith early French immersion registration (from 8 a.m.)",
+   "source": "Nanaimo Ladysmith Public Schools",
+   "source_url": "https://www.sd68.bc.ca/registration-information/",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-31"
+  },
+  {
+   "date": "2027-01-07",
+   "label": "Coquitlam programs of choice applications: French immersion, Mandarin bilingual, Montessori (9 a.m. Jan 7 to 4 p.m. Jan 13)",
+   "source": "Coquitlam School District",
+   "source_url": "https://sd43.bc.ca/registration-information",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-13"
+  },
+  {
+   "date": "2027-01-11",
+   "label": "Greater Victoria early French immersion registration",
+   "source": "Greater Victoria School District",
+   "source_url": "https://www.sd61.bc.ca/registration/",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-15"
+  },
+  {
+   "date": "2027-01-11",
+   "label": "Sooke nature kindergarten and French immersion kindergarten registration",
+   "source": "Sooke School District",
+   "source_url": "https://www.sd62.bc.ca/node/71",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-15"
+  },
+  {
+   "date": "2027-01-13",
+   "label": "Maple Ridge-Pitt Meadows kindergarten registration for choice programs (opens at noon)",
+   "source": "Maple Ridge-Pitt Meadows School District",
+   "source_url": "https://www.sd42.ca/kindergarten-registration",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-18"
+  },
+  {
+   "date": "2027-01-15",
+   "label": "Richmond kindergarten priority 1 registration period ends",
+   "source": "Richmond School District",
+   "source_url": "https://sd38.bc.ca/student-registration/kindergarten-registration/",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/"
+  },
+  {
+   "date": "2027-01-15",
+   "label": "West Vancouver admissions applications open for all grades (8 a.m.)",
+   "source": "West Vancouver Schools",
+   "source_url": "https://westvancouverschools.ca/admissions/admissions-timelines/",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/"
+  },
+  {
+   "date": "2027-01-18",
+   "label": "Kamloops-Thompson Schools of Choice registration week, including French immersion (until noon on the 22nd)",
+   "source": "Kamloops-Thompson School District",
+   "source_url": "https://www.sd73.bc.ca/register-for-school",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-22"
+  },
+  {
+   "date": "2027-01-25",
+   "label": "Greater Victoria English kindergarten registration",
+   "source": "Greater Victoria School District",
+   "source_url": "https://www.sd61.bc.ca/registration/",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-29"
+  },
+  {
+   "date": "2027-01-25",
+   "label": "Sooke regular kindergarten registration at your catchment school",
+   "source": "Sooke School District",
+   "source_url": "https://www.sd62.bc.ca/node/71",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-01-29"
+  },
+  {
+   "date": "2027-01-27",
+   "label": "Maple Ridge-Pitt Meadows general kindergarten registration (opens at noon)",
+   "source": "Maple Ridge-Pitt Meadows School District",
+   "source_url": "https://www.sd42.ca/kindergarten-registration",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-02-02"
+  },
+  {
+   "date": "2027-01-31",
+   "label": "Vancouver priority kindergarten registration closes; full schools are decided",
+   "source": "Vancouver School Board",
+   "source_url": "https://www.vsb.bc.ca/page/5195",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/"
+  },
+  {
+   "date": "2027-02-01",
+   "label": "Burnaby registration for 2027-28 opens online (every February registration gets equal priority)",
+   "source": "Burnaby Schools",
+   "source_url": "https://burnabyschools.ca/registration/",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/"
+  },
+  {
+   "date": "2027-02-01",
+   "label": "Central Okanagan registration for 2027-28 opens at 7 a.m.",
+   "source": "Central Okanagan Public Schools",
+   "source_url": "https://sd23.bc.ca/school-enrollment",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/"
+  },
+  {
+   "date": "2027-02-01",
+   "label": "Coquitlam kindergarten registration, by emailing documents to your catchment school",
+   "source": "Coquitlam School District",
+   "source_url": "https://sd43.bc.ca/kindergarten-registration",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-02-04"
+  },
+  {
+   "date": "2027-02-01",
+   "label": "Kamloops-Thompson kindergarten registration week for catchment schools",
+   "source": "Kamloops-Thompson School District",
+   "source_url": "https://www.sd73.bc.ca/register-for-school",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/",
+   "end": "2027-02-05"
+  },
+  {
+   "date": "2027-02-12",
+   "label": "Richmond kindergarten placement emails go out by this date",
+   "source": "Richmond School District",
+   "source_url": "https://sd38.bc.ca/student-registration/kindergarten-registration/",
+   "checked": "Dec 12 to 17, 2026",
+   "link": "/schools/guides/kindergarten-registration-bc/"
+  },
+  {
+   "date": "2027-02-15",
+   "label": "Family Day: free skate rentals at the Robson Square rink",
+   "source": "Province of B.C. news release",
+   "source_url": "https://news.gov.bc.ca/releases/2026CITZ0011-001154",
+   "checked": "Dec 1, 2026",
+   "link": "/news/robson-square-ice-rink-free-skating-2026/"
+  },
+  {
+   "date": "2027-02-15",
+   "label": "Last day of free outdoor skating at Surrey Civic Plaza",
+   "source": "City of Surrey: Skating at the Plaza",
+   "source_url": "https://www.surrey.ca/plazaskating",
+   "checked": "Nov 28, 2026",
+   "link": "/news/surrey-civic-plaza-free-outdoor-skating-2026/"
+  },
+  {
+   "date": "2027-02-28",
+   "label": "Last day of the season at the Robson Square ice rink, weather permitting",
+   "source": "Province of B.C. news release",
+   "source_url": "https://news.gov.bc.ca/releases/2026CITZ0011-001154",
+   "checked": "Dec 1, 2026",
+   "link": "/news/robson-square-ice-rink-free-skating-2026/"
+  },
+  {
+   "date": "2028-04-01",
+   "label": "The B.C. Training and Education Savings Grant ($1,200 RESP grant) ends; apply before then",
+   "source": "Province of B.C.: B.C. Training and Education Savings Grant",
+   "source_url": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/scholarships/bc-training-and-education-savings-grant",
+   "checked": "Dec 19, 2026",
+   "link": "/news/bc-education-savings-grant-ending-2028/"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-20",
+ "note": "3 to 5 lines, each starting with a verb (Check, Book, Note, Apply). Refresh every Sunday. href = a story or page on this site.",
+ "lines": [
+  {
+   "text": "Check your freezer for President's Choice gluten-free chicken nuggets, strips and burgers: they contain wheat.",
+   "href": "/news/presidents-choice-gluten-free-chicken-nuggets-recall-wheat/"
+  },
+  {
+   "text": "Check the seat on your backyard swing set: the Vuly Seat Swing V1 is recalled because the rope can break.",
+   "href": "/news/vuly-seat-swing-v1-recall-canada-rope-can-break/"
+  },
+  {
+   "text": "Note that bottle holder pillows that let babies feed alone are banned in Canada.",
+   "href": "/news/hands-free-baby-bottle-holder-pillow-banned-canada/"
+  },
+  {
+   "text": "Note the first 2027 Canada Child Benefit payment: Wednesday, January 20.",
+   "href": "/news/canada-child-benefit-payment-dates/"
+  },
+  {
+   "text": "Book kindergarten registration: several B.C. districts open their windows in January.",
+   "href": "/schools/guides/kindergarten-registration-bc/"
+  }
+ ]
+}

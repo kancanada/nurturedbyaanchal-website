@@ -1,0 +1,214 @@
+{
+ "checked": "2026-12-20",
+ "note": "One row per recall covered in our stories. Add a row the day a recall story is published. link = our story, with #anchor when the story covers several recalls (anchor = the h2 heading, lower case, words joined by -).",
+ "rows": [
+  {
+   "date": "2026-12-19",
+   "product": "Infant self-feeding devices (bottle holder pillows)",
+   "brand": "Sold on Wish.com and Amazon.ca",
+   "reason": "Banned in Canada: choking risk",
+   "category": "Baby gear",
+   "link": "/news/hands-free-baby-bottle-holder-pillow-banned-canada/"
+  },
+  {
+   "date": "2026-12-18",
+   "product": "Seat Swing V1 (alone and with Max 2.1 and Quest 2.1 sets)",
+   "brand": "Vuly",
+   "reason": "Swing rope can break, so a child can fall",
+   "category": "Toys",
+   "link": "/news/vuly-seat-swing-v1-recall-canada-rope-can-break/"
+  },
+  {
+   "date": "2026-12-18",
+   "product": "Smart Warm Palace Belt (heated belt, JY-007A)",
+   "brand": "Sold by SHEIN",
+   "reason": "Can overheat and cause burns",
+   "category": "Other",
+   "link": "/news/vuly-seat-swing-v1-recall-canada-rope-can-break/#also-recalled-this-week-a-shein-heated-belt"
+  },
+  {
+   "date": "2026-12-16",
+   "product": "Gluten Free Chicken Nuggets, Strips and Burgers",
+   "brand": "President's Choice",
+   "reason": "Contain wheat not on the label",
+   "category": "Food",
+   "link": "/news/presidents-choice-gluten-free-chicken-nuggets-recall-wheat/"
+  },
+  {
+   "date": "2026-12-16",
+   "product": "Wheat Free Flour",
+   "brand": "Paras",
+   "reason": "Contains wheat not on the label",
+   "category": "Food",
+   "link": "/news/presidents-choice-gluten-free-chicken-nuggets-recall-wheat/#another-undeclared-wheat-recall-paras-wheat-free-flour"
+  },
+  {
+   "date": "2026-12-13",
+   "product": "600 and 900 Series blending cups",
+   "brand": "NutriBullet",
+   "reason": "Burn and cut risks",
+   "category": "Other",
+   "link": "/news/nutribullet-600-900-blender-cup-recall-canada/"
+  },
+  {
+   "date": "2026-12-10",
+   "product": "Funkee and Stretchee sand-filled squeeze toys",
+   "brand": "ORB",
+   "reason": "Asbestos found in testing",
+   "category": "Toys",
+   "link": "/news/orb-funkee-stretchee-toys-recall-asbestos-canada/"
+  },
+  {
+   "date": "2026-12-10",
+   "product": "Monkey and Monster baby and toddler costumes",
+   "brand": "Genco",
+   "reason": "Do not meet flammability rules",
+   "category": "Clothing",
+   "link": "/news/orb-funkee-stretchee-toys-recall-asbestos-canada/#also-recalled-genco-monkey-and-monster-baby-costumes"
+  },
+  {
+   "date": "2026-12-08",
+   "product": "Seven-piece baby rattle and teether set",
+   "brand": "Sold by SHEIN",
+   "reason": "Small parts: choking risk",
+   "category": "Baby gear",
+   "link": "/news/shein-baby-rattle-teether-set-recall-choking-canada/"
+  },
+  {
+   "date": "2026-12-08",
+   "product": "Swing seats sold on Amazon.ca",
+   "brand": "PACEARTH",
+   "reason": "Fall hazard",
+   "category": "Toys",
+   "link": "/news/shein-baby-rattle-teether-set-recall-choking-canada/#also-recalled-pacearth-swing-seats-sold-on-amazon-ca"
+  },
+  {
+   "date": "2026-12-06",
+   "product": "Organic Natural Hing (100 g), B.C. and Alberta",
+   "brand": "Amrit",
+   "reason": "Contains wheat not on the label",
+   "category": "Food",
+   "link": "/news/amrit-organic-natural-hing-recall-undeclared-wheat-bc/"
+  },
+  {
+   "date": "2026-12-04",
+   "product": "Youth Tactical 2.0 helmets",
+   "brand": "509 and 509 for Polaris",
+   "reason": "High lead levels in the eye port gasket",
+   "category": "Other",
+   "link": "/news/509-youth-tactical-helmet-recall-lead-canada/"
+  },
+  {
+   "date": "2026-12-04",
+   "product": "Smart Sock baby monitor (T8340)",
+   "brand": "Eufy (Anker Innovations)",
+   "reason": "Sensor cover can come off: small part",
+   "category": "Baby gear",
+   "link": "/news/509-youth-tactical-helmet-recall-lead-canada/#two-more-recalls-for-kids-this-week"
+  },
+  {
+   "date": "2026-12-04",
+   "product": "Junior Vector Balance Stirrup",
+   "brand": "LeMieux",
+   "reason": "Can catch a rider's boot in a fall",
+   "category": "Other",
+   "link": "/news/509-youth-tactical-helmet-recall-lead-canada/#two-more-recalls-for-kids-this-week"
+  },
+  {
+   "date": "2026-12-03",
+   "product": "ALPHA-1 vape kits and refill pods",
+   "brand": "RELX",
+   "reason": "No child-resistant packaging",
+   "category": "Other",
+   "link": "/news/relx-alpha-1-vape-pod-recall-child-resistant-packaging/"
+  },
+  {
+   "date": "2026-11-28",
+   "product": "Lock de-icers",
+   "brand": "Prestone, MotoMaster, Kleen-Flo, Winter Proof",
+   "reason": "Can leak, fire risk",
+   "category": "Other",
+   "link": "/news/lock-de-icer-recall-prestone-motomaster-turmeric-recall/"
+  },
+  {
+   "date": "2026-11-28",
+   "product": "Organic turmeric powder (Ontario)",
+   "brand": "Cold Grind",
+   "reason": "Colour not permitted in food",
+   "category": "Food",
+   "link": "/news/lock-de-icer-recall-prestone-motomaster-turmeric-recall/#cold-grind-organic-turmeric-powder-ontario"
+  },
+  {
+   "date": "2026-11-28",
+   "product": "Dairy Milk Oreo treat-size bars",
+   "brand": "Cadbury",
+   "reason": "May contain pistachio not on the label",
+   "category": "Food",
+   "link": "/news/cadbury-oreo-treat-bars-noras-dessert-allergy-recall/#cadbury-dairy-milk-oreo-treat-size-bars-undeclared-pistachio"
+  },
+  {
+   "date": "2026-11-28",
+   "product": "Non-dairy frozen desserts (two kinds)",
+   "brand": "Nora's",
+   "reason": "Contain peanut not on the label",
+   "category": "Food",
+   "link": "/news/cadbury-oreo-treat-bars-noras-dessert-allergy-recall/#noras-non-dairy-frozen-desserts-undeclared-peanut"
+  },
+  {
+   "date": "2026-11-26",
+   "product": "Kozy and Nido baby nests and loungers",
+   "brand": "Simmons",
+   "reason": "Fall hazard",
+   "category": "Baby gear",
+   "link": "/news/baby-nest-double-stroller-bike-seat-recalls-canada/#simmons-kozy-and-nido-baby-nests-and-loungers"
+  },
+  {
+   "date": "2026-11-26",
+   "product": "Baby Trend Duo Double Stroller",
+   "brand": "Valco (Junior Brands Corp.)",
+   "reason": "Can tip over; entrapment and pinch risks",
+   "category": "Car seats and travel",
+   "link": "/news/baby-nest-double-stroller-bike-seat-recalls-canada/#valco-baby-trend-duo-double-stroller"
+  },
+  {
+   "date": "2026-11-26",
+   "product": "Buddy child bike seat",
+   "brand": "Hamax",
+   "reason": "Choking hazard",
+   "category": "Car seats and travel",
+   "link": "/news/baby-nest-double-stroller-bike-seat-recalls-canada/#hamax-buddy-child-bike-seat"
+  },
+  {
+   "date": "2026-11-26",
+   "product": "Baby walkers sold on AliExpress",
+   "brand": "Various",
+   "reason": "Baby walkers are banned in Canada",
+   "category": "Baby gear",
+   "link": "/news/baby-nest-double-stroller-bike-seat-recalls-canada/#warning-baby-walkers-sold-on-aliexpress"
+  },
+  {
+   "date": "2026-11-25",
+   "product": "SuperFast Sterilizer Dryer",
+   "brand": "Baby Brezza",
+   "reason": "Can overheat: fire and burn risk",
+   "category": "Baby gear",
+   "link": "/news/baby-brezza-sterilizer-busy-book-recall-canada/#baby-brezza-superfast-sterilizer-dryer"
+  },
+  {
+   "date": "2026-11-25",
+   "product": "Montessori busy book (blue dinosaur)",
+   "brand": "Esjay",
+   "reason": "Choking risk",
+   "category": "Toys",
+   "link": "/news/baby-brezza-sterilizer-busy-book-recall-canada/#esjay-montessori-busy-book-blue-dinosaur"
+  },
+  {
+   "date": "2026-11-25",
+   "product": "MUELODSIC baby walker",
+   "brand": "MUELODSIC",
+   "reason": "Baby walkers are banned in Canada",
+   "category": "Baby gear",
+   "link": "/news/baby-brezza-sterilizer-busy-book-recall-canada/#warning-muelodsic-baby-walker"
+  }
+ ]
+}
