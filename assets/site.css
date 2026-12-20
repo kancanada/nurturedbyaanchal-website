@@ -851,3 +851,21 @@ ul.sources li{margin:6px 0}
 .rt-cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rt-table td,.rt-table th{font-size:.88rem;vertical-align:top}
 .ended{background:#FFF6E8;border-radius:12px;padding:10px 14px;margin:10px 0}.author-note{font-style:italic;color:var(--muted);margin:4px 0 12px}
 .news-more{padding:6px 0 10px}.foot-topics{font-size:.85rem;line-height:1.6}
+/* Claude Dec 20: no big gaps inside hub pages */
+.nhub section,.bhub section{padding:0}
+section:has(> .nhub),section:has(> .bhub){padding-top:24px}
+/* Claude Dec 20: blog hub, topics, post extras */
+.bhub h1{margin:6px 0}.b-lead{font-size:1.05rem;color:var(--muted);margin:0 0 12px}
+.b-by{display:flex;align-items:center;gap:10px;font-size:.92rem;margin:0 0 18px}.b-by img{border-radius:50%;object-fit:cover}
+.bhub h2{margin:26px 0 10px;font-size:1.3rem}
+.b-search{margin:16px 0 6px}.b-search input{width:100%;max-width:420px;padding:10px 12px;border:1.5px solid var(--mist);border-radius:12px;font:inherit}
+.b-results{margin-top:10px}.sr-lab{position:absolute;left:-9999px}
+.b-topic{margin:-4px 0 12px}.b-chip{display:inline-block;font-size:.8rem;padding:3px 10px;border:1px solid var(--mist);border-radius:999px;text-decoration:none}
+.short-answer{background:#eef3e1;border-radius:14px;padding:14px 18px;margin:0 0 22px}.short-answer h2{font-size:1rem;margin:0 0 6px}.short-answer p{margin:0}
+.pushback{border-left:4px solid var(--mist);background:#f7f6f2;border-radius:0 14px 14px 0;padding:6px 18px 10px;margin:24px 0}.pushback h2{margin-top:12px}
+.transcript{margin:6px 0 18px;font-size:.92rem}.transcript summary{cursor:pointer;font-weight:600}
+.b-reply{margin:24px 0}.b-reply summary{list-style:none;display:inline-block;cursor:pointer}.b-reply summary::-webkit-details-marker{display:none}
+.b-reply form{display:grid;gap:8px;max-width:520px;margin-top:12px}.b-reply input,.b-reply textarea{padding:10px 12px;border:1.5px solid var(--mist);border-radius:12px;font:inherit}
+.b-reply .b-ok{display:flex;gap:8px;align-items:flex-start;font-size:.92rem}.b-reply .b-ok input{margin-top:4px}
+.b-offer{background:#fdf6e7;border-radius:12px;padding:10px 14px}
+.keep{padding:30px 0 40px}.keep h2{margin:0 0 12px}.b-site a{font-weight:600}

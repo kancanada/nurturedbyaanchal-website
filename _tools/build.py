@@ -397,20 +397,8 @@ def b_row(p, base="/blog/"):
     img = p.get("image", "/images/aanchal-hero.jpg")
     return (f'<li class="b-row"><a href="{base}{p["slug"]}/"><img src="{img}" alt="{html.escape(img_alt(img, p["title"]))}" loading="lazy" width="88" height="88">'
             f'<span><strong>{html.escape(p["title"])}</strong><small><time datetime="{iso(p)[:10]}">{html.escape(p["date_label"])}</time> · {html.escape(p.get("read", "5 min read"))}</small></span></a></li>')
-blog_body = ('<ul class="b-list">' + ''.join(b_row(p) for p in POSTS_BY_DATE) + '</ul>') if POSTS else """<div class="soon">
-      <h3>First posts coming soon</h3>
-      <p>Our mornings, how I fit workouts around a full-time job, and family life as it really goes.</p>
-      <a class="btn" href="#newsletter">Get them by email</a>
-    </div>"""
-_blog_ld = "".join('<script type="application/ld+json">' + json.dumps(x) + '</script>\n' for x in (
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"}]},
-    {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Blog by Aanchal Bathija", "url": SITE + "/blog/",
-     "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{SITE}/blog/{x["slug"]}/', "name": x["title"]} for i, x in enumerate(POSTS_BY_DATE, 1)]}}))
-write("/blog/", head("Blog", "Working-mom routines, fitness and South Asian family life in Vancouver.", "/blog/", _blog_ld)
-      + header("/blog/") + page_title("Blog", "The parts of the week that don't fit in a Reel.")
-      + f"""<section><div class="wrap">{blog_body}</div></section>
-""" + NEWS + footer())
+import blog_extra as _BX   # Claude Dec 20: hub, topics, search (see CLAUDE-CHANGES.md)
+_BX.build(globals())
 
 # ================= PARTNERS (paid collabs only; from the Creator Profile) =================
 PARTNERS = [
@@ -612,19 +600,23 @@ for p in POSTS:
           "mainEntityOfPage": f'{SITE}/blog/{p["slug"]}/'}
     _soc = _SOC.make(p["slug"], p["title"], p.get("image"))
     ld["image"] = [SITE + _soc] + ([SITE + p["image"]] if p.get("image", "").startswith("/") else [])
-    extra = (f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + article_meta(p, "Blog") + crumbs("Blog", "/blog/", p["title"], f'/blog/{p["slug"]}/')
+    extra = (f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + article_meta(p, "Blog") + _BX.post_crumb_ld(SITE, p) + _BX.faq_ld(p)
              + f'<meta property="og:image" content="{SITE}{_soc}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
     _disc = (f'<p class="disclosure">{html.escape(p["disclosure"])} <a href="/disclosure/">Disclosure</a>.</p>' if p.get("disclosure") else "")
-    write(f'/blog/{p["slug"]}/', head(p["title"], p["summary"], f'/blog/{p["slug"]}/', extra)
-          + header("/blog/") + page_title(html.escape(p["title"]), html.escape(p["summary"])).replace('class="page-title"','class="page-title post-title"')
+    write(f'/blog/{p["slug"]}/', head(p.get("seo_title") or p["title"], p["summary"], f'/blog/{p["slug"]}/', extra)
+          + header("/blog/") + page_title(html.escape(p["title"]), html.escape(p["summary"])).replace('class="page-title"','class="page-title post-title"').replace('<div class="wrap"><h1>', '<div class="wrap">' + _BX.page_crumbs(p) + '<h1>', 1)
           + f"""<section><div class="wrap prose post">
     {byline(p, p.get("read","5 min read"))}
+    {_BX.topic_chip(p)}
     {_disc}
-    {render_blocks(p["blocks"])}
+    {_BX.short_answer(p)}
+    {_BX.style_pushback(_BX.add_transcripts(p, render_blocks(p["blocks"])))}
     {"" if any(b[0] == "ask" for b in p["blocks"]) else FOLLOW_BOX}
+    {_BX.reply_form(p["title"])}
+    {_BX.offer_line(_BX.topic_of(p))}
     {AUTHOR_BOX}
   </div></section>
-""" + DEALS_CTA + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
+""" + _BX.keep_reading(p, POSTS_BY_DATE, b_row) + DEALS_CTA + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
 
 # ================= DRAFT POSTS (preview only, waiting for Aanchal's approval) =================
 for p in DRAFT_POSTS:
@@ -1141,7 +1133,7 @@ if ISSUES:
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
-paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS if n['slug'] not in _NX.REDIRECTED] + [f"/news/{pg['slug']}/" for pg in PICKS] + _NX.PATHS
+paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS if n['slug'] not in _NX.REDIRECTED] + [f"/news/{pg['slug']}/" for pg in PICKS] + _NX.PATHS + _BX.PATHS
 if ADSENSE:
     open("ads.txt", "w").write(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
 with open("sitemap.xml", "w") as f:
@@ -1151,7 +1143,7 @@ with open("sitemap.xml", "w") as f:
     _mod.update({f"/recipes/{x['slug']}/": iso(x, "updated") for x in RECIPES if x.get("date")})
     for _c, _s in RECIPE_CATS:
         _mod[f"/recipes/{_s}/"] = max(iso(x, "updated") for x in RECIPES if x.get("cat") == _c)
-    _mod.update(_NX.MOD)
+    _mod.update(_NX.MOD); _mod.update(_BX.MOD)
     try:
         _mod.update(_SP.SCHOOL_MOD)
     except NameError:

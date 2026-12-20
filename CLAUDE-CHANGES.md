@@ -20,6 +20,35 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-20: blog section (topics, new hub, Keep reading, search, post extras)
+
+- **New file `_tools/blog_extra.py`** builds this. `build.py` imports it as `_BX`: the old `/blog/` hub code is replaced by
+  `_BX.build(globals())`, and the blog post loop calls a few `_BX` helpers. Nothing else in the post loop changed.
+- **7 topics** with pages at `/blog/topic/<slug>/`: working-mom-life, marriage, desi-family-life, postpartum, women-and-choice,
+  fitness, vancouver-family-life. Each post's topic is in `POST_TOPIC` in `blog_extra.py`. **When you add a new post, add its slug
+  there** (see `_tools/blog_checklist.md`).
+- **Hub /blog/:** H1 "Blog", one line on who it's for, Aanchal's photo with a link to /about/, "Start here" (5 posts in `START_HERE`),
+  topic chips, a search box, "Latest" 12 a page with real `/blog/page/2/` and `/page/3/`. Same email signup box as before.
+- **Search** is a small static index, `data/blog-search.json`, rebuilt by every build. No new dependency.
+- **Every post:** breadcrumb Blog › Topic (visible and in JSON-LD), a topic chip under the byline, "The fair pushback" sections boxed
+  so the other side stands out, a "Reply to Aanchal" form (opens the reader's email app with their reply and a yes/no on quoting;
+  nothing is stored on the site), and a "Keep reading" block (3 newer posts on the same topic plus one link to a news story, the
+  weekend page or recipes).
+- **Optional post fields** (all off until set): `seo_title`, `short_answer`, `transcripts`, `site_link`, `featured`. FAQ blocks now also
+  get FAQPage JSON-LD (only the Hana Baby post has one today).
+- **Tracking:** the reply form and the search push `blog_reply` and `blog_search` to the GTM dataLayer. GTM triggers for them are
+  Anuj's to add.
+- **CSS:** blog styles appended at the end of `assets/site.css`, plus a fix that removes the 80 px gaps inside the news and blog hub
+  pages (nested sections).
+- New files: `_tools/blog_checklist.md` (new post checklist, UTM tags), `_tools/blog_calendar.md` (empty two-a-week plan).
+- All 30 post URLs are unchanged.
+
+**Waiting on Aanchal:** her own 2-3 sentence intro for each topic page (`TOPIC_INTRO_AANCHAL`; neutral one-liners show until then),
+the free downloads for postpartum and working mom life (`TOPIC_OFFER`, hidden until a file URL is set), `short_answer` text for
+evergreen posts, and approval of any `seo_title` before it is set.
+
+---
+
 ## 2026-12-20: news section (new hub, topic pages, recall tracker, weekend page, key dates)
 
 - **New file `_tools/news_extra.py`** builds all of this. `build.py` now imports it as `_NX`: the old `/news/` hub code is
