@@ -11,10 +11,12 @@ CREAM = (250, 247, 240)
 
 
 def font(weight, size):
-    for name in (f"Poppins-{weight}.ttf", "Poppins-Bold.ttf"):
-        p = os.path.join(FONT_DIR, name)
-        if os.path.exists(p):
-            return ImageFont.truetype(p, size)
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")   # fonts kept in the repo, so cards look the same on any machine
+    for d in (FONT_DIR, here):
+        for name in (f"Poppins-{weight}.ttf", "Poppins-Medium.ttf", "Poppins-Bold.ttf"):
+            p = os.path.join(d, name)
+            if os.path.exists(p):
+                return ImageFont.truetype(p, size)
     return ImageFont.load_default()
 
 

@@ -35,6 +35,9 @@ Anuj asked for the first batch to go live without his review ("take them live on
 - **Bylines:** every recipe marked researched (25 now) shows "Researched recipe from Nurtured by Aanchal" instead of
   "By Aanchal Bathija", and its structured data names the site, not Aanchal, as author. Her own recipes are unchanged.
 - `llms.txt` no longer says news is written in Aanchal's own words; it says stories sum up official announcements with sources.
+- `recipe_cards.py` now also looks for Poppins in `_tools/fonts/`, so title cards look right on any machine (the first build drew
+  them with a tiny fallback font; the 5 cards were redrawn). Title cards now have the alt text "...: recipe title card", not
+  "(finished dish)", since they aren't photos.
 - Collections: masoor dal, ven pongal and gajar halwa join Instant Pot; masoor dal and gajar halwa join freezer-friendly
   (through the new `pressure` and `freezer` fields).
 

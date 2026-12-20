@@ -334,7 +334,7 @@ CAT_SLUG = dict(RECIPE_CATS)
 import recipe_extra as _RX   # Claude Dec 20: filters, collections, meal plan, toddler box (see CLAUDE-CHANGES.md)
 CAT_INTRO = {}   # Aanchal's 2-3 line intro per category slug; the page shows it only once she writes it
 def r_card(r, lazy=True):
-    alt = f"{EXTRAS_NAME(r)} (finished dish)"
+    alt = f"{EXTRAS_NAME(r)}: recipe title card" if r["image"].startswith("/images/recipes/") else f"{EXTRAS_NAME(r)} (finished dish)"
     ing = " ".join(re.sub(r"[^a-z ]", " ", i.lower()) for i in r.get("ingredients", []))
     return (f'<a class="r-card" href="/recipes/{r["slug"]}/" data-s="{html.escape(r["title"].lower() + " " + ing)}" data-t="{r["prep"] + r["cook"]}" data-g="{" ".join(_RX.tags(r))}">'
             f'<img src="{r["image"]}" alt="{html.escape(alt)}"{" loading=\"lazy\"" if lazy else ""}><span class="r-meta">{r["prep"] + r["cook"]} min · serves 4</span>'
@@ -1125,7 +1125,7 @@ for r in RECIPES:
           + f"""<section><div class="wrap prose post rp">
     <p class="meta-line">{"Researched recipe from Nurtured by Aanchal" if r.get("source") == "researched" else "By Aanchal Bathija"} · <a href="/recipes/{CAT_SLUG.get(r.get("cat",""), "")}/">{html.escape(r.get("cat",""))}</a> · {r["prep"] + r["cook"]} min · Serves 4 (switch to 2 in the card)<br>{_dates}</p>
     <p class="jump"><a class="btn" href="#recipe">Jump to recipe</a> <button class="btn btn-ghost-dark" onclick="window.print()">Print recipe</button></p>
-    <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(EXTRAS_NAME(r))} (finished dish)">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
+    <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(EXTRAS_NAME(r))}{': recipe title card' if r['image'].startswith('/images/recipes/') else ' (finished dish)'}">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
     {aff}
     {_RX.toddler_box(r)}
     <nav class="rp-toc" aria-label="On this page"><strong>On this page</strong><ul>{toc}</ul></nav>
