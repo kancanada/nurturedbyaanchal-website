@@ -14,7 +14,7 @@ and the daily Website Publisher keep working on the same code, so every change C
   with `python3 _tools/build.py` and runs the checks before publishing.
 - Anything that needs Aanchal's own words or photos is left as a clearly marked placeholder, listed in the
   entry under "Waiting on Aanchal". Please don't fill those in yourself.
-- Signup forms: no email tool is picked yet. The current email links stay until Anuj chooses one.
+- Signup forms: on Dec 19, 2026 Anuj chose to keep the current "email me to subscribe" links. Don't add an email tool or form unless he asks.
 
 Newest entries go at the top.
 
