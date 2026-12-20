@@ -880,3 +880,14 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
 .r-season .r-cat{margin-top:4px}.r-season .r-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px}
 .r-season .r-card{flex:0 0 46%;scroll-snap-align:start}@media (min-width:900px){.r-season .r-card{flex-basis:23%}}
 .r-filters .chip[aria-pressed=true],.r-filters .chip[aria-pressed=true]:hover,.r-filters .chip[aria-pressed=true]:focus{color:#2d2d1f}
+/* Claude Dec 20: schools hub */
+.hub-lead{font-size:1.12rem;margin:6px 0 8px}.hub-trust{font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.hub-pop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}.hub-pop span{font-size:.85rem;color:var(--muted);margin-right:2px}.hub-pop .sr-chip{text-decoration:none;font-size:.85rem}
+.hub-tasks{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.hub-tasks a{display:block;height:100%;padding:12px 14px;border:1.5px solid var(--mist,#dfe3dc);border-radius:14px;text-decoration:none;color:inherit;background:#fff}
+.hub-tasks a:hover,.hub-tasks a:focus{border-color:var(--olive,#666640)}.hub-tasks strong{display:block;font-size:.98rem}.hub-tasks span{font-size:.82rem;color:var(--muted)}
+@media (min-width:900px){.hub-tasks{grid-template-columns:repeat(4,1fr)}}
+.hub-list{padding-left:22px;margin:0 0 8px}.hub-list li{margin:0 0 8px}.hub-tops h2{font-size:1.2rem}
+.hub-az{margin:24px 0}.hub-az summary{cursor:pointer;list-style:none}.hub-az summary::-webkit-details-marker{display:none}.hub-az summary h2{display:inline;margin:0}.hub-az summary h2::after{content:" +";color:var(--muted)}
+.hub-az[open] summary h2::after{content:" −"}.sr-note-small{font-size:.8rem;color:var(--muted);margin:-4px 0 8px}
+@media (max-width:600px){.sr-map{height:260px}}

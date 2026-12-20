@@ -227,6 +227,7 @@ def tool_html():
   <p class="sr-legend" aria-label="Map key"><span><i style="background:#4C6474"></i>8 to 10</span><span><i style="background:#5F7A8B"></i>6 to 7.9</span><span><i style="background:#9DAFBB"></i>4 to 5.9</span><span><i style="background:#C9A227"></i>Under 4</span><span><i class="me"></i>You or your address</span> <small>Dot colour = rating out of 10</small></p></div>
   <div class="sr-catch" id="srCatch" aria-live="polite" hidden></div>
   <p class="sr-count" id="srCount" aria-live="polite"><b>{META["n"]}</b> schools in B.C.</p>
+  <p class="sr-note-small">Schools where fewer than 20 students wrote the tests keep their rank but are listed after the others.</p>
   <ol class="sr-list" id="srList">{pre_cards()}</ol>
   <button type="button" class="btn sr-more" id="srMore">Show more schools</button>
   <noscript><p>Turn on JavaScript to search and compare schools. Every city is listed below.</p></noscript>
@@ -1056,24 +1057,82 @@ def city_page(c):
     return title, desc, cr_ld + f'<script type="application/ld+json">{json.dumps(item)}</script>\n' + ex_ld, body
 
 
+HUB_FAQ = [   # Claude Dec 20: plain answers from this site's own method and guides (FAQPage JSON-LD on /schools/)
+    ("How are B.C. elementary schools rated here?",
+     f"We take each school's average score on the province's Grade 4 and Grade 7 reading and math tests (the FSA) over the last three school years, compare it with the B.C. average, rank all {META['n']:,} schools, and turn the rank into a rating out of 10. <a href=\"{METHOD}\">How our ratings work</a> has a worked example."),
+    ("What is the FSA?",
+     "The Foundation Skills Assessment is the province's reading and math test. Grade 4 and Grade 7 students in B.C. public and provincially funded independent schools write it every fall."),
+    ("How do I find my catchment school?",
+     "Type your home address in the search box above. Where we have the district's official catchment map, we show your catchment school. Always confirm it with the school district before you register. Our <a href=\"/schools/guides/catchment-and-cross-boundary/\">catchment guide</a> explains catchments and cross-boundary requests."),
+    ("Are independent schools rated the same way?",
+     "Yes. Provincially funded independent schools write the same FSA, so they're rated on the same scale as public schools. Use the Public and Independent buttons to see one type at a time."),
+    ("Why do some schools have a small sample note?",
+     "Fewer than 20 students wrote the tests there, so results can swing a lot from year to year. Those schools keep their rank but are kept out of the top lists."),
+    ("When is kindergarten registration for September 2027?",
+     "Each school district sets its own dates. Our <a href=\"/schools/guides/kindergarten-registration-bc/\">kindergarten registration guide</a> lists them by district, each linked to the district's own page."),
+]
+POPULAR = ["Vancouver", "Surrey", "Burnaby", "Richmond", "Coquitlam", "North Vancouver", "Victoria", "Kelowna"]
+
+
+def _hub_row(s, extra=""):
+    return (f'<li><a href="{surl(s)}">{html.escape(s["n"])}</a> <span class="sr-sub">{html.escape(s["c"])} · '
+            f'{s["rt"]:.1f} out of 10{extra}</span></li>')
+
+
+def hub_lists():
+    ok = [x for x in SCHOOLS if RULES.top_ok(x) and not x["ol"] and not x["k12"]]
+    pub = sorted([x for x in ok if x["t"] == "P"], key=lambda x: x["r"])[:10]
+    ind = sorted([x for x in ok if x["t"] == "I"], key=lambda x: x["r"])[:10]
+    import school_stats as _ST   # same list as the "Most improved" news story
+    climb = "".join(f'<li><a href="{surl(r["s"])}">{html.escape(r["s"]["n"])}</a> <span class="sr-sub">{html.escape(r["s"]["c"])} · '
+                    f'from {r["a"]:.1f} to {r["b"]:.1f} out of 10</span></li>' for r in _ST.improved(5)[0])
+    return (f'<div class="sp-cols hub-tops"><div><h2 id="top-public">Top 10 public elementary schools in B.C.</h2><ol class="hub-list">{"".join(_hub_row(x) for x in pub)}</ol></div>'
+            f'<div><h2 id="top-independent">Top 10 independent elementary schools in B.C.</h2><ol class="hub-list">{"".join(_hub_row(x) for x in ind)}</ol></div></div>'
+            f'<h2 id="climbing">Most improved schools</h2><p class="sp-sub">Average rating in the first two school years of our data compared with the last two, not counting small samples. '
+            f'<a href="/news/most-improved-elementary-schools-bc-fsa/">More on the most improved schools</a>.</p><ol class="hub-list">{climb}</ol>'), pub, ind
+
+
 def index_page():
-    cards = "".join(f'<li><a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a> <span class="sr-sub">{len(BYCITY[c])} schools</span></li>' for c in TOP_CITIES)
+    def best_pub(c):
+        lst = [x for x in BYCITY[c] if x["t"] == "P" and RULES.top_ok(x)]
+        return min(lst, key=lambda x: x["r"]) if lst else None
+    def city_li(c):
+        bp = best_pub(c)
+        top = f'<br><span class="sr-sub">Top public: {html.escape(bp["n"])} ({bp["rt"]:.1f})</span>' if bp else ""
+        return f'<li><a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a> <span class="sr-sub">{len(BYCITY[c])} schools</span>{top}</li>'
+    cards = "".join(city_li(c) for c in TOP_CITIES)
     letters = {}
     for c in sorted(CITY_PAGES):
         letters.setdefault(c[0].upper(), []).append(c)
     az = "".join(f'<h3 class="sp-az-h">{L}</h3><p class="sp-az">' + " · ".join(f'<a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a>' for c in cs) + "</p>" for L, cs in letters.items())
-    body = f"""<section class="sp-sec"><div class="wrap sp">
+    pop = " ".join(f'<a class="sr-chip" href="/schools/{CSLUG[c]}/">{html.escape(c)}</a>' for c in POPULAR if c in CSLUG)
+    tasks = (f'<ul class="hub-tasks">'
+             f'<li><a href="#tool" onclick="var q=document.getElementById(\'srQ\');if(q)setTimeout(function(){{q.focus()}},300)"><strong>Find your catchment school</strong><span>Type your address</span></a></li>'
+             f'<li><a href="/schools/compare/"><strong>Compare schools</strong><span>Up to 3, side by side</span></a></li>'
+             f'<li><a href="/schools/guides/kindergarten-registration-bc/"><strong>Kindergarten 2027</strong><span>Registration dates by district</span></a></li>'
+             f'<li><a href="{METHOD}"><strong>How ratings work</strong><span>The math, with an example</span></a></li></ul>')
+    lists, pub, ind = hub_lists()
+    faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in HUB_FAQ)
+    body = f"""<section class="sp-sec"><div class="wrap sp hub">
 <p class="sp-crumbs">School rankings</p>
 <h1>B.C. elementary school rankings {NEXT}</h1>
-<p class="sp-sub">{BASIS}. {META["n"]:,} schools in {len(CITY_PAGES)} cities, each with its own page. {RATING_NOTE}</p>
+<p class="hub-lead">Find your catchment school, see how every B.C. elementary school did on the provincial tests, and compare up to 3 side by side.</p>
+<p class="hub-trust">{META["n"]:,} schools · {len(CITY_PAGES)} cities · FSA results {_yl(META['rankyears'][0])} to {_yl(META['last'])} · Ratings updated {DATE_LABEL} · <a href="{METHOD}">How ratings work</a></p>
+<p class="hub-pop"><span>Popular:</span> {pop}</p>
+{tasks}
 {tool_html()}
+<p class="sp-sub">{RATING_NOTE}</p>
+{lists}
 <h2 id="cities">Rankings by city</h2><ul class="sp-citylist">{cards}</ul>
 <p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · <a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>
 <h2 id="guides">Guides for parents</h2>
-<ul class="sp-facts"><li><a href="/schools/guides/kindergarten-registration-bc/">Kindergarten registration dates by district</a></li><li><a href="/schools/guides/french-immersion-bc/">French immersion in B.C.</a></li><li><a href="/schools/guides/catchment-and-cross-boundary/">Catchments and cross-boundary requests</a></li><li><a href="/schools/guides/how-to-tour-a-school/">How to tour a school</a></li><li><a href="/schools/guides/public-vs-independent-school-costs/">Public vs independent school costs</a></li><li><a href="/schools/how-ratings-work/">How our ratings work</a></li></ul>
+<ul class="sp-facts"><li><a href="/schools/guides/kindergarten-registration-bc/">Kindergarten registration dates by district</a></li><li><a href="/schools/guides/french-immersion-bc/">French immersion in B.C.</a></li><li><a href="/schools/guides/catchment-and-cross-boundary/">Catchments and cross-boundary requests</a></li><li><a href="/schools/guides/how-to-tour-a-school/">How to tour a school</a></li><li><a href="/schools/guides/public-vs-independent-school-costs/">Public vs independent school costs</a></li><li><a href="{METHOD}">How our ratings work</a></li></ul>
 {remind_html("your city")}
-<h2 id="all-cities">All cities A to Z</h2>
+<h2 id="faq">Questions parents ask</h2>
+<div class="faqs">{faq}</div>
+<details class="hub-az"><summary><h2 id="all-cities">All {len(CITY_PAGES)} cities A to Z</h2></summary>
 {az}
+</details>
 <h2>Online schools</h2>
 <p>Online and distributed-learning schools take students from across B.C., so they aren't ranked within a city. <a href="/schools/online/">See all {len(ONLINE_LIST)} online schools</a>.</p>
 <p><small>How the rating works: each school's average score on the province's Grade 4 and 7 reading and math tests (FSA), compared with the B.C. average over three school years. <a href="{METHOD}">More on the method</a>. Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia.</small></p>
@@ -1082,9 +1141,14 @@ def index_page():
     cr = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "School rankings", "item": "https://nurturedbyaanchal.com/schools/"}]}
     item = {"@context": "https://schema.org", "@type": "ItemList", "name": "B.C. elementary school rankings by city",
             "itemListElement": [{"@type": "ListItem", "position": i, "url": f"https://nurturedbyaanchal.com/schools/{CSLUG[c]}/", "name": c} for i, c in enumerate(TOP_CITIES, 1)]}
-    extra = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (cr, item))
+    tops = [{"@context": "https://schema.org", "@type": "ItemList", "name": nm, "itemListElement": [
+        {"@type": "ListItem", "position": i, "url": "https://nurturedbyaanchal.com" + surl(x), "name": x["n"]} for i, x in enumerate(lst, 1)]}
+        for nm, lst in (("Top public elementary schools in B.C. by FSA results", pub), ("Top independent elementary schools in B.C. by FSA results", ind))]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in HUB_FAQ]}
+    extra = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in [cr, item] + tops + [faq_ld])
     return (f"B.C. elementary school rankings {NEXT} by city",
-            md(f"Search and compare {META['n']:,} B.C. elementary schools by name or address. Rankings by city from FSA results over three years, with a map."), extra, body)
+            md(f"Find your catchment school and compare {META['n']:,} B.C. elementary schools by FSA results over three years: ratings by city, top public and independent schools, and a map."), extra, body)
 
 
 def online_page():

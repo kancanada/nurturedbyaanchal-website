@@ -20,6 +20,25 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-20: schools hub page /schools/ levelled up
+
+- **`index_page()` in `_tools/schools_page.py`** rebuilt (new helpers `HUB_FAQ`, `POPULAR`, `_hub_row`, `hub_lists`). Search tool, map
+  and URL unchanged.
+- **Top of the page:** a one-line lead on what parents can do here, a trust line (schools, cities, FSA years, ratings date, How ratings
+  work), "Popular" city chips, and four task cards: find your catchment school (jumps to the address box), compare schools,
+  kindergarten 2027 dates, how ratings work.
+- **Under the tool (plain HTML, so search engines see it):** Top 10 public and Top 10 independent elementary schools in B.C. (small
+  samples, online schools and secondary campuses left out), and the 5 most improved schools, taken from `school_stats.improved()` so
+  they match the "Most improved" news story.
+- **Rankings by city** now shows each city's top public school.
+- **"Questions parents ask"**: 6 short answers with FAQPage JSON-LD, drawn only from this site's method and guides.
+- **All cities A to Z** is folded into a tap-to-open section (links still in the page).
+- **Search tool (hub and city pages):** one small line under the count explains that schools with fewer than 20 students tested keep
+  their rank but are listed after the others (that's why the list can start at #2). The map is 260 px tall on phones.
+- New JSON-LD on /schools/: two ItemLists (top public, top independent) and FAQPage.
+
+---
+
 ## 2026-12-20: recipes section (filters, collections, meal plan page, toddler box, cooking tools)
 
 - **New file `_tools/recipe_extra.py`** builds this. `build.py` imports it as `_RX`.
