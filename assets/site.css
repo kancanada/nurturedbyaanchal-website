@@ -876,3 +876,4 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
 .toddler-box{background:#eef3e1;border-radius:14px;padding:14px 18px;margin:18px 0}.toddler-box h2{margin:0 0 8px;font-size:1.15rem}
 .toddler-box ul{margin:0 0 8px;padding-left:18px}.tb-note{font-size:.85rem;margin:0}
 .howto .toddler-step{background:#eef3e1;border-radius:10px}.rc-extra{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.b-reply .b-ok{font-weight:400}.b-reply .b-ok input{width:auto;flex:0 0 auto;padding:0}.b-by span{flex:1}

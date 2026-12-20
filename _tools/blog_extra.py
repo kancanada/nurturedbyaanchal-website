@@ -182,7 +182,7 @@ def build(B):
         top = ""
         if page == 1:
             top = (f'<p class="b-lead">{esc(HUB_LINE)}</p>'
-                   f'<p class="b-by"><img src="/{B["PHOTOS"]["about"]}" alt="Aanchal Bathija" width="44" height="44" loading="lazy"> Written by <a href="/about/">Aanchal Bathija</a>, a working mom in Vancouver.</p>'
+                   f'<p class="b-by"><img src="/{B["PHOTOS"]["about"]}" alt="Aanchal Bathija" width="44" height="44" loading="lazy"><span>Written by <a href="/about/">Aanchal Bathija</a>, a working mom in Vancouver.</span></p>'
                    f'<h2>Start here</h2><ul class="b-list">{"".join(b_row(p) for p in feat)}</ul><h2>Topics</h2>{chips()}{search_box()}')
         body = (f'<section><div class="wrap bhub"><h1>Blog{"" if page == 1 else f": page {page}"}</h1>{top}'
                 f'<h2 id="latest">Latest</h2><ul class="b-list">{"".join(b_row(p) for p in chunk)}</ul>{nav}</div></section>' + B["NEWS"])
