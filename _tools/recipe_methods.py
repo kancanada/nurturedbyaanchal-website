@@ -934,3 +934,140 @@ METHODS = {
               'Simmer for 3 to 4 minutes on low heat.',
               'Sprinkle with {2 tbsp chopped coriander} and serve hot over steamed basmati rice.'])]},
 }
+
+
+# Researched recipes, batch 1 (added Dec 20, 2026 by Claude, website-designer channel; Anuj approved publishing).
+# Labelled "researched": none claims Aanchal cooked or tested them. Her toddler notes and photos stay hidden until she adds them.
+METHODS.update({'masoor-dal-recipe-red-lentil-dal-toddlers': {'method': [('Cook the lentils',
+                                                           ['Rinse {1 cup masoor dal} in a bowl of water, rubbing it between your fingers, and '
+                                                            'drain. Repeat 3 or 4 times until the water is almost clear.',
+                                                            'Put the lentils in a pot with {3 cups water} and {½ tsp turmeric} and bring to a boil '
+                                                            'on high heat.',
+                                                            'Skim off the foam, turn the heat to medium-low and simmer partly covered for 15 to 18 '
+                                                            'minutes, stirring now and then, until the lentils have fallen apart.',
+                                                            'Tip: Instant Pot: cook the rinsed lentils, water and turmeric on high pressure for 7 '
+                                                            'minutes and let the pressure release naturally.',
+                                                            'Whisk the dal for 30 seconds until creamy, stir in {¾ tsp salt} and add a splash of hot '
+                                                            'water if it is thicker than a soup.']),
+                                                          ('Make the tadka',
+                                                           ['Heat {2 tbsp ghee} in a small pan on medium heat.',
+                                                            'Add {1 tsp cumin seeds} and let them sizzle for about 30 seconds, then add a pinch of '
+                                                            'hing.',
+                                                            'Add {4 cloves garlic} and stir for about 1 minute, until pale golden. Do not let it '
+                                                            'brown.',
+                                                            'Add {1 small onion} and cook for 4 to 5 minutes until soft and light golden.',
+                                                            'Add {2 medium ripe tomatoes} and cook for 4 to 5 minutes, mashing with the spoon, until '
+                                                            'soft and the ghee shines at the edges.',
+                                                            'Stir in {¼ tsp garam masala}.']),
+                                                          ('Finish',
+                                                           ['Pour the tadka into the dal and simmer for 2 minutes.',
+                                                            "Spoon out the kids' portion now and let it cool to just warm.",
+                                                            'Stir {½ tsp Kashmiri chilli powder} into the rest of the dal.',
+                                                            'Sprinkle with {2 tbsp chopped coriander}, add a squeeze of lemon and serve with rice or '
+                                                            'roti.'])]},
+ 'baingan-bharta-recipe-oven-or-stovetop-toddlers': {'method': [('Roast the eggplants',
+                                                                 ['Rinse and dry {2 large eggplants} and prick each one 4 or 5 times with a knife.',
+                                                                  'Gas flame: set them directly on medium-high burners and roast for 12 to 15 '
+                                                                  'minutes, turning with tongs every 2 to 3 minutes, until the skin is charred all '
+                                                                  'over and the eggplants have collapsed.',
+                                                                  'Tip: oven: halve them lengthwise, place skin side up on a foil-lined tray and '
+                                                                  'broil on the second rack from the top for 20 to 25 minutes. Air fryer: halve them '
+                                                                  'and cook at 200°C (400°F) for about 15 minutes.',
+                                                                  'Check the thickest part with a knife. It should slide in with no resistance.',
+                                                                  'Put the eggplants in a bowl, cover with a plate and leave for 5 minutes.',
+                                                                  'Peel off the skin, scoop out any large pockets of seeds, and mash the flesh with '
+                                                                  'a fork.']),
+                                                                ('Make the masala',
+                                                                 ['Heat {3 tbsp ghee} in a wide pan on medium heat.',
+                                                                  'Add {1 tsp cumin seeds} and let them sizzle for 30 seconds.',
+                                                                  'Add {1 tsp ginger} and {4 cloves garlic} and stir for 30 to 60 seconds, until '
+                                                                  'fragrant.',
+                                                                  'Add {1 large onion} and cook for 7 to 8 minutes, stirring, until soft and light '
+                                                                  'golden.',
+                                                                  'Add {3 medium ripe tomatoes}, {¼ tsp turmeric}, {1 tsp coriander powder} and {¾ '
+                                                                  'tsp salt}. Cook for 6 to 8 minutes, mashing, until thick and the ghee shows at '
+                                                                  'the edges.']),
+                                                                ('Cook the bharta',
+                                                                 ['Add the mashed eggplant and mix it well into the masala.',
+                                                                  'Cook uncovered on medium heat for 8 to 10 minutes, stirring often, until it is '
+                                                                  'thick and no longer watery.',
+                                                                  'Stir in {¼ tsp garam masala} and turn off the heat.',
+                                                                  "Spoon out the kids' portion now and let it cool to just warm.",
+                                                                  'Stir {½ tsp Kashmiri chilli powder} and {1 green chilli} (if using) into the '
+                                                                  'rest.',
+                                                                  'Finish with {2 tbsp chopped coriander} and a squeeze of lemon. Serve with roti or '
+                                                                  'paratha.'])]},
+ 'ven-pongal-recipe-instant-pot-pressure-cooker-toddlers': {'method': [('Toast and rinse',
+                                                                        ['Put {½ cup split yellow moong dal} in the dry Instant Pot on Sauté (or in '
+                                                                         'a dry pan) and stir for about 1 minute, until it smells nutty but is still '
+                                                                         'pale.',
+                                                                         'Tip the dal into a bowl with {½ cup short-grain rice} and rinse them '
+                                                                         'together 2 or 3 times. Drain.']),
+                                                                       ('Pressure cook',
+                                                                        ['Add the rice and dal to the Instant Pot with {4 cups water}, {1 tsp salt} '
+                                                                         'and 1 tbsp of the {3 tbsp ghee}.',
+                                                                         'Seal and cook on high pressure for 8 minutes, then let the pressure '
+                                                                         'release naturally for 10 minutes before releasing the rest.',
+                                                                         'Tip: stovetop pressure cooker: cook on medium heat for 3 to 4 whistles and '
+                                                                         'let the pressure drop by itself.',
+                                                                         'Stir well, mashing lightly with the back of the spoon, and add ½ to 1 cup '
+                                                                         'hot water until it is soft and creamy.']),
+                                                                       ('Temper',
+                                                                        ['Heat the remaining 2 tbsp ghee in a small pan on medium heat.',
+                                                                         'Add {1 tsp cumin seeds} and {½ tsp black pepper} and let them sizzle for '
+                                                                         '20 seconds.',
+                                                                         'Add {1 tsp ginger}, {1 sprig curry leaves} and a pinch of hing. Stir for '
+                                                                         '30 seconds.',
+                                                                         'Pour the tempering into the pongal and stir it through.',
+                                                                         "Spoon out the kids' portion now and let it cool to just warm.",
+                                                                         'Tip: for the grown-ups, fry {1 green chilli} and {10 cashews} in a little '
+                                                                         'ghee until the cashews are golden, and stir them into the rest.',
+                                                                         'Serve hot with coconut chutney or sambar.'])]},
+ 'chicken-pish-pash-soft-chicken-and-rice-toddlers': {'method': [('Cook the chicken',
+                                                                  ['Put {500 g boneless, skinless chicken thighs} in a large pot with {6 cups '
+                                                                   'water}.',
+                                                                   'Add the bag of whole spices, {1 small onion}, {1 tsp ginger}, {2 cloves garlic} '
+                                                                   'and {½ tsp salt}.',
+                                                                   'Bring to a boil on high heat, skim off any foam, then cover and simmer on low '
+                                                                   'for about 20 minutes.',
+                                                                   'Check the thickest piece with a thermometer. It should read 74°C (165°F).',
+                                                                   'Lift out the chicken and shred it finely with two forks. Take out and discard '
+                                                                   'the spice bag.']),
+                                                                 ('Cook the rice',
+                                                                  ['Add {1 cup basmati or short-grain rice} and {1 medium carrot} to the simmering '
+                                                                   'broth.',
+                                                                   'Simmer partly covered on low heat for 20 to 25 minutes, stirring every few '
+                                                                   'minutes, until the rice is very soft and the pot looks like a thick porridge.',
+                                                                   'Tip: if it gets too thick before the rice is soft, add ½ cup hot water at a '
+                                                                   'time.']),
+                                                                 ('Finish',
+                                                                  ['Stir the shredded chicken and {1 tbsp ghee} into the rice.',
+                                                                   'Turn off the heat, cover and rest for 10 minutes.',
+                                                                   'Stir in the chopped mint or coriander, if using, and loosen with hot water if '
+                                                                   'needed.',
+                                                                   "Let the kids' portion cool to just warm, and serve with a soft omelette (cooked "
+                                                                   'until set) or plain yogurt.'])]},
+ 'gajar-halwa-recipe-carrot-halwa-instant-pot-stovetop': {'method': [('Soften the carrots',
+                                                                      ['Peel and grate {500 g carrots} by hand on the larger holes of a box grater.',
+                                                                       'Heat 1 tbsp of the {2½ tbsp ghee} in the Instant Pot on Sauté (or a heavy '
+                                                                       'pan on medium heat) and stir the carrots for 2 minutes.',
+                                                                       'Instant Pot: add 1 cup whole milk, seal and cook on high pressure for 4 '
+                                                                       'minutes. Let the pressure release naturally for 2 minutes, then release the '
+                                                                       'rest.',
+                                                                       'Tip: stovetop: add 3 cups whole milk and simmer on medium-low for 25 to 35 '
+                                                                       'minutes, stirring every few minutes and scraping the bottom, until most of '
+                                                                       'the milk has been absorbed.']),
+                                                                     ("Set aside the little ones' portion",
+                                                                      ['Spoon out a small plain portion of the milky carrots for babies and '
+                                                                       'toddlers.',
+                                                                       'Stir a pinch of the cardamom into it and let it cool to just warm.']),
+                                                                     ('Make the halwa',
+                                                                      ['Add {⅓ cup sugar} to the pot and stir. It will turn liquid again.',
+                                                                       'Cook on Sauté (or medium heat) for about 3 minutes, stirring, then add {¼ '
+                                                                       'cup milk powder} if using.',
+                                                                       'Keep stirring for 4 to 5 minutes more, until the liquid has dried up.',
+                                                                       'Add the remaining 1½ tbsp ghee and roast for 8 to 10 minutes, stirring '
+                                                                       'often, until the halwa is glossy, deep orange and ghee shows at the edges.',
+                                                                       'Stir in {¼ tsp cardamom powder} and turn off the heat.',
+                                                                       "Top the grown-ups' bowls with {2 tbsp chopped cashews or pistachios} and {1 "
+                                                                       'tbsp golden raisins}, and serve warm.'])]}})

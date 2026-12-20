@@ -675,3 +675,180 @@ EXTRAS = {
           'Use Kashmiri chilli powder for a deep red colour without extra heat. No food colouring needed.',
           'Low-sodium soy sauce keeps the salt in check. Taste before adding any more salt.']},
 }
+
+
+# Researched recipes, batch 1 (added Dec 20, 2026 by Claude, website-designer channel; Anuj approved publishing).
+# Labelled "researched": none claims Aanchal cooked or tested them. Her toddler notes and photos stay hidden until she adds them.
+EXTRAS.update({'masoor-dal-recipe-red-lentil-dal-toddlers': {'name': 'masoor dal',
+                                               'about': 'Masoor dal is the Hindi name for red lentils, and for the dal made from them. Split, '
+                                                        'skinned red lentils (dhuli masoor) are orange-pink when raw, turn golden-yellow as they '
+                                                        'cook, and break down into a smooth, creamy dal in about 15 minutes. Whole masoor, with its '
+                                                        'brown skin on, is cooked differently and takes longer.',
+                                               'subs': [],
+                                               'tips': ['Rinse the lentils 3 or 4 times. Red lentils carry fine dust that makes the dal foamy and '
+                                                        'dull.',
+                                                        'Skim off the foam in the first few minutes of boiling so the pot does not boil over.',
+                                                        'Add the salt after the lentils are soft. The dal still cooks if you add it early, but it is '
+                                                        "easier to keep the kids' portion lightly salted.",
+                                                        'Cook the tomatoes in the tadka until they break down and the ghee shines at the edges, or '
+                                                        'the dal tastes sharp.',
+                                                        'The dal thickens as it cools. Loosen it with a few spoons of hot water when you reheat it.'],
+                                               'faqs': [('Do you need to soak masoor dal?',
+                                                         'No. Split red lentils cook soft in about 15 minutes without soaking. Indian Healthy '
+                                                         'Recipes suggests a 30-minute soak in hot water only if your lentils are more than a year '
+                                                         'old.'),
+                                                        ('How long does masoor dal take in the Instant Pot?',
+                                                         'Pressure cook on high for 7 minutes, then let the pressure release naturally, as Indian '
+                                                         'Healthy Recipes does. In a stovetop pressure cooker, 1 to 2 whistles on medium heat is '
+                                                         'enough.'),
+                                                        ('Is masoor dal good for toddlers?',
+                                                         'Red lentil dal is soft and easy to eat, which is why many families offer it to little '
+                                                         'ones. Keep the chilli out of their portion and use little salt, as HealthLinkBC advises '
+                                                         'for ages 1 to 3. Ask your doctor if your child has any allergies.'),
+                                                        ('What is the difference between masoor dal and moong dal?',
+                                                         'Both are split lentils that cook quickly without soaking. Masoor (red lentils) cooks a '
+                                                         'little faster and has an earthier taste. Moong (split yellow mung beans) is milder. Try '
+                                                         "the site's 30-minute moong dal tadka for comparison."),
+                                                        ('Is masoor dal gluten-free?',
+                                                         'Lentils are, but hing (asafoetida) is often sold mixed with wheat flour. Buy a hing '
+                                                         'labelled gluten-free, or leave it out.'),
+                                                        ('How long does masoor dal keep?',
+                                                         'Keep it in the fridge for up to 3 days, or freeze it in portions for up to a month. Reheat '
+                                                         'until it is steaming hot all the way through (74°C), as Health Canada advises for '
+                                                         'leftovers.')]},
+ 'baingan-bharta-recipe-oven-or-stovetop-toddlers': {'name': 'baingan bharta',
+                                                     'about': 'Baingan bharta (also baingan ka bharta) is a North Indian dish of eggplant roasted '
+                                                              'over an open flame until smoky and soft, then peeled, mashed and cooked with onion, '
+                                                              'tomato and spices. Similar mashed dishes, called bharta or bhorta, are made across '
+                                                              'India and Bangladesh with potato, tomato and other vegetables.',
+                                                     'subs': [],
+                                                     'tips': ['Choose large, glossy, firm eggplants that feel light for their size. Overripe ones '
+                                                              'have more seeds and can taste bitter.',
+                                                              'Prick the eggplant a few times with a knife before roasting it whole so steam can '
+                                                              'escape.',
+                                                              'Line the stovetop around the burner with foil to catch drips if you roast on a gas '
+                                                              'flame.',
+                                                              'Covering the roasted eggplant in a bowl for 5 minutes loosens the skin so it peels '
+                                                              'off easily.',
+                                                              'Cook the bharta uncovered after the eggplant goes in so the extra water cooks off.'],
+                                                     'faqs': [('Can I make baingan bharta without a gas stove?',
+                                                               'Yes. Halve the eggplants, set them skin side up on a foil-lined tray and broil on '
+                                                               'the second rack from the top for 20 to 25 minutes, as Indian Healthy Recipes does, '
+                                                               'or air fry them halved at 200°C (400°F) for about 15 minutes. It will be less smoky '
+                                                               'than on a flame.'),
+                                                              ('How do I know the eggplant is fully roasted?',
+                                                               'The skin is charred and wrinkled all over, the eggplant has collapsed, and a knife '
+                                                               'or fork slides into the thickest part with no resistance.'),
+                                                              ('Can toddlers eat baingan bharta?',
+                                                               'Its soft, mashed texture makes it easy for little ones. Take their portion out '
+                                                               'before the chilli, pick out any bits of charred skin, and serve it with soft roti. '
+                                                               'Stay with your child while they eat.'),
+                                                              ('Why is my bharta watery?',
+                                                               'Some eggplants hold a lot of water. Drain the mashed flesh in a sieve for a few '
+                                                               'minutes before it goes in the pan, and cook it uncovered until it is thick.'),
+                                                              ('How long does baingan bharta keep?',
+                                                               'Keep it in an airtight container in the fridge for up to 2 days, as Veg Recipes of '
+                                                               'India advises, and reheat it on low with a splash of water. The texture suffers in '
+                                                               'the freezer.')]},
+ 'ven-pongal-recipe-instant-pot-pressure-cooker-toddlers': {'name': 'ven pongal',
+                                                            'about': 'Ven pongal ("white pongal") or khara pongal is a savoury South Indian dish of '
+                                                                     'rice and split yellow moong dal cooked soft together and tempered with ghee, '
+                                                                     'black pepper, cumin, ginger and curry leaves. It is served at breakfast in '
+                                                                     'Tamil Nadu and Karnataka, and its sweet partner, sakkarai pongal, is made with '
+                                                                     'jaggery for the Pongal festival.',
+                                                            'subs': [],
+                                                            'tips': ['Use short-grain rice, such as sona masoori. Basmati stays too separate for a '
+                                                                     'creamy pongal.',
+                                                                     'Toast the moong dal until it smells nutty but is still pale. It gives the '
+                                                                     'pongal its flavour.',
+                                                                     'Crush the pepper coarsely so it flavours the ghee and no whole peppercorns end '
+                                                                     "up in a child's bowl.",
+                                                                     'Pongal thickens fast as it cools. Loosen it with hot water just before '
+                                                                     'serving, not before it rests.',
+                                                                     'Add a handful of peas or grated carrot with the water for a one-pot breakfast '
+                                                                     'with vegetables.'],
+                                                            'faqs': [('What is the ratio of rice to dal and water for ven pongal?',
+                                                                      'This recipe uses equal parts rice and moong dal (½ cup each) and 4 cups '
+                                                                      'water, the ratio Indian Veggie Delight uses, then loosens it with ½ to 1 cup '
+                                                                      'hot water. Some cooks, such as Ministry of Curry, use twice as much rice as '
+                                                                      'dal.'),
+                                                                     ('How long do you cook pongal in the Instant Pot?',
+                                                                      'High pressure for 8 minutes, then a 10-minute natural release. In a stovetop '
+                                                                      'pressure cooker, cook on medium heat for 3 to 4 whistles.'),
+                                                                     ('Is pongal good for toddlers?',
+                                                                      'It is soft and mild, which makes it easy to share. Keep the green chilli and '
+                                                                      'whole cashews out of their bowl, use crushed pepper rather than whole '
+                                                                      'peppercorns, and let it cool to just warm.'),
+                                                                     ('When is the Pongal festival?',
+                                                                      'Pongal is the Tamil harvest festival, held over four days in mid-January, at '
+                                                                      'the same time as Makar Sankranti and Lohri in other parts of India.'),
+                                                                     ('Can I freeze pongal?',
+                                                                      'It is best fresh. Keep leftovers in the fridge for up to 2 days and reheat '
+                                                                      'with a few spoons of water until steaming hot all the way through.')]},
+ 'chicken-pish-pash-soft-chicken-and-rice-toddlers': {'name': 'pish pash',
+                                                      'about': 'Pish pash is an Anglo-Indian rice dish: rice cooked in a large amount of chicken or '
+                                                               'mutton broth until it is soft and porridge-like, with the meat shredded through. '
+                                                               'Bridget White, an Anglo-Indian cookbook author, explains that the name is old '
+                                                               'Anglo-Indian slang for rice cooked to a mush. It is mild, easy to digest and '
+                                                               'traditionally served with an omelette and pickle.',
+                                                      'subs': [],
+                                                      'tips': ['Use boneless thighs. They stay juicy and shred easily, and there are no small bones '
+                                                               'to miss.',
+                                                               'Put the whole spices in a muslin bag or tea infuser so they all come out before '
+                                                               'serving.',
+                                                               'Check the chicken with a thermometer in the thickest piece: 74°C (165°F) means it is '
+                                                               'done.',
+                                                               'Stir often once the rice goes in. Soft, starchy rice catches on the bottom of the '
+                                                               'pot.',
+                                                               'Cool leftovers quickly in a shallow container and refrigerate them within 2 hours.'],
+                                                      'faqs': [('What is pish pash?',
+                                                                'A soft Anglo-Indian dish of rice cooked in chicken broth with shredded chicken. '
+                                                                'Older cookbooks, such as The Khaki Kook Book from 1917, list it as a dish for '
+                                                                'babies and for people who are unwell.'),
+                                                               ('From what age can toddlers eat chicken pish pash?',
+                                                                "Check with your child's doctor about when to offer meat and textured foods. This "
+                                                                'recipe has no chilli, little salt, no bones and very soft rice, and the whole '
+                                                                'spices are removed. Stay with your child while they eat.'),
+                                                               ('Can I use bone-in chicken?',
+                                                                'Yes, for more flavour, but take every bone out before serving young children, as '
+                                                                'HealthLinkBC advises. Bone-in pieces need about 10 more minutes to reach 74°C.'),
+                                                               ('How do I store and reheat pish pash?',
+                                                                'Refrigerate it within 2 hours and eat it within 2 to 4 days, as Health Canada '
+                                                                'advises for leftovers. It thickens in the fridge, so add hot water and reheat until '
+                                                                'it is steaming and reaches 74°C (165°F). Reheat it only once.'),
+                                                               ('Can I make it with vegetables only?',
+                                                                'Yes. Use vegetable stock and add soft vegetables like peas, pumpkin or potato in '
+                                                                'place of the chicken.')]},
+ 'gajar-halwa-recipe-carrot-halwa-instant-pot-stovetop': {'name': 'gajar halwa',
+                                                          'about': 'Gajar halwa, or gajar ka halwa, is a North Indian sweet of grated carrots cooked '
+                                                                   'in milk with sugar and ghee until thick and fudgy, flavoured with cardamom and '
+                                                                   'topped with nuts. It is traditionally made in winter with sweet red Delhi '
+                                                                   'carrots, but orange carrots work too.',
+                                                          'subs': [],
+                                                          'tips': ['Grate the carrots by hand on the larger holes. A food processor can make them '
+                                                                   'mushy, Cook with Manali notes.',
+                                                                   'Use whole milk. Lower-fat milk gives a thinner, less creamy halwa.',
+                                                                   'Stir more often as the milk reduces. The last stage catches easily on the bottom '
+                                                                   'of the pan.',
+                                                                   'It is done when the liquid has gone, the halwa holds together and ghee shows at '
+                                                                   'the edges of the pan.',
+                                                                   'Serve it warm. The ghee firms up as it cools, so warm leftovers gently before '
+                                                                   'serving.'],
+                                                          'faqs': [('How long does gajar halwa take on the stovetop?',
+                                                                    'About 40 to 50 minutes in a heavy pan: most of that is simmering the carrots in '
+                                                                    'milk until it is absorbed, then about 10 minutes with the sugar and ghee. Veg '
+                                                                    'Recipes of India lists about an hour for a larger batch.'),
+                                                                   ('How can I make gajar halwa with less sugar?',
+                                                                    'This recipe uses ⅓ cup sugar for 500 g carrots, about a third less than most. '
+                                                                    'Sweet carrots and milk powder help it taste rich. Taste before you add more.'),
+                                                                   ('Can babies and toddlers eat gajar halwa?',
+                                                                    'HealthLinkBC advises little or no added sugar for children ages 1 to 3, so this '
+                                                                    'recipe sets aside a plain portion of milky carrots before the sugar goes in. '
+                                                                    'Leave the nuts off their bowl, as nuts are a choking risk under 4.'),
+                                                                   ('Why did my milk curdle in the Instant Pot?',
+                                                                    'Cook with Manali suggests cleaning the lid and sealing ring well, or pressure '
+                                                                    'cooking the carrots with water and adding the milk afterwards.'),
+                                                                   ('How long does gajar halwa keep?',
+                                                                    "Keep it covered in the fridge for up to 4 days, in line with Health Canada's "
+                                                                    'advice on leftovers, or freeze it for up to a month, as Veg Recipes of India '
+                                                                    'suggests. Thaw it in the fridge and warm it before serving.')]}})

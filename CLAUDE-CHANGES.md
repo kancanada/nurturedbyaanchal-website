@@ -22,6 +22,24 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-20: 5 new researched recipes (batch 1) and honest recipe bylines
+
+Anuj asked for the first batch to go live without his review ("take them live once you are done").
+
+- **New recipes** (appended at the end of `_tools/content.py` as `RECIPES += [...]`, plus `EXTRAS.update(...)` in
+  `recipe_extras.py` and `METHODS.update(...)` in `recipe_methods.py`): masoor dal, baingan bharta, ven pongal, chicken pish pash
+  (adapted from The Khaki Kook Book, 1917, public domain) and lower-sugar gajar halwa. Each has `"source": "researched"`, sources
+  linked in "How we checked this recipe", and no claim that Aanchal cooked or tested it. Her toddler box and note stay hidden, and
+  they use title cards until she has photos. Drafts: project folder `recipes-redesign/Recipe drafts - batch 1`.
+- `seo_title` on three of them keeps the browser title short; `build.py` now reads `seo_title` for recipe pages.
+- **Bylines:** every recipe marked researched (25 now) shows "Researched recipe from Nurtured by Aanchal" instead of
+  "By Aanchal Bathija", and its structured data names the site, not Aanchal, as author. Her own recipes are unchanged.
+- `llms.txt` no longer says news is written in Aanchal's own words; it says stories sum up official announcements with sources.
+- Collections: masoor dal, ven pongal and gajar halwa join Instant Pot; masoor dal and gajar halwa join freezer-friendly
+  (through the new `pressure` and `freezer` fields).
+
+---
+
 ## 2026-12-20: rest of the site (menu, 404, footer, home on phones, Work with me, About, privacy)
 
 From the "Rest of site review" (website-designer channel), approved by Anuj ("continue working on the rest of the site redesign").

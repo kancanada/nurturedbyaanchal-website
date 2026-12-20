@@ -3203,3 +3203,247 @@ POSTS = [
 
 # SHOP entries: {"name": ..., "url": affiliate link, "why": one line in her words}. Only products she uses.
 SHOP = []
+
+
+# Researched recipes, batch 1 (added Dec 20, 2026 by Claude, website-designer channel; Anuj approved publishing).
+# Labelled "researched": none claims Aanchal cooked or tested them. Her toddler notes and photos stay hidden until she adds them.
+RECIPES += [{'slug': 'masoor-dal-recipe-red-lentil-dal-toddlers',
+  'title': 'Masoor dal (red lentil dal) in 25 minutes: mild for toddlers',
+  'cat': 'Weeknight dinners',
+  'summary': "Red lentils cook soft in about 15 minutes with no soaking, then get a ghee, garlic and fresh tomato tadka. The kids' bowl comes out "
+             'before the chilli goes in. Stovetop or Instant Pot.',
+  'prep': 5,
+  'cook': 20,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#D9822B',
+  'source': 'researched',
+  'pressure': True,
+  'freezer': True,
+  'story': ['Masoor dal is split red lentils (masoor) simmered with turmeric until they fall apart into a thick, golden soup, then finished with a '
+            'tadka: spices, garlic and tomato fried in ghee and poured over the top. Split red lentils need no soaking and are soft in about 15 '
+            'minutes on the stove, so it is one of the fastest dals there is.',
+            'How we checked this recipe: we compared the water, times and tadka against <a href="https://indianhealthyrecipes.com/masoor-dal-recipe" '
+            'rel="noopener">Indian Healthy Recipes</a> (Swasthi), which cooks ½ cup red lentils in 1¼ to 1½ cups water for about 15 minutes on the '
+            "stove or 7 minutes in an Instant Pot with a natural release, and the U.S. Department of Agriculture's <a "
+            'href="https://wicworks.fna.usda.gov/recipe/masoor-dal" rel="noopener">WIC masoor dal</a>, which uses 2 cups water for 1 cup lentils '
+            'with tomatoes added. This version sits between them, at 3 cups water for 1 cup lentils, because fresh tomatoes go into the tadka rather '
+            'than the pot.',
+            "For toddlers: the dal is cooked with turmeric and only a little salt, and the kids' portion is spooned out before the chilli. <a "
+            'href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">HealthLinkBC</a> '
+            'suggests giving children ages 1 to 3 the same foods the family eats, made with little or no added salt. Serve it with <a '
+            'href="/recipes/soft-roti-recipe-whole-wheat-chapati/">soft roti</a> or plain rice.',
+            'Where it comes from: red dal finished with fried garlic appears in <a href="https://gutenberg.net.au/ebooks05/0500071h.html" '
+            'rel="noopener">The Indian Cookery Book</a> (Thacker, Spink and Co., Calcutta, late 1800s), an anonymous household cookbook that is now '
+            'in the public domain. This is our own modern version, rewritten and updated, with cup and gram measures and an Instant Pot option.'],
+  'ingredients': ['1 cup (190 g) masoor dal (split red lentils)',
+                  '3 cups water, plus a little hot water to loosen',
+                  '½ tsp turmeric',
+                  '¾ tsp salt (adjust for the grown-ups at the table)',
+                  '2 tbsp ghee',
+                  '1 tsp cumin seeds',
+                  'Pinch of hing (asafoetida), gluten-free if needed',
+                  '4 cloves garlic, thinly sliced',
+                  '1 small onion, finely chopped',
+                  '2 medium ripe tomatoes, finely chopped',
+                  '¼ tsp garam masala',
+                  '½ tsp Kashmiri chilli powder, for the grown-ups',
+                  '2 tbsp chopped coriander',
+                  'Squeeze of lemon, to serve'],
+  'steps': ['Rinse the red lentils until the water runs almost clear.',
+            'Simmer them with water and turmeric for about 15 minutes until they fall apart (or pressure cook 7 minutes in an Instant Pot with a '
+            'natural release), then whisk and add salt.',
+            'Make the tadka: cumin, hing and garlic in ghee, then onion until golden and fresh tomatoes until soft.',
+            "Pour the tadka into the dal and simmer for 2 minutes. Spoon out the kids' portion.",
+            "Stir chilli into the grown-ups' dal, finish with coriander and lemon, and serve with rice or roti."]},
+ {'slug': 'baingan-bharta-recipe-oven-or-stovetop-toddlers', 'seo_title': 'Baingan bharta: gas flame, oven or air fryer',
+  'title': 'Baingan bharta (smoky mashed eggplant), on the gas flame or in the oven: mild for toddlers',
+  'cat': 'Weeknight dinners',
+  'summary': 'Eggplant roasted until it collapses, then mashed into a ghee, onion and fresh tomato masala. Works on a gas burner, under the oven '
+             'broiler or in an air fryer, and the soft mash is easy for little ones.',
+  'prep': 15,
+  'cook': 35,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#6B3E5E',
+  'source': 'researched',
+  'story': ['Baingan bharta is eggplant (baingan) roasted whole until the skin chars and the inside goes soft and smoky, then peeled, mashed and '
+            'cooked with onion, tomato, garlic and ginger. It is a Punjabi favourite with roti, and because the eggplant is mashed, it is one of the '
+            'softest vegetable dishes to share with a toddler.',
+            'How we checked this recipe: <a href="https://www.indianhealthyrecipes.com/baingan-bharta" rel="noopener">Indian Healthy Recipes</a> '
+            'roasts a 500 g eggplant over a moderately high gas flame for 12 to 14 minutes, turning it often, or halves it and broils it skin side '
+            'up for 20 to 25 minutes, or air fries it at 200°C (400°F) for about 22 minutes whole. <a '
+            'href="https://www.vegrecipesofindia.com/baingan-bharta-recipe/" rel="noopener">Veg Recipes of India</a> (Dassana Amit) uses the same '
+            'doneness test both sites agree on: a knife slides into the thickest part with no resistance. Both cook the onion until soft before the '
+            'tomatoes, and add the mashed eggplant last. We used two eggplants to serve four, and ghee instead of mustard oil.',
+            'For toddlers: take out their portion before the chilli goes in, check it for any hard bits of charred skin, and serve it warm with '
+            'strips of soft roti for dipping. <a href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" '
+            'rel="noopener">HealthLinkBC</a> advises preparing food for children ages 1 to 3 with little or no added salt and always staying with '
+            'them while they eat.',
+            'Where it comes from: <a href="https://gutenberg.net.au/ebooks05/0500071h.html" rel="noopener">The Indian Cookery Book</a> (Thacker, '
+            'Spink and Co., Calcutta, late 1800s, now public domain) has a "brinjal burta": eggplant roasted in hot ashes, scooped from its skin and '
+            'mashed with onion and lime. This is our own modern version, with a cooked masala and three ways to roast it in a Canadian kitchen.'],
+  'ingredients': ['2 large eggplants (about 1 kg in total), glossy and firm',
+                  '3 tbsp ghee, divided',
+                  '1 tsp cumin seeds',
+                  '1 tsp ginger, finely grated',
+                  '4 cloves garlic, finely chopped',
+                  '1 large onion, finely chopped',
+                  '3 medium ripe tomatoes, finely chopped',
+                  '¼ tsp turmeric',
+                  '1 tsp coriander powder',
+                  '¾ tsp salt',
+                  '¼ tsp garam masala',
+                  '½ tsp Kashmiri chilli powder, for the grown-ups',
+                  '1 green chilli, finely chopped, for the grown-ups (optional)',
+                  '2 tbsp chopped coriander',
+                  'Squeeze of lemon, to serve'],
+  'steps': ['Roast the eggplants over a gas flame (12 to 15 minutes, turning), under the broiler (halved, skin side up, 20 to 25 minutes) or in an '
+            'air fryer, until a knife slides in with no resistance.',
+            'Cover them for 5 minutes, peel off the skin, scoop out any large seed pockets and mash the flesh.',
+            'Cook cumin, ginger and garlic in ghee, then the onion until soft and light golden, then the tomatoes, turmeric, coriander powder and '
+            'salt until thick.',
+            'Stir in the mashed eggplant and cook uncovered for 8 to 10 minutes until it is no longer watery. Add garam masala and spoon out the '
+            "kids' portion.",
+            "Add chilli to the grown-ups' bharta, finish with coriander and lemon, and serve with roti."]},
+ {'slug': 'ven-pongal-recipe-instant-pot-pressure-cooker-toddlers', 'seo_title': 'Ven pongal recipe: Instant Pot or pressure cooker',
+  'title': 'Ven pongal (savoury moong dal rice) in the Instant Pot or pressure cooker: soft for toddlers',
+  'cat': 'Breakfast',
+  'summary': 'Rice and roasted moong dal cooked soft and creamy, with a ghee, cumin, pepper and ginger tempering. The South Indian breakfast made '
+             'for the Pongal harvest festival in mid-January, and gentle enough for little ones.',
+  'prep': 10,
+  'cook': 30,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#E3B448',
+  'source': 'researched',
+  'pressure': True,
+  'story': ['Ven pongal, also called khara pongal, is a Tamil breakfast of short-grain rice and split yellow moong dal cooked together until soft '
+            'and porridge-like, then tempered with ghee, cumin, black pepper, ginger and curry leaves. It is the savoury dish cooked for Pongal, the '
+            'Tamil harvest festival in mid-January, and eaten all year with coconut chutney and sambar.',
+            'How we checked this recipe: <a href="https://www.indianveggiedelight.com/instant-pot-ven-pongal/" rel="noopener">Indian Veggie '
+            'Delight</a> uses equal parts rice and moong dal (½ cup each) with 4 cups water, pressure cooks it on high for 8 minutes with a '
+            '10-minute natural release, or for 3 to 4 whistles in a stovetop pressure cooker, then loosens it with ½ to 1 cup hot water. <a '
+            'href="https://ministryofcurry.com/ven-pongal" rel="noopener">Ministry of Curry</a> toasts the dal for about a minute first and fries '
+            "the tempering separately so the spices stay fragrant. This version follows the first site's ratio and times and the second site's "
+            'toasting and separate tempering.',
+            "For toddlers: pongal is soft and needs no chewing, so it is easy to share. The kids' bowl is spooned out before the green chilli and "
+            'cashews go in. Whole cashews and whole peppercorns are choking risks for children under 4, as <a '
+            'href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" '
+            'rel="noopener">HealthLinkBC</a> explains, so this recipe uses crushed pepper and keeps the cashews for the grown-ups.',
+            'Where it comes from: rice and moong dal toasted in ghee and cooked together is one of the oldest dishes in Indian home cooking. <a '
+            'href="https://gutenberg.net.au/ebooks05/0500071h.html" rel="noopener">The Indian Cookery Book</a> (Thacker, Spink and Co., Calcutta, '
+            'late 1800s, now public domain) has a moong dal kitcheeree made the same way, by frying the rice and dal in ghee before the water goes '
+            'in. This ven pongal is our own modern version.'],
+  'ingredients': ['½ cup short-grain rice (sona masoori or similar, not basmati)',
+                  '½ cup split yellow moong dal',
+                  '4 cups water, plus ½ to 1 cup hot water to loosen',
+                  '1 tsp salt (adjust)',
+                  '3 tbsp ghee, divided',
+                  '1 tsp cumin seeds',
+                  '½ tsp black pepper, coarsely crushed',
+                  '1 tsp ginger, finely grated',
+                  '1 sprig curry leaves (about 12 leaves)',
+                  'Pinch of hing (asafoetida), gluten-free if needed',
+                  '1 green chilli, slit, for the grown-ups (optional)',
+                  '10 cashews, for the grown-ups (optional)'],
+  'steps': ['Toast the moong dal in a dry pot for about a minute, then rinse it with the rice.',
+            'Pressure cook the rice, dal, water, salt and 1 tbsp ghee on high for 8 minutes with a 10-minute natural release (or 3 to 4 whistles in '
+            'a stovetop cooker).',
+            'Stir well, mashing lightly, and loosen with hot water until it is soft and creamy.',
+            "Fry cumin, crushed pepper, ginger, curry leaves and hing in the remaining ghee and stir it in. Spoon out the kids' portion.",
+            "Fry the green chilli and cashews in a little ghee for the grown-ups' pongal and serve hot with coconut chutney or sambar."]},
+ {'slug': 'chicken-pish-pash-soft-chicken-and-rice-toddlers', 'seo_title': 'Chicken pish pash for toddlers (1917 recipe)',
+  'title': 'Chicken pish pash: soft chicken and rice for toddlers, from a 1917 recipe',
+  'cat': 'Toddler meals',
+  'summary': 'Rice simmered in chicken broth until every grain swells soft, with shredded chicken and carrot stirred back in. A mild, one-pot '
+             'Anglo-Indian comfort food that has been fed to little ones for over a century.',
+  'prep': 10,
+  'cook': 45,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#C9A66B',
+  'source': 'researched',
+  'story': ['Pish pash (also written pesh-pash) is an Anglo-Indian dish of rice cooked in plenty of chicken or mutton broth until it is very soft '
+            'and porridge-like, with the meat shredded through it. It is mildly spiced with whole pepper, cinnamon and ginger, and has long been the '
+            'food Indian and Anglo-Indian families cook for small children and for anyone feeling unwell.',
+            'Where it comes from: <a href="https://gutenberg.org/ebooks/25914" rel="noopener">The Khaki Kook Book</a> by Mary Kennedy Core (1917), a '
+            'collection of recipes "mostly from Hindustan" that is now in the public domain in the United States, calls it "Baby\'s Pesh-Pash": meat '
+            'simmered until very soft and shredded, with a little rice cooked slowly in the broth until the grains swell. This is our own modern '
+            'version, with boneless chicken, a carrot for colour, a safe cooking temperature and a reheating guide.',
+            'How we checked this recipe: Anglo-Indian cookbook author <a href="https://bridget-white.com/chicken-pish-pash-rice/" '
+            'rel="noopener">Bridget White</a> cooks 1 cup rice in 6 to 8 cups water with chicken, whole pepper and cinnamon, ginger and garlic, '
+            'until thick and porridge-like, then rests it for 15 minutes with a spoon of ghee. <a '
+            'href="https://kitchenofdebjani.com/2018/05/pish-pash-recipe" rel="noopener">Kitchen of Debjani</a> adds potato and milk and finishes it '
+            'in 10 to 15 minutes once the rice goes in. This version uses 6 cups water for 1 cup rice and cooks the chicken separately first, so it '
+            'can be checked and shredded.',
+            'Food safety for little ones: Health Canada says chicken pieces are safely cooked at an internal temperature of 74°C (165°F), and '
+            'leftovers should be reheated to the same temperature (<a '
+            'href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html" '
+            'rel="noopener">safe cooking temperatures</a>). Small chicken bones and whole spices are choking risks, as <a '
+            'href="https://www.healthlinkbc.ca/healthlinkbc-files/preventing-choking-babies-and-young-children-child-care-providers" '
+            'rel="noopener">HealthLinkBC</a> notes, which is why this recipe uses boneless thighs and keeps the whole spices in a tea strainer or '
+            'muslin bag that comes out before serving.'],
+  'ingredients': ['500 g boneless, skinless chicken thighs, cut into 4 or 5 pieces',
+                  '6 cups water',
+                  '8 black peppercorns, 1 small cinnamon stick and 2 green cardamom pods, tied in muslin or a tea infuser',
+                  '1 small onion, finely chopped',
+                  '1 tsp ginger, finely grated',
+                  '2 cloves garlic, finely grated',
+                  '½ tsp salt (adjust for the grown-ups)',
+                  '1 cup basmati or short-grain rice, rinsed until the water runs clear',
+                  '1 medium carrot, finely diced',
+                  '1 tbsp ghee',
+                  'A few mint or coriander leaves, chopped (optional)'],
+  'steps': ['Simmer the chicken with the water, the bag of whole spices, onion, ginger, garlic and salt for about 20 minutes, until the thickest '
+            'piece reaches 74°C (165°F).',
+            'Lift out the chicken and shred it finely with two forks. Take out the spice bag.',
+            'Add the rice and carrot to the broth and simmer gently, partly covered, for 20 to 25 minutes, stirring often, until the rice is very '
+            'soft and porridge-like.',
+            'Stir the chicken back in with the ghee, cover and rest for 10 minutes off the heat.',
+            "Loosen with a little hot water if needed, check the kids' portion has cooled to just warm, and serve with a soft omelette or plain "
+            'yogurt.']},
+ {'slug': 'gajar-halwa-recipe-carrot-halwa-instant-pot-stovetop',
+  'title': 'Gajar halwa (carrot halwa) with less sugar: Instant Pot or stovetop',
+  'cat': 'Weekend',
+  'summary': 'Grated carrots cooked in whole milk, then roasted in ghee with a little sugar and cardamom until fudgy. The Indian winter dessert, '
+             'with a plain milky carrot portion for babies and toddlers taken out before the sugar goes in.',
+  'prep': 15,
+  'cook': 35,
+  'servings': 4,
+  'date': '2026-12-20',
+  'colour': '#D2552B',
+  'source': 'researched',
+  'pressure': True,
+  'freezer': True,
+  'story': ['Gajar halwa (gajar ka halwa) is grated carrots slow-cooked in milk until the milk is absorbed, then cooked with sugar and ghee until '
+            'thick, glossy and fudgy, and scented with cardamom. In North India it is made in winter, when red carrots are in season, and it is one '
+            'of the most popular Diwali, Lohri and holiday sweets.',
+            'How we checked this recipe: <a href="https://www.cookwithmanali.com/instant-pot-gajar-halwa/" rel="noopener">Cook with Manali</a> '
+            'pressure cooks 500 g hand-grated carrots in ¾ cup whole milk on high for 4 minutes, with a 2-minute natural release, then cooks off the '
+            'liquid with sugar and milk powder for about 7 minutes and roasts it in ghee for 8 to 9 minutes more. <a '
+            'href="https://www.vegrecipesofindia.com/gajar-halwa-recipe-gajar-ka-halwa/" rel="noopener">Veg Recipes of India</a> simmers the carrots '
+            'in whole milk on the stove until about three quarters of the milk has gone, then adds ghee, sugar and cardamom and cooks until the '
+            'halwa is fudgy and ghee shows at the sides. Most versions use about ½ cup sugar for 500 g carrots. This one uses ⅓ cup, about a third '
+            'less, and adds no condensed milk or khoya.',
+            'For babies and toddlers: <a href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" '
+            'rel="noopener">HealthLinkBC</a> advises preparing food for children ages 1 to 3 with little or no added sugar, so the little ones\' '
+            'portion is spooned out after the carrots are soft in the milk and before any sugar goes in. Their halwa is just carrots, milk and a '
+            "pinch of cardamom. The chopped nuts go on the grown-ups' bowls only, because whole and chopped nuts are a choking risk for children "
+            'under 4.',
+            'This halwa is our own version, built from the methods above, and is not adapted from an old cookbook.'],
+  'ingredients': ['500 g carrots (about 6 large), peeled and grated by hand',
+                  '1 cup whole milk (3.25%) for the Instant Pot, or 3 cups for the stovetop',
+                  '2½ tbsp ghee, divided',
+                  '⅓ cup (65 g) sugar',
+                  '¼ cup (25 g) milk powder (optional, makes it richer)',
+                  '¼ tsp cardamom powder',
+                  '2 tbsp chopped cashews or pistachios, for the grown-ups (optional)',
+                  '1 tbsp golden raisins, for the grown-ups (optional)'],
+  'steps': ['Cook the grated carrots in 1 tbsp ghee for 2 minutes.',
+            'Instant Pot: add 1 cup milk and pressure cook on high for 4 minutes, with a 2-minute natural release. Stovetop: simmer in 3 cups milk, '
+            'stirring often, until most of the milk is absorbed.',
+            'Spoon out a plain portion for babies and toddlers, with a pinch of cardamom.',
+            'Stir in the sugar (and milk powder) and cook, stirring, until the liquid is gone. Add the rest of the ghee and roast for 8 to 10 '
+            'minutes until glossy and deep orange.',
+            "Stir in cardamom, top the grown-ups' halwa with nuts and raisins, and serve warm."]}]

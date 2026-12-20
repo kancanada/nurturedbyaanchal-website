@@ -1066,7 +1066,7 @@ def serve_toggle():
 
 for r in RECIPES:
     ld = {"@context": "https://schema.org", "@type": "Recipe", "name": r["title"],
-          "author": {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/"}, "description": r["summary"],
+          "author": ({"@type": "Organization", "name": "Nurtured by Aanchal", "url": SITE + "/"} if r.get("source") == "researched" else {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/"}), "description": r["summary"],
           "datePublished": iso(r), "dateModified": iso(r, "updated"),
           "recipeCuisine": "Indian", "prepTime": mins(r["prep"]), "cookTime": mins(r["cook"]),
           "totalTime": mins(r["prep"] + r["cook"]), "recipeYield": "4 servings",
@@ -1120,10 +1120,10 @@ for r in RECIPES:
     toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in [("about", "What is it"), ("tips", "Expert tips"), ("faqs", "FAQs"), ("ingredients", "Ingredients"), ("how", "How to make it")])
     _dates = f'Published <time datetime="{iso(r)[:10]}">{html.escape(r.get("date_label") or _dlabel(r["date"]))}</time>' + (
         f' · Updated <time datetime="{iso(r, "updated")[:10]}">{html.escape(r["updated_label"])}</time>' if r.get("updated") and r.get("updated_label") else "")
-    write(f'/recipes/{r["slug"]}/', head(r["title"], r["summary"], f'/recipes/{r["slug"]}/', extra + crumbs("Recipes", "/recipes/", r["title"], f'/recipes/{r["slug"]}/') + f'<meta property="og:image" content="{absurl(r["image"])}">\n')
+    write(f'/recipes/{r["slug"]}/', head(r.get("seo_title") or r["title"], r["summary"], f'/recipes/{r["slug"]}/', extra + crumbs("Recipes", "/recipes/", r["title"], f'/recipes/{r["slug"]}/') + f'<meta property="og:image" content="{absurl(r["image"])}">\n')
           + header("/recipes/") + page_title(html.escape(r["title"]), html.escape(r["summary"])).replace('class="page-title"','class="page-title post-title"')
           + f"""<section><div class="wrap prose post rp">
-    <p class="meta-line">By Aanchal Bathija · <a href="/recipes/{CAT_SLUG.get(r.get("cat",""), "")}/">{html.escape(r.get("cat",""))}</a> · {r["prep"] + r["cook"]} min · Serves 4 (switch to 2 in the card)<br>{_dates}</p>
+    <p class="meta-line">{"Researched recipe from Nurtured by Aanchal" if r.get("source") == "researched" else "By Aanchal Bathija"} · <a href="/recipes/{CAT_SLUG.get(r.get("cat",""), "")}/">{html.escape(r.get("cat",""))}</a> · {r["prep"] + r["cook"]} min · Serves 4 (switch to 2 in the card)<br>{_dates}</p>
     <p class="jump"><a class="btn" href="#recipe">Jump to recipe</a> <button class="btn btn-ghost-dark" onclick="window.print()">Print recipe</button></p>
     <figure class="post-img"><img src="{r["image"]}" alt="{html.escape(EXTRAS_NAME(r))} (finished dish)">{f'<figcaption class="credit">{r["credit"]}</figcaption>' if r.get("credit") else ""}</figure>
     {aff}
@@ -1222,7 +1222,7 @@ llms = f"""# Nurtured by Aanchal
 
 > Nurtured by Aanchal is the website of Aanchal Bathija, a working mom in Vancouver, BC, Canada, raising a toddler while working full time in home insurance. She writes about motherhood, family life, fitness, South Asian home cooking, and news that matters to parents in B.C. and across Canada.
 
-News stories are summaries in Aanchal's own words with every original source linked. Product picks are research-based (not personal testing) and use Amazon.ca affiliate links, disclosed on each page. Recipes are quick South Asian weeknight and toddler-friendly dishes; recipes built from research rather than her own kitchen are labelled as researched.
+News stories sum up official announcements and recalls in plain words, with every original source linked. Product picks are research-based (not personal testing) and use Amazon.ca affiliate links, disclosed on each page. Recipes are quick South Asian weeknight and toddler-friendly dishes; recipes built from research rather than her own kitchen are labelled as researched.
 
 ## Key pages
 - [About Aanchal]({SITE}/about/): who she is, her story and background
