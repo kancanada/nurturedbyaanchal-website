@@ -203,7 +203,7 @@ def pre_cards(n=25):
     return "".join(out)
 
 
-def tool_html():
+def tool_html(under_search=""):
     m = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in METRO if c in BYCITY)
     rest = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in sorted(CITY_PAGES) if c not in METRO)
     cities = (f'<option value="">All of B.C.</option><option value="metro">All Metro Vancouver</option><optgroup label="Metro Vancouver">{m}</optgroup>'
@@ -221,7 +221,7 @@ def tool_html():
       <button type="button" class="sr-chip" data-f="fi" aria-pressed="false">French immersion</button>
       <button type="button" class="sr-chip sr-near" id="srNear">Near me</button>
       <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="true">Hide map</button>
-    </div>
+    </div>{under_search}
   </div>
   <div id="srMapWrap"><div id="srMap" class="sr-map"><button type="button" class="sr-mapload" onclick="this.textContent='Loading map...'">Loading the map...</button></div>
   <p class="sr-legend" aria-label="Map key"><span><i style="background:#4C6474"></i>8 to 10</span><span><i style="background:#5F7A8B"></i>6 to 7.9</span><span><i style="background:#9DAFBB"></i>4 to 5.9</span><span><i style="background:#C9A227"></i>Under 4</span><span><i class="me"></i>You or your address</span> <small>Dot colour = rating out of 10</small></p></div>
@@ -1107,7 +1107,6 @@ def index_page():
     az = "".join(f'<h3 class="sp-az-h">{L}</h3><p class="sp-az">' + " · ".join(f'<a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a>' for c in cs) + "</p>" for L, cs in letters.items())
     pop = " ".join(f'<a class="sr-chip" href="/schools/{CSLUG[c]}/">{html.escape(c)}</a>' for c in POPULAR if c in CSLUG)
     tasks = (f'<ul class="hub-tasks">'
-             f'<li><a href="#tool" onclick="var q=document.getElementById(\'srQ\');if(q)setTimeout(function(){{q.focus()}},300)"><strong>Find your catchment school</strong><span>Type your address</span></a></li>'
              f'<li><a href="/schools/compare/"><strong>Compare schools</strong><span>Up to 3, side by side</span></a></li>'
              f'<li><a href="/schools/guides/kindergarten-registration-bc/"><strong>Kindergarten 2027</strong><span>Registration dates by district</span></a></li>'
              f'<li><a href="{METHOD}"><strong>How ratings work</strong><span>The math, with an example</span></a></li></ul>')
@@ -1118,10 +1117,9 @@ def index_page():
 <h1>B.C. elementary school rankings {NEXT}</h1>
 <p class="hub-lead">Find your catchment school, see how every B.C. elementary school did on the provincial tests, and compare up to 3 side by side.</p>
 <p class="hub-trust">{META["n"]:,} schools · {len(CITY_PAGES)} cities · FSA results {_yl(META['rankyears'][0])} to {_yl(META['last'])} · Ratings updated {DATE_LABEL} · <a href="{METHOD}">How ratings work</a></p>
-<p class="hub-pop"><span>Popular:</span> {pop}</p>
-{tasks}
-{tool_html()}
+{tool_html(f'<p class="hub-pop"><span>Or open a city:</span> {pop}</p>')}
 <p class="sp-sub">{RATING_NOTE}</p>
+{tasks}
 {lists}
 <h2 id="cities">Rankings by city</h2><ul class="sp-citylist">{cards}</ul>
 <p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · <a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>

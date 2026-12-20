@@ -886,8 +886,9 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
 .hub-tasks{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .hub-tasks a{display:block;height:100%;padding:12px 14px;border:1.5px solid var(--mist,#dfe3dc);border-radius:14px;text-decoration:none;color:inherit;background:#fff}
 .hub-tasks a:hover,.hub-tasks a:focus{border-color:var(--olive,#666640)}.hub-tasks strong{display:block;font-size:.98rem}.hub-tasks span{font-size:.82rem;color:var(--muted)}
-@media (min-width:900px){.hub-tasks{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){.hub-tasks{grid-template-columns:repeat(3,1fr)}}.hub-tasks{grid-template-columns:1fr}@media (min-width:600px){.hub-tasks{grid-template-columns:repeat(3,1fr)}}
 .hub-list{padding-left:22px;margin:0 0 8px}.hub-list li{margin:0 0 8px}.hub-tops h2{font-size:1.2rem}
 .hub-az{margin:24px 0}.hub-az summary{cursor:pointer;list-style:none}.hub-az summary::-webkit-details-marker{display:none}.hub-az summary h2{display:inline;margin:0}.hub-az summary h2::after{content:" +";color:var(--muted)}
 .hub-az[open] summary h2::after{content:" −"}.sr-note-small{font-size:.8rem;color:var(--muted);margin:-4px 0 8px}
 @media (max-width:600px){.sr-map{height:260px}}
+.sr-controls .hub-pop{margin:10px 0 0}

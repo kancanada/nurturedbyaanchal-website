@@ -24,9 +24,10 @@ Newest entries go at the top.
 
 - **`index_page()` in `_tools/schools_page.py`** rebuilt (new helpers `HUB_FAQ`, `POPULAR`, `_hub_row`, `hub_lists`). Search tool, map
   and URL unchanged.
-- **Top of the page:** a one-line lead on what parents can do here, a trust line (schools, cities, FSA years, ratings date, How ratings
-  work), "Popular" city chips, and four task cards: find your catchment school (jumps to the address box), compare schools,
-  kindergarten 2027 dates, how ratings work.
+- **Top of the page:** a one-line lead on what parents can do here and a trust line (schools, cities, FSA years, ratings date, How
+  ratings work), then the search box straight away. "Or open a city" chips sit under the filters (`tool_html()` now takes an optional
+  `under_search` bit; city pages pass nothing). Three task cards (compare schools, kindergarten 2027 dates, how ratings work) come
+  after the list.
 - **Under the tool (plain HTML, so search engines see it):** Top 10 public and Top 10 independent elementary schools in B.C. (small
   samples, online schools and secondary campuses left out), and the 5 most improved schools, taken from `school_stats.improved()` so
   they match the "Most improved" news story.
