@@ -877,3 +877,6 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
 .toddler-box ul{margin:0 0 8px;padding-left:18px}.tb-note{font-size:.85rem;margin:0}
 .howto .toddler-step{background:#eef3e1;border-radius:10px}.rc-extra{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .b-reply .b-ok{font-weight:400}.b-reply .b-ok input{width:auto;flex:0 0 auto;padding:0}.b-by span{flex:1}
+.r-season .r-cat{margin-top:4px}.r-season .r-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px}
+.r-season .r-card{flex:0 0 46%;scroll-snap-align:start}@media (min-width:900px){.r-season .r-card{flex-basis:23%}}
+.r-filters .chip[aria-pressed=true],.r-filters .chip[aria-pressed=true]:hover,.r-filters .chip[aria-pressed=true]:focus{color:#2d2d1f}
