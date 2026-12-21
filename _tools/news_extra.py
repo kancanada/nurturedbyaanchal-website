@@ -12,6 +12,7 @@ Story fields this file reads (all optional): "ends" (YYYY-MM-DD, shows "This end
 "ended_link"), "author_note" (one line under the byline, Aanchal's words only)."""
 import html, json, os, re, sys
 import news_hub as _NH   # picture-led hub (Claude, Dec 21, 2026)
+import news_weather as _WX   # weather strip on /news/ (Claude, Dec 21, 2026)
 from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -206,7 +207,7 @@ def hub_pages(B):
             upd = _load("news_this_week.json", {}).get("updated")
             body = (f'<div class="wrap nhub nh">{crumb_html()}<div class="nh-title"><div><h1>News for B.C. parents</h1>'
                     f'<p class="nlead">What to check, what\'s due and what to do with the kids. Every source linked.</p></div>'
-                    + (f'<p class="nsub">Updated {nice_date(upd)}</p>' if upd else "") + f'</div>{chips()}'
+                    + (f'<p class="nsub">Updated {nice_date(upd)}</p>' if upd else "") + f'</div>{_WX.strip()}{chips()}'
                     + top + week + latest1 + soon + recalls + weekend
                     + (f'<section class="npicks nh-sec"><h2>Picks</h2><p class="note">{esc(B["PICKS_DISCLOSURE"])}</p><ul class="nlist">{pk}</ul></section>' if pk else "")
                     + _NH.credits(P) + "</div>" + _NH.SCRIPT)

@@ -22,6 +22,29 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-21: Weather strip on the news page (/news/)
+
+Anuj asked for weather on the news page "like news channels have", and chose "Just weather" (no news feeds row).
+
+- **What it shows:** a compact strip under the page title on /news/ (page 1 only): current temperature and conditions,
+  the next two forecast periods (for example Tonight and Monday) with high or low, and any active Environment Canada
+  warning, watch or advisory as a coloured banner on top with a "What it means" link. A city picker covers 30 B.C. places
+  (Metro Vancouver, Fraser Valley and Sea to Sky, Vancouver Island, Interior and North). Default Vancouver; the pick is
+  remembered in the reader's browser. Credit line: "Source: Environment and Climate Change Canada", linked to the city's
+  weather.gc.ca page.
+- **Data:** Environment and Climate Change Canada's free City Page Weather service (MSC GeoMet, api.weather.gc.ca,
+  collection `citypageweather-realtime`), read live in the reader's browser. No key, no account, no cost. The script picks
+  the nearest Environment Canada city page to the chosen place, so a place without its own page (Burnaby, Delta) shows
+  "forecast for <nearest city>". Results are cached in the browser for 20 minutes. Environment Canada labels this service
+  experimental, so field names could change: the script reads fields defensively.
+- **If it can't load:** the strip shows "Weather didn't load" with a link to weather.gc.ca and keeps the picker. Without
+  JavaScript nothing shows.
+- Files: `_tools/news_weather.py` (new: the empty box + script tag), `assets/weather.js` (new), `_tools/news_extra.py`
+  (one import and one insert in `hub_pages`), `assets/site.css` (new block at the end: "Weather strip on /news/").
+- **Don't touch:** the credit line. Add or move places only in `CITIES` in `assets/weather.js`.
+
+---
+
 ## 2026-12-21: Vancouver time offsets fixed, news sitemap checked
 
 - **Why:** Anuj asked for correct story times and a news sitemap that keeps itself current for Google News.
