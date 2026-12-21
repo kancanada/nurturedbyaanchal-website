@@ -1053,6 +1053,7 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
 .wx-fail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;color:var(--muted)}.wx-fail svg{color:var(--slate)}.wx-fail a{color:var(--slate-dark)}
 @media (max-width:719px){
   .nhub section.wx{padding:12px 14px 10px}
-  .wx-pick{order:1;max-width:50%}.wx-pick select{width:100%}
+  .wx-row{gap:10px 12px}.wx-now{flex:0 1 auto}
+  .wx-pick{order:1;flex:1 1 130px;margin-left:0}.wx-pick select{width:100%}
   .wx-fc{order:2;flex-direction:column;flex-basis:100%;gap:6px;padding-top:8px;border-top:1px solid var(--mist)}
 }
