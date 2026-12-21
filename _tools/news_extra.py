@@ -10,7 +10,8 @@ Weekend page: /news/this-weekend-vancouver-kids/ always shows the newest guide_w
 guide module and news.py entry as before; once its weekend is over, the dated story URL sends readers to the weekend page.
 Story fields this file reads (all optional): "ends" (YYYY-MM-DD, shows "This ended on..." after that date and links to
 "ended_link"), "author_note" (one line under the byline, Aanchal's words only)."""
-import html, json, os, re
+import html, json, os, re, sys
+import news_hub as _NH   # picture-led hub (Claude, Dec 21, 2026)
 from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -102,7 +103,7 @@ def pager(base, page, pages):
 
 def chips(cur=None):
     return ('<nav class="nchips" aria-label="News topics">' + "".join(
-        f'<a href="/news/{s}/"{" aria-current=page" if t == cur else ""}>{esc(t)}</a>' for t, s in TOPIC_SLUG.items()) + "</nav>")
+        f'<a href="/news/{s}/"{" aria-current=page" if t == cur else ""}><i class="nh-dot nh-d-{_NH.TOPIC_KEY[t]}" aria-hidden="true"></i>{esc(t)}</a>' for t, s in TOPIC_SLUG.items()) + "</nav>")
 
 
 def crumb_html(topic=None):
@@ -178,6 +179,10 @@ def newest_weekend(B):
     return max(w, key=lambda n: weekend_end(n)) if w else None
 
 
+def _this_module():
+    return sys.modules[__name__]
+
+
 def hub_pages(B):
     items = live_items(B)
     pages = max(1, -(-len(items) // PER_PAGE))
@@ -187,7 +192,8 @@ def hub_pages(B):
     picks = B.get("PICKS") or []
     for page in range(1, pages + 1):
         chunk = items[(page - 1) * PER_PAGE: page * PER_PAGE]
-        latest = f'<section class="nlatest"><h2 id="latest">Latest</h2><ul class="nlist">{"".join(c_card(n, B) for n in chunk)}</ul>{pager("/news/", page, pages)}</section>'
+        g, gp = _NH.grid(B, chunk)
+        latest = f'<section class="nh-sec"><div class="nh-head"><h2 id="latest">Latest</h2></div>{g}{pager("/news/", page, pages)}</section>'
         if page == 1:
             recs = "".join(f'<li><a href="{esc(r["link"])}"><span class="nr-p">{esc(r["product"])}</span><span class="nr-r">{esc(r["brand"])} · {esc(r["reason"])}</span>'
                            f'<span class="nr-d">{nice_date(r["date"])}</span></a></li>' for r in rec)
@@ -196,16 +202,17 @@ def hub_pages(B):
                      f'<span class="nc-h">Things to do in Vancouver this weekend: {esc(weekend_label(wk))}</span></a>') if wk else ""
             pk = "".join(f'<li class="nc"><a href="/news/{p["slug"]}/"><img src="{esc(p["products"][0]["image"])}" alt="" loading="lazy" width="96" height="96" style="object-fit:contain;background:#fff">'
                          f'<span class="nc-txt"><span class="topic-label">Picks</span><span class="nc-h">{esc(p["title"])}</span></span></a></li>' for p in picks[:4])
-            body = (f'<div class="wrap nhub">{crumb_html()}<h1>News for B.C. parents</h1>'
-                    f'<p class="nlead">What B.C. parents should know this week, with every source linked.</p>{chips()}{this_week(B)}'
-                    + (f'<section class="nrecalls"><h2>Recalls to check</h2><ul>{recs}</ul><p><a href="/news/recalls/">See all recalls</a></p></section>' if recs else "")
-                    + (f'<section class="nkeys"><h2>Coming up</h2><ul>{kds}</ul><p><a href="/news/key-dates/">All key dates</a></p></section>' if kds else "")
-                    + wcard + latest
-                    + (f'<section class="npicks"><h2>Picks</h2><p class="note">{esc(B["PICKS_DISCLOSURE"])}</p><ul class="nlist">{pk}</ul></section>' if pk else "")
-                    + "</div>")
+            top, week, latest1, soon, recalls, weekend, P = _NH.page_one(B, _this_module(), chunk, pager("/news/", page, pages))
+            upd = _load("news_this_week.json", {}).get("updated")
+            body = (f'<div class="wrap nhub nh">{crumb_html()}<div class="nh-title"><div><h1>News for B.C. parents</h1>'
+                    f'<p class="nlead">What to check, what\'s due and what to do with the kids. Every source linked.</p></div>'
+                    + (f'<p class="nsub">Updated {nice_date(upd)}</p>' if upd else "") + f'</div>{chips()}'
+                    + top + week + latest1 + soon + recalls + weekend
+                    + (f'<section class="npicks nh-sec"><h2>Picks</h2><p class="note">{esc(B["PICKS_DISCLOSURE"])}</p><ul class="nlist">{pk}</ul></section>' if pk else "")
+                    + _NH.credits(P) + "</div>" + _NH.SCRIPT)
             title, desc, path = "News for B.C. parents", "Recalls to check, dates to know and things to do with kids in B.C., in plain words with every source linked.", "/news/"
         else:
-            body = f'<div class="wrap nhub">{crumb_html()}<h1>News for B.C. parents: page {page}</h1>{chips()}{latest}</div>'
+            body = f'<div class="wrap nhub nh">{crumb_html()}<h1>News for B.C. parents: page {page}</h1>{chips()}{latest}</div>' + _NH.SCRIPT
             title, desc, path = f"News for B.C. parents, page {page}", f"Older news stories for B.C. parents, page {page} of {pages}.", f"/news/page/{page}/"
         ld = crumb_ld(B["SITE"], [("Home", "/"), ("News", "/news/")]) + '<script type="application/ld+json">' + json.dumps(
             {"@context": "https://schema.org", "@type": "CollectionPage", "name": "News for B.C. parents", "url": B["SITE"] + path,

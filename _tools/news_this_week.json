@@ -1,6 +1,7 @@
 {
  "updated": "2026-12-20",
- "note": "3 to 5 lines, each starting with a verb (Check, Book, Note, Apply). Refresh every Sunday. href = a story or page on this site.",
+ "note": "3 to 5 lines, each starting with a verb (Check, Book, Note, Apply). Refresh every Sunday. href = a story or page on this site. Optional \"lead\": the slug of the story shown biggest at the top of /news/ (else the newest story).",
+ "lead": "hands-free-baby-bottle-holder-pillow-banned-canada",
  "lines": [
   {
    "text": "Check your freezer for President's Choice gluten-free chicken nuggets, strips and burgers: they contain wheat.",

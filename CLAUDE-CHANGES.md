@@ -22,6 +22,31 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-21: Picture-led news hub (/news/)
+
+Anuj asked for the news page to be "full of pictures" and easy to browse, like MSN's layout (not its page). He approved
+a mockup, then "Yes, fix and build it" with three fixes: family photos instead of building shots on policy stories,
+no repeated photos, and one time format plus weekend dates that update by themselves.
+
+- **New file `_tools/news_hub.py`** builds /news/ page 1 and the photo grid on /news/page/N/. `news_extra.hub_pages()` calls it.
+  Order: big lead photo story + 2 recall/health photo tiles, "This week" (icons by first word, no photos), Latest photo grid,
+  Coming up dates + next Canada Child Benefit tile, Recalls to check row, This weekend with kids row, Picks, photo credits.
+- **Lead story:** optional `"lead"` slug in `news_this_week.json` (Mikey can set it each week). Without it, the newest story leads.
+- **No repeated photos:** a photo is used once per page. A story whose own photo is a building or a repeat uses its
+  `CARD_PHOTOS` entry in `news_hub.py` (freely licensed Wikimedia photos of kids and families, credited at the bottom of
+  /news/), else a coloured headline tile. Story pages keep their own photos.
+- **Times:** each card shows "3h ago", "Yesterday", "4 days ago", then "Dec 9", worked out in the reader's browser from the
+  story's `published` time (falls back to the date without JavaScript). The weekend row's "Dec 25 to 27" label and the
+  next CCB date also update in the browser, and the weekend guide card hides itself once its weekend is over.
+- **Weekend row:** newest weekend guide (while current) + other Things to do stories with photos. `WEEKEND_SKIP` keeps
+  non-outing stories (the Washington time bill) off it.
+- **CSS:** new block at the end of `assets/site.css` ("Picture-led news hub"). Also fixes the old This week box padding.
+- Topic chips now carry a coloured dot per topic. Topic pages, story pages and the recall tracker are unchanged.
+- **Don't touch:** `CARD_PHOTOS` credits and the credits line. Add a photo there only if it is freely licensed, with credit.
+- Files: `_tools/news_hub.py` (new), `_tools/news_extra.py`, `_tools/news_this_week.json`, `assets/site.css`.
+
+---
+
 ## 2026-12-20: 5 creator-inspired recipes, with a "yield" field and creator credit
 
 Anuj asked for recipe pages that react to popular Canadian creators' Instagram recipe videos, in our own words and
