@@ -28,31 +28,31 @@ SHORT = {"Money and benefits": "Money", "Schools and child care": "Schools", "He
 C = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 CARD_PHOTOS = {
     "bank-of-canada-rate-hike-december-2026-bc-families": (
-        C + "Toddler_in_festive_sweater_engages_with_family_while_exploring_a_storybook_during_a_cozy_indoor_gathering.jpg?width=1200",
+        C + "Toddler_in_festive_sweater_engages_with_family_while_exploring_a_storybook_during_a_cozy_indoor_gathering.jpg?width=960",
         "A toddler in a festive sweater looking at a storybook with family at home",
         "Shixart1985, CC BY 2.0, via Wikimedia Commons"),
     "bc-sex-ed-two-weeks-notice-parents-january-2027": (
-        C + "A_single_mother_reading_a_book_to_her_two_children_(P055043-925678).jpg?width=1200",
+        C + "A_single_mother_reading_a_book_to_her_two_children_(P055043-925678).jpg?width=960",
         "A mother reading a book with her two children on a sofa",
         "Oscar del Pozo / European Commission, CC BY 4.0, via Wikimedia Commons"),
     "icbc-basic-rates-frozen-until-2028-bc-families": (
-        C + "Infant_securely_fastened_in_car_seat_during_family_outing_in_a_cozy_winter_outfit.jpg?width=1200",
+        C + "Infant_securely_fastened_in_car_seat_during_family_outing_in_a_cozy_winter_outfit.jpg?width=960",
         "A baby in a winter outfit buckled into a car seat",
         "Shixart1985, CC BY 2.0, via Wikimedia Commons"),
     "kindergarten-registration-2027-bc-dates-by-school-district": (
-        C + "Children_engage_in_creative_play_with_colorful_materials_in_a_vibrant_learning_environment.jpg?width=1200",
+        C + "Children_engage_in_creative_play_with_colorful_materials_in_a_vibrant_learning_environment.jpg?width=960",
         "Young children playing with modelling clay at small classroom tables",
         "Shixart1985, CC BY 2.0, via Wikimedia Commons"),
     "west-heights-elementary-mission-kindergarten-students-walked-home-unnoticed": (
-        C + "Big_brother_holding_little_brother%27s_hand_walking_home_from_school,_Shiraz,_Iran_(15515926721).jpg?width=1200",
+        C + "Big_brother_holding_little_brother%27s_hand_walking_home_from_school,_Shiraz,_Iran_(15515926721).jpg?width=960",
         "Two young brothers with backpacks walking home from school, holding hands",
         "Julia Maudlin, CC BY 2.0, via Wikimedia Commons"),
     "canada-child-benefit-payment-dates-2027-bc": (
-        C + "Mother_and_daughter_standing_near_window_at_Christmas_time._(51749209306).jpg?width=1200",
+        C + "Mother_and_daughter_standing_near_window_at_Christmas_time._(51749209306).jpg?width=960",
         "A mother and her young daughter by a window at Christmas time",
         "Nenad Stojkovic, CC BY 2.0, via Wikimedia Commons"),
     "kindergarten-registration-2027-metro-vancouver-dates-by-district": (
-        C + "Child_and_adult_play_with_picture_cards_on_a_classroom_rug.jpg?width=1200",
+        C + "Child_and_adult_play_with_picture_cards_on_a_classroom_rug.jpg?width=960",
         "A young child and an adult playing with picture cards on a classroom rug",
         "Shixart1985, CC BY 2.0, via Wikimedia Commons"),
 }
@@ -61,7 +61,7 @@ WEEKEND_SKIP = {"washington-permanent-standard-time-bill-bc-hour-ahead"}
 
 ICONS = {  # 24px stroke icons, by the first word of a This week line
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    "note": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+    "note": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     "book": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M12 13v5M9.5 15.5h5"/>',
     "apply": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
     "go": '<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -153,7 +153,7 @@ def page_one(B, NX, items, pager_html):
     nxt = next((d for d in NX.CCB_2027 if date.fromisoformat(d) >= NX.TODAY), None)
     dates = "".join(
         f'<li><span class="nh-cal"><small>{short_date(x["date"])[:3].upper()}</small>{date.fromisoformat(x["date"]).day}</span>'
-        f'<span>{esc(x["label"])}{(" (until " + short_date(x["end"]) + ")") if x.get("end") and x["end"] != x["date"] else ""}</span></li>' for x in kd)
+        f'<span>{esc(x["label"])}</span></li>' for x in kd)
     ccb = ""
     if nxt:
         d = date.fromisoformat(nxt)

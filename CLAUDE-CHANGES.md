@@ -34,7 +34,8 @@ no repeated photos, and one time format plus weekend dates that update by themse
 - **Lead story:** optional `"lead"` slug in `news_this_week.json` (Mikey can set it each week). Without it, the newest story leads.
 - **No repeated photos:** a photo is used once per page. A story whose own photo is a building or a repeat uses its
   `CARD_PHOTOS` entry in `news_hub.py` (freely licensed Wikimedia photos of kids and families, credited at the bottom of
-  /news/), else a coloured headline tile. Story pages keep their own photos.
+  /news/), else a coloured headline tile. Story pages keep their own photos. Use `?width=960` on new Wikimedia card photos:
+  Wikimedia only makes standard thumbnail sizes, and an unusual width can fail to load.
 - **Times:** each card shows "3h ago", "Yesterday", "4 days ago", then "Dec 9", worked out in the reader's browser from the
   story's `published` time (falls back to the date without JavaScript). The weekend row's "Dec 25 to 27" label and the
   next CCB date also update in the browser, and the weekend guide card hides itself once its weekend is over.
