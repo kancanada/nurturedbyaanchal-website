@@ -999,6 +999,7 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
 .nh-card .nh-meta b{font-weight:600;color:var(--olive-dark)}
 .nh-card .nh-h,.nh-sq .nh-h{font-weight:600;font-size:.92rem;line-height:1.35}
 .nh-card:hover .nh-h,.nh-sq:hover .nh-h{text-decoration:underline}
+@media (max-width:719px){.nh-grid li:last-child:nth-child(odd){grid-column:1/-1}.nh-grid li:last-child:nth-child(odd) .nh-img{aspect-ratio:16/10}}
 .nh-why{font-size:.8rem;color:var(--muted);line-height:1.35}
 .nh-tile{display:flex;align-items:flex-end;padding:12px;box-sizing:border-box;font-weight:600;font-size:.85rem;color:#fff}
 .nh-bg-rec{background:#8A3B2E}.nh-bg-mon{background:#8C6418}.nh-bg-sch{background:#55552F}.nh-bg-out{background:#4C6474}.nh-bg-hea{background:#2F6660}.nh-bg-wor{background:#6A4360}
