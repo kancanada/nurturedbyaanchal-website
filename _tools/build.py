@@ -90,6 +90,7 @@ def photo(key, alt):
 
 
 CSSV = hashlib.md5(open("assets/site.css","rb").read()).hexdigest()[:8]
+TRKV = hashlib.md5(open("assets/track.js","rb").read()).hexdigest()[:8]
 
 def clean_desc(d, n=155):
     """Meta description that ends as a complete sentence (or clause) under about n characters, never with '...'."""
@@ -123,6 +124,7 @@ def head(title, desc, path, extra=""):
 <meta name="p:domain_verify" content="e6897d2d2533594468cfc3d873342736">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WCXZNB4X"></script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date());</script>
+<script defer src="/assets/track.js?v={TRKV}"></script>
 <meta property="og:title" content="{html.escape(full)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{SITE}{path}">

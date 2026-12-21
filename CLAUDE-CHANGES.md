@@ -22,6 +22,29 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-21: Click tracking on the key buttons (Google Tag Manager events)
+
+Anuj asked to see which buttons people actually click ("Set up click tracking").
+
+- **What changed:** new `assets/track.js`, loaded with `defer` on every page from `head()` in `_tools/build.py`
+  (one line plus a `TRKV` cache-busting hash). Nothing on any page looks or behaves differently.
+- **What it sends:** one Tag Manager event per click, pushed to `dataLayer`:
+  `{event: "cta_click", cta_name, cta_location, cta_detail, link_url, page_path}`. It never sends what a reader typed
+  (no addresses, no search words), and mailto links are sent as just `mailto`.
+- **cta_name values:** `instagram_follow`, `instagram_reel`, `email_signup` (Subscribe, Sunday brief, kindergarten
+  reminders), `collab_email`, `email_aanchal`, `work_with_me`, `free_guide_download`, `find_my_schools` (home button),
+  `start_here` (blog Start here list), `school_address_search`, `school_name_search`, `school_near_me`,
+  `school_city_pick`, `school_filter`, `school_map`, `school_add_to_compare`, `school_compare`, `recipe_filter`,
+  `weather_city_pick`.
+- **How it reaches Google Analytics:** Tag Manager container GTM-WCXZNB4X needs a Custom Event trigger on `cta_click`
+  and a GA4 Event tag that sends `cta_click` with those fields. That part lives in Tag Manager, not in this repo.
+- **To track a new button:** add a rule in `assets/track.js` (match by id, class or link). Keep it free of anything
+  the reader typed. Don't rename existing `cta_name` values: reports group by them.
+- The 5 pages without Tag Manager are instant redirect pages (old shop, deals and moved posts). They stay without it,
+  so a redirect isn't counted as a visit.
+
+---
+
 ## 2026-12-21: Weather strip on the news page (/news/)
 
 Anuj asked for weather on the news page "like news channels have", and chose "Just weather" (no news feeds row).
