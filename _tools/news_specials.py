@@ -24,7 +24,7 @@ ITEMS.append({
  'topic': 'Schools and child care',
  'title': 'Best school districts in B.C. for 2026-27, ranked by FSA results',
  'summary': f'Which B.C. school districts score highest on the Grade 4 and 7 reading and math tests? {_n} districts ranked from three years of FSA results, with the top public school in each.',
- 'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '5 min read', 'published': '2026-12-19T14:30:00-08:00',
+ 'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '5 min read', 'published': '2026-12-19T14:30:00-07:00',
  'image': WOLFE[0], 'image_alt': WOLFE[1], 'credit': WOLFE[2],
  'blocks': [
   ('p', 'If you are choosing where to live with young kids, the school district matters as much as the school. We took the provincial reading and math test results (the FSA, written by '
@@ -66,7 +66,7 @@ ITEMS.append({
  'topic': 'Schools and child care',
  'title': 'Most improved elementary schools in B.C.: biggest FSA gains since 2021',
  'summary': f'The 20 B.C. elementary schools that climbed the most on the Grade 4 and 7 FSA reading and math tests, from 2021-22 to 2025-26. {_tc[0]} has {_tc[1]} of them.',
- 'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '4 min read', 'published': '2026-12-19T14:20:00-08:00',
+ 'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '4 min read', 'published': '2026-12-19T14:20:00-07:00',
  'image': PLAY[0], 'image_alt': PLAY[1], 'credit': PLAY[2],
  'blocks': [
   ('p', 'Rankings usually celebrate the schools that are already on top. This list is about the ones that are climbing. We compared every B.C. elementary school\'s rating on the '
@@ -98,7 +98,7 @@ ITEMS.append({
  'slug': 'kindergarten-registration-2027-bc-dates-by-school-district',
  'title': f'Kindergarten registration 2027 in B.C.: dates for {len(_rows)} school districts',
  'summary': f'Kindergarten registration dates for September 2027 in {len(_rows)} B.C. school districts, from Vancouver and Surrey to Kamloops, Kelowna, Victoria and Prince George.',
- 'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '6 min read', 'published': '2026-12-19T14:10:00-08:00',
+ 'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '6 min read', 'published': '2026-12-19T14:10:00-07:00',
  'image': PLAY[0], 'image_alt': PLAY[1], 'credit': PLAY[2],
  'blocks': [
   ('p', 'If your child was born in 2022, they can start kindergarten in September 2027. Every B.C. school district sets its own registration dates, and several open in January, '
@@ -131,7 +131,7 @@ ITEMS.append({
  'slug': 'canada-child-benefit-payment-dates-2027-bc',
  'title': 'Canada Child Benefit payment dates 2027 (and the B.C. Family Benefit)',
  'summary': 'All 12 Canada Child Benefit payment dates for 2027, from January 20 to December 13. B.C. families get the B.C. Family Benefit in the same payment. Plus 2027 grocery benefit dates.',
- 'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '3 min read', 'published': '2026-12-19T14:00:00-08:00',
+ 'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '3 min read', 'published': '2026-12-19T14:00:00-07:00',
  'image': PLAY[0], 'image_alt': PLAY[1], 'credit': PLAY[2],
  'blocks': [
   ('p', 'The first Canada Child Benefit (CCB) payment of 2027 lands on Wednesday, January 20. Here is every CCB date for the year, from the Government of Canada\'s '

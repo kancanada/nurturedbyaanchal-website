@@ -47,7 +47,7 @@ def absurl(u):
 
 
 # ---- article metadata shared by news, blog and picks ----
-TZ = "-07:00"  # Vancouver: B.C. stays on Pacific time (UTC-7) all year since Nov 1, 2026
+TZ = "-07:00"  # Vancouver: B.C. is on Pacific time (UTC-7) all year since Nov 1, 2026 (no more -08:00 in winter). See SITE-RULES.md
 PUBLISHER = {"@type": "Organization", "name": "Nurtured by Aanchal", "url": SITE + "/",
              "logo": {"@type": "ImageObject", "url": SITE + "/favicon.png", "width": 192, "height": 192}}
 AUTHOR = {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/",
@@ -1209,10 +1209,13 @@ with open("sitemap.xml", "w") as f:
         f.write(f"  <url><loc>{SITE}{p}</loc>{lm}</url>\n")
     f.write("</urlset>\n")
 
-# ---- news sitemap: only stories from the last 2 days (Google's rule) ----
+# ---- news sitemap: made fresh on every build, so every publish (Publisher, Sunday workflow, Claude) updates it ----
+# Google's rules: only NewsArticle stories published in the last 2 days, newest first, at most 1,000.
+# Between builds older entries simply age out; an empty news sitemap is fine. Never hand-edit news-sitemap.xml.
 from datetime import datetime, timedelta, timezone
 now = datetime.now(timezone.utc)
-recent = [n for n in NEWS_ITEMS if now - datetime.fromisoformat(iso(n)) <= timedelta(hours=48) and n["slug"] not in _NX.REDIRECTED]
+recent = [n for n in NEWS_ITEMS if timedelta(0) <= now - datetime.fromisoformat(iso(n)) <= timedelta(hours=48) and n["slug"] not in _NX.REDIRECTED]
+recent = sorted(recent, key=lambda n: datetime.fromisoformat(iso(n)), reverse=True)[:1000]
 with open("news-sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n')
     for n in recent:

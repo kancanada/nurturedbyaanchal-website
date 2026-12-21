@@ -53,7 +53,7 @@ for kind, items, fields in (("blog post", POSTS, ["slug", "title", "summary", "d
         if it.get("date") and not DATE.match(str(it["date"])):
             bad(f"{kind} {s}: date must look like 2026-12-20")
         if it.get("published") and isinstance(it["published"], str) and not ISO.match(it["published"]):
-            bad(f"{kind} {s}: 'published' must be a full time like 2026-12-20T05:52:00-08:00")
+            bad(f"{kind} {s}: 'published' must be a full time like 2026-12-20T05:52:00-07:00")
         if PLACEHOLDER.search(json.dumps(it.get("blocks", "")) + json.dumps(it.get("story", "")) + it.get("title", "") + it.get("summary", "")):
             bad(f"{kind} {s}: leftover placeholder text ([NEEDS ...], TODO)")
 
@@ -71,6 +71,21 @@ for n in NEWS:
 for r in RECIPES:
     if r.get("cat") and r["cat"] not in RECIPE_CATS:
         bad(f"recipe {r['slug']}: cat '{r['cat']}' is not one of {RECIPE_CATS}")
+
+# Vancouver time: B.C. is on UTC-7 all year since Nov 1, 2026 (and was on UTC-7 from March 8, 2026), so any time
+# on or after 2026-03-08 must end in -07:00, never -08:00. (Added Dec 21, 2026.)
+OFFSET = re.compile(r"(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(?::\d{2})?-08:00")
+
+
+def wrong_offsets(text):
+    return sorted({m.group(0) for m in OFFSET.finditer(text) if m.group(1) >= "2026-03-08"})
+
+
+for kind, items in (("blog post", POSTS), ("news story", NEWS), ("recipe", RECIPES)):
+    for it in items:
+        for k in ("published", "updated"):
+            if isinstance(it.get(k), str) and wrong_offsets(it[k]):
+                bad(f"{kind} {it.get('slug', '?')}: '{k}' {it[k]} must end in -07:00 (Vancouver is UTC-7 all year now)")
 
 for fn, keys in (("recalls.json", ["date", "product", "brand", "reason", "category", "link"]), ("key_dates.json", ["date", "label", "source", "source_url"])):
     try:
@@ -133,6 +148,41 @@ for u in want:
 for u in redirected & locs:
     bad(f"sitemap.xml lists {u}, which is now a redirect")
 
+# ---------- 3b. news sitemap (Google News rules) ----------
+ns = page("/news-sitemap.xml")
+if ns is None:
+    bad("news-sitemap.xml is missing (build.py makes it)")
+else:
+    import xml.etree.ElementTree as ET
+    try:
+        NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "n": "http://www.google.com/schemas/sitemap-news/0.9"}
+        urls = ET.fromstring(ns.encode("utf-8")).findall("s:url", NS)
+        if len(urls) > 1000:
+            bad(f"news-sitemap.xml has {len(urls)} stories; Google allows 1,000")
+        for u in urls:
+            loc = (u.findtext("s:loc", "", NS) or "").replace("https://nurturedbyaanchal.com", "")
+            date = u.findtext("n:news/n:publication_date", "", NS) or ""
+            if not loc.startswith("/news/") or not u.findtext("n:news/n:title", "", NS) or not u.findtext("n:news/n:publication/n:name", "", NS):
+                bad(f"news-sitemap.xml: entry {loc or '?'} is missing its link, title or publication name")
+                continue
+            t = page(loc) or ""
+            if not t:
+                bad(f"news-sitemap.xml lists {loc}, which has no built page")
+            elif '"NewsArticle"' not in t:
+                bad(f"news-sitemap.xml lists {loc}, which isn't marked up as a NewsArticle")
+            elif loc in redirected:
+                bad(f"news-sitemap.xml lists {loc}, which is now a redirect")
+            elif f'"datePublished": "{date}"' not in t:
+                bad(f"news-sitemap.xml: {loc} date {date} doesn't match the story's datePublished")
+            if not ISO.match(date):
+                bad(f"news-sitemap.xml: {loc} has a bad publication date '{date}'")
+    except ET.ParseError as e:
+        bad(f"news-sitemap.xml isn't valid XML ({e})")
+for f in ("sitemap.xml", "news-sitemap.xml"):
+    w = wrong_offsets(page("/" + f) or "")
+    if w:
+        bad(f"{f} has times ending in -08:00 (Vancouver is UTC-7 all year now), e.g. {w[0]}. Fix the source and rebuild")
+
 # ---------- 4. every built page: one H1, title, description, internal links, JSON-LD ----------
 def exists(p):
     p = p.split("#")[0].split("?")[0]
@@ -167,6 +217,9 @@ for d, dirs, fs in os.walk(ROOT):
             json.loads(j)
         except Exception as e:
             bad(f"{url}: broken JSON-LD ({str(e)[:50]})")
+    w = wrong_offsets(" ".join(re.findall(r'<script type="application/ld\+json">.*?</script>|<meta [^>]*_time"[^>]*>|<time [^>]*>', t, re.S)))
+    if w:
+        bad(f"{url}: time {w[0]} ends in -08:00; Vancouver is UTC-7 all year now (fix the source file and rebuild)")
 
 print(f"Site check: {n_pages} pages, {len(POSTS)} blog posts, {len(NEWS)} news stories, {len(RECIPES)} recipes.")
 for x in notes[:15]:

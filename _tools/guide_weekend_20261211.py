@@ -130,12 +130,12 @@ EVENTS = [
 # id -> (ISO start, ISO end, venue name)
 EVENT_LD = {
     'rwb': ('2026-12-11', '2026-12-13', 'Queen Elizabeth Theatre, Vancouver'),
-    'story': ('2026-12-12T14:00:00-08:00', '2026-12-12T15:00:00-08:00', 'Lonsdale Quay Market, North Vancouver'),
+    'story': ('2026-12-12T14:00:00-07:00', '2026-12-12T15:00:00-07:00', 'Lonsdale Quay Market, North Vancouver'),
     'make': ('2026-12-10', '2026-12-13', 'PNE Forum, Vancouver'),
     'nwfm': ('2026-12-12', '2026-12-13', 'New Westminster City Hall, New Westminster'),
     'ship': ('2026-11-27', '2026-12-24', 'The Shipyards, North Vancouver'),
     'vcm': ('2026-11-16', '2026-12-24', 'Jack Poole Plaza, Vancouver'),
-    'dund': ('2026-12-12T12:00:00-08:00', '2026-12-12T16:30:00-08:00', 'Dundarave Beach Park, West Vancouver'),
+    'dund': ('2026-12-12T12:00:00-07:00', '2026-12-12T16:30:00-07:00', 'Dundarave Beach Park, West Vancouver'),
     'robson': ('2026-11-30', '2027-02-28', 'Robson Square, Vancouver'),
     'laf': ('2026-11-27', '2027-02-16', 'Town Centre Park, Coquitlam'),
     'vdf': ('2026-11-27', '2027-01-03', 'VanDusen Botanical Garden, Vancouver'),

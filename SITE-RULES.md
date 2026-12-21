@@ -69,8 +69,24 @@ Collections fill themselves: 30-minute (prep + cook), vegetarian (from the ingre
 The site check fails if any of these is missing or empty.
 
 - **Blog post**: `slug`, `title`, `summary`, `date`, `date_label`, `blocks`, and a `topic` from the list above.
-- **News story**: `slug`, `title`, `summary`, `date`, `date_label`, `blocks` (unless it uses a `layout`), `published` (full time, like `2026-12-21T06:00:00-08:00`), and if set, a `topic` from the list above.
+- **News story**: `slug`, `title`, `summary`, `date`, `date_label`, `blocks` (unless it uses a `layout`), `published` (full time, like `2026-12-21T06:00:00-07:00`), and if set, a `topic` from the list above.
 - **Recipe**: `slug`, `title`, `summary`, `date`, `cat`, `prep`, `cook`, `servings`, `ingredients`. Also give it `steps`, `story` and `colour`, like the others.
+
+## Times and dates (Vancouver time zone)
+
+B.C. stopped changing its clocks: it has been on Pacific time, UTC-7, all year since Nov 1, 2026 (B.C. government).
+So every full time on the site ends in **`-07:00`**, in winter too. Never write `-08:00` (that was the old winter offset).
+This covers `published` and `updated` on news, blog posts and recipes, and event times in weekend guides.
+Write the real Vancouver clock time, for example `2026-12-21T06:00:00-07:00` for 6 AM. The site check fails on any
+`-08:00` time dated on or after March 8, 2026.
+
+## News sitemap (Google News)
+
+`news-sitemap.xml` is made by `python3 _tools/build.py` on every build, so every publish refreshes it: the stories published
+in the last 2 days, newest first, at most 1,000, each a NewsArticle page. Nobody edits it by hand. Give each new story a
+real `published` time (above) and publish it through the normal flow; the build adds it. On a static site the file only
+changes when the site is rebuilt, so on a day with no publish it can list nothing, which is fine for Google.
+The site check makes sure every entry has a built NewsArticle page whose date matches.
 
 Also checked:
 - `slug` is lowercase letters, numbers and hyphens, and is unique. Never change a slug or the `date` of something already published (it breaks links).

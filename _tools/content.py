@@ -81,7 +81,7 @@ RECIPES = [
                'Add boiling water and salt, then pour in the roasted rava slowly while stirring.',
                'Cover and cook on low for 2 to 3 minutes, then finish with ghee, lemon and coriander.',
                "Spoon out the kids' portion, pick out the curry leaves and loosen it with a little hot water."],
-     'updated': '2026-12-06T06:30:00-08:00',
+     'updated': '2026-12-06T06:30:00-07:00',
      'updated_label': 'December 6, 2026'},
     {
         "slug": "mini-besan-chilla-toddler-finger-food", "image": 'https://commons.wikimedia.org/wiki/Special:FilePath/Besan_chilla.jpg?width=1200', "credit": 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Besan_chilla.jpg" rel="noopener">Patelaahil</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons', "title": "Mini besan chillas (toddler finger food)", "cat": "Toddler meals",
@@ -145,7 +145,7 @@ RECIPES = [
                'Cook the onions in ghee until deep golden, then ginger, garlic, tomato and ground spices until thick.',
                'Simmer the beans in the masala for 20 minutes, mashing a few to thicken the gravy.',
                "Spoon out the kids' portion, then add chilli to the grown-ups' rajma and serve over rice."],
-     'updated': '2026-12-14T09:30:00-08:00',
+     'updated': '2026-12-14T09:30:00-07:00',
      'updated_label': 'December 14, 2026'},
     {'slug': 'kanda-poha-15-minute-breakfast',
      'title': '15-minute kanda poha',
@@ -1438,7 +1438,7 @@ POSTS = [
  'date': '2026-12-12',
  'date_label': 'December 12, 2026',
  'read': '6 min read',
- 'published': '2026-12-12T06:00:00-08:00',
+ 'published': '2026-12-12T06:00:00-07:00',
  'image': '/images/album/eat-coconut.jpg',
  'blocks': [('p',
              'You go back to work a few months after the baby, and someone at the family dinner says, <em>"Itni jaldi kaam par wapas chali gayi?"</em> She went back to work so soon? '
@@ -1507,7 +1507,7 @@ POSTS = [
  'date': '2026-12-11',
  'date_label': 'December 11, 2026',
  'read': '6 min read',
- 'published': '2026-12-11T08:00:00-08:00',
+ 'published': '2026-12-11T08:00:00-07:00',
  'image': '/images/album/eat-pizza.jpg',
  'blocks': [('p',
              "It's 9 p.m. The kitchen is finally quiet, and you're standing at the sink doing a different kind of math. You did daycare drop-off. You booked the dentist. You did bath time. "
@@ -1578,7 +1578,7 @@ POSTS = [
  'date': '2026-12-10',
  'date_label': 'December 10, 2026',
  'read': '4 min read',
- 'published': '2026-12-10T08:30:00-08:00',
+ 'published': '2026-12-10T08:30:00-07:00',
  'image': '/images/album/swing.jpg',
  'blocks': [('p', '<em>Our visit was hosted by Hana Baby Adventure World.</em>'),
             ('p', 'If you have a toddler, you know the weekend question: what are we doing today? Kids get bored fast, and keeping them off screens can be a real challenge. That is why I like having a few places like this on our list.'),
@@ -1604,7 +1604,7 @@ POSTS = [
  'date': '2026-12-07',
  'date_label': 'December 7, 2026',
  'read': '6 min read',
- 'published': '2026-12-07T06:20:00-08:00',
+ 'published': '2026-12-07T06:20:00-07:00',
  'image': '/images/album/wedding-veil.jpg',
  'blocks': [('p',
              'Your little one is on the kitchen floor with a toy pot, stirring nothing, very seriously. Later they push a car across the rug and make the engine sound. They are not just playing. '
@@ -1670,7 +1670,7 @@ POSTS = [
  'date': '2026-12-06',
  'date_label': 'December 6, 2026',
  'read': '6 min read',
- 'published': '2026-12-06T06:20:00-08:00',
+ 'published': '2026-12-06T06:20:00-07:00',
  'image': '/images/album/pregnant-market.jpg',
  'blocks': [('p',
              'The due date is circled on the calendar. The crib is built. Someone asks how you are going to manage those first weeks with a newborn, and the answer comes out before you even think '
@@ -1741,7 +1741,7 @@ POSTS = [
  'date': '2026-12-06',
  'date_label': 'December 6, 2026',
  'read': '6 min read',
- 'published': '2026-12-06T06:30:00-08:00',
+ 'published': '2026-12-06T06:30:00-07:00',
  'image': '/images/album/sunglasses-son.jpg',
  'blocks': [('p',
              'You tell someone you are going back to work after maternity leave, and you can see them decide what kind of mother you are. You tell someone else you are staying home with the '
@@ -1814,7 +1814,7 @@ POSTS = [
  'date': '2026-12-04',
  'date_label': 'December 4, 2026',
  'read': '6 min read',
- 'published': '2026-12-04T06:00:00-08:00',
+ 'published': '2026-12-04T06:00:00-07:00',
  'image': '/images/album/sweater-portrait.jpg',
  'blocks': [('p',
              'A relative visits, looks at your daughter and says it kindly, almost like advice. "She should stay out of the sun." Or "She has such a pretty face, if only she lost a little weight." '
@@ -1885,7 +1885,7 @@ POSTS = [
  'date': '2026-12-03',
  'date_label': 'December 3, 2026',
  'read': '5 min read',
- 'published': '2026-12-03T06:00:00-08:00',
+ 'published': '2026-12-03T06:00:00-07:00',
  'image': '/images/aanchal-kitchen.jpg',
  'blocks': [('p',
              'Someone at a family dinner asks what she does. She says she stays home with the kids, and the reply comes back with a little shrug: "Oh, so you\'re just a housewife." Nobody at that '
@@ -1952,7 +1952,7 @@ POSTS = [
  'date': '2026-12-03',
  'date_label': 'December 3, 2026',
  'read': '5 min read',
- 'published': '2026-12-03T06:05:00-08:00',
+ 'published': '2026-12-03T06:05:00-07:00',
  'image': '/images/album/family-beach.jpg',
  'blocks': [('p',
              'You finally get an hour to yourself, so you head to the gym with a plan you found online. Same sets, same reps, same protein shake, same supplements as the guy who wrote it. A few '
@@ -2021,7 +2021,7 @@ POSTS = [
  'date': '2026-12-02',
  'date_label': 'December 2, 2026',
  'read': '5 min read',
- 'published': '2026-12-02T06:00:00-08:00',
+ 'published': '2026-12-02T06:00:00-07:00',
  'image': '/images/album/seattle-baby.jpg',
  'blocks': [('p',
   "You drop your child at daycare, wave through the window, and walk to the car already doing the math. How many hours until pickup. How many of their awake hours you'll actually see today. "
@@ -2087,7 +2087,7 @@ POSTS = [
  'date': '2026-12-02',
  'date_label': 'December 2, 2026',
  'read': '5 min read',
- 'published': '2026-12-02T06:05:00-08:00',
+ 'published': '2026-12-02T06:05:00-07:00',
  'image': '/images/album/brooklyn-bridge.jpg',
  'blocks': [('p',
   "It's 9 p.m. The kids are finally asleep, your laptop is open, and you're staring at a goal you set for yourself months ago. A course you started. A fitness plan. A side project. A promotion "
@@ -2162,7 +2162,7 @@ POSTS = [
  'date': '2026-11-29',
  'date_label': 'November 29, 2026',
  'read': '6 min read',
- 'published': '2026-11-29T17:30:00-08:00',
+ 'published': '2026-11-29T17:30:00-07:00',
  'image': '/images/album/family-festive.jpg',
  'blocks': [('p',
              'You\'re filling in a form at the bank or the doctor\'s office, and you reach the line that says "last name." For a lot of married women, that one line has a whole story behind it. Did '
@@ -2232,7 +2232,7 @@ POSTS = [
  'date': '2026-11-28',
  'date_label': 'November 28, 2026',
  'read': '4 min read',
- 'published': '2026-11-28T22:00:00-08:00',
+ 'published': '2026-11-28T22:00:00-07:00',
  'image': '/images/album/couple-mountains.jpg',
  'blocks': [('p',
   'Someone at a family function asks what you do. If you say "I work in a bank," the conversation keeps going. If you say "I\'m at home with my kids," you can watch it change. Sometimes you even say '
@@ -3141,7 +3141,7 @@ POSTS = [
         "title": "The patriarchal bargain: meaning, examples and how to break the cycle",
         "summary": "What is the patriarchal bargain? The sociology term, who coined it, the mother-in-law example, and what Saloni Khanna said about women and money on Raj Shamani's podcast.",
         "date": "2026-11-24", "date_label": "November 24, 2026", "read": "7 min read",
-        "updated": "2026-12-11T08:20:00-08:00", "updated_label": "December 11, 2026",
+        "updated": "2026-12-11T08:20:00-07:00", "updated_label": "December 11, 2026",
         "image": "/images/aanchal-kitchen.jpg",
         "blocks": [
             ("p", "The <em>patriarchal bargain</em> is a term from sociology for the strategies women use to gain security and some power inside a male-dominated system, by working within its rules instead of challenging them. Sociologist Deniz Kandiyoti coined it in her 1988 article <a href=\"https://doi.org/10.1177/089124388002003004\" rel=\"noopener\">\"Bargaining with Patriarchy\"</a> in the journal <em>Gender &amp; Society</em>."),

@@ -22,6 +22,23 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-21: Vancouver time offsets fixed, news sitemap checked
+
+- **Why:** Anuj asked for correct story times and a news sitemap that keeps itself current for Google News.
+- **Time offsets:** B.C. is on Pacific time, UTC-7, all year since Nov 1, 2026, so `-07:00` is right in winter too.
+  62 times still said `-08:00` (the old winter offset). All now say `-07:00` with the same clock time: 28 in `news.py`,
+  4 in `news_specials.py`, 16 in `content.py` (blog posts), 12 event times in the two weekend guides, and the examples in
+  `check_site.py` and this file's rules. `TZ` in `build.py` was already `-07:00`.
+- **News sitemap:** `build.py` already remade `news-sitemap.xml` on every build. It now also sorts newest first, caps at
+  1,000 and leaves out any story with a future time. Every publish (Publisher, Sunday workflow, Claude) refreshes it.
+- **Site check (`check_site.py`):** fails on any `-08:00` time dated on or after March 8, 2026 (in story fields, JSON-LD,
+  meta times, `<time>` tags and both sitemaps), and checks every news sitemap entry has a built NewsArticle page with a
+  matching date, at most 1,000 entries.
+- **Rules:** new "Times and dates" and "News sitemap" sections in `SITE-RULES.md`.
+- **Files:** `_tools/build.py`, `_tools/check_site.py`, `_tools/news.py`, `_tools/news_specials.py`, `_tools/content.py`,
+  `_tools/guide_weekend_20261211.py`, `_tools/guide_weekend_20261218.py`, `SITE-RULES.md`, plus the rebuilt pages.
+- **Ray and Mikey, please:** always write `-07:00`, never `-08:00`. Don't hand-edit `news-sitemap.xml`.
+
 ## 2026-12-21: Picture-led news hub (/news/)
 
 Anuj asked for the news page to be "full of pictures" and easy to browse, like MSN's layout (not its page). He approved

@@ -134,11 +134,11 @@ EVENTS = [
 
 # id -> (ISO start, ISO end, venue name)
 EVENT_LD = {
-    'train': ('2026-12-19T19:00:00-08:00', '2026-12-20T19:15:00-08:00', 'Port Haney Station, Maple Ridge, and Kingsway Avenue, Port Coquitlam'),
-    'stew': ('2026-12-19T12:00:00-08:00', '2026-12-20T16:30:00-08:00', 'Historic Stewart Farm, Surrey'),
-    'muppet': ('2026-12-19T19:00:00-08:00', '2026-12-20T16:00:00-08:00', 'Orpheum, Vancouver'),
+    'train': ('2026-12-19T19:00:00-07:00', '2026-12-20T19:15:00-07:00', 'Port Haney Station, Maple Ridge, and Kingsway Avenue, Port Coquitlam'),
+    'stew': ('2026-12-19T12:00:00-07:00', '2026-12-20T16:30:00-07:00', 'Historic Stewart Farm, Surrey'),
+    'muppet': ('2026-12-19T19:00:00-07:00', '2026-12-20T16:00:00-07:00', 'Orpheum, Vancouver'),
     'goh': ('2026-12-17', '2026-12-20', 'Queen Elizabeth Theatre, Vancouver'),
-    'camp': ('2026-12-18T10:30:00-08:00', '2026-12-20T11:00:00-08:00', 'Museum of North Vancouver, North Vancouver'),
+    'camp': ('2026-12-18T10:30:00-07:00', '2026-12-20T11:00:00-07:00', 'Museum of North Vancouver, North Vancouver'),
     'ship': ('2026-11-27', '2026-12-24', 'The Shipyards, North Vancouver'),
     'robson': ('2026-11-30', '2027-02-28', 'Robson Square, Vancouver'),
     'glow': ('2026-11-19', '2027-01-02', 'Glow Langley, Langley'),
