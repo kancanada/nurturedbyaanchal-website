@@ -121,19 +121,25 @@ def _mt(*p):
         return "0"
 
 
-def tool_html(city=""):
+def tool_html(city="", under=""):
+    """Address first, like the schools hub: the map, filters and full list fold behind "See all daycares and filters"."""
     m = "".join(f'<option value="{esc(c)}"{" selected" if c == city else ""}>{esc(c)}</option>' for c in METRO if c in BYCITY)
     rest = "".join(f'<option value="{esc(c)}"{" selected" if c == city else ""}>{esc(c)}</option>' for c in sorted(BYCITY) if c not in METRO)
     ages = "".join(f'<button type="button" class="sr-chip" data-age="{k}" aria-pressed="false">{v}</button>' for k, v in AGES if k != "mx")
-    return f"""<section class="cc-tool" id="tool" aria-label="Find child care near you" data-city="{esc(city)}">
+    allbtn = f"See all daycares in {esc(city)} and filters" if city else "See all daycares and filters"
+    return f"""<section class="cc-tool" id="tool" aria-label="Find a daycare near home" data-city="{esc(city)}" data-allbtn="{allbtn}">
   <form class="sr-addr" id="ccAForm" role="search"><label for="ccA" class="sr-lab">Your home or work address</label>
-    <div class="sr-addr-row"><input id="ccA" type="search" placeholder="e.g. 2550 W 10th Ave, Vancouver" autocomplete="street-address" enterkeyhint="search"><button type="submit" class="btn">Find child care</button></div></form>
+    <div class="sr-addr-row"><input id="ccA" type="search" placeholder="e.g. 2550 W 10th Ave, Vancouver" autocomplete="street-address" enterkeyhint="search"><button type="submit" class="btn">Find daycare</button></div></form>
   <p class="sr-amsg" id="ccAMsg" aria-live="polite" hidden></p>
-  <p class="sr-alinks"><button type="button" class="sr-link" id="ccNear">Use my location</button><a href="#ccFilters">Search by name or city</a></p>
+  <p class="sr-alinks"><button type="button" class="sr-link" id="ccNear">Use my location</button><a href="#ccAll" id="ccByName">Search by name</a></p>
+  <p class="sr-anote">We'll show the closest licensed daycares, $10 a Day centres first, with phone numbers and how to get a spot.</p>{under}
+  <div class="sr-answer cc-answer" id="ccAns" aria-live="polite" hidden></div>
+  <button type="button" class="sr-allbtn" id="ccAllBtn" aria-expanded="false" aria-controls="ccAll">{allbtn}</button>
+  <div id="ccAll" hidden>
   <div class="cc-filters" id="ccFilters">
     <div class="sr-row">
       <label><span class="sr-vh">City</span><select id="ccCity"><option value="">All of B.C.</option><optgroup label="Metro Vancouver">{m}</optgroup><optgroup label="All cities A to Z">{rest}</optgroup></select></label>
-      <label class="cc-q"><span class="sr-vh">Name</span><input id="ccQ" type="search" placeholder="Centre name" autocomplete="off" enterkeyhint="search"></label>
+      <label class="cc-q"><span class="sr-vh">Name</span><input id="ccQ" type="search" placeholder="Daycare name" autocomplete="off" enterkeyhint="search"></label>
     </div>
     <div class="sr-chips" role="group" aria-label="Filters">
       <button type="button" class="sr-chip" data-f="ten" aria-pressed="false">$10 a Day</button>
@@ -146,14 +152,15 @@ def tool_html(city=""):
   </div>
   <div id="ccMapWrap"><div id="ccMap" class="sr-map cc-map"><button type="button" class="sr-mapload">Loading the map...</button></div>
   <p class="sr-legend" aria-label="Map key"><span><i class="cc-k-ten"></i>$10 a Day</span><span><i class="cc-k-g"></i>Centre</span><span><i class="cc-k-f"></i>In a home (area only)</span><span><i class="me"></i>You</span></p></div>
-  <p class="sr-count" id="ccCount" aria-live="polite"><b>{len(CENTRES):,}</b> licensed child care listings in B.C.</p>
+  <p class="sr-count" id="ccCount" aria-live="polite"><b>{len(BYCITY[city]) if city else len(CENTRES):,}</b> licensed daycare listings {"in " + esc(city) if city else "in B.C."}</p>
   <ol class="cc-list" id="ccList"></ol>
   <button type="button" class="btn sr-more" id="ccMore" hidden>Show more</button>
   <div class="cc-tenx" id="ccTenX" hidden></div>
-  <noscript><p>Turn on JavaScript to search the map. Every city is listed below.</p></noscript>
+  </div>
+  <noscript><p>Turn on JavaScript to search near your address. Every city is listed below.</p></noscript>
 </section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
-<script>window.CC_DATA="/data/childcare-finder.json?v={_mt('data', 'childcare-finder.json')}";</script>
+<script>window.CC_DATA="/data/childcare-finder.json?v={_mt('data', 'childcare-finder.json')}";window.CC_ACCB="{ACCB_URL}";window.CC_TENFAQ="{TEN_FAQ_URL}";</script>
 <script src="/assets/childcare.js?v={_mt('assets', 'childcare.js')}" defer></script>"""
 
 
@@ -250,11 +257,10 @@ def hub():
         letters.setdefault(c[0].upper(), []).append(c)
     az = "".join(f'<h3 class="sp-az-h">{L}</h3><p class="sp-az">' + " · ".join(f'<a href="/childcare/{CSLUG[c]}/">{esc(c)}</a>' for c in cs) + "</p>" for L, cs in letters.items())
     cr_h, cr_ld = crumbs([("Child care", "")])
-    body = f"""{hero("Find a daycare near you in B.C.", f"Search {len(CENTRES):,} licensed daycares, preschools and home daycares on a map, and see which ones are $10 a Day.")}
+    body = f"""{hero("Find a daycare near home", f"{len(CENTRES):,} licensed daycares, preschools and home daycares across B.C., from the province's own data.", '<p class="cc-kicker">B.C. daycare finder</p>')}
 <section class="sp-sec"><div class="wrap sp hub cc">
 {trust()}
-{tool_html()}
-<p class="hub-pop"><span>Or browse a city:</span> {pop}</p>
+{tool_html(under=f'<p class="hub-pop"><span>Or browse a city:</span> {pop}</p>')}
 <div class="cc-stats"><div><b>{g:,}</b><span>group centres</span></div><div><b>{f:,}</b><span>home daycares</span></div><div><b>{ten_total}</b><span>$10 a Day centres</span></div></div>
 <ul class="hub-tasks">
 <li><a href="/childcare/10-a-day-centres/"><strong>$10 a Day centres</strong><span>All {ten_total}, by city, with their spaces</span></a></li>
@@ -320,8 +326,8 @@ def city_page(city, schools):
     body = f"""{hero(f"Daycares in {esc(city)}", f"{len(g)} daycares and preschools, {len(f)} home daycares{f' and {len(tm) + len(tx)} $10 a Day centres' if (tm or tx) else ''}, on a map.", cr_h)}
 <section class="sp-sec"><div class="wrap sp hub cc">
 {trust()}
-<div class="cc-stats"><div><b>{len(g)}</b><span>group centres</span></div><div><b>{len(f)}</b><span>home daycares</span></div><div><b>{len(tm) + len(tx)}</b><span>$10 a Day centres</span></div><div><b>{fee}</b><span>with fee reduction</span></div></div>
 {tool_html(city)}
+<div class="cc-stats"><div><b>{len(g)}</b><span>group centres</span></div><div><b>{len(f)}</b><span>home daycares</span></div><div><b>{len(tm) + len(tx)}</b><span>$10 a Day centres</span></div><div><b>{fee}</b><span>with fee reduction</span></div></div>
 <ul class="hub-tasks">{"".join(links)}</ul>
 {ten_block}
 <h2 id="all">Every listing in {esc(city)}</h2>

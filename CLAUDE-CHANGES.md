@@ -22,6 +22,13 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: Daycare finder: address first, like the schools hub
+
+- /childcare/ and every city page now open with "Your home or work address" and a "Find daycare" button, then "Use my location" and "Search by name", one line on what you'll get, and city chips. The map, city dropdown, name box and filter chips fold behind "See all daycares and filters".
+- After an address: one answer panel with up to 8 nearest daycares (within 5 km, or 25 km if fewer than 3): $10 a Day first (up to 3), then centres, then up to 2 home daycares (area only, rough distance). Each row shows type, $10 a Day / Fee reduction, ages if known, distance, phone and the health authority's inspection link. Then a note on unmapped $10 a Day centres in that city, a "How to get a spot" box, and "See all daycares on a map" (map and list within 10 km of the address). Desktop shows a small map beside the answer.
+- Shorter hero photo so the address box shows without scrolling; hub heading "Find a daycare near home". City pages: stats moved below the finder.
+- Files: _tools/childcare.py (tool_html, hub, city_page), assets/childcare.js (rewritten), assets/childcare.css.
+
 ## 2026-12-22: "Find" dropdown in the header for the finder tools
 
 Anuj: the header should hold the finder tools in one dropdown, so it can take more as they're added, with footer links too.
