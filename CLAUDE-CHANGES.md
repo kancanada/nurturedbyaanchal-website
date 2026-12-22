@@ -90,7 +90,9 @@ Anuj: the header should hold the finder tools in one dropdown, so it can take mo
   deploy, plus an hourly backstop, and sends everything changed since the last successful run, so nothing is missed.
   Manual run: Actions > IndexNow > Run workflow, with an optional single page address.
 - **Nobody needs to do anything:** Mikey, the Publisher and the held-work workflow publish as before; the pings follow.
-- **Files:** the key file, `_tools/indexnow.py`, `.github/workflows/indexnow.yml`, `SITE-RULES.md` (one line).
+- **Bing Webmaster Tools:** `BingSiteAuth.xml` at the site root verifies the site for Anuj's Bing account. Keep it: Bing
+  drops the verification if it goes.
+- **Files:** the key file, `BingSiteAuth.xml`, `_tools/indexnow.py`, `.github/workflows/indexnow.yml`, `SITE-RULES.md` (one line).
 
 ## 2026-12-22: Kindergarten registration hub (every B.C. school district)
 

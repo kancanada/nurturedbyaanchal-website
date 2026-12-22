@@ -37,7 +37,7 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 - Everything for the doctors and walk-in clinic finder: `_tools/doctors*.py`, `assets/doctors.*`, `data/doctors*.json`, `.github/workflows/doctors-refresh.yml`. The data refreshes itself every Monday from HealthLink BC's open data. Never add "accepting new patients", wait times, ratings or reviews (no official source we may reuse publishes them).
 - `_tools/drafts.py` (drafts wait for Aanchal's approval; the Content Bot never edits, publishes or lists them)
 - `_tools/check_site.py`, `_tools/apply_held.py`, `_tools/qa.py`, `_tools/pins*.py`, `_tools/social_images.py`
-- `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, the IndexNow key file `a3d41164369bc0008949968f8b3f1e9d.txt` and `_tools/indexnow.py`, `404.html` (made by `build.py`), this file
+- `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, the IndexNow key file `a3d41164369bc0008949968f8b3f1e9d.txt`, `BingSiteAuth.xml` (Bing verification) and `_tools/indexnow.py`, `404.html` (made by `build.py`), this file
 - The main menu (`NAV` in `build.py`) and the footer
 - `_tools/work_with_me.py`: filled only through the website-designer channel, with Aanchal's own real figures, photo or media kit (never estimates). Each part stays hidden on the site until it is filled.
 
