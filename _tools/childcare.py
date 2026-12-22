@@ -112,8 +112,10 @@ def finder_json():
 
 
 def _mt(*p):
+    """Cache-buster from the file's content, so a rebuild with nothing new changes no page."""
+    import hashlib
     try:
-        return str(int(os.path.getmtime(os.path.join(ROOT, *p))) % 100000)
+        return hashlib.md5(open(os.path.join(ROOT, *p), "rb").read()).hexdigest()[:8]
     except OSError:
         return "0"
 
@@ -150,7 +152,7 @@ def tool_html(city=""):
   <noscript><p>Turn on JavaScript to search the map. Every city is listed below.</p></noscript>
 </section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
-<script>window.CC_DATA="/data/childcare-finder.json?v={META.get('checked', '').replace('-', '')}{_mt('data', 'childcare-finder.json')}";</script>
+<script>window.CC_DATA="/data/childcare-finder.json?v={_mt('data', 'childcare-finder.json')}";</script>
 <script src="/assets/childcare.js?v={_mt('assets', 'childcare.js')}" defer></script>"""
 
 
