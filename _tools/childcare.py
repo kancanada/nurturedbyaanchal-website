@@ -297,6 +297,138 @@ def centre_li(c):
     return f'<li><strong>{esc(c["n"])}</strong> {"".join(tags)}<br><span class="cc-where">{where}{ph}</span>{(" " + ages) if ages else ""}</li>'
 
 
+# ---------- local substance for each city page (Dec 22, 2026: "nothing thin") ----------
+AUTH_NAME = {
+    "https://inspections.vch.ca/": "Vancouver Coastal Health",
+    "https://www.healthspace.ca/fha/childcare": "Fraser Health",
+    "https://inspections.myhealthdepartment.com/island-health/program-ccfl": "Island Health",
+    "https://hedgehogportal.interiorhealth.ca/ChildCare/Map": "Interior Health",
+    "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/CCFL-Frameset": "Northern Health",
+}
+_SCH = None
+
+
+def _schools():
+    global _SCH
+    if _SCH is None:
+        try:
+            _SCH = json.load(open(os.path.join(ROOT, "data", "bc-schools-fsa.json")))["schools"]
+        except (OSError, KeyError, ValueError):
+            _SCH = []
+    return _SCH
+
+
+def kg_page(city):
+    """The kindergarten registration page for the school district most of the city's public schools belong to."""
+    from collections import Counter
+    dn = Counter(s["dn"] for s in _schools() if s.get("c") == city and s.get("t") == "P" and s.get("dn"))
+    if not dn:
+        return ""
+    n = int(dn.most_common(1)[0][0])
+    base = os.path.join(ROOT, "schools", "kindergarten-registration")
+    try:
+        for d in os.listdir(base):
+            if d.endswith(f"-sd{n}") and os.path.isdir(os.path.join(base, d)):
+                return f"/schools/kindergarten-registration/{d}/"
+    except OSError:
+        pass
+    return ""
+
+
+def centroid(city):
+    l = BYCITY[city]
+    return sum(c["lat"] for c in l) / len(l), sum(c["lng"] for c in l) / len(l)
+
+
+def nearby(city, k=6):
+    import math
+    a = centroid(city)
+    def dkm(b):
+        return math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * math.cos(math.radians(a[0])))
+    return sorted((c for c in CITIES if c != city), key=lambda c: dkm(centroid(c)))[:k]
+
+
+def join_and(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def space_words(sp):
+    w = {"u3": "for under-3s", "35": "for ages 3 to 5", "pre": "preschool spaces", "sa": "before and after school spaces", "mx": "mixed-age spaces"}
+    keys = [k for k, _ in AGES if sp.get(k)]
+    bits = [f"{sp[k]:,} {w[k]}" for k in keys]
+    if bits and keys[0] in ("u3", "35"):
+        bits[0] = bits[0].replace(" for", " spaces for", 1)
+    return join_and(bits) if bits else "licensed spaces"
+
+
+def city_local(city, g, f, tm, tx, fee):
+    """Facts only from B.C.'s files: counts, postal areas, $10 a Day spaces and operators, the inspecting authority."""
+    from collections import Counter
+    l = BYCITY[city]; n = len(l)
+    bc_fee = round(100 * sum(1 for c in CENTRES if c["f"]) / len(CENTRES))
+    out, faq = [], []
+    facts = [f'<li><strong>Licensed places:</strong> {len(g)} group centre{"s" if len(g) != 1 else ""} and {len(f)} licensed home daycare{"s" if len(f) != 1 else ""} '
+             f'in B.C.\'s data for {esc(city)}, checked {CHECKED}. That\'s {n / len(CENTRES) * 100:.1f}% of the {len(CENTRES):,} listings in the province.</li>',
+             f'<li><strong>Fee reduction:</strong> {fee} of the {n} ({round(100 * fee / n)}%) take part, compared with {bc_fee}% across B.C.</li>']
+    sp = Counter()
+    for c in tm:
+        sp.update(c.get("d") or {})
+    for t in tx:
+        sp.update(t.get("d") or {})
+    if tm or tx:
+        facts.append(f'<li><strong>$10 a Day:</strong> {len(tm) + len(tx)} centre{"s" if len(tm) + len(tx) != 1 else ""} on the province\'s list, with {space_words(sp)} licensed between them. '
+                     + (f'{len(tm)} of them {"is" if len(tm) == 1 else "are"} in the map data with an address; the rest are listed by name below.</li>' if tm
+                        else 'None of them is in the map data yet, so they\'re listed by name below.</li>'))
+        faq.append((f"How many $10 a Day spaces are there for babies and toddlers in {city}?",
+                    f"The province's $10 a Day list shows {sp.get('u3', 0):,} licensed spaces for children under 3 across {len(tm) + len(tx)} centre{'s' if len(tm) + len(tx) != 1 else ''} in {city}, "
+                    f"updated {META.get('ten_updated', '')}. Licensed spaces aren't open spaces, so ask each centre about its waitlist."))
+    named = Counter(a for c in l for a in c["ages"])
+    if named:
+        word = {"pre": ("runs a preschool", "run a preschool"), "sa": ("offers before and after school care", "offer before and after school care"),
+                "u3": ("takes under-3s", "take under-3s"), "35": ("takes ages 3 to 5", "take ages 3 to 5")}
+        bits = [f"{named[k]} {word[k][0 if named[k] == 1 else 1]}" for k in ("pre", "sa", "u3", "35") if named.get(k)]
+        if bits:
+            facts.append(f'<li><strong>Ages:</strong> B.C.\'s file doesn\'t list ages for most places. Going by their names, {join_and(bits)}. Call the rest to ask.</li>')
+    auth = Counter(c.get("r") for c in l if c.get("r")).most_common(1)
+    if auth and auth[0][0] in AUTH_NAME:
+        u = auth[0][0]
+        facts.append(f'<li><strong>Inspections:</strong> {AUTH_NAME[u]} licenses and inspects child care in {esc(city)}. '
+                     f'<a href="{u}" rel="noopener nofollow" target="_blank">Its inspection site</a> lets you search a daycare by name.</li>')
+        faq.append((f"Who inspects daycares in {city}?",
+                    f"{AUTH_NAME[u]}, the regional health authority, licenses and inspects child care in {city}. Search a daycare's name on its inspection site to read recent reports."))
+    out.append(f'<h2 id="glance">Daycare in {esc(city)} at a glance</h2><ul class="sp-facts">{"".join(facts)}</ul>')
+    # postal areas
+    fsa = {}
+    for c in l:
+        k = (c["p"] or "")[:3].upper()
+        if len(k) == 3:
+            row = fsa.setdefault(k, [0, 0, 0])
+            row[0 if c["t"] == "G" else 1] += 1
+            if "d" in c:
+                row[2] += 1
+    if len(fsa) >= 2:
+        top = sorted(fsa.items(), key=lambda kv: -(kv[1][0] + kv[1][1]))[:12]
+        rows = "".join(f'<tr><th scope="row">{k}</th><td>{v[0]}</td><td>{v[1]}</td></tr>' for k, v in top)
+        more = f'<p class="cc-agenote">Showing the {len(top)} busiest of {len(fsa)} postal areas.</p>' if len(fsa) > len(top) else ""
+        out.append(f'<h2 id="areas">Where the daycares are in {esc(city)}</h2>'
+                   f'<p>Listings by postal area, the first three characters of the postal code. Your own postal code starts the same way. '
+                   f'Home daycares count in the area they list.</p><table class="cc-areas"><thead><tr><th scope="col">Postal area</th><th scope="col">Centres</th><th scope="col">In a home</th></tr></thead><tbody>{rows}</tbody></table>{more}')
+        t3 = ", ".join(f"{k} ({v[0] + v[1]})" for k, v in top[:3])
+        faq.append((f"Which parts of {city} have the most daycares?",
+                    f"By postal area, the most listings in B.C.'s data are in {t3}. Search your own address on this page to see the closest ones."))
+    # waitlists, with the real names of the biggest $10 a Day programs
+    big = sorted([(c["n"], (c.get("d") or {}).get("u3", 0)) for c in tm] + [(t["n"], (t.get("d") or {}).get("u3", 0)) for t in tx], key=lambda x: -x[1])
+    big = [b for b in big if b[1] > 0][:3]
+    wl = [f"<li>Each of the {n} places here keeps its own waitlist. B.C. has no central list, even for $10 a Day centres.</li>",
+          "<li>Join several lists at once. Many parents add places near work as well as near home.</li>"]
+    if big:
+        wl.append("<li>The $10 a Day centres here with the most licensed spaces for under-3s are " + ", ".join(f"{esc(nm)} ({v})" for nm, v in big) + ".</li>")
+    if fee:
+        wl.append(f"<li>{fee} places here take fee reduction, which lowers the monthly fee without an application. Ask each one what it charges after the reduction.</li>")
+    out.append(f'<h2 id="waitlists">How to get a daycare spot in {esc(city)}</h2><ul class="sp-facts">{"".join(wl)}</ul>')
+    return "".join(out[:-1]), out[-1], faq
+
+
 def city_page(city, schools):
     l = BYCITY[city]
     g = [c for c in l if c["t"] == "G"]; f = [c for c in l if c["t"] == "F"]
@@ -318,28 +450,31 @@ def city_page(city, schools):
             links.append(f'<li><a href="/doctors/{_dr.city_page_slug(city)}/"><strong>Walk-in clinics in {esc(city)}</strong><span>Clinics, hours and how to get a family doctor</span></a></li>')
     except ImportError:
         pass
-    links += ['<li><a href="/schools/guides/kindergarten-registration-bc/"><strong>Kindergarten 2027</strong><span>Registration dates by district</span></a></li>',
+    kg = kg_page(city)
+    links += [f'<li><a href="{kg or "/schools/kindergarten-registration/"}"><strong>Kindergarten 2027</strong><span>{"Registration dates for your district" if kg else "Registration dates by district"}</span></a></li>',
               '<li><a href="/childcare/10-a-day-centres/"><strong>All $10 a Day centres</strong><span>Every city in B.C.</span></a></li>']
-    near = [c for c in CITIES if c != city and (c in METRO) == (city in METRO)][:8]
+    near = nearby(city)
+    local, wait, lfaq = city_local(city, g, f, tm, tx, fee)
     faq = [
         (f"How many daycares are in {city}?",
          f"B.C.'s open data lists {len(g)} licensed group centre{'s' if len(g) != 1 else ''} and {len(f)} licensed home daycare{'s' if len(f) != 1 else ''} in {city}, checked {CHECKED}. {fee} of them take part in fee reduction."),
         (f"Are there $10 a Day daycares in {city}?",
          (f"Yes. The province lists {len(tm) + len(tx)} $10 a Day centre{'s' if len(tm) + len(tx) != 1 else ''} in {city}. Each one keeps its own waitlist, so contact them directly." if (tm or tx)
           else f"Not on the province's list right now. Fee reduction lowers fees at most other licensed places.")),
-        HUB_FAQ[4], HUB_FAQ[1],
-    ]
+    ] + lfaq + [HUB_FAQ[4], HUB_FAQ[1]]
     body = f"""{hero(f"Daycares in {esc(city)}", f"{len(g)} daycares and preschools, {len(f)} home daycares{f' and {len(tm) + len(tx)} $10 a Day centres' if (tm or tx) else ''}, on a map.", cr_h)}
 <section class="sp-sec"><div class="wrap sp hub cc">
 {trust()}
 {tool_html(city)}
 <div class="cc-stats"><div><b>{len(g)}</b><span>group centres</span></div><div><b>{len(f)}</b><span>home daycares</span></div><div><b>{len(tm) + len(tx)}</b><span>$10 a Day centres</span></div><div><b>{fee}</b><span>with fee reduction</span></div></div>
 <ul class="hub-tasks">{"".join(links)}</ul>
+{local}
 {ten_block}
 <h2 id="all">Every listing in {esc(city)}</h2>
 <details class="cc-all" open><summary>Child care centres ({len(g)})</summary><ul class="cc-plain">{"".join(centre_li(c) for c in g)}</ul></details>
 <details class="cc-all"><summary>Care in a home ({len(f)})</summary><p class="cc-agenote">Licensed family child care runs in the provider's home, so we show the area, not the street address.</p><ul class="cc-plain">{"".join(centre_li(c) for c in f)}</ul></details>
-<h2 id="steps">How to find a daycare spot in {esc(city)}</h2>
+{wait}
+<h3 id="steps">Five steps parents take</h3>
 {steps_html()}
 <h2 id="faq">Questions parents ask</h2>
 {faq_html(faq)}
@@ -355,6 +490,29 @@ def city_page(city, schools):
     title = f"Daycares in {city}: child care centres and $10 a Day"
     desc = f"Find a daycare in {city}: {len(g)} licensed daycares and preschools and {len(f)} home daycares on a map, with $10 a Day child care and fee reduction, from B.C.'s open data."
     return title, desc, lds(cr_ld, item, faq_ld(faq)), body
+
+
+def ten_glance(cities):
+    """Province-wide facts from the $10 a Day list itself: spaces by age, who runs the centres, where the under-3 spaces are."""
+    from collections import Counter
+    rows = [c for c in CENTRES if "d" in c] + TEN_X
+    sp, ops, u3 = Counter(), Counter(), Counter()
+    for r in rows:
+        sp.update(r.get("d") or {})
+        if r.get("o"):
+            ops[r["o"]] += 1
+        u3[r["c"]] += (r.get("d") or {}).get("u3", 0)
+    total = sum(sp.values())
+    top = [f"{esc(c)} ({v:,})" for c, v in u3.most_common(5) if v]
+    OPS = {"not-for-profit society": ("not-for-profit society", "not-for-profit societies"), "public post-secondary institution": ("college or university", "colleges and universities"),
+           "corporation/limited company": ("company", "companies"), "sole proprietor": ("sole proprietor", "sole proprietors")}
+    opl = [f"{v} {OPS.get(o.lower(), (o.lower(), o.lower()))[0 if v == 1 else 1]}" for o, v in ops.most_common(4)]
+    facts = [f"<li><strong>Spaces:</strong> {total:,} licensed spaces across {len(rows)} centres in {len(cities)} communities: {space_words(sp)}.</li>"]
+    if top:
+        facts.append(f"<li><strong>Most spaces for under-3s:</strong> {join_and(top)}.</li>")
+    if opl:
+        facts.append(f"<li><strong>Who runs them:</strong> {join_and(opl)}, going by the province's list.</li>")
+    return f'<h2 id="glance">$10 a Day in B.C. at a glance</h2><ul class="sp-facts">{"".join(facts)}</ul>'
 
 
 def ten_page():
@@ -381,6 +539,8 @@ def ten_page():
 <p class="hub-trust">From the province's $10 a Day ChildCareBC centres list, updated {esc(META.get("ten_updated", ""))} · Checked {CHECKED}</p>
 <p>There's no central waitlist. To get a spot, contact each centre and ask to join its waitlist. Spaces are the centre's licensed spaces, not open spots.</p>
 <p class="hub-pop"><span>Jump to:</span> {jump}</p>
+{ten_glance(cities)}
+<h2 id="by-city">Every $10 a Day centre, by city</h2>
 {secs}
 <h2 id="faq">Questions parents ask</h2>
 {faq_html(faq)}

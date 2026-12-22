@@ -22,6 +22,13 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: Daycare city pages: real local substance on every page
+
+- Anuj's rule for today: nothing thin. Each of the 50 /childcare/<city>/ pages now adds, from B.C.'s files only: "Daycare in <city> at a glance" (counts by type, share of B.C. listings, fee reduction % vs B.C., $10 a Day centres and their licensed spaces by age, ages named in listings, which health authority inspects there with its inspection site), "Where the daycares are" (centres and home daycares by postal area, up to 12 rows), "How to get a daycare spot in <city>" (waitlist facts, the $10 a Day centres with the most under-3 spaces, fee reduction count) above the five steps, 2 or 3 extra city-specific FAQs (also in FAQPage markup), a link to the city's own kindergarten registration district page, and "Nearby" cities picked by distance instead of a fixed list.
+- /childcare/10-a-day-centres/: new "$10 a Day in B.C. at a glance" (spaces by age, communities with the most under-3 spaces, who runs the centres).
+- Smallest city page is now about 1,500 words of real listings and facts, so no page was set to noindex.
+- Files: _tools/childcare.py (city_local, kg_page, nearby, ten_glance), assets/childcare.css (.cc-areas).
+
 ## 2026-12-22: Doctors and walk-in clinic finder (/doctors/)
 
 Anuj asked for a B.C. directory of family doctors and walk-in clinics, linked from the footer and the header menu.

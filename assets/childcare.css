@@ -62,3 +62,8 @@
 .cc-answer .sr-sub{font-size:.88rem;color:var(--muted);margin:0 0 6px}
 .cc-hero img{object-position:50% 22%}
 @media (max-width:600px){.cc-hero img{height:230px}.cc-hero h1{font-size:1.7rem}.cc-hero p{font-size:.92rem}.cc-credit{font-size:.6rem;top:6px;right:6px;padding:1px 6px}.cc-hero-txt{padding-bottom:26px}}
+/* City pages: postal-area table (Claude, Dec 22, 2026) */
+.cc-areas{border-collapse:collapse;width:100%;max-width:520px;margin:6px 0 6px;font-size:.95rem}
+.cc-areas th,.cc-areas td{padding:7px 10px;border-bottom:1px solid #E4E7DF;text-align:left}
+.cc-areas thead th{font-size:.8rem;color:var(--muted);font-weight:600}
+.cc-areas td{text-align:right;width:28%}.cc-areas thead th:not(:first-child){text-align:right}
