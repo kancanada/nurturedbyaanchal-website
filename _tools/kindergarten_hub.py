@@ -215,7 +215,7 @@ CSS = """<style>
 .kg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 26px;padding:0;list-style:none}
 .kg-grid li{margin:0}
 .kg-grid .kg-card{height:100%}
-.kg-badge{display:inline-block;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;margin-top:6px}
+.kg-badge{display:inline-block;white-space:nowrap;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;margin-top:6px}
 .kg-badge.ok{background:#e3efd6;color:#3d5a1e}
 .kg-badge.part{background:#eef5c2;color:#55552F}
 .kg-badge.wait{background:#eceff2;color:#4c6474}
@@ -313,7 +313,7 @@ def hub_page(SP):
     regions = ""
     for name, dns in REGIONS:
         items = "".join(card(BY[n], SP) for n in dns if n in BY)
-        regions += f'<section class="kg-region"><h2>{esc(name)}</h2><ul class="kg-grid">{items}</ul></section>'
+        regions += f'<div class="kg-region"><h2>{esc(name)}</h2><ul class="kg-grid">{items}</ul></div>'
     n_posted = sum(1 for d in DATA if d["status"] == "posted")
     faq = hub_faq()
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in faq)
