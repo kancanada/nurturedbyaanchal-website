@@ -65,7 +65,7 @@ CHECK_JS = """() => {
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
-    if (el.closest('[aria-hidden="true"], .nav-panel, nav, iframe, .instagram-media, .reel-strip, .reel-track, .scroller, .tbl-scroll')) continue;
+    if (el.closest('[aria-hidden="true"], .nav-panel, nav, iframe, .instagram-media, .reel-strip, .reel-track, .scroller, .tbl-scroll, .nh-row, .nchips')) continue;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
     const p = el.parentElement; if (!p) continue;
@@ -118,7 +118,7 @@ def main(only):
         body = re.sub(r"<script.*?</script>", "", html, flags=re.S)
         m = PLACEHOLDERS.search(body)
         if m: add(path, f"placeholder text: {m.group(0)!r}")
-        for href in re.findall(r'(?:href|src)="(/[^"]*)"', html):
+        for href in re.findall(r'(?:href|src)="(/[^"]*)"', body):
             if not href.startswith("//") and not exists(href):
                 add(path, f"link or file not found: {href}")
 

@@ -22,6 +22,21 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: Footer fixed on phones (it was holding every news post)
+
+Anuj asked why no news had gone out for two days. The Dec 20 footer (4 columns, 2 on phones) ran past the screen on
+phones: the email address can't wrap, so it stretched both phone columns. `qa.py` failed on every page, so Mikey
+marked his Dec 21 work as a draft and nothing was published.
+
+- **`assets/site.css`:** on phones the footer columns are `repeat(2,minmax(0,1fr))` with a smaller gap, footer
+  columns get `min-width:0`, and the email link wraps (`overflow-wrap:anywhere`). Desktop is unchanged.
+- **`_tools/qa.py`:** two false alarms removed. The news hub swipe rows (`.nh-row`) and topic chips (`.nchips`) scroll
+  sideways on purpose, so they are skipped like the other scrollers; the link check no longer reads links out of
+  inline `<script>` code (the blog search template `/blog/'+p.s+'/` was flagged as a broken link).
+- Checked with `qa.py` at 360, 390, 1024 and 1280 px on home, about, news, recipes, blog, schools, contact and newsletter: PASS.
+
+---
+
 ## 2026-12-21: Click tracking on the key buttons (Google Tag Manager events)
 
 Anuj asked to see which buttons people actually click ("Set up click tracking").
