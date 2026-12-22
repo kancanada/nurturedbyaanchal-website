@@ -959,7 +959,7 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
 .start-here a:hover,.start-here a:focus-visible{border-color:var(--slate)}
 .start-here strong{display:block;font-size:1rem;margin-bottom:2px}
 .start-here span{display:block;font-size:.85rem;color:var(--muted);line-height:1.35}
-@media (min-width:900px){.start-here ul{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){.start-here ul{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 .s-hero-photo picture{display:block}
 @media (max-width:820px){.s-hero{padding-top:18px}.s-hero-photo img{aspect-ratio:5/4;max-height:44vh;border-radius:160px 160px 18px 18px}.scroll-cue{display:none}}
 .wwm-aud{font-size:1.15rem;line-height:1.6}

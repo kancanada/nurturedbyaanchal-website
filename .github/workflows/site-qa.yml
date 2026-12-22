@@ -5,7 +5,7 @@ name: Site QA
 on:
   push:
     branches: [main]
-    paths: ['assets/**', '_tools/build.py', '_tools/*_extra.py', '_tools/news_hub.py', '_tools/news_weather.py', '_tools/home_story.py', '_tools/qa.py']
+    paths: ['assets/**', '_tools/build.py', '_tools/*_extra.py', '_tools/news_hub.py', '_tools/news_weather.py', '_tools/home_story.py', '_tools/qa.py', '_tools/childcare.py']
   schedule:
     - cron: '41 13 * * *'   # 6:41 AM Vancouver, after Mikey's morning run
   workflow_dispatch:
@@ -33,7 +33,7 @@ jobs:
           n = max(news.NEWS, key=lambda x: x.get('published') or x['date'])['slug']
           b = max(content.POSTS, key=lambda x: x['date'])['slug']
           r = content.RECIPES[-1]['slug']
-          print(' '.join(['/', '/about/', '/news/', '/news/' + n + '/', '/blog/', '/blog/' + b + '/', '/recipes/', '/recipes/' + r + '/', '/schools/', '/contact/', '/newsletter/']))")
+          print(' '.join(['/', '/about/', '/news/', '/news/' + n + '/', '/blog/', '/blog/' + b + '/', '/recipes/', '/recipes/' + r + '/', '/schools/', '/childcare/', '/childcare/vancouver/', '/contact/', '/newsletter/']))")
           echo "Pages: $PAGES"
           set +e
           python3 _tools/qa.py $PAGES 2>&1 | tee qa-output.txt; code=${PIPESTATUS[0]}

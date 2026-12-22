@@ -1,25 +1,36 @@
+# Childcare finder data refresh (Claude, Dec 22, 2026; see CLAUDE-CHANGES.md).
+# Every Monday: downloads B.C.'s open Child Care Map Data and the $10 a Day centres list, rebuilds data/childcare.json
+# and the /childcare/ pages, runs the site check and pushes only on PASS. If the download looks broken
+# (fewer than 3,000 listings) the refresh stops and the old data stays live; GitHub emails the owner that the run failed.
 name: Childcare data refresh
 on:
+  schedule:
+    - cron: '23 13 * * 1'   # Mondays, about 6:23 AM Vancouver
   workflow_dispatch:
     inputs:
       probe:
-        description: 'Only save the raw source files to the childcare-source branch'
-        default: 'yes'
+        description: 'yes = only save the raw source files to the childcare-source branch (no site change)'
+        default: 'no'
 permissions:
   contents: write
+concurrency:
+  group: childcare-refresh
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
       - name: Download sources
         run: |
           mkdir -p /tmp/src
           curl -fsSL --retry 3 -o /tmp/src/childcare_locations.csv "https://catalogue.data.gov.bc.ca/dataset/4cc207cc-ff03-44f8-8c5f-415af5224646/resource/9a9f14e1-03ea-4a11-936a-6e77b15eeb39/download/childcare_locations.csv"
-          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/src/ten-a-day.html "https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children/childcarebc-programs/10-a-day-childcarebc-centres/10-a-day-centres-list" || true
-          ls -la /tmp/src; head -3 /tmp/src/childcare_locations.csv
-      - name: Save raw files to a side branch
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/src/ten-a-day.html "https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children/childcarebc-programs/10-a-day-childcarebc-centres/10-a-day-centres-list"
+          ls -la /tmp/src
+      - name: Save raw files to a side branch (probe only)
         if: ${{ inputs.probe == 'yes' }}
         run: |
           git config user.name "Anuj Soni"
@@ -28,3 +39,13 @@ jobs:
           git rm -rfq .
           cp /tmp/src/* .
           git add -A && git commit -qm "Raw childcare source files" && git push -f origin childcare-source
+      - name: Rebuild, check and publish
+        if: ${{ inputs.probe != 'yes' }}
+        run: |
+          python3 _tools/childcare_refresh.py /tmp/src/childcare_locations.csv /tmp/src/ten-a-day.html
+          python3 _tools/build.py > /dev/null
+          python3 _tools/check_site.py
+          git config user.name "Anuj Soni"
+          git config user.email "noreply@kancanada.com"
+          git add -A
+          git diff --cached --quiet || (git commit -qm "Weekly childcare data refresh" && git pull --rebase --autostash -q && git push)

@@ -22,6 +22,37 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: B.C. childcare finder (/childcare/)
+
+Anuj asked for the next big traffic driver after schools ("Start on both": a childcare finder and a kindergarten hub,
+built by two separate threads). This entry is the childcare finder.
+
+- **New pages:** `/childcare/` (photo hero, address search, map, filters, city chips, how-to steps, FAQ), 50 city pages
+  (`/childcare/<city>/`, every city with 15+ listings) and `/childcare/10-a-day-centres/` (the province's full $10 a Day list by city).
+- **Data:** B.C. Child Care Map Data (`childcare_locations.csv`, Open Government Licence - British Columbia) and the
+  gov.bc.ca $10 a Day ChildCareBC centres list (names, operator type, licensed spaces). `_tools/childcare_refresh.py` makes
+  `data/childcare.json`; `_tools/childcare.py` builds the pages and `data/childcare-finder.json` for the map.
+- **Refresh:** `.github/workflows/childcare-refresh.yml`, Mondays 6:23 AM Vancouver: download, rebuild, site check, push on PASS.
+  A download with fewer than 3,000 listings stops the refresh and keeps the old data.
+- **On purpose:** no fees, open spaces, waitlists, ratings or reviews (the files don't have them; the vacancy flags in the
+  CSV are old self-reports, left out). Licensed family child care runs in the provider's home, so it never shows a street
+  address, only the first 3 postal characters, and its map dot is rounded to about 1 km. No page per provider (5,700 thin,
+  near-identical pages, half of them about homes). Duplicates flagged in the source are dropped.
+- **$10 a Day:** only 16 of the 364 centres on the province's list are in the map data, so the rest show as a list with
+  their licensed spaces, not on the map. The "$10 a Day" filter shows both.
+- **Ages:** most listings don't say which ages they take. Ages come from the listing's own service flags, the $10 a Day
+  spaces, or the centre's own name ("Preschool", "Out of School Care"). The page says so.
+- **Links:** menu ("Child care", after Schools), footer, home Start here and schools band, llms-style "On this site" line,
+  schools city pages link to the matching childcare city page (`childcare_link()` in `schools_page.py`), and back.
+- **Site QA:** `/childcare/` and `/childcare/vancouver/` added to the Site QA workflow pages.
+- **Files:** `_tools/childcare.py`, `_tools/childcare_refresh.py` (new), `assets/childcare.js`, `assets/childcare.css` (new),
+  `data/childcare.json`, `data/childcare-finder.json` (new), `_tools/build.py` (NAV, footer, wiring, sitemap),
+  `_tools/home_story.py`, `_tools/schools_page.py` (one link), `assets/site.css` (Start here grid fits 5 tiles),
+  `.github/workflows/childcare-refresh.yml`, `.github/workflows/site-qa.yml`, `SITE-RULES.md`.
+- **Hero photo:** Shixart1985, CC BY 2.0, via Wikimedia Commons (credit on the photo).
+
+---
+
 ## 2026-12-22: News publishing made automatic and alarmed
 
 Anuj: "Make sure this workflow is automated ... we need to be the first one to report news." Rules are in

@@ -48,6 +48,7 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   <div class="wrap"><p class="start-h">Start here</p>
     <ul>
       <li><a href="/schools/"><strong>B.C. school rankings</strong><span>Your catchment school and good schools near you</span></a></li>
+      <li><a href="/childcare/"><strong>Child care finder</strong><span>Daycares and $10 a Day centres near you</span></a></li>
       <li><a href="/news/recalls/"><strong>Recalls</strong><span>Baby, kids' and food recalls in Canada</span></a></li>
       <li><a href="/news/key-dates/"><strong>Key dates</strong><span>Benefit payments and registration deadlines</span></a></li>
       <li><a href="/recipes/"><strong>Recipes</strong><span>Quick Indian dinners and toddler meals</span></a></li>
@@ -59,7 +60,7 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   <div class="wrap sr-band-in">
     <div><p class="sr-band-k">For B.C. parents</p><h2>Find a good school near home</h2>
     <p>Type your address to see your catchment school in Vancouver and Surrey, good public schools near you, and how to get in. Every B.C. elementary school is included.</p></div>
-    <p class="sr-band-cta"><a class="btn" href="/schools/">Find my schools</a><a href="/schools/vancouver/">Vancouver schools</a></p>
+    <p class="sr-band-cta"><a class="btn" href="/schools/">Find my schools</a><a href="/schools/vancouver/">Vancouver schools</a><a href="/childcare/">Find child care</a></p>
   </div>
 </section>
 

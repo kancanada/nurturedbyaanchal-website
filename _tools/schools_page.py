@@ -1007,6 +1007,17 @@ def city_extras(c, lst, pub, ind, fi, reg):
     return intro, priv, faq_h, f'<script type="application/ld+json">{json.dumps(fq)}</script>\n'
 
 
+def childcare_link(c):
+    """Link to the matching childcare city page (Claude, Dec 22, 2026)."""
+    try:
+        import childcare as _CC
+    except Exception:
+        return ""
+    if c not in _CC.CSLUG:
+        return ""
+    return f'<p class="sp-cities">Younger kids? <a href="/childcare/{_CC.CSLUG[c]}/">Daycares and $10 a Day centres in {html.escape(c)}</a></p>'
+
+
 def city_page(c):
     lst = BYCITY[c]
     pub = [s for s in lst if s["t"] == "P"]; ind = [s for s in lst if s["t"] == "I"]; fi = [s for s in lst if s["fi"]]
@@ -1047,6 +1058,7 @@ def city_page(c):
 {ex_intro}
 <ul class="sp-summary">{"".join(f"<li>{x}</li>" for x in summ)}</ul>{"".join(sorted({f'<p class="sp-catch"><a href="{html.escape(CATCH[str(int(x["dn"]))])}" rel="noopener" target="_blank">Find your catchment school ({html.escape(x["d"])} school district)</a></p>' for x in lst if x["t"] == "P" and x.get("dn") and str(int(x["dn"])) in CATCH}))}
 <p><a class="btn" href="/schools/?city={html.escape(c).replace(" ", "+")}#tool">Map, filter and compare {html.escape(c)} schools</a></p>
+{childcare_link(c)}
 <h2>{"Best public schools" if first == "p" else "Schools"} in {html.escape(c)}</h2>
 <p class="sp-sub">{RATING_NOTE} Switch to see independent schools, or all schools together.</p>
 <div class="ct">{tab_html}{panels}</div>
