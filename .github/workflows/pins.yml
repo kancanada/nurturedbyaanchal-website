@@ -19,4 +19,4 @@ jobs:
           git config user.name "Anuj Soni"
           git config user.email "noreply@kancanada.com"
           git add images/pins
-          git diff --cached --quiet || (git commit -m "Add Pinterest pin images" && git push)
+          git diff --cached --quiet || (git commit -m "Add Pinterest pin images" && for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 10; done)
