@@ -2767,3 +2767,182 @@ NEWS.append({'slug': 'pools-rinks-open-christmas-new-years-metro-vancouver-2026'
 
 import news_specials as _SPEC
 NEWS.extend(_SPEC.ITEMS)
+
+
+# Dec 22, 2026 (Claude, website-designer channel, at Anuj's request for same-day news): three holiday-week stories.
+NEWS.append({'slug': 'translink-holiday-service-christmas-new-years-eve-2026',
+ 'title': 'TransLink holiday schedule 2026: Christmas Day service and free rides on New Year\'s Eve',
+ 'summary': 'How buses, SkyTrain, SeaBus and West Coast Express run on Dec. 24, 25, 26 and 31 and Jan. 1, plus free transit from 5 p.m. New Year\'s Eve to 5 a.m.',
+ 'date': '2026-12-22',
+ 'date_label': 'December 22, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-22T07:20:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2027-01-01',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Mother_and_daughter_standing_near_window_at_Christmas_time._(51749209306).jpg?width=1600',
+ 'image_alt': 'A mother and her young daughter by a window at Christmas time',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mother_and_daughter_standing_near_window_at_Christmas_time._(51749209306).jpg" rel="noopener">Nenad Stojkovic</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (a family photo, not a TransLink photo)',
+ 'blocks': [('p',
+             'Transit in Metro Vancouver runs on a Sunday schedule on Christmas Day, a Saturday schedule on Boxing Day, and it is <strong>free from 5 p.m. on New Year\'s Eve to 5 a.m. on '
+             'New Year\'s Day</strong>. West Coast Express does not run on December 25, December 26 or January 1. Here is each day, from <a href="https://www.translink.ca/holidayservice" '
+             'rel="noopener">TransLink\'s holiday service page</a>, read on December 22.'),
+            ('h', 'Holiday transit schedule, day by day'),
+            ('table',
+             ['Day', 'Buses and SeaBus', 'SkyTrain', 'West Coast Express'],
+             [['Thu, Dec. 24', 'Regular weekday', 'Weekday, with less rush-hour service', 'Weekday, with early trains home'],
+              ['Fri, Dec. 25', 'Sunday/holiday (no Bowen Island buses)', 'Sunday/holiday, reduced on Expo and Millennium lines', 'No service'],
+              ['Sat, Dec. 26', 'Saturday', 'Saturday', 'No service'],
+              ['Thu, Dec. 31', 'Extended weekday, 63 extra buses', 'Extended weekday, last trains about an hour later', 'Weekday; 5:30 and 6:20 p.m. trains free'],
+              ['Fri, Jan. 1', 'Sunday/holiday', 'Sunday/holiday, reduced on Expo and Millennium lines', 'No service']],
+             'Source: TransLink holiday service page and its December 17, 2026 release'),
+            ('p',
+             'On Christmas Eve and New Year\'s Eve, West Coast Express adds earlier trains home, leaving Waterfront at 1, 3, 4:20, 5:30 and 6:20 p.m. The Canada Line runs its regular '
+             'Sunday service on Christmas Day and New Year\'s Day.'),
+            ('h', 'Free transit on New Year\'s Eve'),
+            ('p',
+             'TransLink and ICBC are making every bus, SkyTrain, SeaBus and West Coast Express trip free from <strong>5 p.m. Thursday, December 31 to 5 a.m. Friday, January 1</strong>, '
+             'according to <a href="https://www.translink.ca/news/2026/december/translink%20offers%20free%20transit%20and%20extra%20service%20this%20new%20years%20eve" rel="noopener">'
+             'TransLink\'s December 17 release</a>. Fare gates stay open, so you don\'t need to tap a Compass card or your phone.'),
+            ('p',
+             'Last SkyTrains from Waterfront that night leave at 2:16 a.m. to King George, 2:11 a.m. to Lougheed, 1:40 a.m. to Production Way-University, 2:05 a.m. to YVR-Airport and 2:15 a.m. '
+             'to Richmond-Brighouse. The last SeaBus leaves Waterfront at 2:22 a.m., and NightBus keeps running after SkyTrain stops.'),
+            ('h', 'If you are going out with kids'),
+            ('p',
+             '• <strong>Early fireworks or a family countdown?</strong> Free rides start at 5 p.m., so an early evening out costs nothing to get there.<br>'
+             '• <strong>Lost a mitten or a stroller toy?</strong> TransLink\'s Lost Property Office closes at 2 p.m. on December 24 and 31, and it is closed December 25, 26 and January 1.<br>'
+             '• <strong>Check before you leave</strong> with TransLink\'s Transit Alerts, or call Customer Information at 604-953-3333.'),
+            ('p',
+             'Planning a swim or a skate instead? Our <a href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">pools and rinks holiday hours</a> list what is open on '
+             'Christmas Day.'),
+            ('think',
+             'Free transit on New Year\'s Eve is the easiest win for families: no parking, no tapping kids through the gates, and nobody has to stay sober to drive. If your little ones '
+             'only make it to 9 p.m., the early start at 5 p.m. still covers you.'),
+            ('faq',
+             [('Is transit running on Christmas Day in Vancouver?',
+               'Yes. Buses, SkyTrain and SeaBus run on a Sunday/holiday schedule on December 25, 2026. West Coast Express does not run.'),
+              ('Is transit free on New Year\'s Eve 2026 in Metro Vancouver?',
+               'Yes. TransLink and ICBC are offering free transit from 5 p.m. on December 31, 2026 to 5 a.m. on January 1, 2027, on buses, SkyTrain, SeaBus and West Coast Express.'),
+              ('What time is the last SkyTrain on New Year\'s Eve 2026?',
+               'From Waterfront, the last trains leave at 2:16 a.m. to King George and 2:11 a.m. to Lougheed, according to TransLink.'),
+              ('Does West Coast Express run on Boxing Day?',
+               'No. West Coast Express does not run on December 25, December 26 or January 1.')]),
+            ('ask', 'Heading out on New Year\'s Eve with the kids?', 'Tell me where you are going, and I\'ll add the family-friendly spots to our list.')],
+ 'sources': [('TransLink: Holiday service', 'https://www.translink.ca/holidayservice'),
+             ('TransLink, December 17, 2026: TransLink offers free transit and extra service this New Year\'s Eve',
+              'https://www.translink.ca/news/2026/december/translink%20offers%20free%20transit%20and%20extra%20service%20this%20new%20years%20eve'),
+             ('TransLink: Holiday guide', 'https://www.translink.ca/rider-guide/holiday-guide')]})
+
+NEWS.append({'slug': 'sprayway-de-icer-recall-canada-child-resistant-packaging',
+ 'title': 'Recall: Sprayway De-Icer (SW-758) in Canada, no child-resistant packaging',
+ 'summary': 'Health Canada recalled Sprayway De-Icer SW-758 on December 21 because the can lacks child-resistant packaging and proper warning labels. What to check and how to get rid of it.',
+ 'date': '2026-12-22',
+ 'date_label': 'December 22, 2026',
+ 'read': '2 min read',
+ 'published': '2026-12-22T07:25:00-07:00',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Infant_securely_fastened_in_car_seat_during_family_outing_in_a_cozy_winter_outfit.jpg?width=1600',
+ 'image_alt': 'A baby in a winter outfit buckled into a car seat',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Infant_securely_fastened_in_car_seat_during_family_outing_in_a_cozy_winter_outfit.jpg" rel="noopener">Shixart1985</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (a winter car outing, not the recalled product)',
+ 'blocks': [('p',
+             'If there is a can of Sprayway De-Icer in your garage or car trunk, check the label. On December 21, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/sprayway-icer-sw-758-recalled-due-improper-labelling-and-lack-child-resistant" rel="noopener">Health Canada</a> '
+             'recalled Sprayway De-Icer, model SW-758, because it does not meet Canada\'s rules for child-resistant packaging and warning labels.'),
+            ('p',
+             'Health Canada says the missing labelling could lead to someone being exposed to the product by accident. Chemical sprays like de-icers are the kind of thing that ends up '
+             'within a small child\'s reach on a busy winter morning.'),
+            ('h', 'Which Sprayway De-Icer is recalled'),
+            ('table',
+             ['Detail', 'Recalled product'],
+             [['Product', 'Sprayway De-Icer, model SW-758'],
+              ['Size', '16 oz. aerosol can'],
+              ['UPC', '4191100758'],
+              ['Sold in Canada', '924 units, December 2020 to February 2026'],
+              ['Made by', 'PLZ Corp., United States']],
+             'Source: Health Canada recall RA-83130, December 21, 2026'),
+            ('p',
+             'Health Canada says this de-icer is an industrial product for cars, trucks and airplanes, and it was sold to commercial distributors. Industrial sellers and users may keep '
+             'using it as the label says. The recall is aimed at anyone else who has a can. As of December 14, the company had no reports of incidents or injuries in Canada.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Stop using it</strong> and put it somewhere children can\'t reach until you get rid of it.<br>'
+             '• <strong>Dispose of it as household hazardous waste</strong>, following your city\'s rules. Don\'t put the can in the recycling or the garbage.<br>'
+             '• <strong>Don\'t pass it on.</strong> Health Canada says recalled products can\'t be sold, given away or redistributed in Canada.<br>'
+             '• <strong>Questions?</strong> Contact PLZ Corp. at the email address in the <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/sprayway-icer-sw-758-recalled-due-improper-labelling-and-lack-child-resistant" rel="noopener">recall notice</a>.<br>'
+             '• <strong>If a child swallows or sprays any chemical</strong>, call the B.C. Drug and Poison Information Centre at 1-800-567-8911, or 911 in an emergency.'),
+            ('p', 'Our <a href="/news/recalls/">recall tracker</a> lists every recall we have covered.'),
+            ('think',
+             'Winter is when the garage fills up with de-icer, washer fluid and antifreeze, and toddlers love anything that sprays. This one was sold mostly to businesses, but it is a '
+             'good reason to move every winter chemical up to a high shelf this week.'),
+            ('faq',
+             [('Why was Sprayway De-Icer recalled in Canada?',
+               'Health Canada testing found Sprayway De-Icer SW-758 does not meet the labelling and child-resistant packaging rules in the Consumer Chemicals and Containers Regulations, 2001.'),
+              ('How do I know if I have the recalled de-icer?',
+               'It is a 16 oz. aerosol can of Sprayway De-Icer, model SW-758, UPC 4191100758, sold in Canada from December 2020 to February 2026.'),
+              ('What should I do with the recalled de-icer?',
+               'Stop using it and dispose of it following your municipality\'s household hazardous waste rules, according to Health Canada.')]),
+            ('ask', 'What is in your garage this winter?', 'Tell me the winter product you worry about most around your kids, and I\'ll look into it.')],
+ 'sources': [('Health Canada, December 21, 2026: Sprayway De-Icer (SW-758) recalled due to improper labelling and lack of child-resistant packaging',
+              'https://recalls-rappels.canada.ca/en/alert-recall/sprayway-icer-sw-758-recalled-due-improper-labelling-and-lack-child-resistant'),
+             ('Drug and Poison Information Centre (BC)', 'https://www.dpic.org/')]})
+
+NEWS.append({'slug': 'library-holiday-hours-metro-vancouver-christmas-2026',
+ 'title': 'Library holiday hours over Christmas 2026 in Burnaby, Surrey, Richmond, Coquitlam and the Fraser Valley',
+ 'summary': 'Most Metro Vancouver libraries close early on Christmas Eve and New Year\'s Eve and close on Dec. 25, 26 and Jan. 1. Hours for Burnaby, Surrey, Richmond, Coquitlam and FVRL.',
+ 'date': '2026-12-22',
+ 'date_label': 'December 22, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-22T07:30:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2027-01-03',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Toddler_in_festive_sweater_engages_with_family_while_exploring_a_storybook_during_a_cozy_indoor_gathering.jpg?width=1600',
+ 'image_alt': 'A toddler in a festive sweater looking at a storybook with family at home',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Toddler_in_festive_sweater_engages_with_family_while_exploring_a_storybook_during_a_cozy_indoor_gathering.jpg" '
+           'rel="noopener">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons',
+ 'blocks': [('p',
+             'Planning a library run for winter break books? Libraries in Burnaby, Surrey, Richmond, Coquitlam and the Fraser Valley all <strong>close early on Christmas Eve, close on '
+             'Christmas Day and Boxing Day, and close on New Year\'s Day</strong>. A few stay closed longer: Burnaby on Sunday, December 27, and Richmond on December 27 and January 3. '
+             'Here are the hours from each library\'s own page, read on December 22.'),
+            ('h', 'Library hours from Christmas Eve to New Year\'s Day'),
+            ('table',
+             ['Library', 'Dec. 24', 'Dec. 25 to 27', 'Dec. 31', 'Jan. 1'],
+             [['Burnaby Public Library', 'Closes 4 p.m.', 'Closed Dec. 25, 26 and 27', 'Closes 5 p.m.', 'Closed'],
+              ['Surrey Libraries', 'Closes 2 p.m.', 'Closed Dec. 25 and 26', 'Closes 4 or 5 p.m.', 'Closed'],
+              ['Richmond Public Library', '8:30 a.m. to 3:30 p.m.', 'Closed Dec. 25, 26 and 27', '8:30 a.m. to 3:30 p.m.', 'Closed'],
+              ['Coquitlam Public Library', '9 a.m. to 3 p.m.', 'Closed Dec. 25 and 26', '9 a.m. to 3 p.m.', 'Closed'],
+              ['Fraser Valley Regional Library (Chilliwack)', '9 a.m. to 2 p.m.', 'Closed Dec. 25, 26 and 28', '9 a.m. to 2 p.m.', 'Closed']],
+             'Sources: each library\'s holiday hours page, December 22, 2026'),
+            ('h', 'Details by library'),
+            ('p',
+             '• <strong>Surrey:</strong> on New Year\'s Eve, Clayton, Fleetwood and Guildford close at 4 p.m. and every other branch at 5 p.m. Branches are open on Monday, December 28.<br>'
+             '• <strong>Richmond:</strong> Brighouse opens 10 a.m. to 5 p.m. on Monday, December 28, while Ironwood, Steveston and Cambie stay closed that day. All four are open on '
+             'Tuesday, December 29, and Saturday, January 2.<br>'
+             '• <strong>Coquitlam:</strong> the hours are the same at Poirier and City Centre.<br>'
+             '• <strong>Fraser Valley Regional Library:</strong> the Chilliwack branch is also closed on Monday, December 28, for Boxing Day observed. Other FVRL branches can differ, so '
+             'check your branch page.'),
+            ('p',
+             'We could not confirm holiday hours for Vancouver Public Library before publishing, so check your branch on the library\'s website before you go.'),
+            ('h', 'Stock up before the 24th'),
+            ('p',
+             'With three or four days of closures in a row, the easiest plan is to borrow a stack of picture books and a few audiobooks for the car before Christmas Eve. Most libraries '
+             'also let you borrow e-books and audiobooks with your card while the branches are closed. Looking for more to do? See our <a '
+             'href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">pools and rinks open over the holidays</a> and <a '
+             'href="/news/translink-holiday-service-christmas-new-years-eve-2026/">the transit holiday schedule</a>.'),
+            ('think',
+             'Winter break is long, and a library card is the cheapest entertainment in the city. I like taking kids to pick their own stack before the 24th, so the new books are part of '
+             'the holiday instead of one more errand.'),
+            ('faq',
+             [('Are libraries open on Christmas Eve 2026 in Metro Vancouver?',
+               'Yes, for shorter hours. Burnaby closes at 4 p.m., Surrey at 2 p.m., Richmond at 3:30 p.m., Coquitlam at 3 p.m. and FVRL Chilliwack at 2 p.m. on December 24, 2026.'),
+              ('Are libraries open on Boxing Day in Burnaby, Surrey and Richmond?',
+               'No. Burnaby, Surrey, Richmond and Coquitlam libraries are closed on December 26, 2026.'),
+              ('Are libraries open on New Year\'s Day 2027?',
+               'No. Burnaby, Surrey, Richmond, Coquitlam and FVRL Chilliwack are closed on January 1, 2027.')]),
+            ('ask', 'What are your kids reading this winter break?', 'Send me their favourite picture book, and I\'ll share a list of family picks.')],
+ 'sources': [('Burnaby Public Library: Holiday closures', 'https://bpl.bc.ca/people-help/locations-hours/holiday-closures'),
+             ('Surrey Libraries: Scheduled closures', 'https://surreylibraries.ca/about-us/scheduled-closures'),
+             ('Richmond Public Library: Hours and locations', 'https://www.yourlibrary.ca/hours-and-locations/'),
+             ('Coquitlam Public Library: 2026 holiday hours', 'https://coqlibrary.ca/news/2026-hours/'),
+             ('Fraser Valley Regional Library: Chilliwack Library', 'https://www.fvrl.bc.ca/node/94')]})

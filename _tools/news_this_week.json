@@ -1,27 +1,26 @@
 {
- "updated": "2026-12-20",
- "note": "3 to 5 lines, each starting with a verb (Check, Book, Note, Apply). Refresh every Sunday. href = a story or page on this site. Optional \"lead\": the slug of the story shown biggest at the top of /news/ (else the newest story).",
- "lead": "hands-free-baby-bottle-holder-pillow-banned-canada",
+ "updated": "2026-12-22",
+ "note": "3 to 5 lines, each starting with a verb (Check, Book, Note, Apply). Refresh every Sunday. href = a story or page on this site. The story shown biggest at the top of /news/ is always the newest story (Dec 22, 2026).",
  "lines": [
-  {
-   "text": "Check your medicine cabinet for TheraTears Lubricant Eye Drops: all lots are recalled over an infection risk.",
-   "href": "/news/theratears-eye-drops-recall-canada-all-lots-infection-risk/"
-  },
-  {
-   "text": "Check the seat on your backyard swing set: the Vuly Seat Swing V1 is recalled because the rope can break.",
-   "href": "/news/vuly-seat-swing-v1-recall-canada-rope-can-break/"
-  },
   {
    "text": "Check your Amazon.ca orders for a plush bottle holder pillow: it was recalled on December 21, and bottle holders like it are banned in Canada.",
    "href": "/news/bottle-holder-pillow-plush-recall-amazon-ca-aeviko/"
   },
   {
-   "text": "Note the first 2027 Canada Child Benefit payment: Wednesday, January 20.",
-   "href": "/news/canada-child-benefit-payment-dates/"
+   "text": "Note free transit on New Year's Eve: every bus, SkyTrain and SeaBus is free from 5 p.m. Dec. 31 to 5 a.m. Jan. 1.",
+   "href": "/news/translink-holiday-service-christmas-new-years-eve-2026/"
   },
   {
-   "text": "Book kindergarten registration: several B.C. districts open their windows in January.",
-   "href": "/schools/guides/kindergarten-registration-bc/"
+   "text": "Borrow winter break books before Christmas Eve: most libraries close early on Dec. 24 and stay closed Dec. 25 and 26.",
+   "href": "/news/library-holiday-hours-metro-vancouver-christmas-2026/"
+  },
+  {
+   "text": "Check your medicine cabinet for TheraTears Lubricant Eye Drops: all lots are recalled over an infection risk.",
+   "href": "/news/theratears-eye-drops-recall-canada-all-lots-infection-risk/"
+  },
+  {
+   "text": "Note the first 2027 Canada Child Benefit payment: Wednesday, January 20.",
+   "href": "/news/canada-child-benefit-payment-dates/"
   }
  ]
 }
