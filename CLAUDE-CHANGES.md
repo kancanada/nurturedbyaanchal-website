@@ -22,6 +22,20 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22 (morning): News hub lead is always the newest story; QA no longer blocks news on other pages
+
+Anuj, 7:24 AM: "Headlines are 3 days old." The hub's lead was pinned by the `lead` slug in `news_this_week.json`
+(a Dec 19 story), and Mikey's Dec 22 work was held again as a DRAFT because `qa.py` failed on the new kindergarten pages.
+
+- **`_tools/news_hub.py`:** the lead is always the newest story. The `lead` pin is no longer used.
+- **`assets/site.css`:** `body{overflow-wrap:break-word}`, so long web addresses and words wrap on phones (fixed every
+  kindergarten district page and the kindergarten guide table).
+- **`_tools/qa.py`:** with no pages given it now checks only the pages your uncommitted build changed (`--all` for the
+  whole site), so a design problem elsewhere can't hold a writer's work. Anything inside a box that scrolls sideways on
+  purpose (`overflow-x:auto` or `scroll`) is skipped.
+
+---
+
 ## 2026-12-22: Doctors finder: no thin pages (Anuj: "make sure not to leave it thin")
 
 - **City pages:** each now opens a "at a glance" section worked out from that city's own clinic listings: how many take

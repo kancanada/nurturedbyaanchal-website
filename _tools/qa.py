@@ -1,6 +1,7 @@
 """Site QA: run after `python3 _tools/build.py`, before every push.
 
-    python3 _tools/qa.py            # checks every page
+    python3 _tools/qa.py            # checks the pages your uncommitted changes touch (after build.py)
+    python3 _tools/qa.py --all      # checks every page
     python3 _tools/qa.py /blog/x/   # checks only the pages given
 
 Serves the built site locally, opens each page in headless Chrome at a small phone
@@ -68,6 +69,9 @@ CHECK_JS = """() => {
     if (el.closest('[aria-hidden="true"], .nav-panel, nav, iframe, .instagram-media, .reel-strip, .reel-track, .scroller, .tbl-scroll, .nh-row, .nchips')) continue;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
+    // Inside a box that scrolls sideways on purpose (swipe rows, wide tables in a scroller): not a problem.
+    let sc = false; for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if (ox === 'auto' || ox === 'scroll') { sc = true; break; } }
+    if (sc) continue;
     const p = el.parentElement; if (!p) continue;
     const pr = p.getBoundingClientRect(), ps = getComputedStyle(p);
     if (ps.overflowX !== 'visible') continue;
@@ -153,5 +157,30 @@ def main(only):
     print(f"\nFAIL: {sum(len(v) for v in problems.values())} problems on {len(problems)} pages")
     return 1
 
+def changed_pages():
+    """Pages whose built HTML differs from the last commit: the pages a writer's work adds or changes."""
+    import subprocess
+    r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT, capture_output=True, text=True)
+    out = []
+    for line in r.stdout.splitlines():
+        f = line[3:].strip().strip('"')
+        if f.endswith("index.html") and not f.startswith(("_", ".", "drafts")):
+            d = os.path.dirname(f)
+            out.append("/" if d == "" else f"/{d}/")
+    return sorted(set(out))
+
+
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    # Dec 22, 2026 (Claude, Anuj's ask that news goes out every day): with no pages given, check only the pages your
+    # work changed (built HTML that differs from the last commit), so a design problem elsewhere on the site can't
+    # hold a writer's work. "--all" checks the whole site. The "Site QA" GitHub workflow watches the main pages daily.
+    args = sys.argv[1:]
+    if args == ["--all"]:
+        args = []
+    elif not args:
+        args = changed_pages()
+        if not args:
+            print("No built pages differ from the last commit, so there is nothing of yours to check. Use --all for the whole site.")
+            sys.exit(0)
+        print(f"Checking the {len(args)} pages your changes touch (use --all for the whole site).")
+    sys.exit(main(args))

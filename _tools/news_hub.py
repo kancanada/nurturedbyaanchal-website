@@ -2,7 +2,7 @@
 
 news_extra.hub_pages() calls page_one() for /news/ and grid() for /news/page/N/.
 What fills it, all from existing data:
-  top        the "lead" slug in news_this_week.json (else the newest story), plus the 2 newest
+  top        the newest story (always), plus the 2 newest
              Recalls / Health and safety stories
   This week  news_this_week.json lines, shown with an icon by their first word (Check, Note, Book, Apply...)
   Latest     the rest of the stories as photo cards; a photo already used higher on the page is never
@@ -135,7 +135,9 @@ def page_one(B, NX, items, pager_html):
     P = Page(B)
     by_slug = {n["slug"]: n for n in B["NEWS_ITEMS"]}
     wk_data = NX._load("news_this_week.json", {"lines": []})
-    lead = by_slug.get(wk_data.get("lead")) or items[0]
+    # The lead is always the newest story (Anuj, Dec 22, 2026: "Headlines are 3 days old"). A "lead" pin in
+    # news_this_week.json is no longer used for the hub.
+    lead = items[0]
     side = [n for n in items if n is not lead and B["news_topic"](n) in ("Recalls", "Health and safety") and n.get("image")][:2]
     top_slugs = {lead["slug"]} | {n["slug"] for n in side}
 
