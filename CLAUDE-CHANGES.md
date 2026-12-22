@@ -22,6 +22,30 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: Kindergarten registration hub (every B.C. school district)
+
+Anuj: "Start on both" (kindergarten hub and childcare finder; the childcare finder is a separate job).
+
+- **New pages:** `/schools/kindergarten-registration/` (hub: photo hero, "Coming up next" date cards, find-your-district
+  search, district cards by region with each district's main date and a status badge, how it works, FAQ, reminder box)
+  and one page per district, 60 in all, at `/schools/kindergarten-registration/<name>-sd<number>/` (status box, key dates
+  as a calendar timeline with last year's dates marked "Last year", who can register, how to register, what to bring,
+  catchment and locator link, French immersion and programs of choice, every public elementary school in the district
+  linked, FAQ, sources). Article, FAQPage, ItemList and BreadcrumbList markup. All in the sitemap.
+- **Data:** `_tools/kindergarten_districts.json`, read on Dec 22, 2026 from each district's own website (and gov.bc.ca).
+  Every fact keeps the exact page it came from. 31 districts had 2027-28 dates posted; the rest are listed in
+  `_tools/kindergarten_refresh.md` for the January refresh. Never add a date the district's own page doesn't give.
+- **Code:** `_tools/kindergarten_hub.py` (new; page CSS and a small script are inline, so `assets/` is unchanged). Called from
+  `schools_page.py` after the guides. Dates that have passed fade or drop off in the reader's browser, and a step that is
+  open today shows "Open now".
+- **Links in:** schools hub task card and guide list, the kindergarten guide (top link + district names in its table),
+  both kindergarten news stories (an update line), and every public school page (its kindergarten box now links to its
+  district's page; districts without dates in `REG` get a short box with the link). `BASE_MOD` moved to 2026-12-22.
+- **Corrections:** Coquitlam kindergarten registration is February 2 to 5, 2027 (was February 1 to 4) and Burnaby has
+  not posted an exact February day (was "February 1"), in `REG`, `NEXTREG`, the schools FAQ and both news stories.
+- **Not in the main menu:** the menu stays as it is; the hub is linked from the schools section instead.
+- **Photos:** the Wikimedia Commons photos the news hub already uses for kindergarten stories, credited on each page.
+
 ## 2026-12-22: B.C. childcare finder (/childcare/)
 
 Anuj asked for the next big traffic driver after schools ("Start on both": a childcare finder and a kindergarten hub,

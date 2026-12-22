@@ -122,7 +122,7 @@ FAQ = [
     ("Why do some schools show low participation?",
      "Not every student writes the FSA, and in some schools many don't. When fewer students write, a school's average tells you less about the whole school. That's why every school in our tool shows the share of expected students who wrote it."),
     ("When is kindergarten registration for September 2027 in Vancouver?",
-     "The Vancouver School Board's priority registration runs from November 1, 2026 to January 31, 2027, at your catchment school first. Families apply to district choice programs after that. Coquitlam (SD43) lists February 1 to 4, 2027. Other districts set their own dates, so check your district's site."),
+     "The Vancouver School Board's priority registration runs from November 1, 2026 to January 31, 2027, at your catchment school first. Families apply to district choice programs after that. Coquitlam (SD43) lists February 2 to 5, 2027. Other districts set their own dates, so check your district's site."),
 ]
 
 SOURCES = [
@@ -167,7 +167,7 @@ def page(n):
 
 <h2 id="kindergarten">Kindergarten registration for September 2027</h2>
 <p>In Vancouver, priority registration runs from <strong>November 1, 2026 to January 31, 2027</strong>. You register at your catchment school first, then apply to district choice programs. The <a href="https://www.vsb.bc.ca/page/5195" rel="noopener">Vancouver School Board</a> identified 14 elementary schools as full for 2026-27, and will name full schools for 2027-28 on January 31, 2027. Schools on this year's list are marked in the tool.</p>
-<p>In Coquitlam, <a href="https://sd43.bc.ca/kindergarten-registration" rel="noopener">SD43</a> lists kindergarten registration for September 2027 as February 1 to 4, 2027. Other districts set their own dates, so check yours.</p>
+<p>In Coquitlam, <a href="https://sd43.bc.ca/kindergarten-registration" rel="noopener">SD43</a> lists kindergarten registration for September 2027 as February 2 to 5, 2027. Other districts set their own dates: <a href="/schools/kindergarten-registration/">kindergarten registration in every B.C. district</a>.</p>
 
 <h2 id="faq">Questions parents ask</h2>
 <div class="sr-faq">{faq}</div>
@@ -886,14 +886,14 @@ for _s in SCHOOLS:
 def _a(u, t): return f'<a href="{u}" rel="noopener" target="_blank">{t}</a>'
 # Kindergarten 2027-28 key dates by school district number, from each district's own site (checked Dec 12 and Dec 17, 2026)
 REG = {
-    41: ("Burnaby", ['Registration for 2027-28, including kindergarten, opens February 1, 2027, online. Every registration received in February gets equal priority, so there is no need to apply on day one (' + _a("https://burnabyschools.ca/registration/", "burnabyschools.ca") + ').',
+    41: ("Burnaby", ['Registration for 2027-28, including kindergarten, opens in February 2027; the district hasn\'t posted the exact day yet. Every registration received in February gets equal priority, so there is no need to apply on day one (' + _a("https://burnabyschools.ca/registration/", "burnabyschools.ca") + ').',
                      'French immersion applications are accepted in February, with a lottery in early March (' + _a("https://burnabyschools.ca/french-immersion/", "burnabyschools.ca") + ').']),
     38: ("Richmond", ['Kindergarten registration for 2027-28 opened November 1, 2026, online, for children born in 2022 (' + _a("https://sd38.bc.ca/student-registration/kindergarten-registration/", "sd38.bc.ca") + ').',
                       'Register during the priority 1 period, November 1 to January 15, for the best chance at your catchment school. Placement emails go out by February 12, 2027 (' + _a("https://sd38.bc.ca/student-registration/kindergarten-registration/", "sd38.bc.ca") + ').']),
     39: ("Vancouver", ['Priority kindergarten registration runs from November 1 to January 31. You register at your catchment school first, then you can apply for district choice programs such as French immersion (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').',
                        'Full schools for 2027-28 are decided on January 31, 2027. In 2026-27, 14 of the Vancouver School Board’s 87 public elementary schools were full (' + _a("https://www.vsb.bc.ca/page/5195", "vsb.bc.ca") + ').']),
     43: ("Coquitlam", ['Programs of choice (French immersion, Mandarin bilingual, Montessori) take online applications from January 7 at 9 a.m. to January 13 at 4 p.m., 2027 (' + _a("https://sd43.bc.ca/registration-information", "sd43.bc.ca") + ').',
-                       'Kindergarten registration for September 2027 is February 1 to 4, 2027, by emailing your documents to your catchment school. It covers Coquitlam, Port Coquitlam, Port Moody, Anmore and Belcarra (' + _a("https://sd43.bc.ca/kindergarten-registration", "sd43.bc.ca") + ').']),
+                       'Kindergarten registration for September 2027 is February 2 to 5, 2027, by emailing your documents to your catchment school. It covers Coquitlam, Port Coquitlam, Port Moody, Anmore and Belcarra (' + _a("https://sd43.bc.ca/kindergarten-registration", "sd43.bc.ca") + ').']),
     36: ("Surrey", ['Children born in 2022 can start kindergarten in September 2027. Registration for the next school year begins in January, at your catchment school (' + _a("https://surreyschools.ca/school-registration", "surreyschools.ca") + ').',
                     'Early French immersion and other programs of choice are filled by a district lottery each February (' + _a("https://www.surreyschools.ca/page/1051/school-registration", "surreyschools.ca") + ').']),
     45: ("West Vancouver", ['The early French immersion kindergarten lottery period for 2027-28 opened October 15, 2026, with placements in early December (' + _a("https://westvancouverschools.ca/admissions/admissions-timelines/", "westvancouverschools.ca") + ').',
@@ -920,15 +920,19 @@ METRO_SD = {35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 48}
 
 def reg_html(dn, h=2):
     r = REG.get(int(dn)) if dn else None
+    import kindergarten_hub as _KH
+    _kl = _KH.district_link(dn)
+    _more = (f' <a href="{_kl[0]}">All {html.escape(_kl[1])} kindergarten dates, documents and French immersion</a>.' if _kl else '')
     if not r:
-        return ""
+        return (f'<h{h}>Kindergarten 2027-28 in {html.escape(_kl[1])}</h{h}><p>Registration dates, what to bring and how to register are on our '
+                f'<a href="{_kl[0]}">{html.escape(_kl[1])} kindergarten registration page</a>, checked against the school district\'s own website.</p>') if _kl else ""
     lis = "".join(f"<li>{x}</li>" for x in r[1])
-    return f'<h{h}>Kindergarten 2027-28: key dates in {html.escape(r[0])} schools</h{h}><ul class="sp-facts">{lis}</ul><p class="sp-sub">Dates come from the school district\'s website. Always confirm with the district before you apply.' + (' <a href="/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/">All Metro Vancouver dates</a>.' if int(dn) in METRO_SD else '') + '</p>'
+    return f'<h{h}>Kindergarten 2027-28: key dates in {html.escape(r[0])} schools</h{h}><ul class="sp-facts">{lis}</ul><p class="sp-sub">Dates come from the school district\'s website. Always confirm with the district before you apply.' + _more + (' <a href="/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/">All Metro Vancouver dates</a>.' if int(dn) in METRO_SD else '') + '</p>'
 
 
 
-NEXTREG = {41: "Burnaby kindergarten registration opens February 1, 2027.", 38: "Richmond's priority registration period ends January 15, 2027.",
-           39: "Vancouver priority kindergarten registration closes January 31, 2027.", 43: "Coquitlam kindergarten registration is February 1 to 4, 2027.",
+NEXTREG = {41: "Burnaby kindergarten registration opens in February 2027.", 38: "Richmond's priority registration period ends January 15, 2027.",
+           39: "Vancouver priority kindergarten registration closes January 31, 2027.", 43: "Coquitlam kindergarten registration is February 2 to 5, 2027.",
            36: "Surrey registration for September 2027 begins in January.", 73: "Kamloops-Thompson catchment kindergarten registration week is February 1 to 5, 2027.", 23: "Central Okanagan registration opens February 1, 2027.", 61: "Greater Victoria kindergarten registration is January 25 to 29, 2027.", 62: "Sooke regular kindergarten registration is January 25 to 29, 2027.", 67: "Okanagan Skaha kindergarten registration opens January 4, 2027.", 8: "Kootenay Lake kindergarten registration opens January 4, 2027.", 42: "Maple Ridge-Pitt Meadows general kindergarten registration is January 27 to February 2, 2027.", 45: "West Vancouver admissions open January 15, 2027."}
 
 
@@ -1138,7 +1142,7 @@ def index_page():
     pop = " ".join(f'<a class="sr-chip" href="/schools/{CSLUG[c]}/">{html.escape(c)}</a>' for c in POPULAR if c in CSLUG)
     tasks = (f'<ul class="hub-tasks">'
              f'<li><a href="/schools/compare/"><strong>Compare schools</strong><span>Up to 3, side by side</span></a></li>'
-             f'<li><a href="/schools/guides/kindergarten-registration-bc/"><strong>Kindergarten 2027</strong><span>Registration dates by district</span></a></li>'
+             f'<li><a href="/schools/kindergarten-registration/"><strong>Kindergarten 2027</strong><span>Registration dates in every district</span></a></li>'
              f'<li><a href="{METHOD}"><strong>How ratings work</strong><span>The math, with an example</span></a></li></ul>')
     lists, pub, ind = hub_lists()
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in HUB_FAQ)
@@ -1153,7 +1157,7 @@ def index_page():
 <h2 id="cities">Rankings by city</h2><ul class="sp-citylist">{cards}</ul>
 <p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · <a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>
 <h2 id="guides">Guides for parents</h2>
-<ul class="sp-facts"><li><a href="/schools/guides/kindergarten-registration-bc/">Kindergarten registration dates by district</a></li><li><a href="/schools/guides/french-immersion-bc/">French immersion in B.C.</a></li><li><a href="/schools/guides/catchment-and-cross-boundary/">Catchments and cross-boundary requests</a></li><li><a href="/schools/guides/how-to-tour-a-school/">How to tour a school</a></li><li><a href="/schools/guides/public-vs-independent-school-costs/">Public vs independent school costs</a></li><li><a href="{METHOD}">How our ratings work</a></li></ul>
+<ul class="sp-facts"><li><a href="/schools/kindergarten-registration/">Kindergarten registration in every B.C. district</a></li><li><a href="/schools/guides/french-immersion-bc/">French immersion in B.C.</a></li><li><a href="/schools/guides/catchment-and-cross-boundary/">Catchments and cross-boundary requests</a></li><li><a href="/schools/guides/how-to-tour-a-school/">How to tour a school</a></li><li><a href="/schools/guides/public-vs-independent-school-costs/">Public vs independent school costs</a></li><li><a href="{METHOD}">How our ratings work</a></li></ul>
 {remind_html("your city")}
 <h2 id="faq">Questions parents ask</h2>
 <div class="faqs">{faq}</div>
@@ -1202,7 +1206,7 @@ DATE_LABEL = "December 16, 2026"
 
 
 SCHOOL_MOD = {}
-BASE_MOD = "2026-12-20"
+BASE_MOD = "2026-12-22"
 
 
 def compare_page():
@@ -1256,6 +1260,8 @@ def build_all(write, head, header, footer, tail):
             f'<body><p>This school is no longer in the provincial test results. See <a href="{to}">other schools nearby</a>.</p></body></html>')
     import school_guides as GD           # guides for parents + how ratings work (Claude, Dec 20, 2026)
     paths += GD.build(_H, write, head, header, footer, tail)
+    import kindergarten_hub as KH         # kindergarten registration hub + district pages (Claude, Dec 22, 2026)
+    paths += KH.build(_H, write, head, header, footer, tail)
     json.dump({s["id"]: extra_row(s) for s in SCHOOLS}, open(os.path.join(ROOT, "data", "school-extra.json"), "w"), separators=(",", ":"))
     t, d, x, b = compare_page()          # noindex, left out of the sitemap
     h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">', head(t, d, "/schools/compare/", x))

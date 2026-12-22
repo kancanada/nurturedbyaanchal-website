@@ -324,9 +324,9 @@ NEWS = [
             ('p',
              '• <strong>Vancouver:</strong> priority registration November 1 to January 31.<br>'
              '• <strong>Richmond:</strong> priority registration November 1 to January 15.<br>'
-             '• <strong>Coquitlam, Port Coquitlam and Port Moody:</strong> programs of choice January 7 to 13, 2027; kindergarten registration February 1 to 4, 2027.<br>'
+             '• <strong>Coquitlam, Port Coquitlam and Port Moody:</strong> programs of choice January 7 to 13, 2027; kindergarten registration February 2 to 5, 2027.<br>'
              '• <strong>Surrey and White Rock:</strong> registration begins in January 2027.<br>'
-             '• <strong>Burnaby:</strong> registration opens February 1, 2027.<br>'
+             '• <strong>Burnaby:</strong> registration opens in February 2027.<br>'
              '• <strong>West Vancouver:</strong> the early French immersion lottery period opened October 15, 2026; applications for all grades open January 15, 2027.'),
             ('h', 'Vancouver'),
             ('p',
@@ -341,7 +341,7 @@ NEWS = [
             ('h', 'Coquitlam, Port Coquitlam and Port Moody'),
             ('p',
              'School District 43 runs two steps. Online applications for kindergarten programs of choice (French immersion, Mandarin bilingual and Montessori) are open from January 7 at 9 a.m. to '
-             'January 13 at 4 p.m. Regular kindergarten registration for September 2027 is February 1 to 4, 2027, by emailing your documents to your catchment school '
+             'January 13 at 4 p.m. Regular kindergarten registration for September 2027 is February 2 to 5, 2027, by emailing your documents to your catchment school '
              '(<a href="https://sd43.bc.ca/registration-information" rel="noopener">SD43 registration</a>, '
              '<a href="https://sd43.bc.ca/kindergarten-registration" rel="noopener">SD43 kindergarten</a>).'),
             ('h', 'Surrey and White Rock'),
@@ -351,13 +351,14 @@ NEWS = [
              '(<a href="https://surreyschools.ca/school-registration" rel="noopener">Surrey Schools registration</a>).'),
             ('h', 'Burnaby'),
             ('p',
-             'Burnaby opens registration for 2027-28 on February 1, 2027, online. The district says all registrations received in February get equal priority, whatever day they arrive, so you do not '
+             'Burnaby opens registration for 2027-28 in February 2027, online; the exact day is not posted yet. The district says all registrations received in February get equal priority, whatever day they arrive, so you do not '
              'need to apply at the stroke of midnight (<a href="https://burnabyschools.ca/registration/" rel="noopener">Burnaby Schools registration</a>). French immersion applications are also '
              'taken in February.'),
             ('h', 'West Vancouver'),
             ('p',
              'West Vancouver\'s lottery period for early French immersion kindergarten opened October 15, 2026, with placements in early December. Applications for all grades open January 15, 2027 '
              'at 8 a.m. (<a href="https://westvancouverschools.ca/admissions/admissions-timelines/" rel="noopener">West Vancouver Schools admissions</a>).'),
+            ('p', 'Update, December 22, 2026: every B.C. school district now has its own page with dates, documents and French immersion lotteries, in our <a href="/schools/kindergarten-registration/">kindergarten registration hub</a>.'),
             ('h', 'What to have ready'),
             ('p',
              'Each district has its own list, but Vancouver\'s is typical: proof that you live in the district, your child\'s birth certificate, immigration documents if they apply, immunization '
@@ -370,8 +371,8 @@ NEWS = [
             ('faq',
              [('Which children start kindergarten in September 2027?', 'Children born in 2022, who turn five by December 31, 2027.'),
               ('When is kindergarten registration in Vancouver for 2027?', 'Priority registration at your catchment school runs from November 1 to January 31, according to the Vancouver School Board.'),
-              ('When is kindergarten registration in Coquitlam for 2027?', 'February 1 to 4, 2027. Programs of choice applications are January 7 to 13, 2027.'),
-              ('When does Burnaby kindergarten registration open for 2027-28?', 'February 1, 2027. All registrations received in February get equal priority.')]),
+              ('When is kindergarten registration in Coquitlam for 2027?', 'February 2 to 5, 2027. Programs of choice applications are January 7 to 13, 2027.'),
+              ('When does Burnaby kindergarten registration open for 2027-28?', 'In February 2027; the district has not posted the exact day yet. All registrations received in February get equal priority.')]),
             ('ask', 'Registering this year?', 'Tell me which district you are in and what confused you most. I will add the answers here for the next family.')],
  'sources': [('Vancouver School Board: Priority Kindergarten Registration', 'https://www.vsb.bc.ca/page/5195'),
              ('Richmond School District: Kindergarten Registration', 'https://sd38.bc.ca/student-registration/kindergarten-registration/'),

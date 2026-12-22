@@ -48,15 +48,20 @@ def guides(SP):
     rows = []
     for dn, (name, lines) in sorted(SP.REG.items(), key=lambda kv: kv[1][0]):
         cities = _district_cities(SP, max(({x["d"] for x in SP.SCHOOLS if x["t"] == "P" and x.get("dn") and int(x["dn"]) == dn} or {name}), key=len))
-        rows.append(f'<tr><th scope="row">{html.escape(name)}</th><td>{"<br>".join(lines)}'
+        import kindergarten_hub as _KH
+        _kl = _KH.district_link(dn)
+        rows.append(f'<tr><th scope="row">' + (f'<a href="{_kl[0]}">{html.escape(name)}</a>' if _kl else html.escape(name)) + f'</th><td>{"<br>".join(lines)}'
                     + (f'<br><span class="sr-sub">{_city_links(SP, cities)}</span>' if cities else "")
                     + f'</td><td class="sr-sub">Checked {REG_CHECKED}</td></tr>')
     G.append(("kindergarten-registration-bc", dict(
         title=f"Kindergarten registration in B.C. for {kyear}-{str(kyear + 1)[2:]}: dates by district",
         short="Kindergarten registration",
         desc=f"When and how to register for kindergarten in B.C. for September {kyear}: dates for {len(rows)} school districts, catchment schools, choice programs and what to bring.",
-        lead=f"If your child was born in {born}, they can start kindergarten in September {kyear}. Every B.C. school district sets its own registration dates, so here they are by district, each linked to the district's own page.",
+        lead=f"If your child was born in {born}, they can start kindergarten in September {kyear}. Every B.C. school district sets its own registration dates. Our kindergarten registration hub now has a page for every district; the main ones are summarized below.",
         sections=[
+            ("Every district on its own page",
+             '<p><a class="btn" href="/schools/kindergarten-registration/">Kindergarten registration in every B.C. district</a></p>'
+             '<p>Dates, what to bring, catchment rules and French immersion lotteries for all 60 school districts, checked on each district\'s own website.</p>'),
             ("Who can start kindergarten",
              f'<p>Children in B.C. can start kindergarten in September of the year they turn five, so children born in {born} can start in September {kyear}. '
              f'Full-day kindergarten is available to every eligible five-year-old, and children must be registered for school or homeschooling by the year they turn six '
@@ -75,7 +80,7 @@ def guides(SP):
              '<li><strong>Visit if you can.</strong> Our <a href="/schools/guides/how-to-tour-a-school/">school tour checklist</a> has the questions worth asking.</li></ul>'),
         ],
         sources=[("Province of B.C.: Full-day kindergarten", GOV_K), ("Each school district's registration page (linked in the table)", "/schools/")],
-        related=[("Kindergarten registration 2027: news story", "/news/kindergarten-registration-2027-bc-dates-by-school-district/"),
+        related=[("Kindergarten registration hub: every district", "/schools/kindergarten-registration/"), ("Kindergarten registration 2027: news story", "/news/kindergarten-registration-2027-bc-dates-by-school-district/"),
                  ("Metro Vancouver kindergarten dates", "/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/"),
                  ("Packing lunch for kindergarten? Lunchbox recipes", "/recipes/lunchbox/")],
         aanchal="")))
