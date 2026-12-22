@@ -4,6 +4,76 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'bottle-holder-pillow-plush-recall-amazon-ca-aeviko',
+ 'title': 'Recall: Bottle Holder Pillow Plush on Amazon.ca, choking risk',
+ 'summary': 'Health Canada recalled a plush bottle holder pillow sold on Amazon.ca from July to November 2026. The ASIN numbers, why it is banned and how to get a refund.',
+ 'date': '2026-12-22',
+ 'date_label': 'December 22, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-22T06:20:00-07:00',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Baby_and_baby_milk_bottle,_Baby_feeding,_Moscow,_Russia.jpg?width=1600',
+ 'image_alt': 'An adult holds a baby bottle while a baby drinks, the baby resting in their arms',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Baby_and_baby_milk_bottle,_Baby_feeding,_Moscow,_Russia.jpg" rel="noopener">Vyacheslav Argenberg</a>, '
+           '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, via Wikimedia Commons (the safe way: an adult holds the bottle; not the recalled product)',
+ 'blocks': [('p',
+             'If you bought a plush pillow on Amazon.ca this year that holds a baby bottle in place, stop using it. On December 21, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/bottle-holder-pillow-plush-feeding-infant-self-feeding-device-recalled-due-choking-and" rel="noopener">Health Canada</a> '
+             'recalled the "Bottle Holder Pillow Plush for Feeding" because it is an infant self-feeding device, a kind of product that is banned in Canada.'),
+            ('p',
+             'Health Canada says these devices can lead to choking, or to milk getting into a baby\'s lungs, which can cause illness or death. It is the second warning about bottle holder '
+             'pillows in four days, after a <a href="/news/hands-free-baby-bottle-holder-pillow-banned-canada/">Wish.com feeding pillow on December 18</a>.'),
+            ('h', 'Which bottle holder pillows are recalled'),
+            ('table',
+             ['Colour', 'Amazon.ca ASIN'],
+             [['Blue', 'B0H9LS1KQB'],
+              ['Pink', 'B0H9LV7QYY'],
+              ['Yellow', 'B0HQTF26RH']],
+             'Bottle Holder Pillow Plush for Feeding, sold on Amazon.ca (source: Health Canada, December 21, 2026)'),
+            ('p',
+             'The seller is listed as XINYIDAMAI, doing business as Aeviko, of Zhengzhou, China. The recall says 279 were sold in Canada between July and November 2026, only online. You can '
+             'find the ASIN in your Amazon.ca order details, under the product.'),
+            ('h', 'Why bottle holder pillows are banned in Canada'),
+            ('p',
+             'Health Canada says babies spit up small amounts of milk while they feed. If nobody is holding the baby, that milk can cause choking or go into the lungs. It also says these '
+             'devices let babies feed before they have the muscles to do it on their own, or hold the bottle in a way that makes it hard for the baby to stop. The <a '
+             'href="https://laws-lois.justice.gc.ca/eng/acts/C-1.68/page-7.html" rel="noopener">Canada Consumer Product Safety Act</a> lists devices that let babies feed unattended as '
+             'prohibited products.'),
+            ('p', 'As of December 16, the company had received no reports of incidents or injuries in Canada, according to the recall.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Stop using it now.</strong><br>'
+             '• <strong>Contact Aeviko for a refund</strong> and instructions on how to dispose of it, at the email address in the <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/bottle-holder-pillow-plush-feeding-infant-self-feeding-device-recalled-due-choking-and" rel="noopener">Health Canada '
+             'recall</a>.<br>'
+             '• <strong>Do not pass it on.</strong> Health Canada says recalled products cannot be sold, given away or redistributed in Canada, so keep it out of the hand-me-down bag.<br>'
+             '• <strong>Hold your baby and the bottle</strong> for every feed. The <a href="https://www.healthlinkbc.ca/healthlinkbc-files/feeding-your-baby-formula-you-start" '
+             'rel="noopener">HealthLinkBC file on formula feeding</a> says not to prop the bottle.<br>'
+             '• <strong>Report a problem</strong> with Health Canada\'s <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html" '
+             'rel="noopener">incident report form</a>.'),
+            ('p',
+             'Our <a href="/news/hands-free-baby-bottle-holder-pillow-banned-canada/">guide to the bottle holder pillow ban</a> lists every Health Canada warning about these devices, and '
+             'our <a href="/news/recalls/">recall tracker</a> has every recall we have covered.'),
+            ('think',
+             'This is the second one in a week, and it was sold on the biggest shopping site in the country. A cute plush toy that holds the bottle looks like a gift, not a hazard. If you '
+             'have a baby shower or a newborn visit coming up over the holidays, skip anything that feeds the baby for you, and send this to a friend who is expecting.'),
+            ('faq',
+             [('Which bottle holder pillow was recalled on Amazon.ca?',
+               'The Bottle Holder Pillow Plush for Feeding, sold on Amazon.ca under ASINs B0H9LS1KQB (blue), B0H9LV7QYY (pink) and B0HQTF26RH (yellow), from July to November 2026.'),
+              ('Why was the bottle holder pillow recalled?',
+               'Health Canada says it is an infant self-feeding device. These are banned in Canada because a baby feeding alone can choke or get milk into the lungs.'),
+              ('How do I get a refund for the recalled bottle holder pillow?',
+               'Health Canada says to stop using it and contact the seller, XINYIDAMAI (Aeviko), for disposal instructions and a refund. The contact email is in the recall notice.'),
+              ('Are any bottle holders allowed in Canada?',
+               'Devices that hold a bottle so a baby can feed unattended are prohibited under the Canada Consumer Product Safety Act. An adult should hold the bottle and the baby for every feed.')]),
+            ('ask', 'Seen one of these for sale?', 'Tell me where, so I can add it to our list and other parents know what to look out for.')],
+ 'sources': [('Health Canada, December 21, 2026: Bottle Holder Pillow Plush for Feeding infant self-feeding device recalled due to choking and aspiration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/bottle-holder-pillow-plush-feeding-infant-self-feeding-device-recalled-due-choking-and'),
+             ('Health Canada, December 18, 2026: Infant self-feeding devices previously available on Wish.com may pose choking and aspiration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-wishcom-may-pose'),
+             ('Canada Consumer Product Safety Act, Schedule 2', 'https://laws-lois.justice.gc.ca/eng/acts/C-1.68/page-7.html'),
+             ('HealthLinkBC File #69a: Feeding your baby formula: before you start', 'https://www.healthlinkbc.ca/healthlinkbc-files/feeding-your-baby-formula-you-start'),
+             ('Health Canada: Consumer product incident report form', 'https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html')]},
 {'slug': 'theratears-eye-drops-recall-canada-all-lots-infection-risk',
  'title': 'Recall: TheraTears Lubricant Eye Drops in Canada, all lots, risk of infection',
  'summary': 'Health Canada says all lots of TheraTears Lubricant Eye Drops (15 and 30 mL) are recalled over sterility concerns. Lot numbers, who is more at risk and what to do.',
@@ -225,8 +295,10 @@ NEWS = [
              ('Health Canada: Report an incident involving a consumer product',
               'https://www.canada.ca/en/health-canada/services/consumer-product-safety/advisories-warnings-recalls/report-incident-involving-consumer-product.html')]},
 {'slug': 'hands-free-baby-bottle-holder-pillow-banned-canada',
- 'title': 'Baby bottle holder pillows banned in Canada: Health Canada warning',
- 'summary': 'Health Canada warned on December 18 about a hands-free baby feeding pillow sold on Wish.com. Bottle holders that let babies feed alone are banned in Canada. What to do.',
+ 'title': 'Baby bottle holder pillows banned in Canada: warnings and recalls',
+ 'summary': 'Bottle holders that let babies feed alone are banned in Canada. Health Canada flagged one on Wish.com on December 18 and recalled one sold on Amazon.ca on December 21.',
+ 'updated': '2026-12-22T06:20:00-07:00',
+ 'updated_label': 'December 22, 2026',
  'date': '2026-12-19',
  'date_label': 'December 19, 2026',
  'read': '4 min read',
@@ -240,7 +312,10 @@ NEWS = [
              'href="https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-wishcom-may-pose" rel="noopener">Health Canada</a> '
              'warned families to stop using a "Hands-Free Baby Feeding Pillow" that was sold on Wish.com, because these devices can cause choking and let milk get into a baby\'s lungs.'),
             ('p',
-             'Only 2 of these pillows were sold in Canada, according to the warning. The bigger story is that this is not the first one. Feeding pillows and bottle holders keep turning up on '
+             '<strong>Update, December 22:</strong> on December 21, Health Canada also <a href="/news/bottle-holder-pillow-plush-recall-amazon-ca-aeviko/">recalled a "Bottle Holder Pillow '
+             'Plush for Feeding"</a> sold on Amazon.ca from July to November 2026, with 279 sold in Canada. The seller, Aeviko, is offering refunds.'),
+            ('p',
+             'Only 2 of the Wish.com pillows were sold in Canada, according to the warning. The bigger story is that this is not the first one. Feeding pillows and bottle holders keep turning up on '
              'online marketplaces, and they are easy to buy as a gift or a clever newborn hack without knowing they are illegal here. If one is sitting in your nursery or your baby '
              'registry, this is for you.'),
             ('h', 'What Health Canada means by a self-feeding device'),
@@ -259,17 +334,18 @@ NEWS = [
              'B.C.\'s own advice says the same. The <a href="https://www.healthlinkbc.ca/healthlinkbc-files/feeding-your-baby-formula-you-start" rel="noopener">HealthLinkBC file on formula '
              'feeding</a> tells parents not to prop the bottle or put a baby to bed with one, and lists choking, ear infections, tooth decay and drinking too much or too little as the reasons.'),
             ('h', 'The warnings so far'),
-            ('p', 'We read the five Health Canada warnings about these devices that we could find. Together, the sellers reported 723 units sold in Canada.'),
+            ('p', 'We read the six Health Canada warnings and recalls about these devices that we could find. Together, the sellers reported 1,002 units sold in Canada.'),
             ('table',
-             ['Warning date', 'Where it was sold', 'Units sold in Canada'],
+             ['Date', 'Where it was sold', 'Units sold in Canada'],
              [['January 24, 2025', 'AliExpress.ca', '60'],
               ['January 31, 2025', 'Walmart.ca marketplace', '11'],
               ['May 5, 2025', 'Amazon.ca', '105'],
               ['May 11, 2026', 'Amazon.ca', '545'],
-              ['December 18, 2026', 'Wish.com', '2']],
-             'Health Canada warnings about infant self-feeding devices (source: the five Health Canada advisories linked below)'),
+              ['December 18, 2026', 'Wish.com', '2'],
+              ['December 21, 2026 (recall)', 'Amazon.ca', '279']],
+             'Health Canada warnings and recalls about infant self-feeding devices (source: the six Health Canada notices linked below)'),
             ('p',
-             'In each case the products were taken off the website, and Health Canada said no incidents or injuries had been reported. In the newest Wish.com case and the May 2026 Amazon.ca case, '
+             'In the first five cases the products were taken off the website, and in all six Health Canada said no incidents or injuries had been reported. The December 21 Amazon.ca case is a recall: the seller agreed to offer refunds. In the Wish.com case and the May 2026 Amazon.ca case, '
              'Health Canada says the foreign sellers did not respond to its requests for a voluntary recall, which is why it went straight to warning families. Earlier this month we also covered a <a href="/news/shein-baby-rattle-teether-set-recall-choking-canada/">SHEIN baby rattle and teether recall</a>.'),
             ('h', 'What to do if you have one'),
             ('p',
@@ -286,16 +362,20 @@ NEWS = [
             ('faq',
              [('Are baby bottle holders legal in Canada?',
                'Devices that hold a bottle so a baby can feed unattended are banned in Canada under the Canada Consumer Product Safety Act. Health Canada has warned about them on AliExpress.ca, '
-               'Walmart.ca, Amazon.ca and Wish.com.'),
+               'Walmart.ca, Amazon.ca and Wish.com, and recalled one sold on Amazon.ca on December 21, 2026.'),
               ('Which product did Health Canada warn about on December 18, 2026?',
                'The Hands-Free Baby Feeding Pillow with Adjustable Support for Newborns and Infants, sold in various colours on Wish.com. Wish.com reported 2 sold in Canada.'),
               ('What should I do with a hands-free feeding pillow?', 'Stop using it right away and dispose of it so it cannot be used again, as Health Canada advises. Do not sell or give it away.'),
               ('Why is propping a baby bottle dangerous?',
                'Health Canada says milk a baby spits up during an unattended feed can cause choking or get into the lungs. HealthLinkBC also lists ear infections, tooth decay and drinking too much '
                'or too little.'),
-              ('Has anyone been hurt by these products in Canada?', 'In all five warnings we read, Health Canada said no incidents or injuries had been reported.')]),
+              ('Which bottle holder pillow was recalled on Amazon.ca in December 2026?',
+               'The Bottle Holder Pillow Plush for Feeding, ASINs B0H9LS1KQB, B0H9LV7QYY and B0HQTF26RH, sold from July to November 2026. Health Canada says to stop using it and contact the seller, Aeviko, for a refund.'),
+              ('Has anyone been hurt by these products in Canada?', 'In all six notices we read, Health Canada said no incidents or injuries had been reported.')]),
             ('ask', 'Seen one of these for sale?', 'Tell me where, and I will add it to this page so other parents know what to look out for.')],
- 'sources': [('Health Canada, December 18, 2026: Infant self-feeding devices previously available on Wish.com may pose choking and aspiration hazards',
+ 'sources': [('Health Canada, December 21, 2026: Bottle Holder Pillow Plush for Feeding infant self-feeding device recalled due to choking and aspiration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/bottle-holder-pillow-plush-feeding-infant-self-feeding-device-recalled-due-choking-and'),
+             ('Health Canada, December 18, 2026: Infant self-feeding devices previously available on Wish.com may pose choking and aspiration hazards',
               'https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-wishcom-may-pose'),
              ('Health Canada, May 11, 2026: Infant self-feeding devices previously available on Amazon.ca may pose choking and aspiration hazards',
               'https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-infant-self-feeding-devices-previously-available-amazonca-may-pose'),

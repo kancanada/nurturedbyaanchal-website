@@ -1,7 +1,15 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-22",
  "note": "One row per recall covered in our stories. Add a row the day a recall story is published. link = our story, with #anchor when the story covers several recalls (anchor = the h2 heading, lower case, words joined by -).",
  "rows": [
+  {
+   "date": "2026-12-22",
+   "product": "Bottle Holder Pillow Plush for Feeding (blue, pink, yellow)",
+   "brand": "Aeviko, sold on Amazon.ca",
+   "reason": "Banned self-feeding device: choking risk",
+   "category": "Baby gear",
+   "link": "/news/bottle-holder-pillow-plush-recall-amazon-ca-aeviko/"
+  },
   {
    "date": "2026-12-20",
    "product": "TheraTears Lubricant Eye Drops, 15 and 30 mL (all lots)",
