@@ -2,6 +2,8 @@
 # Opens one issue titled "No new news in 24 hours" (GitHub emails the repo owner) and closes it once a new story is live.
 name: News alert
 on:
+  push:
+    branches: [main]   # also on every publish, in case GitHub delays the hourly schedule
   schedule:
     - cron: '7 * * * *'   # every hour
   workflow_dispatch:
