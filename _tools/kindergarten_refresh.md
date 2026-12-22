@@ -39,3 +39,5 @@ Never add a date the district's own page doesn't give. Keep last year's dates on
 
 Also re-check the posted districts once in mid-January, because districts sometimes move dates.
 Hand checks: SD69 Qualicum (site now qsdlearns.ca blocks automated reading) and SD75 Mission (new website).
+
+Pages with under 150 words of district facts are noindexed automatically (`THIN_WORDS`); add facts and rebuild to bring them back (Qualicum, Dec 22, 2026).

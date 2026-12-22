@@ -354,6 +354,26 @@
    {
     "text": "At Lucerne Elementary Secondary in New Denver, bring your child and photo ID for yourself and your child to registration.",
     "source": "https://lucerne.sd10.bc.ca/wp-content/uploads/sites/14/2026/02/LESS-Kindergarten-Brochure-comp.pdf"
+   },
+   {
+    "text": "Nakusp Elementary's registration page said kindergarten registration for the 2026-27 school year was held in the first two weeks of March, and families who missed it should come to the school office as soon as possible. The school is at 500 4th Street NW in Nakusp and can be reached at 250-265-3638, extension 3.",
+    "source": "https://nes.sd10.bc.ca/registration/"
+   },
+   {
+    "text": "Under the district's enrolment protocol, parents of a new kindergarten child fill in a school registration form, a parental consent form for personal information, a media consent form and, if needed, a bus registration form. The school secretary checks the forms and enrols the child in MyEducation BC.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2016/12/G-10-Student-Enrollment-Protocol.pdf"
+   },
+   {
+    "text": "Edgewood Elementary posts its own registration form online. The school is at 409 Monashee Avenue in Edgewood and can be reached at 250-265-3638, extension 6.",
+    "source": "https://ees.sd10.bc.ca/registration/"
+   },
+   {
+    "text": "Burton Elementary posts its own registration form online. The school is at 219 Burton School Road in Burton and can be reached at 250-265-3638, extension 3998.",
+    "source": "https://bes.sd10.bc.ca/registration/"
+   },
+   {
+    "text": "If your child has extra needs, list them on the registration form and ask for a meeting with the principal.",
+    "source": "https://lucerne.sd10.bc.ca/wp-content/uploads/sites/14/2026/02/LESS-Kindergarten-Brochure-comp.pdf"
    }
   ],
   "documents": [
@@ -364,12 +384,56 @@
    {
     "text": "Accepted proof of address includes a utility bill, rental agreement or property tax notice.",
     "source": "https://nes.sd10.bc.ca/registration/"
+   },
+   {
+    "text": "If the birth certificate or passport is not available yet, the district accepts a Care Card or Provincial ID card for now.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2016/12/G-10-Student-Enrollment-Protocol.pdf"
+   },
+   {
+    "text": "Proof of address must show your full name and a physical or civic address. Lucerne Elementary Secondary accepts a BC Services Card or Care Card, a utility or phone bill, a Canadian bank or credit card statement, car insurance papers, an income tax return, or a pay stub or T4 slip. Parent ID can be a B.C. driver's licence, B.C. ID card, birth certificate or passport.",
+    "source": "https://lucerne.sd10.bc.ca/wp-content/uploads/sites/14/2026/02/LESS-Kindergarten-Brochure-comp.pdf"
    }
   ],
   "catchment": [
    {
     "text": "The district does not post catchment maps and tells families to check each school's own website.",
     "source": "https://sd10.bc.ca/parents-students/parent-resources/district-forms-and-protocol/"
+   },
+   {
+    "text": "Burton Elementary (kindergarten to Grade 7) serves Burton and Fauquier.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2023/05/300.2-School-Catchments_v5-May-2-2023-clean.pdf"
+   },
+   {
+    "text": "Edgewood Elementary (kindergarten to Grade 7) serves Edgewood, Needles, Inonoaklin Mountain and Watashan Lake.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2023/05/300.2-School-Catchments_v5-May-2-2023-clean.pdf"
+   },
+   {
+    "text": "Lucerne Elementary Secondary (kindergarten to Grade 12) serves New Denver, Silverton, Rosebery and Hills.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2023/05/300.2-School-Catchments_v5-May-2-2023-clean.pdf"
+   },
+   {
+    "text": "Nakusp Elementary (kindergarten to Grade 7) serves Nakusp, Arrow Park, East Arrow Park, Old Arrow Park, Box Lake, Brouse, Galena, Shoreholme, Summit Lake and Trout Lake.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2023/05/300.2-School-Catchments_v5-May-2-2023-clean.pdf"
+   },
+   {
+    "text": "Kindergarten to Grade 3 children qualify for the school bus if they live more than 2.5 kilometres from their catchment school. Grades 4 to 12 need to live more than 3.0 kilometres away.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2023/05/680.1-Student-Transportation-Bus-Registration_v12-May-2-2023-clean.pdf"
+   },
+   {
+    "text": "Bus registration is an online form that must be filled in every year. Families who apply in the early period, from the first school day in May to the last school day in June, get priority for the next school year. Later requests are handled first come, first served.",
+    "source": "https://sd10.bc.ca/parents-students/bus-schedules/"
+   },
+   {
+    "text": "When bus seats are short, children new to their catchment school come after returning catchment students but ahead of out-of-catchment students. Families who choose a school outside their catchment are responsible for getting their child there, and can ride only if a seat is free.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2023/05/680.1-Student-Transportation-Bus-Registration_v12-May-2-2023-clean.pdf"
+   },
+   {
+    "text": "Families who drive their child to school and live more than 2.5 kilometres from the nearest bus stop may get a per-kilometre transportation allowance of up to $5 per school day per family. Apply at your school by September 30 each school year.",
+    "source": "https://sd10.bc.ca/wp-content/uploads/2026/10/680.3-Student-Transportation-Transportation-Assistance.pdf"
+   },
+   {
+    "text": "Bus routes for 2026-27 serve Glenbank, Box Lake and Fauquier for the Nakusp schools, New Denver for Lucerne, and Edgewood and Burton for the southern schools.",
+    "source": "https://sd10.bc.ca/parents-students/bus-schedules/"
    }
   ],
   "catchment_tool": null,
@@ -386,13 +450,43 @@
    {
     "text": "The district office in Nakusp can be reached at 250-265-3638.",
     "source": "https://sd10.bc.ca/"
+   },
+   {
+    "text": "StrongStart is a free drop-in program for children five and under with a parent or caregiver. It runs five days a week in Nakusp and New Denver, and one day a week in Burton (Tuesdays), Edgewood (Wednesdays) and Fauquier (Wednesday mornings at the community centre).",
+    "source": "https://sd10.bc.ca/programs-and-services/early-learning/"
+   },
+   {
+    "text": "New Denver's StrongStart at Lucerne Elementary Secondary runs Monday, Wednesday and Friday mornings and Tuesday and Thursday afternoons, with free snacks. Questions go to the early learning program line at 250-265-2306.",
+    "source": "https://lucerne.sd10.bc.ca/strong-start/"
+   },
+   {
+    "text": "The district offers Ready, Set, Learn and a Welcome to Our School kindergarten program for children before they start school, and posts a kindergarten brochure with transition tips.",
+    "source": "https://sd10.bc.ca/programs-and-services/early-learning/"
+   },
+   {
+    "text": "The Nakusp Early Learning Childcare Centre, run by the district at Nakusp Elementary, has a before and after school program for children aged 5 to 12 as well as programs for younger children. Contact it at 778-943-1412 or Nakusp.childcare@sd10.bc.ca.",
+    "source": "https://sd10.bc.ca/school-district-10-schools/nakusp-early-learning-childcare-centre/"
+   },
+   {
+    "text": "Burton Elementary and Edgewood Elementary run on a four-day school week, while Nakusp Elementary and Lucerne Elementary Secondary run five days a week.",
+    "source": "https://sd10.bc.ca/parents-students/school-calendars/"
+   },
+   {
+    "text": "Lucerne's kindergarten brochure suggests children practise skills such as putting on their own shoes, opening food containers, using the washroom on their own and washing their hands before school starts.",
+    "source": "https://lucerne.sd10.bc.ca/wp-content/uploads/sites/14/2026/02/LESS-Kindergarten-Brochure-comp.pdf"
+   },
+   {
+    "text": "About one in five district students has Indigenous ancestry, and the district lists Indigenous support teacher roles at its schools. The district works on the traditional territory of the Sinixt peoples.",
+    "source": "https://sd10.bc.ca/programs-and-services/indigenous-education/"
    }
   ],
   "gaps": [
-   "No dated kindergarten registration steps for 2027-28 or 2026-27 are posted; schools say only that registration is the first two weeks of March each year.",
+   "No dated kindergarten registration steps for 2027-28 are posted; schools say only that registration is in the first two weeks of March each year, and Nakusp Elementary gave the same window (without exact days) for 2026-27.",
    "The district's own kindergarten page is from 2017 and is out of date.",
    "No French immersion or kindergarten choice program was found.",
-   "No catchment map or school locator was found."
+   "Catchment areas are described in writing in Protocol 300.2, but there is no map or school locator, and the out-of-catchment request process (Protocol 300.1) was not found on the site.",
+   "No dates for Welcome to Our School or Ready, Set, Learn events, and no 2027-28 school calendar, are posted.",
+   "Burton and Edgewood school pages do not give their kindergarten registration timing."
   ]
  },
  {
@@ -926,6 +1020,10 @@
    {
     "text": "The registration page still shows last year's rule: children must turn five on or before December 31 of the year they start. For September 2027 that would mean children born in 2022, but the district has not posted the 2027 wording yet.",
     "source": "https://www.sd28.bc.ca/registration"
+   },
+   {
+    "text": "The province says children must be registered for school or homeschooling by the calendar year they turn six. Parents who want to wait a year before kindergarten should talk with the school principal about the best placement.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "how": [
@@ -935,6 +1033,14 @@
    },
    {
     "text": "When requests exceed space, the 2026-27 process gave priority to current catchment students, then their siblings, then new catchment students, then out-of-catchment students and siblings, and finally students from outside the district. Requests are time-stamped within each group.",
+    "source": "https://www.sd28.bc.ca/sites/default/files/documents/2026-01/2026-27%20School%20Registration%20and%20Out-of-Catchment%20Process_0.pdf"
+   },
+   {
+    "text": "The district posts a Student Registration Form, in plain and fillable versions, revised August 10, 2026, on its registration page. Questions go to your catchment school or the district office at 250-992-8802.",
+    "source": "https://www.sd28.bc.ca/registration"
+   },
+   {
+    "text": "For 2026-27, late registrations were looked at one by one based on space.",
     "source": "https://www.sd28.bc.ca/sites/default/files/documents/2026-01/2026-27%20School%20Registration%20and%20Out-of-Catchment%20Process_0.pdf"
    }
   ],
@@ -946,18 +1052,38 @@
    {
     "text": "The 2026-27 process also asked for parent photo ID and any guardianship papers.",
     "source": "https://www.sd28.bc.ca/sites/default/files/documents/2026-01/2026-27%20School%20Registration%20and%20Out-of-Catchment%20Process_0.pdf"
+   },
+   {
+    "text": "For 2026-27 the district asked for two proofs of address: one primary, such as a property tax notice, home insurance or lease, and one secondary, such as a utility or internet bill, medical document or pay slip.",
+    "source": "https://www.sd28.bc.ca/sites/default/files/documents/2026-01/2026-27%20School%20Registration%20and%20Out-of-Catchment%20Process_0.pdf"
    }
   ],
   "catchment": [
    {
     "text": "To attend another school, register at your catchment school first and then submit an out-of-catchment request. Some schools may be closed to out-of-catchment students, and no busing is provided for these placements.",
     "source": "https://www.sd28.bc.ca/sites/default/files/documents/2026-01/2026-27%20School%20Registration%20and%20Out-of-Catchment%20Process_0.pdf"
+   },
+   {
+    "text": "The out-of-catchment request form was updated on December 9, 2026. It goes to the secretary at your catchment school by March 31 for the following school year, and requests after that are decided by the end of the second week of September. Families pay for and arrange transportation to an out-of-catchment school.",
+    "source": "https://www.sd28.bc.ca/sites/default/files/documents/2026-12/Out%20of%20Catchment%20Form%20Revised%20Dec.%209-2026.pdf"
+   },
+   {
+    "text": "Under the 2026-27 process, approved out-of-catchment placements did not need a new request each year but were reviewed yearly. Questions about catchment can go to catchment@sd28.bc.ca.",
+    "source": "https://www.sd28.bc.ca/sites/default/files/documents/2026-01/2026-27%20School%20Registration%20and%20Out-of-Catchment%20Process_0.pdf"
+   },
+   {
+    "text": "To ride the school bus, families fill in the Student Transportation Registration form and hand it to the school secretary or send it to the transportation department. Seats are limited.",
+    "source": "https://www.sd28.bc.ca/student-transportation-0"
    }
   ],
-  "catchment_tool": "https://www.google.com/maps/d/viewer?mid=1SoiJPoFIrcg77WZPAm68AF-quYKEuRE",
+  "catchment_tool": "https://www.google.com/maps/d/viewer?mid=1SoiJPoFIrcg77WZPAm68AF-quYKEuRE&ll=52.99901998686709%2C-122.5985802917735&z=11",
   "french": [
    {
     "text": "Early French immersion runs at École Red Bluff Lhtako Elementary (kindergarten to Grade 7), with entry in kindergarten or Grade 1. Register at the school, phone 250-747-2634. No separate application dates are posted.",
+    "source": "https://www.sd28.bc.ca/french-immersion"
+   },
+   {
+    "text": "In kindergarten to Grade 2 all subjects are taught in French, and English language arts is added from Grade 3. The program continues at Quesnel Junior School for Grades 8 and 9 and Correlieu Secondary for Grades 10 to 12.",
     "source": "https://www.sd28.bc.ca/french-immersion"
    }
   ],
@@ -965,11 +1091,33 @@
    {
     "text": "Catchment schools hold Welcome to Kindergarten events, usually in late May to early June, and contact families with the date.",
     "source": "https://www.sd28.bc.ca/kindergarten"
+   },
+   {
+    "text": "The district's elementary schools are Barlow Creek, Bouchie Lake, Carson, Dragon Lake, École Red Bluff Lhtako, Kersley, Lakeview, Nazko Valley, Parkland, Riverview, Voyageur and Wells elementary schools.",
+    "source": "https://www.sd28.bc.ca/schools"
+   },
+   {
+    "text": "Kindergarten starts with gradual entry: in the first week each child comes for a half day on Thursday or Friday, in the second week for two full days, and from the third week full days. The school tells families their group and times. The handout is dated January 2024.",
+    "source": "https://www.sd28.bc.ca/sites/default/files/documents/2024-01/Kindergarten%20Gradual%20Entry%20Hand-Out%20Jan%202024_0.pdf"
+   },
+   {
+    "text": "Free StrongStart drop-in programs for children from birth to age five run September to June at Barlow Creek (Monday to Thursday, 8:15 to 11:15 a.m.), Bouchie Lake (Monday to Friday, 8:15 to 11:15 a.m.), Riverview and Dragon Lake (Monday to Friday, 8:30 to 11:30 a.m.).",
+    "source": "https://www.sd28.bc.ca/strongstart-0"
+   },
+   {
+    "text": "Ready, Set, Learn events introduce children to their neighbourhood school, and the district posts the schedule in early spring.",
+    "source": "https://www.sd28.bc.ca/early-learning"
+   },
+   {
+    "text": "To book your child's immunizations before school, call Community Health Services at 250-983-6850.",
+    "source": "https://www.sd28.bc.ca/kindergarten"
    }
   ],
   "gaps": [
-   "Kindergarten registration dates for 2027-28 are not posted yet. The latest process on the site is for 2026-27.",
-   "No French immersion application window or lottery is described."
+   "Kindergarten registration dates for 2027-28 are not posted yet. The latest process on the site is for 2026-27, which opened on the first Monday in February.",
+   "The out-of-catchment form updated December 9, 2026 gives a March 31 deadline for the following school year but does not name the year.",
+   "No French immersion application window or lottery is described.",
+   "The district does not post bus walk limits or kindergarten busing rules on its transportation page."
   ]
  },
  {
@@ -2428,8 +2576,28 @@
   ],
   "documents": [
    {
-    "text": "The district keeps one list of required documents for all new students, with extra documents depending on whether you are a Canadian citizen or permanent resident, a work or study permit holder, or a refugee. Have digital copies ready to upload.",
-    "source": "https://www.sd44.ca/registration/kindergarten-registration/"
+    "text": "Upload every document during the online registration, as a PDF, JPG, JPEG or PNG file of 8 MB or less. Blurry or unreadable files are not accepted.",
+    "source": "https://www.sd44.ca/registration/new-student-registration/required-documents/"
+   },
+   {
+    "text": "You need your child's original long-form birth certificate, showing the parents' names, with a certified English translation if it is not in English or French.",
+    "source": "https://www.sd44.ca/registration/new-student-registration/required-documents/"
+   },
+   {
+    "text": "You need proof of status in Canada for both parents and the child, such as a Canadian birth certificate, passport, permanent resident card, citizenship card or status card. Work permit, study permit and refugee claimant families have their own extra lists.",
+    "source": "https://www.sd44.ca/registration/new-student-registration/required-documents/"
+   },
+   {
+    "text": "Proof of your current home address in B.C. decides your catchment. A purchase agreement with subjects removed or a current utility bill in a parent's name works. Renters need a formal lease plus a utility bill and a third piece of ID at the address. Pre-sale agreements, hotels and short-term rentals such as Airbnb are not accepted.",
+    "source": "https://www.sd44.ca/registration/new-student-registration/required-documents/"
+   },
+   {
+    "text": "If you live with family or friends, you need a letter from them confirming who lives in the home, their utility bill and a third ID in a parent's name at that address. The district may ask for the letter to be notarized.",
+    "source": "https://www.sd44.ca/registration/new-student-registration/required-documents/"
+   },
+   {
+    "text": "Bring any court orders or other papers about custody or guardianship. Send your child's immunization record to Vancouver Coastal Health by email at NorthShoreVaccineRecord@vch.ca.",
+    "source": "https://www.sd44.ca/registration/new-student-registration/required-documents/"
    }
   ],
   "catchment": [
@@ -2906,7 +3074,16 @@
   "checked": "2026-12-22",
   "status": "none",
   "dates": [],
-  "eligibility": [],
+  "eligibility": [
+   {
+    "text": "B.C.'s Ministry of Education says children can start kindergarten in September of the year they turn five, so children born in 2022 can start in September 2027.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "Kindergarten is full day across B.C. Parents may choose to wait a year before enrolling a five-year-old, but a child must be registered for school or homeschooling by the calendar year they turn six. The ministry suggests talking it over with the school principal.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   }
+  ],
   "how": [
    {
     "text": "The district has no kindergarten registration page. For full day kindergarten, contact Bella Coola Elementary School or the board office at Contact@sd49.ca or 250-982-2691.",
@@ -2915,10 +3092,44 @@
    {
     "text": "A general district registration form (PDF, updated June 2023) is linked from the Parents and Students menu.",
     "source": "https://sd49.bc.ca/"
+   },
+   {
+    "text": "Bella Coola Elementary's page has a 2026-2027 registration section that links to the district registration form. The school is at Box 7, Bella Coola, and can be reached at 250-799-5556, or by text at 250-589-9490.",
+    "source": "https://www.sd49.bc.ca/our-schools/3/"
+   },
+   {
+    "text": "Shearwater Elementary on Denny Island can be reached at 250-957-2232. It is a small one-room school, reached only by plane or boat, that usually has 10 to 20 students from kindergarten to Grade 7.",
+    "source": "https://www.sd49.bc.ca/our-schools/5/"
+   },
+   {
+    "text": "The board office is at 1963 Highway 20 in Hagensborg. Besides the landline, it lists a cell number, 236-589-4989.",
+    "source": "https://www.sd49.bc.ca/contact/"
+   },
+   {
+    "text": "Provincial guidance says kindergarten registration usually starts in January or February for the following September, and families should contact their local school or school district.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
-  "documents": [],
-  "catchment": [],
+  "documents": [
+   {
+    "text": "Provincial guidance says families should bring the child's original birth certificate, any immigration documents or proof of Canadian citizenship, the child's immunization record, and proof of where you live, such as a property tax notice, rent receipt, or purchase or rental agreement. Check with your school for its own list.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   }
+  ],
+  "catchment": [
+   {
+    "text": "In the Bella Coola Valley, children start at Bella Coola Elementary for kindergarten to Grade 4, then move to Nusatsum Elementary in Hagensborg for Grades 5 to 7 and Sir Alexander Mackenzie Secondary for Grades 8 to 12.",
+    "source": "https://sd49.bc.ca/"
+   },
+   {
+    "text": "Wuikinuxv Elementary School is now run by the Wuikinuxv Nation, not the school district.",
+    "source": "https://www.sd49.bc.ca/our-schools/4/"
+   },
+   {
+    "text": "The district posts 2026-27 bus schedules, revised November 23, 2026, along with bus stop maps for downtown Bella Coola and 4 Mile. Contact the board office about busing for a kindergarten child.",
+    "source": "https://sd49.bc.ca/"
+   }
+  ],
   "catchment_tool": null,
   "french": [],
   "notes": [
@@ -2933,13 +3144,30 @@
    {
     "text": "The district partners with the Nuxalk Nation, which sponsors the Nuslhiixwta program for mothers and toddlers.",
     "source": "https://sd49.bc.ca/student-programs"
+   },
+   {
+    "text": "Full day kindergarten is a play-based program. Each school sets up its own primary program for kindergarten to Grade 3 to suit its community.",
+    "source": "https://sd49.bc.ca/student-programs"
+   },
+   {
+    "text": "Ready, Set, Learn connects children aged three to five and their families with their neighbourhood school and local early learning resources.",
+    "source": "https://sd49.bc.ca/student-programs"
+   },
+   {
+    "text": "The district works on land shared by the Nuxalk, Heiltsuk and Wuikinuxv Nations. Language and cultural programs in its schools are guided by local education agreements with the Nuxalk and Heiltsuk Nations.",
+    "source": "https://www.sd49.bc.ca/student-programs/2/"
+   },
+   {
+    "text": "The district posts its 2026-27 school calendar on its website.",
+    "source": "https://sd49.bc.ca/"
    }
   ],
   "gaps": [
-   "No kindergarten registration dates for 2027-28 or 2026-27 were found on the district site.",
-   "No age rule, document list, catchment rules or school locator were found.",
-   "The district registration form PDF could not be read by our tools.",
-   "No French Immersion or other program of choice was found."
+   "No kindergarten registration dates for 2027-28 or 2026-27 were found on the district site, and the district has no kindergarten registration page.",
+   "No district age rule, document list, catchment rules or school locator was found. Eligibility and the document list come from gov.bc.ca.",
+   "The registration form, bus schedules and school calendar PDFs block automated reading, so their contents could not be checked.",
+   "No details were found on Nuxalk or Heiltsuk language teaching for kindergarten, or on how to join the early learning centre for four-year-olds.",
+   "No French immersion or other program of choice was found."
   ]
  },
  {
@@ -2951,7 +3179,16 @@
   "checked": "2026-12-22",
   "status": "none",
   "dates": [],
-  "eligibility": [],
+  "eligibility": [
+   {
+    "text": "B.C.'s Ministry of Education says children can start kindergarten in September of the year they turn five, so children born in 2022 can start in September 2027.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "Kindergarten is full day across B.C. Parents may choose to wait a year before enrolling a five-year-old, but a child must be registered for school or homeschooling by the calendar year they turn six. The ministry suggests talking it over with the school principal.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   }
+  ],
   "how": [
    {
     "text": "Families register using a school's student registration form, signed by a parent or guardian. Daaxiigan Sk'adáa Née in Masset can be reached at 250-626-3226.",
@@ -2960,27 +3197,94 @@
    {
     "text": "Students who are not Canadian citizens or permanent residents apply to the district office for admission instead of the school.",
     "source": "https://sd50.bc.ca/wp-content/uploads/2025/09/DSN-Registration-no-date.pdf"
+   },
+   {
+    "text": "Daaxiigan Sk'adáa Née's registration form asks families which bus route the child will use, with areas such as Port Clements, Nadu Road, New Town, Tow Hill and Old Massett.",
+    "source": "https://sd50.bc.ca/wp-content/uploads/2025/09/DSN-Registration-no-date.pdf"
+   },
+   {
+    "text": "Provincial guidance says kindergarten registration usually starts in January or February for the following September, and families should contact their local school or school district.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "documents": [
    {
     "text": "Proof of age is required, such as a copy of the birth certificate, passport, permanent resident card or other immigration or vital statistics document, plus custody papers where they apply.",
     "source": "https://sd50.bc.ca/wp-content/uploads/2025/09/DSN-Registration-no-date.pdf"
+   },
+   {
+    "text": "If the child has a severe or life-threatening allergy, an anaphylaxis emergency plan completed by a doctor must be returned to the school.",
+    "source": "https://sd50.bc.ca/wp-content/uploads/2025/09/DSN-Registration-no-date.pdf"
+   },
+   {
+    "text": "Provincial guidance says families should bring the child's original birth certificate, any immigration documents or proof of Canadian citizenship, the child's immunization record, and proof of where you live, such as a property tax notice, rent receipt, or purchase or rental agreement. Check with your school for its own list.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
-  "catchment": [],
+  "catchment": [
+   {
+    "text": "The province lists four district schools that teach kindergarten: Agnes L. Mathers in Sandspit, Daaxiigan Sk'adáa Née in Masset (kindergarten to Grade 12), Port Clements Elementary, and Sk'aadgaa Naay Elementary in Skidegate (kindergarten to Grade 7). Gidgalang Kuuyas Naay in Daajing Giids starts at Grade 8.",
+    "source": "https://studentsuccess.gov.bc.ca/schools/in-school-district/050"
+   },
+   {
+    "text": "Sk'aadgaa Naay Elementary in Skidegate serves about 140 students from Skidegate, Daajing Giids, Tlell and Port Clements.",
+    "source": "https://sd50.bc.ca/wp-content/uploads/2025/10/SNES-2025-26-School-Plan-copy.pdf"
+   },
+   {
+    "text": "Daaxiigan Sk'adáa Née serves students from Masset and the surrounding area and from Port Clements.",
+    "source": "https://sd50.bc.ca/wp-content/uploads/2025/09/Daaxiigan-Skadaa-Nee-School-Plan-4.pdf"
+   },
+   {
+    "text": "Agnes L. Mathers in Sandspit has a combined kindergarten to Grade 3 class. The school's phone number is 250-637-5454.",
+    "source": "https://sd50.bc.ca/agnes-l-mathers/"
+   },
+   {
+    "text": "Port Clements Elementary can be reached at 250-557-4333.",
+    "source": "https://studentsuccess.gov.bc.ca/school/05050002"
+   },
+   {
+    "text": "Sk'aadgaa Naay Elementary can be reached at 250-559-8889.",
+    "source": "https://studentsuccess.gov.bc.ca/school/05050011"
+   }
+  ],
   "catchment_tool": null,
   "french": [],
   "notes": [
    {
     "text": "Welcome to Kindergarten sessions are held in June at all elementary schools for families of children starting in September, and families get a bag of books and activities. The early learning coordinator can be reached at 250-559-8889.",
     "source": "https://sd50.bc.ca/early-learning/"
+   },
+   {
+    "text": "StrongStart is a free drop-in, play-based program for children from birth to age five with a parent or caregiver, offered at all elementary schools. The Sk'aadgaa Naay program runs at the Queen Charlotte Child Centre.",
+    "source": "https://sd50.bc.ca/?p=2013"
+   },
+   {
+    "text": "Ready, Set, Learn is for parents and their three-year-old children and is offered with many on-island community services.",
+    "source": "https://sd50.bc.ca/?p=2013"
+   },
+   {
+    "text": "Haida Gwaii PALS (Parents as Literacy Supporters) brings parents of kindergarten and kindergarten-Grade 1 students into the classroom and onto the land to support Haida and school learning.",
+    "source": "https://sd50.bc.ca/?p=2013"
+   },
+   {
+    "text": "Sk'aadgaa Naay Elementary runs StrongStart three days a week and offers what it calls the only seamless day kindergarten program in the district. Every student there gets Xaayda Kil (Haida language) lessons three days a week.",
+    "source": "https://sd50.bc.ca/wp-content/uploads/2025/10/SNES-2025-26-School-Plan-copy.pdf"
+   },
+   {
+    "text": "In 2024-25, Port Clements Elementary ran StrongStart three mornings a week, and the district's Haida language and culture teacher visited the school regularly.",
+    "source": "https://sd50.bc.ca/wp-content/uploads/2024/05/PCES-School-Plan-FINAL-2024-2025.pdf"
+   },
+   {
+    "text": "Agnes L. Mathers in Sandspit has a StrongStart coordinator on staff.",
+    "source": "https://sd50.bc.ca/agnes-l-mathers/"
    }
   ],
   "gaps": [
-   "No kindergarten registration dates were found for 2027-28 or any earlier year on the district site.",
-   "No eligibility wording, catchment rules, school locator or French immersion program was found.",
-   "Several district pages (forms, school pages, StrongStart registration) could not be read because the site did not respond to automated access. The early learning page and home page were read only from stored copies of unknown date."
+   "No kindergarten registration dates were found for 2027-28 or any earlier year on the district site, and the district has no kindergarten registration page.",
+   "No district eligibility wording, catchment map, school locator, out-of-catchment process or French immersion program was found. Eligibility and the general document list come from gov.bc.ca.",
+   "No bus eligibility rules were found beyond the bus route question on the Masset registration form.",
+   "StrongStart days and times for each school are not posted.",
+   "Several district pages, including forms, school pages and StrongStart registration, could not be read because the site did not respond to automated access. Most pages were read from stored copies of unknown date, and the school plans date from 2024-25 and 2025-26."
   ]
  },
  {
@@ -3002,18 +3306,62 @@
    {
     "text": "To register, visit your neighbourhood school during school hours. The district does not list online registration.",
     "source": "https://www.sd51.bc.ca/our-district/registrations/"
+   },
+   {
+    "text": "Each school uses the district's Student Registration Form, which asks for the child's legal name, birth date, home and mailing addresses, home language, doctor and medical (care card) number, allergies or other health needs, two emergency contacts, and details for each parent or guardian. A parent or guardian signs it to confirm they are the child's legal parent or guardian.",
+    "source": "https://www.sd51.bc.ca/wp-content/district/registrations/SD51-Elementary-School-Registration-Form.pdf"
+   },
+   {
+    "text": "School registration forms are posted on the school websites. Christina Lake Elementary lists the registration form together with a personal information consent form, a media consent form and a B.C. residency checklist.",
+    "source": "https://cles.sd51.bc.ca/"
+   },
+   {
+    "text": "Greenwood Elementary confirms on its own website that it offers kindergarten and that families register by dropping by the school during school hours with the birth certificate and proof of residency.",
+    "source": "https://ges.sd51.bc.ca/"
+   },
+   {
+    "text": "The district office is at 1021 Central Avenue in Grand Forks and is open Monday to Friday, 9 a.m. to 4 p.m.",
+    "source": "https://www.sd51.bc.ca/our-district/registrations/"
    }
   ],
   "documents": [
    {
     "text": "Bring your child's birth certificate and proof of where you live.",
     "source": "https://www.sd51.bc.ca/our-district/registrations/"
+   },
+   {
+    "text": "The registration form has boxes to show you gave the school a copy of the child's birth certificate and care card. If you have court custody papers, give the school office a copy.",
+    "source": "https://www.sd51.bc.ca/wp-content/district/registrations/SD51-Elementary-School-Registration-Form.pdf"
+   },
+   {
+    "text": "The district's B.C. residency checklist lists signs of living in B.C., such as provincial medical coverage, a B.C. driver's licence, a home you own or a long lease, a B.C. tax return, B.C. vehicle registration and Canadian bank accounts.",
+    "source": "https://www.sd51.bc.ca/wp-content/district/registrations/SD51-BC-Residency-Checklist.pdf"
    }
   ],
   "catchment": [
    {
     "text": "Students should attend their local catchment school when possible. Placement elsewhere depends on space, programs and resources, under the School Act and district policy.",
     "source": "https://www.sd51.bc.ca/our-district/registrations/"
+   },
+   {
+    "text": "Under Policy 320, families may register a child at a district school of their choice, but only where there is space. Siblings are placed at the same school where possible.",
+    "source": "https://www.sd51.bc.ca/wp-content/uploads/320-Enrolment-of-Students-and-School-Choice.pdf"
+   },
+   {
+    "text": "Under Policy 320, a family that chooses a school outside its neighbourhood is responsible for getting the child there. Busing may sometimes be offered on existing routes if seats are free.",
+    "source": "https://www.sd51.bc.ca/wp-content/uploads/320-Enrolment-of-Students-and-School-Choice.pdf"
+   },
+   {
+    "text": "Kindergarten to Grade 3 students qualify for the school bus if they live more than 4.0 kilometres from their neighbourhood school, measured from the nearest passable road. Grades 4 to 12 need to live more than 4.8 kilometres away.",
+    "source": "https://www.sd51.bc.ca/wp-content/uploads/Bus-Transportation-Walk-Limits.pdf"
+   },
+   {
+    "text": "Children who live closer than the walk limit may ride as courtesy riders when seats and schedule time allow, but eligible riders always come first.",
+    "source": "https://www.sd51.bc.ca/wp-content/uploads/570-Transportation.pdf"
+   },
+   {
+    "text": "To sign up for the bus, a new rider fills in the Bus Registration/Change Form and the Transportation Protocols Form and gives them to the school secretary. Routes serve areas such as Christina Lake, Grand Forks, Greenwood, Midway, Rock Creek, Beaverdell and Christian Valley.",
+    "source": "https://www.sd51.bc.ca/our-district/transportation/"
    }
   ],
   "catchment_tool": null,
@@ -3026,13 +3374,38 @@
    {
     "text": "For questions, call the district at 250-442-8258.",
     "source": "https://www.sd51.bc.ca/our-district/registrations/"
+   },
+   {
+    "text": "The district runs six elementary schools, two secondary schools, a kindergarten to Grade 9 school and one alternate education centre. The schools listed for younger children are Christina Lake Elementary, Dr. D.A. Perley Elementary and John A. Hutton Elementary in Grand Forks, Greenwood Elementary, West Boundary Elementary in Rock Creek, Beaverdell Elementary and Big White Community School.",
+    "source": "https://www.sd51.bc.ca/our-schools/"
+   },
+   {
+    "text": "School phone numbers listed on their websites: John A. Hutton Elementary in Grand Forks 250-442-8275, Christina Lake Elementary 250-447-9423, Greenwood Elementary 250-445-6616 and West Boundary Elementary in Rock Creek 250-446-2724.",
+    "source": "https://jahes.sd51.bc.ca/"
+   },
+   {
+    "text": "StrongStart runs as early learning centres at Hutton Elementary and the Glanville Centre at Perley Elementary in Grand Forks on weekday mornings and afternoons, and as an outreach program at Christina Lake Elementary on Tuesday and Thursday mornings. The outreach programs at West Boundary, Beaverdell and Greenwood elementary schools are listed as closed for now.",
+    "source": "https://www.sd51.bc.ca/strongstart/"
+   },
+   {
+    "text": "StrongStart needs a registration form, which you can return to any district StrongStart program. If you are still waiting for a birth certificate or B.C. medical card, staff can hold your form.",
+    "source": "https://www.sd51.bc.ca/strongstart/"
+   },
+   {
+    "text": "An Interior Health letter for kindergarten families, posted by Greenwood Elementary, asks parents to make sure their child has the school-entry booster shots, to check immunization records through Health Gateway, and to tell the school about serious medical conditions such as allergies, seizures or diabetes.",
+    "source": "https://ges.sd51.bc.ca/wp-content/uploads/Kindergarten-letter-2024.pdf"
+   },
+   {
+    "text": "The district has a Boundary Indigenous Education advisory with members from the Boundary Métis Association, the Boundary All Nations Indigenous Council and Indigenous parents from each school, and it coordinates Indigenous cultural programs in schools.",
+    "source": "https://www.sd51.bc.ca/boundary-indigenous-education/"
    }
   ],
   "gaps": [
-   "No kindergarten registration dates for 2027-28 (or 2026-27) are posted on the district site.",
-   "No catchment map, school locator or out-of-catchment request process is posted.",
-   "No French immersion or kindergarten choice program was found on the district site.",
-   "Individual school websites were not checked for their own kindergarten dates."
+   "No kindergarten registration dates for 2027-28 (or 2026-27) are posted on the district site or on the school sites read; families register by visiting their school.",
+   "No catchment map or school locator is posted, and the administrative procedure for out-of-catchment requests (deadlines and priority order) is not published.",
+   "No French immersion, Welcome to Kindergarten, Ready Set Learn or before and after school care was found on the district or school pages read.",
+   "The 2027-28 school calendar (first day of school) is not posted; the district's calendar page lists only up to 2026-27.",
+   "Dr. D.A. Perley Elementary and Big White Community School pages did not show grades, kindergarten details or phone numbers."
   ]
  },
  {
@@ -3081,6 +3454,18 @@
    {
     "text": "The district says registration opens on the first school day in February each year for the following September.",
     "source": "https://rupertschools.ca/french-immersion/"
+   },
+   {
+    "text": "Send the completed registration form and supporting documents by email to registration@sd52.bc.ca.",
+    "source": "https://rupertschools.ca/student-registration-2/"
+   },
+   {
+    "text": "Each school has its own registration form on the district's registration page, including Conrad, Lax Kxeen, Pineridge, Port Edward, Roosevelt and Hartley Bay.",
+    "source": "https://rupertschools.ca/student-registration-2/"
+   },
+   {
+    "text": "The district office is at 634 6th Avenue East in Prince Rupert and can be reached at 250-624-6717.",
+    "source": "https://rupertschools.ca/student-registration-2/"
    }
   ],
   "documents": [
@@ -3097,6 +3482,10 @@
    {
     "text": "Register in your catchment area first. Cross-boundary forms are available at all schools and are handed in to the catchment school.",
     "source": "https://rupertschools.ca/wp-content/uploads/2026/01/Kindergarten-Registration-Ad-2026-27.pdf"
+   },
+   {
+    "text": "The catchment map linked from the registration page is titled for the 2011/2012 school year, so confirm your school with the district if you are unsure.",
+    "source": "https://rupertschools.ca/wp-content/uploads/2024/09/catchment-area-boundaries.pdf"
    }
   ],
   "catchment_tool": "https://rupertschools.ca/wp-content/uploads/2024/09/catchment-area-boundaries.pdf",
@@ -3110,11 +3499,49 @@
     "source": "https://rupertschools.ca/wp-content/uploads/2026/01/Kindergarten-Registration-Ad-2026-27.pdf"
    }
   ],
-  "notes": [],
+  "notes": [
+   {
+    "text": "Conrad Elementary can be reached at 250-624-4935.",
+    "source": "https://studentsuccess.gov.bc.ca/school/05252003"
+   },
+   {
+    "text": "Lax Kxeen Elementary can be reached at 250-624-6218.",
+    "source": "https://studentsuccess.gov.bc.ca/school/05252019"
+   },
+   {
+    "text": "Pineridge Elementary can be reached at 250-627-7054.",
+    "source": "https://studentsuccess.gov.bc.ca/school/05252014"
+   },
+   {
+    "text": "Roosevelt Park Elementary can be reached at 250-624-6126.",
+    "source": "https://studentsuccess.gov.bc.ca/school/05252006"
+   },
+   {
+    "text": "Port Edward Elementary can be reached at 250-628-3551.",
+    "source": "https://studentsuccess.gov.bc.ca/school/05252005"
+   },
+   {
+    "text": "Hartley Bay Elementary Junior Secondary can be reached at 250-841-2511.",
+    "source": "https://studentsuccess.gov.bc.ca/school/05252017"
+   },
+   {
+    "text": "Free StrongStart programs for children from birth to age five run Monday to Friday mornings (9 to 11:30 a.m.) at Conrad and Pineridge, Monday to Friday afternoons (1 to 3:30 p.m.) at Lax Kxeen and Rupert Square, and Tuesday to Thursday from 9:30 a.m. at École Roosevelt Park Community School.",
+    "source": "https://rupertschools.ca/early-learning/"
+   },
+   {
+    "text": "In June 2025 the district asked families for interest in a child care program at Port Edward Community School for children aged three to ten, open 7:30 a.m. to 5 p.m. on school days, with the start date to be set if enough families sign up.",
+    "source": "https://rupertschools.ca/wp-content/uploads/2025/06/Child-Care-Program-in-Port-Edward.pdf"
+   },
+   {
+    "text": "The district is also planning a new child care centre in Prince Rupert and held a public information session on April 28, 2026.",
+    "source": "https://rupertschools.ca/prince-rupert-childcare-support/"
+   }
+  ],
   "gaps": [
-   "Kindergarten registration dates for 2027-28 are not posted yet. The latest notice is for 2026-27. The district says registration opens on the first school day in February each year, which would point to early February 2027, but no 2027 date is posted.",
+   "Kindergarten registration dates for 2027-28 are not posted yet. The registration page, read live on December 22, 2026, still points to the 2026-27 notice. The district says registration opens on the first school day in February each year, which would point to early February 2027, but no 2027 date is posted.",
    "No French immersion lottery is described.",
-   "The registration page could only be read from a stored copy dated December 16, 2026."
+   "The catchment map is titled for 2011/2012 and has no street list.",
+   "No gradual entry, Welcome to Kindergarten or bus information for kindergarten was found."
   ]
  },
  {
@@ -3139,7 +3566,7 @@
   "eligibility": [
    {
     "text": "Children born in 2022, who will be five by December 31, 2027, can start full day kindergarten in September 2027.",
-    "source": "https://www.sd53.bc.ca/student-registration"
+    "source": "https://www.sd53.bc.ca/documents/51788ee2-ebaf-495f-ad87-7bfc69e3d715/Kindergarten-Registration-2027.pdf?fingerprint=ppb20261209230403"
    },
    {
     "text": "Parents may delay kindergarten by one year, but they still need to register the child in the following school year.",
@@ -3154,18 +3581,54 @@
    {
     "text": "Kindergarten spaces may be limited and are filled first come, first served, so registering early matters.",
     "source": "https://www.sd53.bc.ca/documents/51788ee2-ebaf-495f-ad87-7bfc69e3d715/Kindergarten-Registration-2027.pdf?fingerprint=ppb20261209230403"
+   },
+   {
+    "text": "School phone numbers for kindergarten registration are Cawston Primary 250-485-4434, Okanagan Falls Elementary 250-497-5414, Oliver Elementary 250-498-3468, Tuc-El-Nuit Elementary 250-498-3415, Osoyoos Elementary 250-485-4444 and YouLearn 250-498-4597.",
+    "source": "https://www.sd53.bc.ca/documents/51788ee2-ebaf-495f-ad87-7bfc69e3d715/Kindergarten-Registration-2027.pdf?fingerprint=ppb20261209230403"
+   },
+   {
+    "text": "The district posts a Student Registration Form on its registration page. Families who live outside the district send the completed form to general@sd53.bc.ca.",
+    "source": "https://www.sd53.bc.ca/student-registration"
+   },
+   {
+    "text": "Registration closes on March 12, 2027, the Friday before spring break, which runs from March 15 to 29, 2027.",
+    "source": "https://www.sd53.bc.ca/documents/9bb13a91-9e4d-410f-b15d-adaf22cc1d4d/2026-27-School-Calendar.pdf?fingerprint=ppb20260313164115"
    }
   ],
   "documents": [
    {
     "text": "Bring the child's birth certificate, the child's medical card and proof of where you live.",
     "source": "https://www.sd53.bc.ca/documents/51788ee2-ebaf-495f-ad87-7bfc69e3d715/Kindergarten-Registration-2027.pdf?fingerprint=ppb20261209230403"
+   },
+   {
+    "text": "The district's registration page also asks families to have the child's birth certificate and medical card ready when they contact the school.",
+    "source": "https://www.sd53.bc.ca/student-registration"
    }
   ],
   "catchment": [
    {
     "text": "The district has a policy on school catchment areas and student placement (Policy F-6) linked from its registration page. There is no online school locator; families can see the list of schools on the Our Schools page or call the district office at 250-498-3481.",
     "source": "https://www.sd53.bc.ca/student-registration"
+   },
+   {
+    "text": "Under the School Act, families may ask to enrol a child at any district school if there is space in that grade. For Grades 1 to 12, the district asks that registrations or school changes for the next school year be made by April 1. After that, places go first to catchment children who attended the school the year before, then other catchment children, then children from outside the catchment, then children from outside the district.",
+    "source": "https://www.sd53.bc.ca/student-registration"
+   },
+   {
+    "text": "The school bus walk limit is 3.2 kilometres. Children who live closer than that to the school they attend cannot ride the bus.",
+    "source": "https://www.sd53.bc.ca/student-transportation"
+   },
+   {
+    "text": "Children who attend a school of choice outside their catchment can ride only as courtesy riders, which comes with some limits.",
+    "source": "https://www.sd53.bc.ca/student-transportation"
+   },
+   {
+    "text": "Families register for the bus, or report a change of address, with the district's online bus registration form. Questions go to transportation@sd53.bc.ca or 250-498-3481.",
+    "source": "https://www.sd53.bc.ca/student-transportation"
+   },
+   {
+    "text": "The district posts walk limit maps for Cawston and Keremeos, Okanagan Falls, Oliver and Osoyoos that show the areas around each school where children are not eligible for the bus.",
+    "source": "https://www.sd53.bc.ca/student-walk-limit-maps"
    }
   ],
   "catchment_tool": null,
@@ -3179,12 +3642,45 @@
    {
     "text": "YouLearn, the district's online learning school, is listed as a kindergarten registration option.",
     "source": "https://www.sd53.bc.ca/documents/51788ee2-ebaf-495f-ad87-7bfc69e3d715/Kindergarten-Registration-2027.pdf?fingerprint=ppb20261209230403"
+   },
+   {
+    "text": "StrongStart early learning centres run at Oliver Elementary, Okanagan Falls Elementary and Osoyoos Elementary.",
+    "source": "https://www.sd53.bc.ca/strongstart"
+   },
+   {
+    "text": "Osoyoos Elementary offers Just B4, a free preschool program for four-year-olds. Call 250-485-4444.",
+    "source": "https://www.sd53.bc.ca/early-years-community-information"
+   },
+   {
+    "text": "Seamless Day before and after school care for young students is offered at Oliver Elementary (250-498-3468) and Osoyoos Elementary (250-485-4444).",
+    "source": "https://www.sd53.bc.ca/early-years-community-information"
+   },
+   {
+    "text": "Other preschool and child care options listed by the district include a preschool, child care centre and after school program at Tuc-el-Nuit, a OneSky preschool at Cawston Primary, Oliver Elementary Preschool, Inkameep Preschool and Day Care Centre, and Head Start at Senpaq'cin for First Nations children.",
+    "source": "https://www.sd53.bc.ca/early-years-community-information"
+   },
+   {
+    "text": "The district's early learning page also lists Ready, Set, Learn, Young Explorers and a travelling library van that brings books to rural communities.",
+    "source": "https://www.sd53.bc.ca/early-learning"
+   },
+   {
+    "text": "Schools serve Cawston, Keremeos, Okanagan Falls, Oliver and Osoyoos. Similkameen Elementary Secondary in Keremeos can be reached at 250-499-2727.",
+    "source": "https://www.sd53.bc.ca/our-schools"
+   },
+   {
+    "text": "For 2026-27, schools opened on September 8, 2026, and the last day of classes is June 29, 2027. The 2027-28 calendar is not posted yet.",
+    "source": "https://www.sd53.bc.ca/documents/9bb13a91-9e4d-410f-b15d-adaf22cc1d4d/2026-27-School-Calendar.pdf?fingerprint=ppb20260313164115"
    }
   ],
   "gaps": [
-   "Out-of-catchment rules and dates could not be read; the district's catchment and placement policy file could not be opened.",
+   "Out-of-catchment rules in Policy F-6 could not be read; the policy file blocks automated reading. The general school-choice rules on the registration page are included instead.",
    "The registration notice does not say whether registration is online, by form or in person; it says to contact the local school.",
-   "No kindergarten information session dates were found."
+   "No kindergarten information session, Welcome to Kindergarten event or gradual entry dates were found.",
+   "No school catchment map or locator was found; the district posts only bus walk limit maps, and its boundary map file could not be read.",
+   "The district's Our Schools page lists Cawston Primary at 250-499-5617, while the 2027 registration notice lists 250-485-4434; families may want to check.",
+   "It is not stated whether Similkameen Elementary Secondary in Keremeos takes kindergarten registrations; it is not on the 2027 notice's school list.",
+   "StrongStart days and times are not listed on the district page, and the early years page lists StrongStart only at Oliver and Osoyoos while the StrongStart page also lists Okanagan Falls.",
+   "No Indigenous language program for young children was described on the district's Indigenous education page."
   ]
  },
  {
@@ -3219,6 +3715,10 @@
    {
     "text": "Children who will be five on or before December 31, 2027 can register for kindergarten in 2027-28, which covers children born in 2022.",
     "source": "https://mme.sd54.bc.ca/kindergarten/"
+   },
+   {
+    "text": "Kindergarten is full day across B.C. Parents may choose to wait a year before enrolling a five-year-old, but a child must be registered for school or homeschooling by the calendar year they turn six. The ministry suggests talking it over with the school principal.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "how": [
@@ -3233,18 +3733,58 @@
    {
     "text": "The district uses one fillable kindergarten registration form for its schools, linked from the district's French immersion page and from school pages.",
     "source": "https://www.sd54.bc.ca/french-immersion/"
+   },
+   {
+    "text": "At Walnut Park Elementary in Smithers, download the fillable kindergarten form, fill it in on screen or by hand, and email it to wpsoffice@sd54.bc.ca. Families without a computer can call 250-847-4464 to have a package mailed or to book an appointment.",
+    "source": "https://wps.sd54.bc.ca/wp-content/uploads/2025/12/Registration_form_instructions_for_WPS_websites.pdf"
+   },
+   {
+    "text": "Telkwa Elementary links the same kindergarten registration form from its website. Contact the school at 250-846-5851 or teloffice@sd54.bc.ca.",
+    "source": "https://tel.sd54.bc.ca/"
+   },
+   {
+    "text": "Silverthorne Elementary's completed forms go by email to siloffice@sd54.bc.ca.",
+    "source": "https://sil.sd54.bc.ca/student-registrations/"
+   },
+   {
+    "text": "Muheim Memorial Élémentaire's office can be reached at 250-847-2688 or mmeoffice@sd54.bc.ca.",
+    "source": "https://mme.sd54.bc.ca/kindergarten/"
+   },
+   {
+    "text": "Every child who rides a school bus must be registered with the district's bus registration form, handed in at the start of each school year and whenever something changes. Children under 18 kilograms (40 pounds) must travel in a car seat and cannot ride the bus.",
+    "source": "https://www.sd54.bc.ca/bus-registration/"
    }
   ],
   "documents": [
    {
     "text": "Muheim asks families to bring the child's physical birth certificate and BC Care Card number.",
     "source": "https://mme.sd54.bc.ca/kindergarten/"
+   },
+   {
+    "text": "District policy says schools must keep a copy of the child's birth certificate and proof that the family lives in B.C., using at least two items such as a B.C. driver's licence or vehicle registration, proof of owning or renting a home, or proof of local work. Families who are not Canadian citizens need extra papers that depend on their status.",
+    "source": "https://www.sd54.bc.ca/wp-content/uploads/2026/03/6.600-Ordinarily-Resident.pdf"
+   },
+   {
+    "text": "The registration form asks for the child's Personal Health Number, any custody orders, health alerts and medications, and whether the child needs the bus.",
+    "source": "https://www.sd54.bc.ca/wp-content/uploads/2025/12/SD54-Kindergarten-Registration-Form-Fillable-2025.pdf"
    }
   ],
   "catchment": [
    {
     "text": "The district site has a district map of its schools, but no catchment rules or out-of-catchment dates were found. Families should contact the nearest school or the district office at 250-877-6820.",
     "source": "https://www.sd54.bc.ca/french-immersion/"
+   },
+   {
+    "text": "Walnut Park Elementary in Smithers teaches kindergarten to Grade 7 and is at 4092 Mountainview Drive (250-847-4464).",
+    "source": "https://www.sd54.bc.ca/walnut-park-elementary-school/"
+   },
+   {
+    "text": "Telkwa Elementary teaches kindergarten to Grade 7 and is at 1000 Hankin Avenue in Telkwa (250-846-5851).",
+    "source": "https://www.sd54.bc.ca/telkwa-elementary-school/"
+   },
+   {
+    "text": "In Houston, kindergarten is at Silverthorne Elementary, a kindergarten to Grade 3 school at 3455 13th Avenue (250-845-2228). Twain Sullivan Elementary in Houston teaches Grades 4 to 7.",
+    "source": "https://www.sd54.bc.ca/silverthorne-elementary-school/"
    }
   ],
   "catchment_tool": "https://www.sd54.bc.ca/district-map/",
@@ -3256,13 +3796,36 @@
    {
     "text": "Seats are limited and new students get in by lottery. Siblings of current students get a seat automatically. Register during the week of January 11 to 15, 2027, and any draw happens by January 31.",
     "source": "https://mme.sd54.bc.ca/kindergarten/"
+   },
+   {
+    "text": "In early French immersion at Muheim, kindergarten to Grade 3 is taught in French, with some English used early in kindergarten. From Grade 4 to Grade 7, about 80 percent of teaching is in French.",
+    "source": "https://www.sd54.bc.ca/french-immersion/"
+   },
+   {
+    "text": "Muheim offers both an English full day kindergarten and a French immersion full day kindergarten.",
+    "source": "https://mme.sd54.bc.ca/kindergarten/"
    }
   ],
-  "notes": [],
+  "notes": [
+   {
+    "text": "StrongStart at Telkwa Elementary is a free drop-in for preschool children with a parent or caregiver, Monday to Thursday from 9 a.m. to 11:30 a.m. Bring a copy of the birth certificate on the first visit.",
+    "source": "https://tel.sd54.bc.ca/strongstart/"
+   },
+   {
+    "text": "Just B4 at Silverthorne Elementary in Houston, run with Houston Link to Learning, is for four- and five-year-olds starting kindergarten the next fall. Families apply to enrol.",
+    "source": "https://www.sd54.bc.ca/early-learning/"
+   },
+   {
+    "text": "Walnut Park Elementary runs an Indigenous Pre-K program for Indigenous children starting kindergarten in the fall who have not been to daycare or preschool.",
+    "source": "https://www.sd54.bc.ca/early-learning/"
+   }
+  ],
   "gaps": [
    "Only Muheim Memorial Élémentaire has posted 2027-28 kindergarten registration dates. No district-wide kindergarten registration page or dates were found.",
-   "Other schools' registration pages (Telkwa, Houston, Silverthorne) give no dates.",
+   "Walnut Park, Telkwa and Silverthorne give no 2027-28 dates; their forms are labelled 2025.",
    "No catchment rules, out-of-catchment process or school locator were found. The district map is the closest tool.",
+   "No bus distance rules or kindergarten rider rules were found.",
+   "No Welcome to Kindergarten event was found, and StrongStart details were only found for Telkwa.",
    "The district's French immersion page could only be read from a stored copy dated October 7, 2026."
   ]
  },
@@ -3499,6 +4062,18 @@
    {
     "text": "Last year's package from Parkland Elementary asked families to return the BC Student Information Verification Form to the school office in person or by email.",
     "source": "https://www.sd59.bc.ca/sites/default/files/2026-01/Kindergarten%20Registration%20Package.pdf"
+   },
+   {
+    "text": "If your catchment school is full, the principal first looks at reorganizing classes. If there is still no room, your child goes on a waiting list. Registrations made over the summer are placed in September in the order they were received.",
+    "source": "https://www.sd59.bc.ca/sites/default/files/article/4000%20Admissions-Entrance%20Guidelines_0.pdf"
+   },
+   {
+    "text": "Elementary schools are listed by area: Canalta, Crescent Park, Devereaux, École Frank Ross, McLeod, Parkland, Peace View, Pouce Coupe, South Peace Elementary and Tremblay in Dawson Creek and area; Don Titus Montessori, Little Prairie, Moberly Lake and Windrem in Chetwynd; and Tumbler Ridge Elementary.",
+    "source": "https://www.sd59.bc.ca/schools"
+   },
+   {
+    "text": "School phone numbers include Canalta 250-782-8403, Crescent Park 250-782-8412, Devereaux 250-843-7300, École Frank Ross 250-782-5206, McLeod 250-843-7374, Parkland 250-843-7777, Peace View 250-789-2280, Pouce Coupe 250-786-5314, South Peace Elementary 778-299-2037, Tremblay 250-782-8147, Don Titus Montessori 250-788-2531, Little Prairie 250-788-1924, Moberly Lake 250-788-2574, Windrem 250-788-2528 and Tumbler Ridge Elementary 250-242-5281.",
+    "source": "https://www.sd59.bc.ca/schools"
    }
   ],
   "documents": [
@@ -3509,12 +4084,48 @@
    {
     "text": "Last year's Parkland Elementary package also asked for proof of home address, such as a utility bill or a document showing the 911 address, copies of any court orders, and proof of B.C. residency for a parent who lives at a different address.",
     "source": "https://www.sd59.bc.ca/sites/default/files/2026-01/Kindergarten%20Registration%20Package.pdf"
+   },
+   {
+    "text": "The district's admission guidelines accept a current utility bill showing your name and address, or a BC Care Card, as proof of B.C. residency. A guardian needs a court order or notarized guardianship document as well as proof of their own B.C. residency.",
+    "source": "https://www.sd59.bc.ca/sites/default/files/article/4000%20Admissions-Entrance%20Guidelines_0.pdf"
    }
   ],
   "catchment": [
    {
     "text": "Use the district's interactive catchment map to find your school, or call the board office at 250-782-8571.",
     "source": "https://www.sd59.bc.ca/family/kindergarten-registration"
+   },
+   {
+    "text": "Dawson Creek Secondary takes students from Canalta, Crescent Park, Devereaux, École Frank Ross, McLeod, Parkland, Pouce Coupe and Tremblay elementary schools. Chetwynd Secondary takes students from Don Titus Montessori, Little Prairie, Moberly Lake and Windrem. Tumbler Ridge Secondary takes students from Tumbler Ridge Elementary.",
+    "source": "https://www.sd59.bc.ca/family/catchment-areas"
+   },
+   {
+    "text": "To attend a school outside your catchment, pick up an Out of Catchment Area Application form at your catchment school, write down your reasons, and send it to the superintendent. It is approved only if the other school has room after all its catchment students are placed and there is no extra cost to the district. A decision may not come until September 30.",
+    "source": "https://www.sd59.bc.ca/sites/default/files/article/4000%20Admissions-Entrance%20Guidelines_0.pdf"
+   },
+   {
+    "text": "Elementary principals try to place brothers and sisters at the same school.",
+    "source": "https://www.sd59.bc.ca/sites/default/files/article/4000%20Admissions-Entrance%20Guidelines_0.pdf"
+   },
+   {
+    "text": "The district does not bus children to a school outside their catchment. Parents drive them or use existing bus routes under the usual rules.",
+    "source": "https://www.sd59.bc.ca/sites/default/files/article/4000%20Admissions-Entrance%20Guidelines_0.pdf"
+   },
+   {
+    "text": "To qualify for the school bus, a child must live outside city limits and more than 800 metres from their catchment school, measured to the nearest bus route on public roads. Children inside city limits generally do not qualify.",
+    "source": "https://www.sd59.bc.ca/sites/default/files/2023-05/6070%20%20School%20Bus%20Transportation-SEPT2020.pdf"
+   },
+   {
+    "text": "Kindergarten to Grade 4 children must be walked to and from the bus stop by a parent or an older brother or sister. In the afternoon, a young child is let off only if an older sibling is with them or the driver can see an adult waiting.",
+    "source": "https://www.sd59.bc.ca/family/buses"
+   },
+   {
+    "text": "Families get their child's bus details through the My Ride K-12 app. For bus questions call the transportation office at 250-782-2106, or the bus information line at 250-782-1061. In the Chetwynd area, call Standard Bus at 250-788-2415.",
+    "source": "https://www.sd59.bc.ca/family/buses"
+   },
+   {
+    "text": "If an eligible child cannot be given bus service, for example because a route cannot be extended, parents may apply for a per-kilometre transportation allowance. The policy notes kindergarten children may qualify for this allowance.",
+    "source": "https://www.sd59.bc.ca/sites/default/files/2023-05/6070%20%20School%20Bus%20Transportation-SEPT2020.pdf"
    }
   ],
   "catchment_tool": "https://www.sd59.bc.ca/family/catchment-areas",
@@ -3526,6 +4137,18 @@
    {
     "text": "Montessori is offered at Don Titus Elementary.",
     "source": "https://www.sd59.bc.ca/family/kindergarten-registration"
+   },
+   {
+    "text": "French immersion places are first come, first served, within enrolment limits set by the superintendent. Children with a brother or sister already in French immersion, and Francophone children, get preference.",
+    "source": "https://www.sd59.bc.ca/sites/default/files/article/4000%20Admissions-Entrance%20Guidelines_0.pdf"
+   },
+   {
+    "text": "In French immersion, children are taught in French only until Grade 3, with some English allowed early in kindergarten. Any district resident can join if the program is offered in their community.",
+    "source": "https://www.sd59.bc.ca/programs/french-immersion"
+   },
+   {
+    "text": "Don Titus Montessori is in Chetwynd at 5304 47th Avenue NW and can be reached at 250-788-2531. Montessori classes use multi-age groups and let children work at their own pace.",
+    "source": "https://www.sd59.bc.ca/schools/don-titus-montessori"
    }
   ],
   "notes": [
@@ -3536,12 +4159,31 @@
    {
     "text": "Last year, Kindergarten Health Days for first school shots, dental and hearing checks were held on May 7 and 8, 2026 at the Dawson Creek Health Unit, booked by calling 250-719-6500.",
     "source": "https://www.sd59.bc.ca/sites/default/files/2026-01/Kindergarten%20Registration%20Package.pdf"
+   },
+   {
+    "text": "Welcome to Kindergarten is held in the spring before kindergarten at each neighbourhood school. Children aged four and five come with a parent or caregiver and take home a bag of early learning materials. Ask your local elementary school for the date and time.",
+    "source": "https://www.sd59.bc.ca/strongstart/transitioning-to-kindergarten"
+   },
+   {
+    "text": "Free StrongStart drop-in programs for children from birth to five run Monday to Friday mornings at Tremblay Elementary, a Dawson Creek centre on 15th Street (which also runs Tuesday to Thursday afternoons), Windrem Elementary in Chetwynd and a Tumbler Ridge centre on Main Street. Devereaux Elementary in Arras runs Monday and Wednesday mornings, and Parkland Elementary in Farmington and McLeod Elementary in Progress run Tuesday and Thursday mornings.",
+    "source": "https://www.sd59.bc.ca/strongstart"
+   },
+   {
+    "text": "The district is building two new child care centres, one in Dawson Creek and one in Tumbler Ridge, adding 74 child care spaces. No opening date is posted.",
+    "source": "https://www.sd59.bc.ca/district/capital-projects/child-care-facilities"
+   },
+   {
+    "text": "The district also offers Primary Project and Reading Recovery to support young learners.",
+    "source": "https://www.sd59.bc.ca/family/kindergarten-registration"
    }
   ],
   "gaps": [
-   "No kindergarten registration dates are posted for 2027-28, and the district page gives no dates for any year.",
-   "No French immersion or Montessori application dates or lottery rules were found.",
-   "No out-of-catchment rules were found on the pages read."
+   "No kindergarten registration dates are posted for 2027-28, and the district page gives no dates for any year; families are told to call their school because some register only on certain days.",
+   "No French immersion or Montessori application dates were found; French immersion is first come, first served, but no opening date for registrations is posted.",
+   "No date is posted for Welcome to Kindergarten; schools set their own spring dates.",
+   "The 2027-28 school calendar is not posted.",
+   "The district's admission guidelines and bus policy are older documents (the bus policy is dated September 2020), and the bus page is inconsistent about whether the adult-at-the-stop rule covers up to Grade 4 or Grade 5.",
+   "Before and after school care at schools was not found; the new child care centres have no opening date."
   ]
  },
  {
@@ -4006,6 +4648,10 @@
    {
     "text": "Full day Kindergarten starting in September is open to children who turn five on or before December 31 of that year. For September 2027 that means children born in 2022.",
     "source": "https://www.sd64.bc.ca/student-registration"
+   },
+   {
+    "text": "The province says children must be registered for school or homeschooling by the calendar year they turn six. Parents who want to wait a year before kindergarten should talk with the school principal about the best placement.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "how": [
@@ -4016,12 +4662,20 @@
    {
     "text": "Last year the district asked families to contact their local school by February 15 to register for Kindergarten.",
     "source": "https://www.sd64.bc.ca/registration-is-open-.7259"
+   },
+   {
+    "text": "The district office is at 112 Rainbow Road on Salt Spring Island and can be reached at 250-537-5548.",
+    "source": "https://www.sd64.bc.ca/student-registration"
    }
   ],
   "documents": [
    {
     "text": "Bring proof of your child's birth date and citizenship status, such as a birth certificate, passport or Landed Immigrant authorization, plus proof of where you live and your child's B.C. Care Card.",
     "source": "https://www.sd64.bc.ca/student-registration"
+   },
+   {
+    "text": "The province's kindergarten page also lists the child's immunization record, so bring it if you have it.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "catchment": [
@@ -4032,6 +4686,10 @@
    {
     "text": "To attend a school outside your catchment, fill in a cross-boundary request form every year, get your catchment school principal's signature, then hand it to the school you want. The deadline is February 15. Placement depends on space, and transportation is not guaranteed.",
     "source": "https://www.sd64.bc.ca/student-registration"
+   },
+   {
+    "text": "The Transportation Department can be reached at 250-537-5723 or transportation@sd64.org. Bus registration after the yearly window costs a $75 late fee, but students new to the district do not pay it and can email the department for help.",
+    "source": "https://www.sd64.bc.ca/transportation"
    }
   ],
   "catchment_tool": "https://media.sd64.bc.ca/media/Default/medialib/download-the-map.fa6435736.png",
@@ -4048,11 +4706,61 @@
    {
     "text": "The SEEC program on Saturna Island needs extra application information.",
     "source": "https://www.sd64.bc.ca/student-registration"
+   },
+   {
+    "text": "The province's school directory lists these district schools with kindergarten: Fernwood Elementary, Fulford Community Elementary and Salt Spring Elementary on Salt Spring Island, Galiano Community School, Mayne Island School and Pender Islands Elementary Secondary.",
+    "source": "https://studentsuccess.gov.bc.ca/schools/in-school-district/064"
+   },
+   {
+    "text": "Fernwood Elementary can be reached at 250-537-9332.",
+    "source": "https://studentsuccess.gov.bc.ca/school/06464007"
+   },
+   {
+    "text": "Fulford Community Elementary can be reached at 250-653-9223.",
+    "source": "https://studentsuccess.gov.bc.ca/school/06464009"
+   },
+   {
+    "text": "Salt Spring Elementary can be reached at 250-537-9928.",
+    "source": "https://studentsuccess.gov.bc.ca/school/06464002"
+   },
+   {
+    "text": "Galiano Community School can be reached at 250-539-2261.",
+    "source": "https://studentsuccess.gov.bc.ca/school/06464005"
+   },
+   {
+    "text": "Mayne Island School can be reached at 250-539-2371.",
+    "source": "https://studentsuccess.gov.bc.ca/school/06464003"
+   },
+   {
+    "text": "Pender Islands Elementary Secondary can be reached at 250-629-3711.",
+    "source": "https://studentsuccess.gov.bc.ca/school/06464008"
+   },
+   {
+    "text": "StrongStart is a free drop-in program for children from birth to age five with a parent or caregiver. It runs October to June at Fulford, Salt Spring Elementary, Fernwood, Galiano, Mayne Island, Pender Islands and Saturna schools; call the school for days and times.",
+    "source": "https://www.sd64.bc.ca/early-learning"
+   },
+   {
+    "text": "In September, StrongStart sites close and their facilitators work in kindergarten classrooms to help children settle in.",
+    "source": "https://www.sd64.bc.ca/early-learning"
+   },
+   {
+    "text": "Elementary schools hold Ready, Set, Learn events for children aged three to five and their families, and each school runs its own Welcome to Kindergarten event for incoming families.",
+    "source": "https://www.sd64.bc.ca/early-learning"
+   },
+   {
+    "text": "Fulford Community School is piloting Seamless Day Kindergarten, which offers before and after school care in the kindergarten classroom with teachers and early childhood educators.",
+    "source": "https://www.sd64.bc.ca/early-learning"
+   },
+   {
+    "text": "The board is consulting on a draft 2027-28 school calendar, with feedback open until January 4, 2027.",
+    "source": "https://www.sd64.bc.ca/draft-instructional-calendars-for-consultation"
    }
   ],
   "gaps": [
    "No Kindergarten registration notice for 2027-28 (children born in 2022) was posted on the district site as of December 22, 2026. Last year's notice went up January 21, 2026, with a February 15 date.",
-   "The district's kindergarten registration page is out of date (it still describes September 2024 entry)."
+   "The district's kindergarten registration page is out of date (it still describes September 2024 entry).",
+   "The 2027-28 school calendar is still a draft, so the first day of school and any gradual entry dates for September 2027 are not set.",
+   "No list of which kindergarten classes have space, and no gradual entry information, was found."
   ]
  },
  {
@@ -4719,6 +5427,10 @@
    {
     "text": "Provincially, children can start kindergarten in September of the year they turn five, and must be registered for school or homeschooling by the year they turn six.",
     "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "The registration pages of David Stoddart School, George M. Murray Elementary, Gold Bridge Community School and Kumsheen ShchEma-meet School also still show the age rule for last year's class (five by December 31, 2026). For September 2027 the same rule means children born in 2022.",
+    "source": "https://www.dss.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168495&type=d&pREC_ID=1397296"
    }
   ],
   "how": [
@@ -4727,12 +5439,32 @@
     "source": "https://www.as.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168487&type=d&pREC_ID=1397254"
    },
    {
-    "text": "Cayoosh Elementary in Lillooet uses the same process: a student registration form with documents, returned in person, by mail, by email or by fax.",
-    "source": "https://www.cye.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168486&type=d&pREC_ID=1397271"
+    "text": "In Lillooet, kindergarten is at George M. Murray Elementary, a kindergarten to Grade 2 school. Families fill in the student registration form, attach the documents, and return it in person at 281 Hollywood Crescent, by mail, by email or by fax. The school can be reached at 250-256-7543.",
+    "source": "https://www.gmme.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168501&type=d&pREC_ID=1397328"
    },
    {
     "text": "The district office in Ashcroft can be reached at 250-453-9101 or toll free at 1-855-453-9101.",
     "source": "https://www.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168473&type=d&pREC_ID=1397179"
+   },
+   {
+    "text": "In Clinton, register at David Stoddart School, 1203 Cariboo Avenue, in person, by mail to PO Box 129, by email or by fax. The school can be reached at 250-459-2219. If your child went to another school or program before, also fill in the Request for Student Records form.",
+    "source": "https://www.dss.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168495&type=d&pREC_ID=1397296"
+   },
+   {
+    "text": "Cache Creek Elementary is a kindergarten to Grade 7 school serving Cache Creek, Ashcroft, Bonaparte, Walhachin, Loon Lake, Pavilion and Marble Canyon. The school is at 1260 Highway 97 and can be reached at 250-457-6248.",
+    "source": "http://www.cce.sd74.bc.ca/"
+   },
+   {
+    "text": "Desert Sands Community School in Ashcroft teaches kindergarten to Grade 12. It is at 435 Ranch Road and can be reached at 250-453-9144.",
+    "source": "http://www.as.sd74.bc.ca/"
+   },
+   {
+    "text": "In Gold Bridge, return the registration form and documents in person at 157 Haylmore Avenue, by mail, by email or by fax. Questions go to 250-256-4212.",
+    "source": "https://www.gbc.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168505&type=d&pREC_ID=1397348"
+   },
+   {
+    "text": "In Lytton, Kumsheen ShchEma-meet School takes kindergarten registrations with the same form and documents, returned in person at 365 Highway 1, by mail to PO Box 60, by email or by fax. The school can be reached at 778-254-7334.",
+    "source": "https://www.ks.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168566&type=d&pREC_ID=1397397"
    }
   ],
   "documents": [
@@ -4741,20 +5473,55 @@
     "source": "https://www.as.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168487&type=d&pREC_ID=1397254"
    }
   ],
-  "catchment": [],
+  "catchment": [
+   {
+    "text": "For questions about the school bus, call the district transportation line at 250-453-9151, extension 217. Bus alerts come through each school's AppAzur app.",
+    "source": "https://www.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168476&type=d&pREC_ID=1397183"
+   },
+   {
+    "text": "District bus routes for 2026-27 serve communities around Lytton (including Kanaka Bar, Spences Bridge and the Westside), Ashcroft and Cache Creek (including Walhachin, Hat Creek, Marble Canyon, Loon Lake and 20 Mile), Clinton (including Chasm), and Lillooet (including Yalakom, Bridge River, Texas Creek, Fountain Valley and Marble Canyon).",
+    "source": "https://www.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168476&type=d&pREC_ID=1397183"
+   }
+  ],
   "catchment_tool": null,
   "french": [],
   "notes": [
    {
     "text": "The district runs early learning and before and after school care, including programs in Ashcroft and at Cayoosh Elementary in Lillooet, with their own registration forms.",
     "source": "https://www.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168473&type=d&pREC_ID=1397179"
+   },
+   {
+    "text": "Desert Sands Community School in Ashcroft runs a free StrongStart drop-in for children from birth to five with an adult, Monday to Friday, 9 a.m. to 1 p.m. You fill in a form on your first day and bring proof of your child's identity, such as a birth certificate or passport.",
+    "source": "https://www.as.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168490&type=d&pREC_ID=1397264"
+   },
+   {
+    "text": "David Stoddart School in Clinton runs a free StrongStart drop-in for children from birth to five with an adult, Monday to Friday, 8:45 a.m. to 12:45 p.m., to help them get ready for kindergarten.",
+    "source": "https://www.dss.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168500&type=d&pREC_ID=1397311"
+   },
+   {
+    "text": "George M. Murray Elementary in Lillooet has a before and after school program with its own registration form and fee schedule.",
+    "source": "https://www.gmme.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168503&type=d&pREC_ID=1397335"
+   },
+   {
+    "text": "Cayoosh Elementary in Lillooet teaches Grades 3 to 7, so Lillooet kindergarten children start at George M. Murray Elementary. Both schools serve Lillooet and the nearby communities of T'it'q'et, Xwisten, Xaxli'p, Ts'kw'aylaxw and Sekw'el'was.",
+    "source": "http://www.cye.sd74.bc.ca/"
+   },
+   {
+    "text": "David Stoddart School in Clinton has an Indigenous support worker, and about half of its students have Indigenous ancestry, including families from the High Bar, Whispering Pines, Bonaparte and Canoe Creek bands.",
+    "source": "http://www.dss.sd74.bc.ca/"
+   },
+   {
+    "text": "The district posts a 2026-27 district calendar, an Ashcroft early learning registration form and a before and after school care registration form on its families page.",
+    "source": "https://www.sd74.bc.ca/apps/pages/index.jsp?uREC_ID=1168473&type=d&pREC_ID=1397179"
    }
   ],
   "gaps": [
-   "No kindergarten registration dates for 2027-28 (or 2026-27) are posted on the district or school pages read.",
-   "The district site has no kindergarten page, catchment map or school locator.",
-   "No French immersion or other choice program for kindergarten was found on the district site.",
-   "Only two of the district's school registration pages were read (Desert Sands in Ashcroft and Cayoosh in Lillooet); other schools may differ."
+   "No kindergarten registration dates for 2027-28 (or 2026-27) are posted on the district or school pages read; school registration pages still show last year's age rule.",
+   "The district site has no kindergarten page, catchment map, school locator or posted out-of-catchment process.",
+   "No French immersion or other choice program for kindergarten was found.",
+   "The district's policy and procedure library (including the student transportation procedure with walk limits) and its calendar files block automated reading, so bus eligibility distances and the 2026-27 calendar dates could not be checked.",
+   "An earlier entry pointed to Cayoosh Elementary for Lillooet registration; Cayoosh teaches Grades 3 to 7, so that entry now points to George M. Murray Elementary.",
+   "Cache Creek Elementary's and Kumsheen ShchEma-meet School's early learning pages say only 'coming soon'; Gold Bridge Community School's grades are not stated."
   ]
  },
  {
@@ -4859,16 +5626,76 @@
   "home_url": "https://sd78.bc.ca/",
   "reg_url": "https://sd78.bc.ca/parents-students/",
   "checked": "2026-12-22",
-  "status": "none",
-  "dates": [],
-  "eligibility": [],
+  "status": "last_year",
+  "dates": [
+   {
+    "label": "Kindergarten registration opens at Coquihalla Elementary (Hope)",
+    "start": "2026-04-07",
+    "end": null,
+    "time": null,
+    "school_year": "2026-27",
+    "text": "Last year, Coquihalla Elementary in Hope opened kindergarten registration on Tuesday, April 7, 2026, for children starting in September 2026.",
+    "source": "http://www.coquihallaschool.com/registration"
+   }
+  ],
+  "eligibility": [
+   {
+    "text": "Harrison Hot Springs Elementary's registration page states that children who turn five on or before December 31 of their starting year can begin kindergarten. For September 2027 that means children born in 2022.",
+    "source": "https://harrisonhotspringselementary.ca/parent-information/"
+   }
+  ],
   "how": [
    {
     "text": "The district website has no kindergarten registration page. Families should contact their local elementary school, or the district office at 604-869-2411 or enquiry@sd78.bc.ca.",
     "source": "https://sd78.bc.ca/parents-students/"
+   },
+   {
+    "text": "At Coquihalla Elementary in Hope, kindergarten registration packages are available at the school office, and the forms can also be printed and filled in ahead of time. Bring the original documents and the office will copy them. The school can be reached at 604-869-9904.",
+    "source": "http://www.coquihallaschool.com/registration"
+   },
+   {
+    "text": "Silver Creek Elementary, near Hope, takes registrations by email with the documents attached or by appointment with the office at 604-869-5212. For the 2026-27 school year, its kindergarten registration began on March 30, and the school asks families to register early so it can hire staff.",
+    "source": "https://www.silvercreekelementaryschool.com/registration.html"
+   },
+   {
+    "text": "Harrison Hot Springs Elementary takes kindergarten registrations by email with scanned or photographed documents, or by appointment at 604-796-2838. Last posted dates on its page are for September 2025, when registration began January 6, 2025.",
+    "source": "https://harrisonhotspringselementary.ca/parent-information/"
+   },
+   {
+    "text": "Kent Elementary in Agassiz teaches kindergarten to Grade 6 and can be reached at 604-796-2161.",
+    "source": "https://sd78.bc.ca/kent/"
+   },
+   {
+    "text": "Harrison Hot Springs Elementary teaches kindergarten to Grade 6 and can be reached at 604-796-2838.",
+    "source": "https://sd78.bc.ca/harrison/"
+   },
+   {
+    "text": "Coquihalla Elementary in Hope teaches kindergarten to Grade 6 and is at 455 6th Avenue.",
+    "source": "https://sd78.bc.ca/coquihalla/"
+   },
+   {
+    "text": "Silver Creek Elementary, just outside Hope, teaches kindergarten to Grade 7 and is at 63831 School Road.",
+    "source": "https://sd78.bc.ca/silver-creek/"
+   },
+   {
+    "text": "Boston Bar Elementary Secondary is a multi-grade school at 47632 Old Boston Bar Road and can be reached at 604-867-9222.",
+    "source": "https://sd78.bc.ca/boston-bar/"
    }
   ],
-  "documents": [],
+  "documents": [
+   {
+    "text": "Coquihalla Elementary asks for the child's original birth certificate and Care Card, plus a status card and any court documents if they apply.",
+    "source": "http://www.coquihallaschool.com/registration"
+   },
+   {
+    "text": "Silver Creek Elementary asks for the two-page registration form, a Canadian birth certificate or passport for the child (call the office if your child is not a Canadian citizen), the child's BC Services Card (optional), and proof of the parent's address such as a driver's licence, utility bill or rental agreement.",
+    "source": "https://www.silvercreekelementaryschool.com/registration.html"
+   },
+   {
+    "text": "Harrison Hot Springs Elementary accepts a birth certificate, passport, proof of Canadian citizenship or official immigration document as the child's ID, plus proof of the parent's address.",
+    "source": "https://harrisonhotspringselementary.ca/parent-information/"
+   }
+  ],
   "catchment": [
    {
     "text": "Under Policy 7000, when space is short the order is continuing catchment students first, then new catchment students (with siblings ahead of other new students), then students from outside the catchment, then students from outside the district.",
@@ -4877,6 +5704,18 @@
    {
     "text": "Catchment students who are new to a school apply between January 1 and April 30 for the next September. Families from outside the catchment or district apply from January 1 onward and go on a wait list in order of receipt, with final placements made after the first week of school.",
     "source": "https://sd78.bc.ca/wp-content/uploads/2022/01/7000-Draft-Policy-7000-School-Catchment-Areas-and-School-Choice-Final.pdf"
+   },
+   {
+    "text": "Kindergarten children qualify for the school bus if they live more than 1.6 kilometres from school. Grades 1 to 7 need to live more than 4 kilometres from the nearest school.",
+    "source": "https://sd78.bc.ca/transportation/"
+   },
+   {
+    "text": "To sign up for the bus, fill in the district's new bus registration form. Routes may change in September once final student numbers are known. Bus questions go to the district office at 604-869-2411 or enquiry@sd78.bc.ca.",
+    "source": "https://sd78.bc.ca/transportation/"
+   },
+   {
+    "text": "Agassiz Elementary-Secondary serves the District of Kent, the Village of Harrison Hot Springs, and the Chehalis and Seabird Island First Nations communities.",
+    "source": "https://sd78.bc.ca/agassiz-elementary/"
    }
   ],
   "catchment_tool": null,
@@ -4885,13 +5724,36 @@
    {
     "text": "Free StrongStart programs for children from birth to age five run at Kent Elementary in Agassiz, Coquihalla Elementary in Hope and Boston Bar Elementary Secondary.",
     "source": "https://sd78.bc.ca/strong-start/"
+   },
+   {
+    "text": "StrongStart is free for children from birth to five with an adult. Call Kent Elementary at 604-796-2161 for the Agassiz program, Coquihalla Elementary at 604-869-9904 for Hope, or Boston Bar Elementary Secondary at 604-867-9222 for Boston Bar.",
+    "source": "https://sd78.bc.ca/strong-start/"
+   },
+   {
+    "text": "Ready, Set, Learn events invite families with three- to five-year-olds to local schools for play-based activities and information about early learning programs. Ask the district at 604-869-2411 for event dates.",
+    "source": "https://sd78.bc.ca/ready-set-learn/"
+   },
+   {
+    "text": "Silver Creek Elementary has a preschool and after school care program on its grounds, run by an outside operator rather than the school or district.",
+    "source": "http://www.silvercreekelementaryschool.com/"
+   },
+   {
+    "text": "Boston Bar Elementary Secondary and Q'alaTKu7em follow a four-day school week calendar; other district schools follow the general calendar. The 2027-28 calendars are not posted yet.",
+    "source": "https://sd78.bc.ca/calendar/calendars/"
+   },
+   {
+    "text": "Coquihalla Elementary posts a kindergarten supply list and a kindergarten readiness guide on its registration page.",
+    "source": "http://www.coquihallaschool.com/registration"
    }
   ],
   "gaps": [
-   "No kindergarten registration dates for 2027-28 or 2026-27 were found on the district site.",
-   "The district site has no kindergarten registration page, document list or age rule.",
-   "No online school locator or catchment map was found.",
-   "No French Immersion or other program of choice for kindergarten was found."
+   "No kindergarten registration dates for 2027-28 were found on the district or school sites read; the only dated entry is Coquihalla Elementary's April 7, 2026 opening for last year.",
+   "The district site has no kindergarten registration page or document list; details come from individual school websites, which differ.",
+   "Kent Elementary's own website could not be read (its site did not respond to automated reading), so Agassiz registration steps are missing.",
+   "No online school locator or catchment map was found, and no French immersion or other program of choice for kindergarten was found.",
+   "Agassiz Elementary-Secondary's grades and kindergarten offering are not stated on the district page.",
+   "The bus registration form could not be read (no text in the file), and StrongStart and Ready, Set, Learn days and dates are not posted.",
+   "Harrison Hot Springs Elementary's page still shows dates for September 2025."
   ]
  },
  {
@@ -5011,6 +5873,10 @@
    {
     "text": "Kindergarten starts in September of the year a child turns five, so children born in 2022 start in September 2027.",
     "source": "https://sd81.bc.ca/our-district/student-registration/"
+   },
+   {
+    "text": "Kindergarten is full day across B.C. Parents may choose to wait a year before enrolling a five-year-old, but a child must be registered for school or homeschooling by the calendar year they turn six. The ministry suggests talking it over with the school principal.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "how": [
@@ -5021,11 +5887,27 @@
    {
     "text": "Registrations made over the summer, from July 1 to late August, are processed in late August.",
     "source": "https://sd81.bc.ca/our-district/student-registration/"
+   },
+   {
+    "text": "All schools share one district phone line, 1-888-266-6051. Use extension 3 for G.W. Carlson Elementary, extension 4 for J.S. Clark Elementary, extension 5 for Toad River School and extension 6 for the district office. The general email is contact@sd81.bc.ca.",
+    "source": "https://sd81.bc.ca/our-district/student-registration/"
+   },
+   {
+    "text": "G.W. Carlson Elementary asked families to register early to secure a spot, and listed a birth certificate, proof of address and a Care Card as the documents to bring.",
+    "source": "https://gwc.sd81.bc.ca/kindergarten-registration/"
+   },
+   {
+    "text": "The school may ask for more documents or permissions after your child is accepted, or in September.",
+    "source": "https://sd81.bc.ca/our-district/student-registration/"
    }
   ],
   "documents": [
    {
     "text": "Bring proof of the child's legal name, birth date and status in Canada (such as a birth certificate, passport or permanent resident card), proof that a parent lives at a street address in Fort Nelson, and a BC Care Card or BC Services Card or proof you applied for one. The child is not registered until all documents are in.",
+    "source": "https://sd81.bc.ca/our-district/student-registration/"
+   },
+   {
+    "text": "Proof of residency must show a parent or guardian's name and a street address in Fort Nelson. Examples include a property tax notice, rental agreement, utility bill, driver's licence, vehicle registration, or a Canadian bank or credit card statement. Status in Canada can be shown with a birth certificate, passport, status card, citizenship card, immigration papers or permanent resident card.",
     "source": "https://sd81.bc.ca/our-district/student-registration/"
    }
   ],
@@ -5037,6 +5919,30 @@
    {
     "text": "G.W. Carlson Elementary serves all rural families plus those northwest of Airport Drive and southwest of the Alaska Highway, including Southridge Park, Angus, Mountainview, Gairdner and Industrial. Toad River School serves the Toad River area from kindergarten to Grade 12.",
     "source": "https://sd81.bc.ca/our-district/student-registration/"
+   },
+   {
+    "text": "To attend a school outside your catchment, hand in a school transfer application to that school's principal. Applications are taken from the first school day in March, and the deadline is the last school day in March.",
+    "source": "https://sd81.bc.ca/wp-content/uploads/Policy-5040-Choice-School-Ordinarily-Resident-Policy.pdf"
+   },
+   {
+    "text": "When space is short, catchment children come first, then children from other catchments in the district, then children from outside the district, with ties decided by the date and time of application. Kindergarten applicants are ranked separately using the same order.",
+    "source": "https://sd81.bc.ca/wp-content/uploads/Policy-5040-Choice-School-Ordinarily-Resident-Policy.pdf"
+   },
+   {
+    "text": "Families new to a catchment have until the second Friday in June to register and be enrolled or placed on the priority list. Children who are not accepted stay on a waitlist until 3 p.m. on the third Friday in September.",
+    "source": "https://sd81.bc.ca/wp-content/uploads/Policy-5040-Choice-School-Ordinarily-Resident-Policy.pdf"
+   },
+   {
+    "text": "Parents must provide transportation for children who attend a school outside their catchment.",
+    "source": "https://sd81.bc.ca/wp-content/uploads/Policy-5040-Choice-School-Ordinarily-Resident-Policy.pdf"
+   },
+   {
+    "text": "Daily bus service runs to G.W. Carlson Elementary, R.L. Angus Elementary and Fort Nelson Secondary for students who live beyond the district's walk limits, both in town and out of town. Winter busing runs from the first Monday in November until spring break. To ask about bus registration, contact your school or the board office at 250-774-2591.",
+    "source": "https://sd81.bc.ca/our-district/bus-information/"
+   },
+   {
+    "text": "Buses are cancelled when the temperature or wind chill reaches minus 40 degrees. If a second reading at 7:45 a.m. is warmer, buses run one hour late. Children should not wait more than 15 minutes past pickup time and should go home or to a planned shelter.",
+    "source": "https://sd81.bc.ca/our-district/bus-information/"
    }
   ],
   "catchment_tool": null,
@@ -5045,13 +5951,31 @@
    {
     "text": "The district runs StrongStart and Ready, Set, Learn programs for young children.",
     "source": "https://sd81.bc.ca/?p=1631"
+   },
+   {
+    "text": "StrongStart is free for children from birth to age five with a parent or caregiver, Monday to Friday from 8:30 a.m. to 11:30 a.m., at G.W. Carlson Elementary and J.S. Clark Elementary. Pick up a registration form at either school and bring your child's birth certificate.",
+    "source": "https://sd81.bc.ca/programs/strong-start/"
+   },
+   {
+    "text": "Ready, Set, Learn is for children aged three to five who are not yet in kindergarten, with play-based activities, songs, story time and gym time at a number of schools across the district.",
+    "source": "https://sd81.bc.ca/programs/ready-set-learn/"
+   },
+   {
+    "text": "G.W. Carlson Elementary is a kindergarten to Grade 4 school with about 130 students. Its 2025-26 day ran from 8:50 a.m. to 3:22 p.m., and hot lunch can be ordered online.",
+    "source": "https://gwc.sd81.bc.ca/document/parent-handbook.pdf"
+   },
+   {
+    "text": "J.S. Clark Elementary is a kindergarten to Grade 4 school with about 70 students, at 5246 45 Street.",
+    "source": "https://jsc.sd81.bc.ca/"
    }
   ],
   "gaps": [
-   "Kindergarten registration dates for 2027-28 are not posted yet. The district page still describes the 2026-27 school year.",
+   "Kindergarten registration dates for 2027-28 are not posted yet. The district registration page still describes the 2026-27 school year.",
    "The district page says children born in 2020 turn five in 2026, which does not match. The G.W. Carlson page correctly says children born in 2021 for 2026.",
-   "No French immersion program was found on the pages read.",
-   "No online school locator was found; catchments are described in words."
+   "The out-of-catchment rules come from a district policy. Its March window is given as school days, not calendar dates, and the 2027 dates are not posted.",
+   "The bus pamphlet could not be read, so walk limits and any rules for kindergarten riders were not found.",
+   "School web pages show a different direct phone number in their call links than the 1-888 line they display, so confirm before calling.",
+   "No French immersion program, Welcome to Kindergarten event or online school locator was found; catchments are described in words."
   ]
  },
  {
@@ -5077,6 +6001,10 @@
    {
     "text": "A child must turn five by December 31 of the calendar year they start school, so children born in 2022 start in September 2027.",
     "source": "https://cmsd.bc.ca/registration-and-cross-boundary-applications"
+   },
+   {
+    "text": "The province says children must be registered for school or homeschooling by the calendar year they turn six. Parents who want to wait a year before kindergarten should talk with the school principal about the best placement.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "how": [
@@ -5087,6 +6015,14 @@
    {
     "text": "Last year families were told their placement no later than the first Friday after school opened. In-catchment students may be wait-listed until staffing is final.",
     "source": "https://cmsd.bc.ca/assets/files/pages/Registration%20and%20Cross%20Boundary/2026-2027%20Kindergarten%20Registration%20Procedures.pdf"
+   },
+   {
+    "text": "Registration questions go to the Board of Education office at 250-638-4401. The main district line is 250-635-4931.",
+    "source": "https://cmsd.bc.ca/registration-and-cross-boundary-applications"
+   },
+   {
+    "text": "The general new student procedure lists online registration through MyEducation BC for Grades 1 to 6, so kindergarten families may want to confirm whether the online option works for them or use the paper form.",
+    "source": "https://cmsd.bc.ca/assets/files/pages/New%20Student%20Registration/2026-2027%20Student%20Registration%20Procedures_1.pdf"
    }
   ],
   "documents": [
@@ -5103,6 +6039,18 @@
    {
     "text": "Starting in 2026-27, cross-boundary applications to Suwilaawks Community School and Uplands Elementary are limited to children with a sibling already enrolled.",
     "source": "https://cmsd.bc.ca/assets/files/pages/Registration%20and%20Cross%20Boundary/2026-2027%20Kindergarten%20Registration%20Procedures.pdf"
+   },
+   {
+    "text": "The general 2026-27 procedure also lists New Hazelton Elementary among the schools that take cross-boundary applications only from children with a sibling already enrolled.",
+    "source": "https://cmsd.bc.ca/assets/files/pages/New%20Student%20Registration/2026-2027%20Student%20Registration%20Procedures_1.pdf"
+   },
+   {
+    "text": "School buses only serve students living outside city boundaries. In Terrace, students in town use BC Transit (250-635-2666), and in Kitimat students ride the local transit free with a pass (250-632-4449).",
+    "source": "https://cmsd.bc.ca/departments/transportation"
+   },
+   {
+    "text": "Families new to the district should fill in the online school bus application as soon as possible. Late applications may be wait-listed. The transportation department can be reached at 250-638-4418 or transportation@cmsd.bc.ca.",
+    "source": "https://cmsd.bc.ca/departments/transportation"
    }
   ],
   "catchment_tool": "https://cmsd.bc.ca/school-locator",
@@ -5114,17 +6062,51 @@
    {
     "text": "A Gitxsanimx immersion kindergarten is offered at Majagaleehl Gali Aks Elementary School. Children do not need Indigenous ancestry to join.",
     "source": "https://cmsd.bc.ca/registration-and-cross-boundary-applications"
+   },
+   {
+    "text": "French immersion continues from New Hazelton Elementary to Hazelton Secondary, from École Mountainview to Skeena Middle and Caledonia Secondary in Terrace, and from Kildala Elementary to Mount Elizabeth Middle Secondary in Kitimat. Parents do not need to speak French.",
+    "source": "https://cmsd.bc.ca/french-programs"
    }
   ],
   "notes": [
    {
     "text": "All elementary schools in the district offer full-day kindergarten. The district also runs StrongStart early learning with its own registration form.",
     "source": "https://cmsd.bc.ca/registration-and-cross-boundary-applications"
+   },
+   {
+    "text": "The province's school directory lists district schools with kindergarten in Terrace (Cassie Hall, École Mountainview, Suwilaawks Community School, Thornhill Primary and Uplands), Kitimat (Kildala and Nechako), the Hazeltons (Majagaleehl Gali Aks and New Hazelton), Kitwanga and Stewart (Bear Valley School).",
+    "source": "https://studentsuccess.gov.bc.ca/schools/in-school-district/082"
+   },
+   {
+    "text": "Free StrongStart drop-in programs run at Suwilaawks Community School, Thornhill Primary and Cassie Hall Elementary in Terrace and Kildala Elementary in Kitimat, most of them Monday to Friday.",
+    "source": "https://cmsd.bc.ca/early-learning"
+   },
+   {
+    "text": "For 2026-27, StrongStart registration ran in the same window as kindergarten, and families showed proof of citizenship.",
+    "source": "https://cmsd.bc.ca/assets/files/pages/New%20Student%20Registration/2026-2027%20Strong%20Start%20Registration%20Procedures.pdf"
+   },
+   {
+    "text": "Elementary schools that enrol kindergarten hold Ready, Set, Learn events for children aged three to five, usually in spring.",
+    "source": "https://cmsd.bc.ca/early-learning"
+   },
+   {
+    "text": "Just B4 preschool, for three and four year olds starting kindergarten the next year, runs four days a week for two and a half hours a day at Cassie Hall Elementary and Thornhill Primary in Terrace.",
+    "source": "https://cmsd.bc.ca/early-learning"
+   },
+   {
+    "text": "Seamless Day Kindergarten offers before and after school care for kindergarten to Grade 5 at Cassie Hall, Suwilaawks and École Mountainview in Terrace and Kildala in Kitimat.",
+    "source": "https://cmsd.bc.ca/early-learning"
+   },
+   {
+    "text": "In 2026-27 the first day of school was September 8, 2026.",
+    "source": "https://cmsd.bc.ca/assets/files/pages/Calendars/CMSD82%202026-2027%20School%20Calendar.pdf"
    }
   ],
   "gaps": [
-   "Kindergarten registration dates for 2027-28 are not posted yet. The registration page and procedures still cover 2026-27.",
-   "No French immersion lottery or separate immersion deadline is described."
+   "Kindergarten registration dates for 2027-28 are not posted yet. The registration page and procedures, checked live on December 22, 2026, still cover 2026-27.",
+   "No French immersion lottery or separate immersion deadline is described.",
+   "The kindergarten procedure and the general procedure differ on whether New Hazelton Elementary limits cross-boundary applications to siblings, and an older copy of the kindergarten procedure names different French immersion schools; families should confirm with the board office.",
+   "No gradual entry or Welcome to Kindergarten information was found, and no 2027-28 school calendar is posted."
   ]
  },
  {
@@ -5241,6 +6223,10 @@
    {
     "text": "Across B.C., children can start kindergarten in September of the year they turn five, so children born in 2022 can start in September 2027.",
     "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "The province says children must be registered for school or homeschooling by the calendar year they turn six. Parents who want to wait a year before kindergarten should talk with the school principal about the best placement.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "how": [
@@ -5251,18 +6237,38 @@
    {
     "text": "The province says kindergarten registration usually begins in January or February for the following September, and parents should contact their local school district for details.",
     "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "The district office in Gold River can be reached at 250-283-2241. Its mailing address is Box 100, #2 Highway 28, Gold River.",
+    "source": "https://sd84.bc.ca/contact/"
+   },
+   {
+    "text": "Ray Watkins Elementary in Gold River can be reached at 250-283-2220.",
+    "source": "https://rwes.sd84.bc.ca/"
+   },
+   {
+    "text": "Gold River Secondary and Zeballos Elementary Secondary posted new registration forms for 2026-27 in October 2026. The other school forms on the page are older.",
+    "source": "https://sd84.bc.ca/parent-student-portal/student-forms-sd84/"
    }
   ],
   "documents": [
    {
     "text": "The Ray Watkins Elementary registration form asks for the child's Personal Health Number and citizenship or visa details. It does not list documents to attach, so families should ask the school what to bring.",
     "source": "https://sd84.bc.ca/wp-content/uploads/2021/07/RWES-Student-Registration-Form.pdf"
+   },
+   {
+    "text": "The province's kindergarten page says families usually need the child's original birth certificate, any immigration documents or proof of Canadian citizenship for parent and child, the child's immunization record, and proof of address such as a property tax notice, rental receipt or purchase or rental agreement. Check with the school, since each district sets its own list.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "catchment": [
    {
     "text": "The district posts a map of school locations in the Village of Gold River with its registration forms. No catchment rules or school locator tool were found.",
     "source": "https://sd84.bc.ca/parent-student-portal/student-forms-sd84/"
+   },
+   {
+    "text": "Ray Watkins Elementary posts the bus route stops for students coming from Tsaxana, so ask the school about busing for a kindergarten child.",
+    "source": "https://rwes.sd84.bc.ca/"
    }
   ],
   "catchment_tool": null,
@@ -5279,12 +6285,34 @@
    {
     "text": "The board office is closed to the public from December 21, 2026 to January 1, 2027.",
     "source": "https://sd84.bc.ca/"
+   },
+   {
+    "text": "The province's school directory lists three district schools with kindergarten: Ray Watkins Elementary in Gold River (kindergarten to Grade 7), Captain Meares Elementary Secondary in Tahsis and Zeballos Elementary Secondary in Zeballos. Kyuquot Elementary Secondary is listed starting at Grade 1.",
+    "source": "https://studentsuccess.gov.bc.ca/schools/in-school-district/084"
+   },
+   {
+    "text": "For 2026-27, StrongStart at Ray Watkins Elementary runs from 8:50 to 11:30 a.m. in Room 116 every day that school is in session.",
+    "source": "https://rwes.sd84.bc.ca/"
+   },
+   {
+    "text": "The district's StrongStart page also describes an outreach program serving Zeballos and Tahsis, with a Zeballos StrongStart centre.",
+    "source": "https://sd84.bc.ca/programs/strongstart/"
+   },
+   {
+    "text": "At Ray Watkins Elementary in 2026-27, classes run from 8:45 a.m. to 3:10 p.m., a breakfast program runs from 8:15 to 8:45 a.m., and kindergarten is taught in a combined kindergarten and Grade 1 class.",
+    "source": "https://rwes.sd84.bc.ca/"
+   },
+   {
+    "text": "The district's Indigenous education work includes a Nuu-chah-nulth language resource package, and the department can be reached through the district office at 250-283-2241, extension 6.",
+    "source": "https://sd84.bc.ca/about-sd84/departments/indigenous-education/"
    }
   ],
   "gaps": [
    "No kindergarten registration dates for 2027-28 (or 2026-27) are posted on the district website.",
-   "The district site has no kindergarten page, no list of required documents and no catchment rules or school locator.",
-   "No French Immersion or other program of choice was found."
+   "The district site has no kindergarten page, no list of required documents and no catchment rules or school locator; the documents listed are the province's general list.",
+   "No French Immersion or other program of choice was found.",
+   "No gradual entry or Welcome to Kindergarten information was found.",
+   "The Zeballos registration form could not be read because the file has no readable text."
   ]
  },
  {
@@ -5300,6 +6328,10 @@
    {
     "text": "Across B.C., children can start kindergarten in September of the year they turn five, so children born in 2022 can start in September 2027.",
     "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "The province says children must be registered for school or homeschooling by the calendar year they turn six. Parents who want to wait a year before kindergarten should talk with the school principal about the best placement.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "how": [
@@ -5310,12 +6342,25 @@
    {
     "text": "The province says kindergarten registration usually begins in January or February for the following September, and parents should contact their local school district for details.",
     "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "The district's registration page also posts an Eligibility for a Publicly Funded Education document alongside the Student Enrolment Form.",
+    "source": "https://www.sd85.bc.ca/wordpress/supplies-registration/"
    }
   ],
-  "documents": [],
+  "documents": [
+   {
+    "text": "The province's kindergarten page says families usually need the child's original birth certificate, any immigration documents or proof of Canadian citizenship for parent and child, the child's immunization record, and proof of address such as a property tax notice, rental receipt or purchase or rental agreement. Check with the school, since each district sets its own list.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   }
+  ],
   "catchment": [
    {
     "text": "Families who want a school other than their neighbourhood school apply for a non-neighbourhood placement. The district page gives a February 15 deadline for these applications but does not say which year.",
+    "source": "https://www.sd85.bc.ca/wordpress/supplies-registration/"
+   },
+   {
+    "text": "The form for asking for a school other than your neighbourhood school is called the Application for Non-Neighbourhood Transfer, and it is posted on the district's registration page.",
     "source": "https://www.sd85.bc.ca/wordpress/supplies-registration/"
    }
   ],
@@ -5329,13 +6374,44 @@
    {
     "text": "The district administration office is at 6975 Rupert Street in Port Hardy and can be reached at 250-949-6618.",
     "source": "https://www.sd85.bc.ca/"
+   },
+   {
+    "text": "The province's school directory lists five district public schools with kindergarten: A.J. Elliott Elementary in Sointula, Eagle View Elementary and Fort Rupert Elementary in Port Hardy, Sea View Elementary in Port Alice, and Sunset Elementary in Port McNeill. Alert Bay Elementary is listed with Grades 1 to 7.",
+    "source": "https://studentsuccess.gov.bc.ca/schools/in-school-district/085"
+   },
+   {
+    "text": "Sunset Elementary in Port McNeill can be reached at 250-956-4434.",
+    "source": "https://studentsuccess.gov.bc.ca/school/08585028"
+   },
+   {
+    "text": "A.J. Elliott Elementary in Sointula can be reached at 250-973-6331.",
+    "source": "https://studentsuccess.gov.bc.ca/school/08585001"
+   },
+   {
+    "text": "Eagle View Elementary in Port Hardy can be reached at 250-949-6418.",
+    "source": "https://studentsuccess.gov.bc.ca/school/08585023"
+   },
+   {
+    "text": "Fort Rupert Elementary in Port Hardy can be reached at 250-949-6518.",
+    "source": "https://studentsuccess.gov.bc.ca/school/08585017"
+   },
+   {
+    "text": "Sea View Elementary in Port Alice can be reached at 250-284-3315.",
+    "source": "https://studentsuccess.gov.bc.ca/school/08585020"
+   },
+   {
+    "text": "StrongStart BC is a free drop-in program for children from birth to age five, where a parent or caregiver stays and plays with the child. The province has a map of centres and says to call the school or district office for hours.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/early-learning/support/programs/strongstart-bc"
    }
   ],
   "gaps": [
-   "No kindergarten registration dates for 2027-28 are posted; the newest item is labelled Kindergarten Registration 2025 with no dates.",
-   "The district site does not list the documents needed to register.",
+   "No kindergarten registration dates for 2027-28 are posted; the newest item on the registration page is labelled Kindergarten Registration 2025 with no dates.",
+   "The district website did not load on December 22, 2026 (the connection timed out twice), so district facts come from a stored copy of its pages and school phone numbers come from the province's school directory.",
+   "The district site does not list the documents needed to register; the documents listed are the province's general list.",
    "No school locator or catchment map was found.",
-   "No French Immersion or other program of choice was found on the district site."
+   "No French Immersion or other program of choice was found on the district site.",
+   "No district page on StrongStart locations, busing for kindergarten, gradual entry or Welcome to Kindergarten events was found.",
+   "Families in Alert Bay should ask the district where kindergarten is offered, since the province's directory lists Alert Bay Elementary as Grades 1 to 7."
   ]
  },
  {
@@ -5347,27 +6423,93 @@
   "checked": "2026-12-22",
   "status": "none",
   "dates": [],
-  "eligibility": [],
+  "eligibility": [
+   {
+    "text": "B.C.'s Ministry of Education says children can start kindergarten in September of the year they turn five, so children born in 2022 can start in September 2027.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "Kindergarten is full day across B.C. Parents may choose to wait a year before enrolling a five-year-old, but a child must be registered for school or homeschooling by the calendar year they turn six. The ministry suggests talking it over with the school principal.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   }
+  ],
   "how": [
    {
     "text": "The district posts a student registration form on its parent and guardian resources page, but does not explain how or when to hand it in. Families can call the district office in Dease Lake at 250-771-4440 or contact their school.",
     "source": "https://www.sd87.bc.ca/parent-and-guardian-resources"
+   },
+   {
+    "text": "The district registration form asks which school the child will attend, the child's legal name, birth date, Care Card number and addresses, custody arrangements, two parents or guardians, siblings, an emergency contact, and any allergies or health conditions. A parent or guardian signs it. The district office mailing address on the form is PO Box 190, Dease Lake, and the fax number is 250-771-4441.",
+    "source": "https://www.sd87.bc.ca/documents/1fc69b9a-059f-5db8-83d2-0dce99189e5f/District_Student_Registration_2020.pdf?fingerprint=ppb20260902210014"
+   },
+   {
+    "text": "In Dease Lake, families can call Dease Lake School at 250-771-4321. The school is at 1 Lake Road.",
+    "source": "https://www.sd87.bc.ca/wp-content/uploads/2025/09/DL-Parent-Student-Handbook-2025-26.pdf"
+   },
+   {
+    "text": "Provincial guidance says kindergarten registration usually starts in January or February for the following September, and families should contact their local school or school district.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
-  "documents": [],
+  "documents": [
+   {
+    "text": "The district registration form asks for proof of the child's age, either a birth certificate or another proof of age.",
+    "source": "https://www.sd87.bc.ca/documents/1fc69b9a-059f-5db8-83d2-0dce99189e5f/District_Student_Registration_2020.pdf?fingerprint=ppb20260902210014"
+   },
+   {
+    "text": "Provincial guidance says families should bring the child's original birth certificate, any immigration documents or proof of Canadian citizenship, the child's immunization record, and proof of where you live, such as a property tax notice, rent receipt, or purchase or rental agreement. Check with your school for its own list.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   }
+  ],
   "catchment": [
    {
     "text": "The district has four schools: Atlin School, Dease Lake School, Denetia School and Tahltan School.",
     "source": "https://www.sd87.bc.ca/?page_id=56"
+   },
+   {
+    "text": "Tahltan School is in Telegraph Creek on Highway 51 and teaches kindergarten to Grade 9, with about 23 students.",
+    "source": "https://www.sd87.bc.ca/schools"
+   },
+   {
+    "text": "Denetia Elementary School is in Lower Post and teaches kindergarten to Grade 7.",
+    "source": "https://www.sd87.bc.ca/schools"
+   },
+   {
+    "text": "The province's school list places Atlin School in Atlin and Dease Lake School in Dease Lake, and shows both enrolling kindergarten students.",
+    "source": "https://studentsuccess.gov.bc.ca/schools/in-school-district/087"
+   },
+   {
+    "text": "A draft student transportation policy, posted for public feedback until January 22, 2027, says buses run to and from the stop nearest an eligible student's home. Parents can name a daycare or a relative's home as an ongoing alternate stop, and families in very remote areas may get financial help instead of bus service. Feedback goes to PolicyFeedback@sd87.bc.ca.",
+    "source": "https://www.sd87.bc.ca/documents/53718852-ef19-4420-a17e-56266cd18142/DRAFT-Policy-No-503-Student-Transportation.pdf?fingerprint=ppb20261210182347"
    }
   ],
   "catchment_tool": null,
   "french": [],
-  "notes": [],
+  "notes": [
+   {
+    "text": "At Dease Lake School in 2025-26, the elementary day ran from 8:50 a.m. to 3:32 p.m., with lunch from 11:46 a.m. to 12:46 p.m. A breakfast program for elementary students ran from 8:30 a.m. in classrooms.",
+    "source": "https://www.sd87.bc.ca/wp-content/uploads/2025/09/DL-Parent-Student-Handbook-2025-26.pdf"
+   },
+   {
+    "text": "Dease Lake School's mission is rooted in Tahltan culture, and one of its 2025-26 goals was to improve student literacy in both Tahltan and English. Elementary students need a pair of indoor shoes.",
+    "source": "https://www.sd87.bc.ca/wp-content/uploads/2025/09/DL-Parent-Student-Handbook-2025-26.pdf"
+   },
+   {
+    "text": "Tahltan School in Telegraph Creek includes Tahltan language, art and culture in its school activities.",
+    "source": "https://www.sd87.bc.ca/schools"
+   },
+   {
+    "text": "The province's school list also shows two independent First Nations schools in the area that the district does not run: Luwechon Kots'ede'i Kime in Iskut (kindergarten to Grade 10) and Aatse Davie School in Fort Ware.",
+    "source": "https://studentsuccess.gov.bc.ca/schools/in-school-district/087"
+   }
+  ],
   "gaps": [
-   "No kindergarten registration dates, eligibility wording or document list were found on the district site.",
-   "The posted student registration form is labelled 2020 and may be out of date.",
-   "No catchment rules, school locator or French immersion program was found."
+   "No kindergarten registration dates for 2027-28 or any earlier year were found on the district site, and the district has no kindergarten page.",
+   "The only registration form posted is labelled 2020 and does not say where to return it. Call the district office at 250-771-4440 or your school.",
+   "The four school websites block automated reading, so school phone numbers (other than Dease Lake School), hours and kindergarten details could not be checked.",
+   "No catchment map, school locator, French immersion program, StrongStart program or Welcome to Kindergarten event was found.",
+   "Busing rules for kindergarten are only in a draft policy that is still open for feedback until January 22, 2027.",
+   "Eligibility and the document list come from provincial guidance, not from the district."
   ]
  },
  {
@@ -5402,43 +6544,121 @@
    {
     "text": "Last year's notice said kindergarten was for children five years old by December 31 of the starting year. The same rule would cover children born in 2022 for September 2027, but the 2027 notice is not posted.",
     "source": "https://www.sd91.bc.ca/c3f23417-936a-4954-bbd9-be36a3424ec7"
+   },
+   {
+    "text": "Kindergarten is full day across B.C. Parents may choose to wait a year before enrolling a five-year-old, but a child must be registered for school or homeschooling by the calendar year they turn six. The ministry suggests talking it over with the school principal.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "how": [
    {
     "text": "Register in person at your local elementary school office. Each school sets its own hours, for example W.L. McLeod Elementary in Vanderhoof (English and French immersion) from 8 a.m. to 3:30 p.m. last year.",
     "source": "https://www.sd91.bc.ca/c3f23417-936a-4954-bbd9-be36a3424ec7"
+   },
+   {
+    "text": "The district's kindergarten page says registration begins the week before spring break each year. Families fill in the registration form at their catchment school or register online.",
+    "source": "https://www.sd91.bc.ca/kindergarten"
+   },
+   {
+    "text": "Last year's registration hours varied by school. For example, Decker Lake and Francois Lake took registrations from 9 a.m. to 12 p.m. and 1:15 p.m. to 2 p.m., William Konkin from 9 a.m. to 2 p.m., David Hoy from 8:30 a.m. to 4:30 p.m., Mouse Mountain from 9 a.m. to 3 p.m., and Babine Elementary-Secondary from 9 a.m. to 11:30 a.m. and 1 p.m. to 3 p.m.",
+    "source": "https://www.sd91.bc.ca/c3f23417-936a-4954-bbd9-be36a3424ec7"
+   },
+   {
+    "text": "Children already in kindergarten do not need to register again for Grade 1.",
+    "source": "https://www.sd91.bc.ca/c3f23417-936a-4954-bbd9-be36a3424ec7"
+   },
+   {
+    "text": "Busing is not automatic. Children who live beyond walking distance from their catchment school may be eligible, and parents must contact the Transportation Department to register.",
+    "source": "https://www.sd91.bc.ca/kindergarten"
    }
   ],
   "documents": [
    {
     "text": "Bring the child's Care Card or BC Services Card and birth certificate. Immunization is encouraged, and the health unit can answer questions about it.",
     "source": "https://www.sd91.bc.ca/c3f23417-936a-4954-bbd9-be36a3424ec7"
+   },
+   {
+    "text": "The district's kindergarten page lists the child's birth certificate, passport or immigration document (such as a Certificate of Citizenship or Permanent Resident Card), and a government-issued document that proves where you live.",
+    "source": "https://www.sd91.bc.ca/kindergarten"
    }
   ],
   "catchment": [
    {
     "text": "Out-of-catchment requests are separate from registration. Fill in the out-of-catchment form at the school you want, and also register at your home school in case the request is not approved. Some schools may limit these requests because of enrolment.",
     "source": "https://www.sd91.bc.ca/c3f23417-936a-4954-bbd9-be36a3424ec7"
+   },
+   {
+    "text": "The district's Find a School link opens an online school locator for Nechako Lakes, and the district also posts a district map.",
+    "source": "https://www.sd91.bc.ca/"
+   },
+   {
+    "text": "In the Burns Lake area, kindergarten is offered at William Konkin Elementary in Burns Lake (250-692-3146), Decker Lake Elementary (250-698-7301), Francois Lake Elementary (250-695-6401) and Grassy Plains School on the south side of Francois Lake, reached by ferry (250-694-3396). In Granisle, Babine Elementary-Secondary teaches kindergarten to Grade 12 (250-697-2222).",
+    "source": "https://www.sd91.bc.ca/burns-lake-and-area"
+   },
+   {
+    "text": "In Vanderhoof, kindergarten is offered at Evelyn Dickson Elementary (250-567-2258), Mapes Elementary (250-567-4341), Sinkut View Elementary (250-567-5133) and W.L. McLeod Elementary (250-567-2267), all kindergarten to Grade 6 schools.",
+    "source": "https://www.sd91.bc.ca/vanderhoof"
+   },
+   {
+    "text": "In Fraser Lake, kindergarten is at Mouse Mountain Elementary, a kindergarten to Grade 3 school (250-699-6627). Older students move to Fraser Lake Elementary-Secondary.",
+    "source": "https://www.sd91.bc.ca/fraser-lake"
+   },
+   {
+    "text": "In Fort St. James, the elementary school is David Hoy Elementary at 450 Birch Street West (250-996-8237).",
+    "source": "https://www.sd91.bc.ca/fort-st-james"
+   },
+   {
+    "text": "Children who live more than 2.5 kilometres from their catchment school can be picked up if the road is suitable for a bus and there is an approved turnaround within half a kilometre of the stop. Inside 2.5 kilometres, pickup happens only if it costs nothing extra and space allows. Courtesy riders have not been allowed since fall 2018.",
+    "source": "https://www.sd91.bc.ca/transportation"
+   },
+   {
+    "text": "To register for busing, contact your local bus garage. Phone numbers are 250-692-3130 for Burns Lake, 250-996-7835 for Fort St. James, 250-699-6995 for Fraser Lake and 250-567-9618 for Vanderhoof.",
+    "source": "https://www.sd91.bc.ca/transportation"
    }
   ],
-  "catchment_tool": null,
+  "catchment_tool": "https://mybaragar.com/index.cfm?event=page.SchoolLocatorPublic&DistrictCode=BC91",
   "french": [
    {
     "text": "French immersion kindergarten is offered at École W.L. McLeod Elementary in Vanderhoof, which registered at the same time and hours as its English program last year. No separate window or lottery is described.",
     "source": "https://www.sd91.bc.ca/c3f23417-936a-4954-bbd9-be36a3424ec7"
+   },
+   {
+    "text": "W.L. McLeod Elementary in Vanderhoof is a dual-track school that teaches in English and French, from kindergarten to Grade 6.",
+    "source": "https://www.sd91.bc.ca/vanderhoof"
    }
   ],
   "notes": [
    {
     "text": "Each spring, catchment schools host a free Welcome to K event for registered children, with a chance to meet the teacher and tour the classroom. The school sends an invitation after you register.",
     "source": "https://www.sd91.bc.ca/welcome-to-k-events"
+   },
+   {
+    "text": "Some schools use gradual entry, so children build up their time in class over the first days, while others start the whole kindergarten class on the first day. Gradual entry can also be arranged for one child with the principal and teacher.",
+    "source": "https://www.sd91.bc.ca/kindergarten"
+   },
+   {
+    "text": "Free StrongStart centres for children from birth to school age run at Mapes Elementary and W.L. McLeod Elementary in Vanderhoof, David Hoy Elementary in Fort St. James, William Konkin Elementary in Burns Lake and Mouse Mountain Elementary in Fraser Lake. They are drop-in, open five days a week with hours that vary, and each child needs a registration form checked against ID such as a birth certificate.",
+    "source": "https://www.sd91.bc.ca/strongstart-bc-centres"
+   },
+   {
+    "text": "Ready, Set, Learn holds a yearly early learning screening event in each of the district's four main communities for children aged three to five, with hearing, dental or vision checks and a chance to meet a StrongStart educator and a kindergarten teacher.",
+    "source": "https://www.sd91.bc.ca/ready-set-learn"
+   },
+   {
+    "text": "Before and after school care is offered at David Hoy Elementary in Fort St. James (run by the district, 7 a.m. to 5:30 p.m. on school days), Mouse Mountain Elementary in Fraser Lake (run by the district), and Evelyn Dickson Elementary in Vanderhoof (School Age Care). In Burns Lake, Movin On Up offers after school care from 3 p.m. to 6 p.m.",
+    "source": "https://www.sd91.bc.ca/child-care"
+   },
+   {
+    "text": "The district runs Just B4 Preschool at William Konkin Elementary in Burns Lake on Tuesday and Thursday mornings. Its fall 2026 seats are full.",
+    "source": "https://www.sd91.bc.ca/child-care"
    }
   ],
   "gaps": [
-   "Kindergarten registration dates for 2027-28 are not posted yet. The spring registration page still covers September 2026, and it could only be read from a stored copy of unknown date.",
-   "No online school locator was found.",
-   "No French immersion lottery or separate deadline is described."
+   "Kindergarten registration dates for 2027-28 are not posted yet. The spring registration page still covers September 2026 and could only be read from a stored copy of unknown date.",
+   "The district's kindergarten page says registration starts the week before spring break, but last year's notice gave February 2, 2026, so check the 2027 notice when it is posted.",
+   "No French immersion lottery or separate deadline is described.",
+   "The online registration link and the school attendance area policy (Policy 301.1) could not be read.",
+   "No busing rules specific to kindergarten riders were found."
   ]
  },
  {
@@ -5450,7 +6670,16 @@
   "checked": "2026-12-22",
   "status": "none",
   "dates": [],
-  "eligibility": [],
+  "eligibility": [
+   {
+    "text": "B.C.'s Ministry of Education says children can start kindergarten in September of the year they turn five, so children born in 2022 can start in September 2027.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   },
+   {
+    "text": "Kindergarten is full day across B.C. Parents may choose to wait a year before enrolling a five-year-old, but a child must be registered for school or homeschooling by the calendar year they turn six. The ministry suggests talking it over with the school principal.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
+   }
+  ],
   "how": [
    {
     "text": "The district posts one student registration form for all schools for 2026-27 on its site.",
@@ -5459,27 +6688,78 @@
    {
     "text": "An earlier version of the form asks families to fill in every field, choose a school (Nisga'a K-12, Gitwinksihlkw Elementary, Alvin A. McKay Elementary or Nathan Barton Elementary), and email it to the district or send it to that school.",
     "source": "https://www.nisgaa.bc.ca/links/LNK-SD92_lpendw8o46.pdf"
+   },
+   {
+    "text": "Nisga'a Elementary Secondary School, at 5000 Skateen Avenue in New Aiyansh, can be reached at 250-633-2225 or school_ness@nisgaa.bc.ca.",
+    "source": "https://ness.nisgaa.bc.ca"
+   },
+   {
+    "text": "Provincial guidance says kindergarten registration usually starts in January or February for the following September, and families should contact their local school or school district.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
   "documents": [
    {
     "text": "A copy of the child's birth certificate must come with the form unless the school already has it, plus custody papers where they apply.",
     "source": "https://www.nisgaa.bc.ca/links/LNK-SD92_lpendw8o46.pdf"
+   },
+   {
+    "text": "Provincial guidance says families should bring the child's original birth certificate, any immigration documents or proof of Canadian citizenship, the child's immunization record, and proof of where you live, such as a property tax notice, rent receipt, or purchase or rental agreement. Check with your school for its own list.",
+    "source": "https://www2.gov.bc.ca/gov/content/education-training/k-12/support/full-day-kindergarten"
    }
   ],
-  "catchment": [],
+  "catchment": [
+   {
+    "text": "Each of the four Nisga'a communities has a school that teaches kindergarten. Nisga'a Elementary Secondary School serves kindergarten to Grade 12 in Gitlaxt'aamiks, the largest community, and the other three are kindergarten to Grade 7 schools.",
+    "source": "https://www.nisgaa.bc.ca/about"
+   },
+   {
+    "text": "Gitwinksihlkw Elementary School is at 3000 Lisims Avenue in Gitwinksihlkw. Phone 250-633-2688 or email school_ges@nisgaa.bc.ca.",
+    "source": "https://ges.nisgaa.bc.ca"
+   },
+   {
+    "text": "Alvin A. McKay Elementary School is at 311 Church Street in Laxgalts'ap. Phone 250-621-3277 or email school_aames@nisgaa.bc.ca.",
+    "source": "https://aames.nisgaa.bc.ca"
+   },
+   {
+    "text": "Nathan Barton Elementary School is at 1310 Volunteer Street in Gingolx. Phone 250-326-4206 or email school_nbes@nisgaa.bc.ca.",
+    "source": "https://nbes.nisgaa.bc.ca"
+   },
+   {
+    "text": "The district's posted bus schedule, in effect since September 5, 2023, lists morning departures from Nathan Barton Elementary in Gingolx at 7:20 a.m., from Alvin A. McKay Elementary in Laxgalts'ap at 7:55 a.m., and from the Village Government Office in Gitwinksihlkw at 8:30 a.m. It does not say which grades ride, so ask the district about busing for a kindergarten child.",
+    "source": "https://www.nisgaa.bc.ca/links/LNK-SD92_niqht8ujbh.pdf"
+   }
+  ],
   "catchment_tool": null,
   "french": [],
   "notes": [
    {
     "text": "The district runs a StrongStart early learning program. Families can contact the district office at 250-633-2228 or sd92@nisgaa.bc.ca for registration questions.",
     "source": "https://www.nisgaa.bc.ca/about"
+   },
+   {
+    "text": "StrongStart is free for preschool-aged children who are at home with a parent or other caregiver, who stays and takes part. Sessions are held in Gingolx on Tuesdays from 9 a.m. to 12 p.m., in Laxgalts'ap on Tuesdays from 1 p.m. to 4 p.m., in Gitwinksihlkw on Thursdays from 9 a.m. to 12 p.m., and in Gitlaxt'aamiks on Thursdays from 1 p.m. to 4 p.m. The district says times may change.",
+    "source": "https://www.nisgaa.bc.ca/strong_start"
+   },
+   {
+    "text": "The district runs Gitginsaa Childcare Centre, a full-day program for children from birth to school age. Contact the district at 250-633-2228 or sd92@nisgaa.bc.ca to register.",
+    "source": "https://www.nisgaa.bc.ca/gcc"
+   },
+   {
+    "text": "Nisga'a language and culture are central to the district's schools. The district aims for students to become fluent Nisga'a speakers and says Nisga'a education begins at birth.",
+    "source": "https://www.nisgaa.bc.ca/nlc"
+   },
+   {
+    "text": "The district posts a 2026-27 school calendar and a Nisga'a phrases dictionary on its website for families.",
+    "source": "https://www.nisgaa.bc.ca/about"
    }
   ],
   "gaps": [
-   "No kindergarten registration dates were found for 2027-28 or any earlier year.",
-   "No eligibility wording, catchment rules, school locator or French immersion program was found.",
-   "The 2026-27 registration form has no readable text, so its instructions could not be checked. Details come from an older undated form."
+   "No kindergarten registration dates were found for 2027-28 or any earlier year, and the district has no kindergarten page.",
+   "No district eligibility wording, catchment rules or school locator was found. Eligibility and the provincial document list come from gov.bc.ca.",
+   "The 2026-27 registration form and the 2026-27 school calendar have no readable text, so their contents could not be checked. Registration details come from an older undated form.",
+   "The posted bus schedule dates from September 2023 and may not be current.",
+   "No French immersion program, Welcome to Kindergarten event or before and after school care was found."
   ]
  },
  {

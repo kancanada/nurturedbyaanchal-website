@@ -55,6 +55,21 @@ STATUS = {
 BY = {d["dn"]: d for d in DATA}
 
 
+THIN_WORDS = 150   # district-specific words below this -> noindex, left out of the sitemap and hub list until refreshed
+
+
+def substance(d):
+    """Words of district-specific facts on the page (dates + every fact list)."""
+    w = sum(len(x["text"].split()) for x in d["dates"] if x.get("text"))
+    for k in ("eligibility", "how", "documents", "catchment", "french", "notes"):
+        w += sum(len((i.get("text") or "").split()) for i in d.get(k) or [])
+    return w
+
+
+def is_thin(d):
+    return substance(d) < THIN_WORDS
+
+
 def slug_of(d):
     if d["dn"] == 93:
         return "csf-french-language-schools-sd93"
@@ -239,6 +254,7 @@ CSS = """<style>
 .kg-btn2{display:inline-block;border:1.5px solid var(--slate);color:var(--slate-dark);text-decoration:none;border-radius:999px;padding:12px 22px;font-size:.95rem}
 .kg-schools{columns:2 230px;padding-left:18px;margin:10px 0 20px}
 .kg-schools li{break-inside:avoid;font-size:.95rem}
+.kg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 14px}.kg-stat{background:var(--lime);border-radius:16px;padding:12px 14px}.kg-stat strong{display:block;font-size:1.8rem;line-height:1.1}.kg-stat span{font-size:.9rem;color:var(--muted)}
 .kg-faq details{border-bottom:1px solid #e6e9ec;padding:10px 0}
 .kg-faq summary{cursor:pointer;font-weight:500}
 @media (max-width:700px){.kg-hero img{height:250px}.kg-hero-txt{padding:18px}.kg-hero-txt h1{font-size:1.55rem}.kg-card{flex-basis:220px}}
@@ -358,7 +374,7 @@ def hub_page(SP):
            "publisher": {"@type": "Organization", "name": "Nurtured by Aanchal", "logo": {"@type": "ImageObject", "url": "https://nurturedbyaanchal.com/favicon.png"}},
            "mainEntityOfPage": "https://nurturedbyaanchal.com" + BASE},
           {"@context": "https://schema.org", "@type": "ItemList", "name": "Kindergarten registration by B.C. school district",
-           "itemListElement": [{"@type": "ListItem", "position": i, "url": "https://nurturedbyaanchal.com" + url_of(d), "name": f"{d['name']} (SD{d['dn']})"} for i, d in enumerate(sorted(DATA, key=lambda d: d['dn']), 1)]},
+           "itemListElement": [{"@type": "ListItem", "position": i, "url": "https://nurturedbyaanchal.com" + url_of(d), "name": f"{d['name']} (SD{d['dn']})"} for i, d in enumerate(sorted([d for d in DATA if not is_thin(d)], key=lambda d: d['dn']), 1)]},
           faq_ld(faq)]
     x = cr_ld + "".join(f'<script type="application/ld+json">{json.dumps(o)}</script>\n' for o in ld) + og(PHOTOS[0])
     return "Kindergarten registration B.C. 2027: dates by district", hub_desc(), x, body
@@ -398,6 +414,30 @@ def faq_ld(faq):
     strip = lambda a: re.sub(r"<[^>]+>", "", a)
     return {"@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(strip(a))}} for q, a in faq]}
+
+
+def glance(SP, d):
+    """District-specific numbers from our own schools data."""
+    sch = schools_of(SP, d["dn"])
+    if not sch:
+        return ""
+    fi = [x for x in sch if x.get("fi")]
+    cities = cities_of(SP, d["dn"])
+    allc = sorted({x["c"] for x in sch})
+    full = [x for x in sch if x.get("full")]
+    cells = [(str(len(sch)), "public elementary schools in our rankings"),
+             (str(len(fi)), "of them offer French immersion" if fi else "offer French immersion in our data"),
+             (str(len(allc)), "communities served" if len(allc) != 1 else "community served")]
+    tiles = "".join(f'<div class="kg-stat"><strong>{a}</strong><span>{esc(b)}</span></div>' for a, b in cells)
+    lines = []
+    if fi:
+        lines.append("French immersion schools: " + ", ".join(f'<a href="{SP.surl(x)}">{esc(x["n"])}</a>' for x in fi[:8]) + (f" and {len(fi) - 8} more" if len(fi) > 8 else "") + ".")
+    lines.append("Communities: " + ", ".join((f'<a href="/schools/{SP.CSLUG[c]}/">{esc(c)}</a>' if c in SP.CSLUG else esc(c)) for c in allc[:14]) + (f" and {len(allc) - 14} more" if len(allc) > 14 else "") + ".")
+    if full:
+        lines.append(f"{len(full)} of these schools were full for 2026-27 kindergarten, so in-catchment families may face a draw: " + ", ".join(f'<a href="{SP.surl(x)}">{esc(x["n"])}</a>' for x in full[:6]) + ".")
+    return (f'<h2 id="glance">{esc(d["name"])} schools at a glance</h2><div class="kg-stats">{tiles}</div>'
+            + "".join(f"<p>{l}</p>" for l in lines)
+            + '<p class="sp-sub">From the B.C. Ministry of Education school list and test results we use for our rankings.</p>')
 
 
 def district_page(SP, d, region_i):
@@ -475,6 +515,7 @@ def district_page(SP, d, region_i):
 <div class="kg-btns">{btns}</div>
 {timeline}
 {secs}
+{glance(SP, d)}
 {sch_html}
 <h2 id="faq">Questions parents ask</h2>
 <div class="kg-faq">{faq_html}</div>
@@ -540,7 +581,12 @@ def build(SP, write, head, header, footer, tail):
                 continue
             p = url_of(d)
             t, dsc, x, b = district_page(SP, d, ri)
-            write(p, head(t, dsc, p, x) + header("/schools/") + b + tail + footer())
+            h = head(t, dsc, p, x)
+            if is_thin(d):     # not enough district facts yet: keep it for visitors, out of search until refreshed
+                h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">', h)
+                write(p, h + header("/schools/") + b + tail + footer())
+                continue
+            write(p, h + header("/schools/") + b + tail + footer())
             paths.append(p)
             SP.SCHOOL_MOD[p] = d["checked"]
     return paths

@@ -118,6 +118,21 @@ Anuj: the header should hold the finder tools in one dropdown, so it can take mo
   drops the verification if it goes.
 - **Files:** the key file, `BingSiteAuth.xml`, `_tools/indexnow.py`, `.github/workflows/indexnow.yml`, `SITE-RULES.md` (one line).
 
+## 2026-12-22: Kindergarten district pages made fuller (no thin pages)
+
+Anuj: "whatever you build today, just make sure not to leave it thin."
+
+- **More facts:** the 19 smallest districts were read again on their own websites (and their schools' pages): how and where to
+  register, office phones, documents, catchment and out-of-catchment rules, busing for kindergarten, French immersion,
+  StrongStart and Ready, Set, Learn, before and after school care, last year's dates. About 300 facts added, each with its page.
+  North Vancouver got its full documents list. Every indexed district page now has at least 300 words of district facts.
+- **"Schools at a glance" box** on each district page, from our own school data: how many public elementary schools,
+  how many offer French immersion (linked), the communities served (linked), and schools that were full for 2026-27.
+- **Thin pages stay out of search:** a district page with under 150 words of district facts (`THIN_WORDS` in
+  `kindergarten_hub.py`) is built with `noindex, follow` and left out of the sitemap and the hub's ItemList. Today that is only
+  Qualicum (SD69), whose website could not be read. It goes back in by itself once its facts are added.
+- Checked for near-copies: no two district pages share more than about a third of their wording.
+
 ## 2026-12-22: Kindergarten registration hub (every B.C. school district)
 
 Anuj: "Start on both" (kindergarten hub and childcare finder; the childcare finder is a separate job).
