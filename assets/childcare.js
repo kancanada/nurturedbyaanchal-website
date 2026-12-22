@@ -27,7 +27,7 @@
       return true;
     });
     if (me) { out.forEach(function (s) { s._d = km(me, s); }); out = out.filter(function (s) { return s._d < 25; }); out.sort(function (a, b) { return a._d - b._d; }); }
-    else out.sort(function (a, b) { return b.ten - a.ten || a.n.localeCompare(b.n); });
+    else out.sort(function (a, b) { return b.ten - a.ten || a.n.replace(/^[^A-Za-z0-9]+/, '').localeCompare(b.n.replace(/^[^A-Za-z0-9]+/, '')); });
     return out;
   }
   function card(s) {

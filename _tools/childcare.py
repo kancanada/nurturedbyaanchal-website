@@ -88,7 +88,8 @@ def ten_in(city):
 def spaces(d):
     if not isinstance(d, dict):
         return ""
-    return ", ".join(f'{v} {AGE_LABEL.get(k, k).lower() if k != "mx" else "mixed ages"}' for k, v in d.items())
+    order = [k for k, _ in AGES]
+    return " · ".join(f'{AGE_LABEL.get(k, k)}: {v}' for k, v in sorted(d.items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else 9))
 
 
 def school_slugs():

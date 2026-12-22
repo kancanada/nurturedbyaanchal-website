@@ -38,9 +38,16 @@ def tidy(n):
     return re.sub(r"\s+", " ", s)
 
 
+# spellings in the source files that mean the same place
+CITY_FIX = {"Bunaby": "Burnaby", "Langely": "Langley", "New Westminister": "New Westminster", "New Westmister": "New Westminster",
+            "Fort St James": "Fort St. James", "Fort St John": "Fort St. John", "For St.john": "Fort St. John", "Darcy": "D'arcy",
+            "Brittania Beach": "Britannia Beach", "Mcbride": "McBride", "Port Mcneill": "Port McNeill"}
+
+
 def city_name(c):
     c = re.sub(r"\s+", " ", c.strip())
-    return " ".join(w if w.isupper() and len(w) <= 3 else w[:1].upper() + w[1:].lower() for w in c.split(" ")).replace("Fort St. John", "Fort St. John")
+    c = " ".join(w if w.isupper() and len(w) <= 3 else w[:1].upper() + w[1:].lower() for w in c.split(" "))
+    return CITY_FIX.get(c, c)
 
 
 def norm(n):
@@ -59,8 +66,10 @@ def ten_a_day(path):
         cells = re.findall(r"<(t[hd])([^>]*)>(.*?)</t[hd]>", tr, re.S)
         text = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
         if len(cells) == 1 and 'colspan' in cells[0][1]:
-            city = text(cells[0][2]); continue
-        if len(cells) < 3 or city is None:
+            city = text(cells[0][2]) or city; continue      # a blank header row keeps the city above it
+        if len(cells) >= 3 and text(cells[0][2]) and text(cells[0][2]).lower() != "location":
+            city = text(cells[0][2])                         # some rows name their own city in the first cell
+        if len(cells) < 3 or not city:
             continue
         ps = [text(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", cells[1][2], re.S)] or [text(cells[1][2])]
         ps = [p for p in ps if p]
@@ -121,7 +130,10 @@ def main(csv_path, ten_path, when):
     for t in ten:
         tn = norm(t["n"])
         best, score = None, 0
-        for it in bycity.get(t["city"], []) or [x for x in out if x["c"].startswith(t["city"])]:
+        home = bool(t["sp"]) and set(t["sp"]) <= {"In Home Multi Age", "Family"}
+        for it in bycity.get(t["city"], []):
+            if (it["t"] == "F") != home:      # a centre on the list only matches a group centre in the map data
+                continue
             inn = norm(it["n"])
             if not tn or not inn:
                 continue
@@ -136,7 +148,7 @@ def main(csv_path, ten_path, when):
                 best["o"] = t["op"]
         else:
             unmatched.append({"n": t["n"], "c": t["city"], "o": t["op"], "d": {AGE_OF.get(k, k): v for k, v in t["sp"].items()}})
-    out.sort(key=lambda x: (x["c"], x["n"]))
+    out.sort(key=lambda x: (x["c"], re.sub(r"^[^A-Za-z0-9]+", "", x["n"]).lower()))
     meta = {"checked": when, "n": len(out), "ten": len(ten), "ten_matched": len(ten) - len(unmatched),
             "csv_url": CSV_URL, "ten_url": TEN_URL}
     m = re.search(r"Last updated on ([A-Z][a-z]+ \d{1,2}, \d{4})", open(ten_path, encoding="utf-8", errors="replace").read())
