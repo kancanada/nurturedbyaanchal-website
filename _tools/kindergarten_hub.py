@@ -131,18 +131,29 @@ def tile(x, big=False):
 NOT_MAIN = re.compile(r"french|immersion|choice|lottery|cross|transfer|out[- ]of|catchment draw|result|information|info|session|night|evening|bus|decision|placement|waitlist|gradual|starts|notified|expression|nides|enviro|sibling|montessori|nature|late|open registration", re.I)
 
 
+MAIN = {83: "Kindergarten and program of choice registration", 48: "Registration webform", 22: "Registration appointment request",
+        61: "English Kindergarten registration", 42: "General registration", 70: "Registration opens", 75: "English kindergarten", 38: "Priority 1"}
+INFO = re.compile(r"information|session|night|evening|bus|result|notified|decision|placement|waitlist|gradual|starts|assigned|deadline", re.I)
+
+
 def main_step(d):
-    """The one date parents most want: regular kindergarten registration for 2027-28, else the first 2027-28 step, else last year's."""
+    """The one date parents most want: regular kindergarten registration for 2027-28, else another 2027-28 step, else last year's."""
     cur = [x for x in d["dates"] if x.get("school_year") == "2027-28"]
+    old = [x for x in d["dates"] if x.get("school_year") != "2027-28"]
+    if d["dn"] in MAIN:
+        hit = [x for x in cur if x["label"].startswith(MAIN[d["dn"]])]
+        if hit:
+            return hit[0], True
+        hit = [x for x in old if x["label"].startswith(MAIN[d["dn"]])]
+        if hit:
+            return hit[0], False
     reg = [x for x in cur if re.search(r"regist|kindergarten|application", x["label"], re.I) and not NOT_MAIN.search(x["label"])]
     if reg:
         return reg[0], True
-    if d["dn"] == 42:   # Maple Ridge: general registration is the main one
-        g = [x for x in cur if x["label"].lower().startswith("general")]
-        if g:
-            return g[0], True
-    old = [x for x in d["dates"] if x.get("school_year") != "2027-28"]
-    oreg = [x for x in old if re.search(r"regist", x["label"], re.I)]
+    other = [x for x in cur if x.get("start") and not INFO.search(x["label"])]
+    if other:
+        return other[0], True
+    oreg = [x for x in old if re.search(r"regist", x["label"], re.I) and x.get("start")]
     if oreg:
         return oreg[0], False
     if cur:
