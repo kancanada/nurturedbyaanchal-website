@@ -22,6 +22,30 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: "Find" dropdown in the header for the finder tools
+
+Anuj: the header should hold the finder tools in one dropdown, so it can take more as they're added, with footer links too.
+
+- **Header:** the first menu item is now **Find**, a dropdown with School rankings (`/schools/`), Kindergarten registration
+  (`/schools/kindergarten-registration/`) and Daycares (`/childcare/`), each with a small icon and a one-line description.
+  "Schools" and "Child care" are no longer separate top-level items. News, Recipes, Blog, About, Work with me and
+  Follow me are unchanged.
+  - Desktop: opens on click or tap, by keyboard (Enter or Space on Find, Tab through the items, Escape closes and returns
+    focus), and on mouse hover. A click outside or tabbing away closes it. "Find" is underlined on any page inside it.
+  - Phones: inside the Menu, the three tools show as an open list under "Find"; tapping Find folds them. The phone menu
+    now scrolls if it is taller than the screen.
+  - Without JavaScript: hover and keyboard focus still open it.
+- **Footer:** new **Find** column with the same links (it reads the same list). The Read column no longer repeats schools
+  and child care. Five columns on desktop, four plus the name row on tablets, two on phones.
+- **Adding a tool (for example Doctors and clinics):** uncomment or add one line in `FIND` near the top of
+  `_tools/build.py`: `("Doctors and clinics", "/doctors/", "Family doctors taking patients, walk-in clinics", "doctor"),`.
+  It then shows in the header dropdown and the footer on the next build. Icons ready: `school`, `calendar`, `home`, `doctor`.
+  Only add it once the page is live, so the menu never links to a missing page.
+- **Files:** `_tools/build.py` (`FIND`, `NAV`, `header()`, `footer()`, small inline menu script), `assets/site.css`
+  (dropdown styles at the end, footer grid), and every rebuilt page (header and footer only).
+
+---
+
 ## 2026-12-22: IndexNow pings Bing when pages publish
 
 - **Why:** Anuj asked to add the site to Bing Webmaster Tools, since ChatGPT and Copilot search draw on Bing. IndexNow

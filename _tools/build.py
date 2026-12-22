@@ -22,7 +22,15 @@ PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jp
 # When set, the AdSense script goes on news and school ranking pages, and ads.txt is written.
 ADSENSE = "ca-pub-9184005560609133"
 
-NAV = [("Schools", "/schools/"), ("Child care", "/childcare/"), ("News", "/news/"), ("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About", "/about/"), ("Work with me", "/work-with-me/")]   # Dec 20, 2026: Schools first; Brands and Contact in the footer
+# Dec 22, 2026 (Anuj): the finder tools sit under one "Find" dropdown in the header and a "Find" column in the footer.
+# To add a tool, add one line here: (name, address, one-line description, icon). Icons: school, calendar, home, doctor.
+FIND = [
+    ("School rankings", "/schools/", "Every B.C. school, rated in plain words", "school"),
+    ("Kindergarten registration", "/schools/kindergarten-registration/", "Dates and how to register, by district", "calendar"),
+    ("Daycares", "/childcare/", "Licensed daycares and $10 a day spots, on a map", "home"),
+    # ("Doctors and clinics", "/doctors/", "Family doctors taking patients, walk-in clinics", "doctor"),
+]
+NAV = [("News", "/news/"), ("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About", "/about/"), ("Work with me", "/work-with-me/")]   # "Find" comes first; Brands and Contact in the footer
 
 try:
     from content import RECIPES, POSTS, SHOP
@@ -144,20 +152,52 @@ def head(title, desc, path, extra=""):
 """
 
 
+_FIND_ICONS = {
+    "school": '<path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/>',
+    "calendar": '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    "home": '<path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M12 17.5s-3-1.8-3-3.7a1.5 1.5 0 013-.5 1.5 1.5 0 013 .5c0 1.9-3 3.7-3 3.7z"/>',
+    "doctor": '<path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/>',
+}
+
+# Opens the "Find" dropdown by tap or click, closes it with Escape, a tap outside or tabbing away.
+# Phones (menu open): the list starts open and "Find" folds it. Without JavaScript, hover and keyboard focus still open it.
+_NAV_JS = """<script>(function(){var d=document.documentElement;d.classList.add('js');var w=document.querySelector('.nav-drop');if(!w)return;var b=w.querySelector('.nav-drop-btn'),mq=window.matchMedia('(max-width:900px)');function set(o){b.setAttribute('aria-expanded',o?'true':'false')}function fit(){set(mq.matches)}fit();if(mq.addEventListener)mq.addEventListener('change',fit);b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});w.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mq.matches&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});w.addEventListener('focusout',function(e){if(!mq.matches&&!w.contains(e.relatedTarget))set(false)});document.addEventListener('click',function(e){if(!mq.matches&&!w.contains(e.target))set(false)})})();</script>"""
+
+
+def _find_current(path):
+    best = ""
+    for _, h, _, _ in FIND:
+        if path == h or (h != "/" and path.startswith(h)):
+            best = h if len(h) > len(best) else best
+    return best
+
+
 def header(path):
     def cur(h):
         return ' aria-current="page"' if (path == h or (h != "/" and path.startswith(h))) else ""
+    here = _find_current(path)
+    cur_attr = ' aria-current="page"'
+    items = "\n        ".join(
+        f'<a href="{h}"{cur_attr if h == here else ""}><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">{_FIND_ICONS.get(i, "")}</svg>'
+        f'<span><strong>{t}</strong><small>{d}</small></span></a>' for t, h, d, i in FIND)
     links = "\n      ".join(f'<a href="{h}"{cur(h)}>{t}</a>' for t, h in NAV)
     return f"""<header class="site-header">
   <div class="wrap">
     <a class="mark" href="/">Nurtured by Aanchal</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);document.body.classList.toggle('nav-open',!o)"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
+      <div class="nav-drop{' is-here' if here else ''}">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-find">Find<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-drop-menu" id="nav-find">
+        {items}
+        </div>
+      </div>
       {links}
       <a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me</a>
     </nav>
   </div>
 </header>
+{_NAV_JS}
 <main>
 """
 
@@ -175,6 +215,7 @@ NEWS = f"""<section class="news" id="newsletter">
 
 
 def footer(scripts=""):
+    _find_foot = "\n      ".join(f'<p><a href="{h}">{t}</a></p>' for t, h, _, _ in FIND)
     return f"""</main>
 <footer class="site-footer">
   <div class="wrap">
@@ -187,9 +228,11 @@ def footer(scripts=""):
       </div>
     </div>
     <div>
+      <h4>Find</h4>
+      {_find_foot}
+    </div>
+    <div>
       <h4>Read</h4>
-      <p><a href="/schools/">B.C. school rankings</a></p>
-      <p><a href="/childcare/">B.C. child care finder</a></p>
       <p><a href="/news/">News for B.C. parents</a></p>
       <p><a href="/recipes/">Recipes</a></p>
       <p><a href="/blog/">Blog</a></p>

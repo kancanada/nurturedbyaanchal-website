@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=c20a2d44">
+<link rel="stylesheet" href="/assets/site.css?v=b3f85572">
 <link rel="stylesheet" href="/assets/childcare.css?v=6a45d22d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Child care", "item": "https://nurturedbyaanchal.com/childcare/"}, {"@type": "ListItem", "position": 2, "name": "Parksville"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Licensed child care centres in Parksville", "numberOfItems": 9, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "ChildCare", "name": "Blooming Roses Childcare Ltd.", "address": {"@type": "PostalAddress", "streetAddress": "223 Mills Street B", "addressLocality": "Parksville", "postalCode": "V9P 2N5", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "250-616-2224", "geo": {"@type": "GeoCoordinates", "latitude": 49.31793, "longitude": -124.30103}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "ChildCare", "name": "Bright Star Montessori School - Parksville", "address": {"@type": "PostalAddress", "streetAddress": "407 Wembley Rd", "addressLocality": "Parksville", "postalCode": "V9P 2B2", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "778-861-8876", "geo": {"@type": "GeoCoordinates", "latitude": 49.32831, "longitude": -124.34399}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "ChildCare", "name": "Kids Park Childcare", "address": {"@type": "PostalAddress", "streetAddress": "140 Renz Rd", "addressLocality": "Parksville", "postalCode": "V9P 2H2", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "250-951-0011", "geo": {"@type": "GeoCoordinates", "latitude": 49.32155, "longitude": -124.34334}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "ChildCare", "name": "Mt. Arrowsmith Infant & Toddler Care Ltd.", "address": {"@type": "PostalAddress", "streetAddress": "205 Pym St", "addressLocality": "Parksville", "postalCode": "V9P 1E7", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "250-802-7751", "geo": {"@type": "GeoCoordinates", "latitude": 49.323, "longitude": -124.33818}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "ChildCare", "name": "Oceanside Elementary Childcare", "address": {"@type": "PostalAddress", "streetAddress": "980 Wright Rd", "addressLocality": "Parksville", "postalCode": "V9P 2G6", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "250-248-4662", "geo": {"@type": "GeoCoordinates", "latitude": 49.3387, "longitude": -124.35458}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "ChildCare", "name": "Playtime Childcare Society - Smithers Road Location", "address": {"@type": "PostalAddress", "streetAddress": "1223 Smithers Rd", "addressLocality": "Parksville", "postalCode": "V9P 2C1", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "250-714-4555", "geo": {"@type": "GeoCoordinates", "latitude": 49.30427, "longitude": -124.34747}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "ChildCare", "name": "Springwood Elementary Childcare", "address": {"@type": "PostalAddress", "streetAddress": "450 Despard Ave", "addressLocality": "Parksville", "postalCode": "V9P 1J9", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "250-954-3047", "geo": {"@type": "GeoCoordinates", "latitude": 49.31204, "longitude": -124.32746}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "ChildCare", "name": "The Acorn Tree Early Childhood Centre", "address": {"@type": "PostalAddress", "streetAddress": "345 Pym St", "addressLocality": "Parksville", "postalCode": "V9P 1C8", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "250-937-8839", "geo": {"@type": "GeoCoordinates", "latitude": 49.32621, "longitude": -124.33837}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "ChildCare", "name": "West Oaks Childcare Ltd.", "address": {"@type": "PostalAddress", "streetAddress": "120 Middleton Ave", "addressLocality": "Parksville", "postalCode": "V9P 2G3", "addressRegion": "BC", "addressCountry": "CA"}, "telephone": "250-951-9378", "geo": {"@type": "GeoCoordinates", "latitude": 49.31988, "longitude": -124.31178}}}]}</script>
@@ -38,8 +38,14 @@
     <a class="mark" href="/">Nurtured by Aanchal</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);document.body.classList.toggle('nav-open',!o)"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a href="/schools/">Schools</a>
-      <a href="/childcare/" aria-current="page">Child care</a>
+      <div class="nav-drop is-here">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-find">Find<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-drop-menu" id="nav-find">
+        <a href="/schools/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/></svg><span><strong>School rankings</strong><small>Every B.C. school, rated in plain words</small></span></a>
+        <a href="/schools/kindergarten-registration/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><strong>Kindergarten registration</strong><small>Dates and how to register, by district</small></span></a>
+        <a href="/childcare/" aria-current="page"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M12 17.5s-3-1.8-3-3.7a1.5 1.5 0 013-.5 1.5 1.5 0 013 .5c0 1.9-3 3.7-3 3.7z"/></svg><span><strong>Daycares</strong><small>Licensed daycares and $10 a day spots, on a map</small></span></a>
+        </div>
+      </div>
       <a href="/news/">News</a>
       <a href="/recipes/">Recipes</a>
       <a href="/blog/">Blog</a>
@@ -49,6 +55,7 @@
     </nav>
   </div>
 </header>
+<script>(function(){var d=document.documentElement;d.classList.add('js');var w=document.querySelector('.nav-drop');if(!w)return;var b=w.querySelector('.nav-drop-btn'),mq=window.matchMedia('(max-width:900px)');function set(o){b.setAttribute('aria-expanded',o?'true':'false')}function fit(){set(mq.matches)}fit();if(mq.addEventListener)mq.addEventListener('change',fit);b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});w.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mq.matches&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});w.addEventListener('focusout',function(e){if(!mq.matches&&!w.contains(e.relatedTarget))set(false)});document.addEventListener('click',function(e){if(!mq.matches&&!w.contains(e.target))set(false)})})();</script>
 <main>
 <header class="cc-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Children_engage_in_creative_play_with_colorful_materials_in_a_vibrant_learning_environment.jpg?width=1200" alt="Young children playing with modelling clay at small classroom tables" width="1200" height="800" referrerpolicy="no-referrer">
   <div class="cc-hero-txt"><p class="sp-crumbs"><a href="/childcare/">Child care</a> › Parksville</p><h1>Daycares in Parksville</h1><p>9 daycares and preschools, 6 home daycares and 1 $10 a Day centres, on a map.</p></div><p class="cc-credit">Photo: Shixart1985, CC BY 2.0, via Wikimedia Commons</p></header>
@@ -117,9 +124,13 @@
       </div>
     </div>
     <div>
+      <h4>Find</h4>
+      <p><a href="/schools/">School rankings</a></p>
+      <p><a href="/schools/kindergarten-registration/">Kindergarten registration</a></p>
+      <p><a href="/childcare/">Daycares</a></p>
+    </div>
+    <div>
       <h4>Read</h4>
-      <p><a href="/schools/">B.C. school rankings</a></p>
-      <p><a href="/childcare/">B.C. child care finder</a></p>
       <p><a href="/news/">News for B.C. parents</a></p>
       <p><a href="/recipes/">Recipes</a></p>
       <p><a href="/blog/">Blog</a></p>
