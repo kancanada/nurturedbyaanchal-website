@@ -4,7 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var TOOL = $('tool'); if (!TOOL) return;
   var LIST = $('ccList'), MORE = $('ccMore'), COUNT = $('ccCount'), CITY = $('ccCity'), Q = $('ccQ'), TENX = $('ccTenX'), AMSG = $('ccAMsg');
-  var D = null, ROWS = [], me = null, shown = 20, map = null, layer = null, loading = false, lfWait = null;
+  var D = null, ROWS = [], me = null, meCity = '', shown = 20, map = null, layer = null, loading = false, lfWait = null;
   var filt = {}, ages = {};
   var AGE = {u3: 'Under 3', '35': '3 to 5', pre: 'Preschool', sa: 'Before and after school', mx: 'Mixed ages'};
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
@@ -48,7 +48,8 @@
   }
   function tenExtra() {
     if (!filt.ten || !D) { TENX.hidden = true; return; }
-    var city = CITY.value, q = (Q.value || '').trim().toLowerCase();
+    var city = CITY.value || (me ? meCity : ''), q = (Q.value || '').trim().toLowerCase();
+    if (me && !city) { TENX.innerHTML = '<p>Most $10 a Day centres aren\'t on the map. <a href="/childcare/10-a-day-centres/">See every $10 a Day centre by city</a>.</p>'; TENX.hidden = false; return; }
     var x = D.x.filter(function (t) { return (!city || t[1] === city) && (!q || t[0].toLowerCase().indexOf(q) >= 0 || t[1].toLowerCase().indexOf(q) >= 0); });
     if (!x.length) { TENX.hidden = true; return; }
     TENX.innerHTML = '<h3>' + x.length + ' more $10 a Day centre' + (x.length === 1 ? '' : 's') + (city ? ' in ' + esc(city) : '') + '</h3>' +
@@ -113,7 +114,7 @@
       .then(function (r) { return r.json(); }).then(function (g) {
         var f = g.features && g.features[0];
         if (!f || !f.geometry || f.properties.score < 50 || f.properties.matchPrecision === 'PROVINCE') { say('We couldn\'t find that address in B.C. Try adding the city, for example "123 Main St, Burnaby".'); return; }
-        load(function () { say('Showing child care within 25 km of ' + f.properties.fullAddress.replace(/, BC$/, '') + '.'); me = {lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0]}; shown = 20; render(); });
+        load(function () { say('Showing child care within 25 km of ' + f.properties.fullAddress.replace(/, BC$/, '') + '.'); me = {lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0]}; meCity = f.properties.localityName || ''; shown = 20; render(); });
       }).catch(function () { say('Address search isn\'t working right now. Try "Use my location", or pick your city.'); });
   }
   $('ccAForm').addEventListener('submit', function (e) {
@@ -126,10 +127,10 @@
     b.textContent = 'Finding you...';
     navigator.geolocation.getCurrentPosition(function (pos) {
       b.textContent = 'Use my location';
-      load(function () { say('Showing child care within 25 km of you.'); me = {lat: pos.coords.latitude, lng: pos.coords.longitude}; shown = 20; render(); });
+      load(function () { say('Showing child care within 25 km of you.'); me = {lat: pos.coords.latitude, lng: pos.coords.longitude}; meCity = ''; shown = 20; render(); });
     }, function () { b.textContent = 'Use my location'; say('Location is blocked in your browser. Type your address instead.'); }, {timeout: 10000, maximumAge: 600000});
   };
-  CITY.onchange = function () { me = null; say(''); shown = 20; load(render); };
+  CITY.onchange = function () { me = null; meCity = ''; say(''); shown = 20; load(render); };
   var t; Q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { shown = 20; load(render); }, 150); });
   TOOL.querySelectorAll('.sr-chip[data-f]').forEach(function (b) {
     b.onclick = function () { var f = b.dataset.f; filt[f] = !filt[f]; b.setAttribute('aria-pressed', !!filt[f]); shown = 20; load(render); };
