@@ -2,6 +2,19 @@
 # Fields: date (YYYY-MM-DD), date_label, title, summary, note (list of paragraphs in her voice, no invented experiences),
 #   blogs / news / recipes (lists of slugs that exist on the site), brand (name from BRANDS in deals.py)
 ISSUES = [
+    {'date': '2026-12-20',
+     'date_label': 'December 20, 2026',
+     'title': 'Nurtured by Aanchal weekly: December 20, 2026',
+     'summary': 'This week: the patriarchal bargain, log kya kahenge, the motherhood trap, a baby bottle pillow ban, 2027 child benefit dates and two cozy recipes.',
+     'note': ['Hi, it\'s Aanchal.',
+              'It\'s the last weekend before Christmas, so this one is short. The post more of you have been finding this week is the one on the patriarchal bargain: '
+              'why the women who were hurt by the old rules so often end up enforcing them. I\'ve put it at the top, with two more on the choices women are judged for.',
+              'If you have a little one, read the Health Canada warning on baby bottle holder pillows before you buy any last-minute gifts, and save the 2027 Canada Child Benefit dates for January.',
+              'Two warm recipes for the cold evenings are below too. Pick one thing from this email, save the rest for later, and go easy on yourself this week.'],
+     'blogs': ['patriarchal-bargain-saloni-khanna-women-and-money', 'log-kya-kahenge-stop-letting-it-decide-for-women', 'motherhood-trap-palki-sharma-working-moms'],
+     'news': ['hands-free-baby-bottle-holder-pillow-banned-canada', 'canada-child-benefit-payment-dates-2027-bc', 'new-st-pauls-hospital-nicu-parents-stay-24-7-february-2027'],
+     'recipes': ['masoor-dal-recipe-red-lentil-dal-toddlers', 'gajar-halwa-recipe-carrot-halwa-instant-pot-stovetop'],
+     'brand': 'Epicure'},
     {'date': '2026-12-13',
      'date_label': 'December 13, 2026',
      'title': 'Nurtured by Aanchal weekly: December 13, 2026',

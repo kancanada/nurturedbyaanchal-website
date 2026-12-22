@@ -3,6 +3,14 @@
  "note": "One row per recall covered in our stories. Add a row the day a recall story is published. link = our story, with #anchor when the story covers several recalls (anchor = the h2 heading, lower case, words joined by -).",
  "rows": [
   {
+   "date": "2026-12-20",
+   "product": "TheraTears Lubricant Eye Drops, 15 and 30 mL (all lots)",
+   "brand": "TheraTears",
+   "reason": "Possible contamination: risk of eye infection",
+   "category": "Other",
+   "link": "/news/theratears-eye-drops-recall-canada-all-lots-infection-risk/"
+  },
+  {
    "date": "2026-12-19",
    "product": "Infant self-feeding devices (bottle holder pillows)",
    "brand": "Sold on Wish.com and Amazon.ca",

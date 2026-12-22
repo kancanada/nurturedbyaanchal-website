@@ -3,6 +3,78 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'theratears-eye-drops-recall-canada-all-lots-infection-risk',
+ 'title': 'Recall: TheraTears Lubricant Eye Drops in Canada, all lots, risk of infection',
+ 'summary': 'Health Canada says all lots of TheraTears Lubricant Eye Drops (15 and 30 mL) are recalled over sterility concerns. Lot numbers, who is more at risk and what to do.',
+ 'date': '2026-12-20',
+ 'date_label': 'December 20, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-20T06:20:00-07:00',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Artificial_tears_brands.jpg?width=1600',
+ 'image_alt': 'A pharmacy shelf of lubricant eye drop boxes, with TheraTears boxes on the bottom shelf at the right',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Artificial_tears_brands.jpg" rel="noopener">Abelani at English Wikipedia</a>, '
+           'public domain, via Wikimedia Commons (an older U.S. store shelf from 2008; TheraTears is bottom right, not the recalled lots)',
+ 'blocks': [('p',
+             'If there is a bottle of TheraTears in your bathroom cabinet, diaper bag or desk drawer, stop using it. On December 18, <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/theratears-lubricant-eye-drops-recalled-due-risk-infection" rel="noopener">Health Canada</a> said all lots of '
+             'TheraTears Lubricant Eye Drops are being recalled because of possible sterility problems at the manufacturing facility.'),
+            ('p',
+             'These are over-the-counter artificial tears, the kind many of us grab at the pharmacy for dry eyes from screens, winter heating or contact lenses. Health Canada classed it as a '
+             'Type I recall, its highest-risk category, and says using contaminated eye drops could lead to eye infections and, in rare cases, permanent vision loss.'),
+            ('h', 'Which TheraTears eye drops are recalled'),
+            ('table',
+             ['Lot', 'Expiry'],
+             [['438618', 'March 31, 2027'],
+              ['438855', 'April 30, 2027'],
+              ['439044', 'May 31, 2027'],
+              ['439347', 'August 31, 2027'],
+              ['439458', 'September 30, 2027'],
+              ['439841', 'December 31, 2027'],
+              ['439979', 'January 31, 2028']],
+             'TheraTears Lubricant Eye Drops, 15 mL and 30 mL, DIN 02248854 (source: Health Canada, December 18, 2026)'),
+            ('p',
+             'The product is TheraTears Lubricant Eye Drops in the 15 mL and 30 mL sizes, drug identification number (DIN) 02248854. You will find the DIN, lot and expiry printed on the box '
+             'and the bottle. Health Canada says the recalling company, Advantage Solutions Inc. of Mississauga, is recalling all lots, so if you are not sure which one you have, treat it '
+             'as recalled.'),
+            ('h', 'Who is more at risk'),
+            ('p',
+             'Health Canada says that for healthy people, the risk of a serious eye infection from contaminated drops is relatively low. It also says children, pregnant people, seniors and '
+             'people with weaker immune systems may be more likely to get an infection or complications. That is worth knowing if you share eye drops around the house, or use them for a '
+             'parent or grandparent.'),
+            ('p',
+             'The signs of infection it lists include eye pain or discomfort, changes in vision, sensitivity to light, redness, a lot of discharge and pupils that look unusual.'),
+            ('h', 'What to do if you have it'),
+            ('p',
+             '• <strong>Stop using it.</strong> Health Canada says to return it to your local pharmacy for proper disposal.<br>'
+             '• <strong>Watch for signs of infection.</strong> If you have used it and notice eye pain, discharge, fever, or facial pain or pressure, Health Canada says to talk to a '
+             'healthcare professional. In B.C. you can also call <a href="https://www.healthlinkbc.ca/" rel="noopener">HealthLinkBC at 8-1-1</a> any time to speak with a nurse.<br>'
+             '• <strong>Questions about the recall:</strong> Medtech Products Inc. at 1-800-443-4908, as listed in the recall.<br>'
+             '• <strong>Report a problem:</strong> use Health Canada\'s <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-reporting.html" '
+             'rel="noopener">adverse reaction reporting page</a>.'),
+            ('p',
+             'This week we also covered a <a href="/news/presidents-choice-gluten-free-chicken-nuggets-recall-wheat/">President\'s Choice gluten-free nuggets recall</a> and the '
+             '<a href="/news/hands-free-baby-bottle-holder-pillow-banned-canada/">ban on baby bottle holder pillows</a>. You can see every recall we have written about in our '
+             '<a href="/news/recalls/">recall tracker</a>.'),
+            ('think',
+             'Eye drops are one of those things we buy once and forget about, and they end up in three different bags. Take two minutes today to check the bathroom cabinet and the diaper '
+             'bag. If you have a TheraTears bottle, take it back to the pharmacy and share this with your family group chat.'),
+            ('faq',
+             [('Which TheraTears products are recalled in Canada?',
+               'TheraTears Lubricant Eye Drops in 15 mL and 30 mL bottles, DIN 02248854. Health Canada says all lots are being recalled, including lots 438618, 438855, 439044, 439347, 439458, '
+               '439841 and 439979.'),
+              ('Why are TheraTears eye drops being recalled?',
+               'Because of potential sterility concerns from issues found at the manufacturing facility, according to Health Canada. Contaminated eye drops can cause eye infections.'),
+              ('What should I do with recalled TheraTears?', 'Stop using them and return them to your local pharmacy for proper disposal, as Health Canada advises.'),
+              ('I used TheraTears. What should I watch for?',
+               'Health Canada lists eye pain or discomfort, changes in vision, light sensitivity, redness, a lot of discharge and abnormal pupils. If you have signs of infection, fever, or '
+               'facial pain or pressure, talk to a healthcare professional.')]),
+            ('ask', 'Found a bottle?', 'Tell me if your pharmacy took it back easily, so other parents know what to expect.')],
+ 'sources': [('Health Canada, December 18, 2026: TheraTears Lubricant Eye Drops recalled due to risk of infection',
+              'https://recalls-rappels.canada.ca/en/alert-recall/theratears-lubricant-eye-drops-recalled-due-risk-infection'),
+             ('Health Canada: Adverse reaction and medical device problem reporting',
+              'https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-reporting.html'),
+             ('HealthLinkBC (8-1-1)', 'https://www.healthlinkbc.ca/')]},
 {'slug': 'vuly-seat-swing-v1-recall-canada-rope-can-break',
  'title': 'Recall: Vuly Seat Swing V1 in Canada, swing rope can break',
  'summary': 'The Vuly Seat Swing V1, sold alone and with Vuly Max 2.1 swing sets and Quest 2.1 monkey bars, is recalled in Canada because the rope can break. How to get a free V2 seat.',
