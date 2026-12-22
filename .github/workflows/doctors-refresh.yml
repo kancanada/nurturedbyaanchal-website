@@ -1,5 +1,5 @@
 # Doctor and walk-in clinic finder data refresh (Claude, Dec 22, 2026; see CLAUDE-CHANGES.md).
-# Every Monday: downloads HealthLink BC's open Walk-in Clinics and Emergency Rooms files (B.C. Data Catalogue,
+# Every Monday: downloads HealthLink BC's open Walk-in Clinics, Emergency Rooms and Hospitals files (B.C. Data Catalogue,
 # Open Government Licence - British Columbia), rebuilds data/doctors.json and the /doctors/ pages, runs the site check
 # and pushes only on PASS. If a download looks broken (too few rows) the refresh stops and the old data stays live.
 name: Doctors data refresh
@@ -29,6 +29,7 @@ jobs:
           mkdir -p /tmp/src
           curl -fsSL --retry 3 -o /tmp/src/walkin.csv "https://catalogue.data.gov.bc.ca/dataset/5e2707c3-0aa4-4d2d-aedc-4dd0914b686a/resource/3ca6b086-c92b-4654-ae82-ff5723d00611/download/hlbc_walkinclinics.csv"
           curl -fsSL --retry 3 -o /tmp/src/er.csv "https://catalogue.data.gov.bc.ca/dataset/88e982b2-0799-4e17-b000-9961ea05b0f0/resource/4b834874-089f-4512-b001-8534e597a1b6/download/hlbc_emergencyrooms.csv"
+          curl -fsSL --retry 3 -o /tmp/src/hospitals.csv "https://catalogue.data.gov.bc.ca/dataset/383eaf98-afd7-436a-9556-67ecf14f64a7/resource/5ff82cf4-0448-4063-804a-7321f0f2b4c6/download/hlbc_hospitals.csv"
           ls -la /tmp/src
       - name: Save raw files to a side branch (probe only)
         if: ${{ inputs.probe == 'yes' }}
@@ -42,7 +43,7 @@ jobs:
       - name: Rebuild, check and publish
         if: ${{ inputs.probe != 'yes' }}
         run: |
-          python3 _tools/doctors_refresh.py /tmp/src/walkin.csv /tmp/src/er.csv
+          python3 _tools/doctors_refresh.py /tmp/src/walkin.csv /tmp/src/er.csv /tmp/src/hospitals.csv
           python3 _tools/build.py > /dev/null
           python3 _tools/check_site.py
           git config user.name "Anuj Soni"
