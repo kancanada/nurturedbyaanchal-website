@@ -426,7 +426,7 @@ def glance(SP, d):
     allc = sorted({x["c"] for x in sch})
     full = [x for x in sch if x.get("full")]
     cells = [(str(len(sch)), "public elementary schools in our rankings"),
-             (str(len(fi)), "of them offer French immersion" if fi else "offer French immersion in our data"),
+             (str(len(fi)), ("of them offers French immersion" if len(fi) == 1 else "of them offer French immersion") if fi else "offer French immersion in our data"),
              (str(len(allc)), "communities served" if len(allc) != 1 else "community served")]
     tiles = "".join(f'<div class="kg-stat"><strong>{a}</strong><span>{esc(b)}</span></div>' for a, b in cells)
     lines = []
