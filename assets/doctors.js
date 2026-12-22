@@ -70,7 +70,8 @@
       return true;
     });
     if (me) { out.forEach(function (s) { s._d = km(me, s); }); out = out.filter(function (s) { return s._d < 30; }); out.sort(function (a, b) { return a._d - b._d; }); }
-    else out.sort(function (a, b) { return (isOpen(b) - isOpen(a)) || a.c.localeCompare(b.c) || a.n.localeCompare(b.n); });
+    else { var cnt = {}; ROWS.forEach(function (s) { cnt[s.c] = (cnt[s.c] || 0) + 1; });
+      out.sort(function (a, b) { return (isOpen(b) - isOpen(a)) || (cnt[b.c] - cnt[a.c]) || a.c.localeCompare(b.c) || a.n.localeCompare(b.n); }); }
     return out;
   }
   function card(s) {

@@ -17,7 +17,7 @@ DATA = json.load(open(_P, encoding="utf-8")) if os.path.exists(_P) else None
 esc = lambda t: html.escape(str(t or ""))
 
 CITY_MIN = 3   # a city gets its own page at 3+ clinics
-HERO = ("https://commons.wikimedia.org/wiki/Special:FilePath/Doctor_uses_a_stethoscope_to_examine_a_young_patient.JPEG?width=1200",
+HERO = ("https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Doctor_uses_a_stethoscope_to_examine_a_young_patient.JPEG/1280px-Doctor_uses_a_stethoscope_to_examine_a_young_patient.JPEG",   # a standard thumb size (other widths get refused)
         "A smiling toddler on an exam table while a doctor listens to her chest with a stethoscope",
         "Photo: U.S. Department of Defense, public domain, via Wikimedia Commons")
 HCR_REG = "https://hcr.healthlinkbc.ca/"
@@ -171,7 +171,7 @@ def tool_html(city=""):
 
 
 def hero(h1, lead, crumb=""):
-    return f"""<header class="cc-hero dr-hero"><img src="{HERO[0]}" alt="{esc(HERO[1])}" width="1200" height="1205" referrerpolicy="no-referrer">
+    return f"""<header class="cc-hero dr-hero"><img src="{HERO[0]}" alt="{esc(HERO[1])}" width="1280" height="1286" referrerpolicy="no-referrer">
   <div class="cc-hero-txt">{crumb}<h1>{h1}</h1><p>{lead}</p></div><p class="cc-credit">{HERO[2]}</p></header>"""
 
 
