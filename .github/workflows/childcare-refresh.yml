@@ -1,0 +1,30 @@
+name: Childcare data refresh
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: 'Only save the raw source files to the childcare-source branch'
+        default: 'yes'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download sources
+        run: |
+          mkdir -p /tmp/src
+          curl -fsSL --retry 3 -o /tmp/src/childcare_locations.csv "https://catalogue.data.gov.bc.ca/dataset/4cc207cc-ff03-44f8-8c5f-415af5224646/resource/9a9f14e1-03ea-4a11-936a-6e77b15eeb39/download/childcare_locations.csv"
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/src/ten-a-day.html "https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children/childcarebc-programs/10-a-day-childcarebc-centres/10-a-day-centres-list" || true
+          ls -la /tmp/src; head -3 /tmp/src/childcare_locations.csv
+      - name: Save raw files to a side branch
+        if: ${{ inputs.probe == 'yes' }}
+        run: |
+          git config user.name "Anuj Soni"
+          git config user.email "noreply@kancanada.com"
+          git checkout --orphan childcare-source
+          git rm -rfq .
+          cp /tmp/src/* .
+          git add -A && git commit -qm "Raw childcare source files" && git push -f origin childcare-source
