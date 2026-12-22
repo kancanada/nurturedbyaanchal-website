@@ -1,0 +1,45 @@
+# Alert when no new news story has gone out in 24 hours. Added by Claude on Dec 22, 2026 at Anuj's request. See CLAUDE-CHANGES.md.
+# Opens one issue titled "No new news in 24 hours" (GitHub emails the repo owner) and closes it once a new story is live.
+name: News alert
+on:
+  schedule:
+    - cron: '7 * * * *'   # every hour
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
+      - name: Open or close the alert
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set +e
+          python3 _tools/news_freshness.py 24 > out.txt 2>&1; code=$?
+          set -e
+          cat out.txt
+          TITLE="No new news in 24 hours"
+          num=$(gh api "repos/${REPO}/issues?state=open&per_page=100" --jq "[.[] | select(.title==\"$TITLE\" and (.pull_request|not))][0].number // empty")
+          if [ "$code" != "0" ]; then
+            if [ -z "$num" ]; then
+              {
+                echo "@${OWNER} no new news story has gone live on nurturedbyaanchal.com in the last 24 hours."
+                echo
+                echo '```'; cat out.txt; echo '```'
+                echo
+                echo "Check: did Mikey's run finish, is his held work marked DRAFT, did the Website Publisher run, or is there an open \"Held work not published\" or \"Site check failed\" issue?"
+              } > body.md
+              gh api "repos/${REPO}/issues" -f title="$TITLE" -F body=@body.md > /dev/null
+            fi
+          elif [ -n "$num" ]; then
+            gh api "repos/${REPO}/issues/${num}/comments" -f body="News is going out again. $(head -1 out.txt)" > /dev/null
+            gh api -X PATCH "repos/${REPO}/issues/${num}" -f state=closed > /dev/null
+          fi

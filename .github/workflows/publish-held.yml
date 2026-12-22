@@ -1,0 +1,79 @@
+# Publish Mikey's held work minutes after he pushes it to a held/ branch, without waiting for the Website Publisher.
+# Added by Claude on Dec 22, 2026 at Anuj's request ("make sure this workflow is automated"). See CLAUDE-CHANGES.md and SITE-RULES.md.
+# Branch name: held/YYYY-MM-DD for the daily patch (held/YYYY-MM-DD-word for an extra one the same day).
+# Same safety as the Publisher: _tools/apply_held.py keeps only writer files, refuses design or code files,
+# builds, runs check_site.py, and records the patch so the Publisher won't apply it twice.
+name: Publish held work
+on:
+  push:
+    branches: ['held/**']
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
+      - name: Apply, build and check
+        id: apply
+        env:
+          BR: ${{ github.ref_name }}
+        run: |
+          git fetch -q origin "$BR"
+          git diff origin/main...FETCH_HEAD > "$RUNNER_TEMP/held.patch"
+          NAME="Content Bot - Held work ${BR#held/}.patch"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          set +e
+          python3 _tools/apply_held.py "$RUNNER_TEMP/held.patch" "$NAME" 2>&1 | tee "$RUNNER_TEMP/out.txt"
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+      - name: Push to main
+        env:
+          BR: ${{ github.ref_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "Anuj Soni"
+          git config user.email "noreply@kancanada.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new (already live)."; else
+            git commit -qm "Publish held work ${BR#held/}: from Mikey's branch $BR"
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
+          fi
+          git push -q origin --delete "$BR" || true
+          # Pushes made with this token don't start other workflows, so start the pins and site check runs here.
+          gh api -X POST "repos/$REPO/actions/workflows/pins.yml/dispatches" -f ref=main || true
+          gh api -X POST "repos/$REPO/actions/workflows/site-check.yml/dispatches" -f ref=main || true
+      - name: Tell the owner it was held
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          BR: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "@${OWNER} Mikey's held work on branch \`$BR\` was NOT published. Nothing went live from it."
+            echo
+            echo "Exit 2 = it touches design or code files. Exit 3 = it didn't apply. Exit 4 = the build or site check failed."
+            echo "The branch is kept. Run: ${RUN_URL}"
+            echo
+            echo '```'
+            tail -n 60 "$RUNNER_TEMP/out.txt" 2>/dev/null || echo "(no output)"
+            echo '```'
+          } > body.md
+          gh api "repos/${REPO}/issues" -f title="Held work not published: $BR" -F body=@body.md > /dev/null

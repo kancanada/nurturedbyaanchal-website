@@ -22,6 +22,26 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: News publishing made automatic and alarmed
+
+Anuj: "Make sure this workflow is automated ... we need to be the first one to report news." Rules are in
+SITE-RULES.md, "Keeping news going out every day".
+
+- **`.github/workflows/publish-held.yml`:** Mikey pushes `held/YYYY-MM-DD`; the workflow runs `apply_held.py` on the
+  branch's changes, pushes to `main`, deletes the branch and starts the pins and site check runs. If it can't publish,
+  it opens "Held work not published: held/..." and keeps the branch.
+- **`.github/workflows/news-alert.yml` + `_tools/news_freshness.py`:** hourly; opens "No new news in 24 hours" when the
+  newest story's `published` time is over 24 hours old, closes it when news is live again.
+- **`.github/workflows/site-qa.yml`:** `qa.py` on 11 main pages (home, about, news hub, newest story, blog hub, newest
+  post, recipes hub, newest recipe, schools, contact, newsletter) after design pushes and daily at 6:41 AM Vancouver.
+  Opens or closes "Site QA failed".
+- **`_tools/apply_held.py`:** work that is already live (published from a branch, or under another doc name) is
+  recorded and reported "Already live" instead of failing, so the Publisher never stops on it.
+- Known, not fixed: the kindergarten registration guide's district table is wider than a 360 px phone
+  (`/schools/guides/kindergarten-registration-bc/`).
+
+---
+
 ## 2026-12-22: Footer fixed on phones (it was holding every news post)
 
 Anuj asked why no news had gone out for two days. The Dec 20 footer (4 columns, 2 on phones) ran past the screen on

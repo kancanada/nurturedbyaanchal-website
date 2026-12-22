@@ -7,8 +7,9 @@ Every writer, bot and person follows it: the Content Bot (Mikey), the Website Pu
 
 | Who | Job | Touches |
 |---|---|---|
-| Mikey (Content Bot, runs on Anuj's Mac) | Writes new articles, news, recipes, guides, This week lines | Only the content files listed below. Hands the work over as a held-work patch. Never pushes. |
-| Website Publisher (scheduled) | Publishes Mikey's held work | Runs `_tools/apply_held.py`, then commits and pushes. Writes no content and changes no design. |
+| Mikey (Content Bot, runs on Anuj's Mac) | Writes new articles, news, recipes, guides, This week lines | Only the content files listed below. Pushes the work to a `held/YYYY-MM-DD` branch (never to `main`) and also saves the held-work patch doc. |
+| "Publish held work" GitHub workflow | Publishes a `held/` branch minutes after Mikey pushes it | Same checks as the Publisher (`apply_held.py`). Opens an issue "Held work not published" if it can't. |
+| Website Publisher (scheduled, 8 AM and 2 PM) | Publishes any held-work doc the workflow didn't (backup) | Runs `_tools/apply_held.py`, then commits and pushes. Writes no content and changes no design. |
 | website-designer channel (Claude) | Design, page layouts, new features | Everything, but only when Anuj asks. Logs every change in `CLAUDE-CHANGES.md`. |
 | Ray | Retired from the daily workflow on Dec 20, 2026 | Design changes now come through the website-designer channel. |
 
@@ -114,6 +115,22 @@ If it fails, GitHub opens an issue titled "Site check failed", which emails the 
 4. Pull first: `git pull --rebase origin main`, then push.
 5. Add a dated entry at the top of `CLAUDE-CHANGES.md` for any change that isn't routine daily content. Daily content is logged by its commit message ("Publish held work YYYY-MM-DD: ...").
 
+## Keeping news going out every day (Dec 22, 2026)
+
+Anuj wants news out every day, first. So nothing site-wide may hold all news again:
+- **Mikey** runs `qa.py` only on the pages his work adds or changes. A QA problem that also shows on `main` without his
+  work (header, footer, menu) is not his to fix and **never** makes his work a DRAFT: he notes it at the top of the
+  patch and hands over as normal. DRAFT is only for problems in his own pages.
+- **Mikey** pushes his work to `held/YYYY-MM-DD` (an extra one the same day: `held/YYYY-MM-DD-word`). The
+  "Publish held work" workflow applies it with `apply_held.py`, builds, runs the site check and pushes to `main`.
+  He still saves the patch doc, so the Publisher publishes it if the push didn't happen. `apply_held.py` sees work
+  that is already live and just records it, so nothing goes out twice.
+- **Site QA** workflow: runs `qa.py` on the main pages after every design push and every morning. If it fails it opens
+  "Site QA failed" (emails Anuj), so a design bug gets fixed the same day instead of quietly holding news.
+- **News alert** workflow: every hour. If no new news story has gone out in 24 hours it opens "No new news in 24 hours"
+  (emails Anuj), and closes it once news is live again.
+- **Publisher**: if one patch fails, it skips that patch, keeps going with the rest, and reports the failed one.
+
 ## Publishing held work (the Publisher's steps)
 
 1. List the held-work patch docs named `Content Bot - Held work <date>.patch`, oldest first.
@@ -121,5 +138,5 @@ If it fails, GitHub opens an issue titled "Site check failed", which emails the 
 3. For each one, oldest first: save the doc to a file and run `python3 _tools/apply_held.py <file> "<doc name>"`.
    - Exit 0: applied, built, checked and recorded. Commit "Publish held work <date>: <short list>" (include `_tools/published_patches.txt`) and push.
    - Exit 2: it touches design or code files. Don't publish it. Tell Anuj.
-   - Exit 3 or 4: it didn't apply, or the build or check failed. Undo with `git checkout -- . && git clean -fd _tools`, don't push, and tell Anuj which patch and why.
+   - Exit 3 or 4: it didn't apply, or the build or check failed. Undo with `git checkout -- . && git clean -fd _tools`, skip that patch, carry on with the next one, and tell Anuj which patch and why.
 4. If nothing is pending, stop. Don't make an empty commit.

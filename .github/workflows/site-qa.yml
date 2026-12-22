@@ -1,0 +1,64 @@
+# Phone and desktop QA on the main pages, so a site-wide design problem (like the Dec 21 footer) is flagged within
+# minutes instead of quietly making Mikey hold his work. Added by Claude on Dec 22, 2026. See CLAUDE-CHANGES.md.
+# Runs on design pushes and once a day. Opens one issue "Site QA failed" (emails the owner) and closes it once QA passes.
+name: Site QA
+on:
+  push:
+    branches: [main]
+    paths: ['assets/**', '_tools/build.py', '_tools/*_extra.py', '_tools/news_hub.py', '_tools/news_weather.py', '_tools/home_story.py', '_tools/qa.py']
+  schedule:
+    - cron: '41 13 * * *'   # 6:41 AM Vancouver, after Mikey's morning run
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: site-qa
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow playwright
+      - name: Build and check the main pages at 360, 390, 1024 and 1280 px
+        run: |
+          python3 _tools/build.py > /dev/null
+          PAGES=$(python3 -c "
+          import sys; sys.path.insert(0, '_tools')
+          import news, content
+          n = max(news.NEWS, key=lambda x: x.get('published') or x['date'])['slug']
+          b = max(content.POSTS, key=lambda x: x['date'])['slug']
+          r = content.RECIPES[-1]['slug']
+          print(' '.join(['/', '/about/', '/news/', '/news/' + n + '/', '/blog/', '/blog/' + b + '/', '/recipes/', '/recipes/' + r + '/', '/schools/', '/contact/', '/newsletter/']))")
+          echo "Pages: $PAGES"
+          set +e
+          python3 _tools/qa.py $PAGES 2>&1 | tee qa-output.txt; code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_ENV"
+      - name: Open or close the alert
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Site QA failed"
+          num=$(gh api "repos/${REPO}/issues?state=open&per_page=100" --jq "[.[] | select(.title==\"$TITLE\" and (.pull_request|not))][0].number // empty")
+          if [ "$code" != "0" ]; then
+            {
+              echo "@${OWNER} phone or desktop QA failed on the main pages after commit ${GITHUB_SHA::7}. Run: ${RUN_URL}"
+              echo
+              echo "Design problems are for the website-designer channel. Mikey keeps publishing his own pages meanwhile."
+              echo
+              echo '```'; tail -n 60 qa-output.txt; echo '```'
+            } > body.md
+            if [ -n "$num" ]; then gh api "repos/${REPO}/issues/${num}/comments" -F body=@body.md > /dev/null
+            else gh api "repos/${REPO}/issues" -f title="$TITLE" -F body=@body.md > /dev/null; fi
+            exit 1
+          elif [ -n "$num" ]; then
+            gh api "repos/${REPO}/issues/${num}/comments" -f body="QA passes again on the main pages (commit ${GITHUB_SHA::7})." > /dev/null
+            gh api -X PATCH "repos/${REPO}/issues/${num}" -f state=closed > /dev/null
+          fi
