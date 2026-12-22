@@ -28,7 +28,7 @@ FIND = [
     ("School rankings", "/schools/", "Every B.C. school, rated in plain words", "school"),
     ("Kindergarten registration", "/schools/kindergarten-registration/", "Dates and how to register, by district", "calendar"),
     ("Daycares", "/childcare/", "Licensed daycares and $10 a day spots, on a map", "home"),
-    # ("Doctors and clinics", "/doctors/", "Family doctors taking patients, walk-in clinics", "doctor"),
+    ("Doctors and clinics", "/doctors/", "Walk-in clinics, and how to get a family doctor", "doctor"),   # Claude, Dec 22, 2026
 ]
 NAV = [("News", "/news/"), ("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About", "/about/"), ("Work with me", "/work-with-me/")]   # "Find" comes first; Brands and Contact in the footer
 
@@ -366,7 +366,7 @@ write("/about/", head("About Aanchal", "Aanchal Bathija is a working mom in Vanc
         <li><strong>Product picks:</strong> based on research, product listings and reviews, not personal testing unless a page says so. <a href="/disclosure/">Disclosure</a>.</li>
         <li><strong>Mistakes:</strong> if you spot one, email <a href="mailto:{EMAIL}">{EMAIL}</a> and it gets fixed.</li>
       </ul>
-      <p>On this site: <a href="/schools/">school rankings</a> · <a href="/childcare/">child care finder</a> · <a href="/news/">news for B.C. parents</a> · <a href="/recipes/">recipes</a> · <a href="/blog/">blog</a></p>
+      <p>On this site: <a href="/schools/">school rankings</a> · <a href="/childcare/">child care finder</a> · <a href="/doctors/">doctors and walk-in clinics</a> · <a href="/news/">news for B.C. parents</a> · <a href="/recipes/">recipes</a> · <a href="/blog/">blog</a></p>
       <h2>Find me</h2>
       <p><a href="{IG}" rel="noopener">Instagram @nurturedbyaanchal</a><br><a href="{YT}" rel="noopener">YouTube @NurturedByAanchal</a><br><a href="{THREADS}" rel="noopener">Threads</a></p>
     </div>
@@ -382,6 +382,7 @@ with open("404.html", "w") as _f:
     <ul class="nf-links">
       <li><a href="/schools/">B.C. school rankings</a>: find your catchment school and good schools near you</li>
       <li><a href="/childcare/">B.C. child care finder</a>: licensed daycares, home daycares and $10 a Day centres on a map</li>
+      <li><a href="/doctors/">Doctors and walk-in clinics</a>: walk-in clinics on a map, and how to get a family doctor</li>
       <li><a href="/news/">News for B.C. parents</a>: recalls, benefits and key dates</li>
       <li><a href="/recipes/">Recipes</a>: quick Indian dinners and toddler meals</li>
       <li><a href="/blog/">Blog</a></li>
@@ -1253,11 +1254,15 @@ if ISSUES:
 import childcare as _CC
 CHILDCARE_PATHS = _CC.build_all(write, head, header, footer)
 
+# ================= DOCTORS AND WALK-IN CLINICS (Claude, Dec 22, 2026: see CLAUDE-CHANGES.md) =================
+import doctors as _DR
+DOCTOR_PATHS = _DR.build_all(write, head, header, footer)
+
 # ================= SITEMAP =================
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
-paths += CHILDCARE_PATHS
+paths += CHILDCARE_PATHS + DOCTOR_PATHS
 paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS if n['slug'] not in _NX.REDIRECTED] + [f"/news/{pg['slug']}/" for pg in PICKS] + _NX.PATHS + _BX.PATHS + _RX.PATHS
 if ADSENSE:
     open("ads.txt", "w").write(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
@@ -1268,7 +1273,7 @@ with open("sitemap.xml", "w") as f:
     _mod.update({f"/recipes/{x['slug']}/": iso(x, "updated") for x in RECIPES if x.get("date")})
     for _c, _s in RECIPE_CATS:
         _mod[f"/recipes/{_s}/"] = max(iso(x, "updated") for x in RECIPES if x.get("cat") == _c)
-    _mod.update(_NX.MOD); _mod.update(_BX.MOD); _mod.update(_RX.MOD); _mod.update(_CC.MOD)
+    _mod.update(_NX.MOD); _mod.update(_BX.MOD); _mod.update(_RX.MOD); _mod.update(_CC.MOD); _mod.update(_DR.MOD)
     try:
         _mod.update(_SP.SCHOOL_MOD)
     except NameError:

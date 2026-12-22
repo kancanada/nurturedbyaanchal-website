@@ -1,0 +1,11180 @@
+{
+"meta": {
+"checked": "2026-12-22",
+"walkin_url": "https://catalogue.data.gov.bc.ca/dataset/walk-in-clinics-in-bc",
+"er_url": "https://catalogue.data.gov.bc.ca/dataset/emergency-rooms-in-bc",
+"clinics": 172,
+"ers": 102
+},
+"clinics": [
+{
+"id": "76494334",
+"n": "Exeter Medical Clinic",
+"c": "100 Mile House",
+"a": "290 Horse Lake Road",
+"p": "V0K 2E0",
+"lat": 51.6381,
+"lng": -121.29404,
+"ph": "250-395-2271",
+"w": "https://app.blockhealth.co/form_view/82",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"09:00",
+"14:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"14:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"14:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"14:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch Mon - Thu, 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "66196603",
+"n": "123 Walk-in Clinic",
+"c": "Abbotsford",
+"a": "108-2777 Gladwin Road",
+"p": "V2T 4V1",
+"lat": 49.05179,
+"lng": -122.31546,
+"ph": "604-755-4408",
+"w": "https://123walkin.com/",
+"m": "phone",
+"v": 1,
+"y": 0,
+"how": "Provides medical care by phone and or video for non-urgent medical concerns such as fever, cold and flu symptoms, rashes, and minor injury, pain or infection. In-person services are not available.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17642177",
+"n": "Abbotsford Youth Health Centre",
+"c": "Abbotsford",
+"a": "101-32555 Simon Avenue",
+"p": "V2T 4Y2",
+"lat": 49.05335,
+"lng": -122.32308,
+"ph": "604-746-3392",
+"w": "https://archway.ca/program/abbotsford-youth-health-centre/",
+"m": "walk",
+"v": 0,
+"y": 1,
+"how": "Provides youth with general health services in a youth-friendly, safe, confidential and non-judgmental environment. The centre helps youth connect with the support and help available in the community, recognize high-risk behaviours, and empower them to be active participants in their health care. Services include general health care, STI testing and treatment, birth control, counselling, mental health and substance use support, peer support, and access to social services.",
+"h": {
+"Tue": [
+[
+"15:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"15:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"15:00",
+"18:00"
+]
+]
+},
+"hn": "",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658079",
+"n": "Glenn Mountain Medical Clinic",
+"c": "Abbotsford",
+"a": "104-2596 McMillan Road",
+"p": "V3G 1C4",
+"lat": 49.049,
+"lng": -122.25981,
+"ph": "778-314-1194",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same or next-day in-person visit.",
+"h": {
+"Mon": [
+[
+"09:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "94644119",
+"n": "272 Medical",
+"c": "Aldergrove",
+"a": "2941 272nd Street",
+"p": "V4W 3R3",
+"lat": 49.05645,
+"lng": -122.47106,
+"ph": "778-369-9510",
+"w": "https://272medical.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Closed statutory holidays",
+"wc": 1,
+"l": []
+},
+{
+"id": "24527348",
+"n": "Atlin Primary Care Clinic",
+"c": "Atlin",
+"a": "188 Discovery Avenue",
+"p": "V0W 1A0",
+"lat": 59.57483,
+"lng": -133.70432,
+"ph": "250-651-7677",
+"w": "https://www.northernhealth.ca/find-a-facility/medical-clinics/atlin-primary-care-clinic",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "55594717",
+"n": "Bella Bella Medical Clinic",
+"c": "Bella Bella",
+"a": "88 Waglisla Street",
+"p": "V0T 1Z0",
+"lat": 52.1612,
+"lng": -128.14316,
+"ph": "250-957-2332",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"10:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"10:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"13:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"13:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "55594788",
+"n": "Bella Coola Medical Clinic",
+"c": "Bella Coola",
+"a": "1025 Elcho Street",
+"p": "V0T 1C0",
+"lat": 52.37349,
+"lng": -126.75708,
+"ph": "250-799-5342",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person, phone or video appointment.",
+"h": {
+"Mon": [
+[
+"10:00",
+"16:30"
+]
+],
+"Tue": [
+[
+"10:00",
+"16:30"
+]
+],
+"Wed": [
+[
+"10:00",
+"16:30"
+]
+],
+"Thu": [
+[
+"10:00",
+"16:30"
+]
+],
+"Fri": [
+[
+"10:00",
+"16:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Hours available are limited; call for current availability. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94191229",
+"n": "Hope Medical Centre",
+"c": "Boston Bar",
+"a": "46100 Hicks Road",
+"p": "V0K 1C0",
+"lat": 49.83454,
+"lng": -121.4329,
+"ph": "604-869-5648",
+"w": "https://hopemed.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day by phone or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17655065",
+"n": "Canway Medical Centre",
+"c": "Burnaby",
+"a": "4695 Canada Way",
+"p": "V5G 1K8",
+"lat": 49.25412,
+"lng": -122.98946,
+"ph": "604-428-8123",
+"w": "https://www.canwaymedicalcentre.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required for phone and walk-in visits. Call or visit to book a same or next-day appointment.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:30 - 13:00.",
+"wc": 1,
+"l": [
+"Hindi",
+"Punjabi"
+]
+},
+{
+"id": "17658451",
+"n": "Highgate Medical Clinic",
+"c": "Burnaby",
+"a": "103-7188 Kingsway",
+"p": "V5E 1G3",
+"lat": 49.2182,
+"lng": -122.95538,
+"ph": "604-777-9101",
+"w": "https://medical.highgateclinic.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:30",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Farsi"
+]
+},
+{
+"id": "17658135",
+"n": "Kensington Walk-in and Paediatric Medical Clinic",
+"c": "Burnaby",
+"a": "6548 Hastings Street",
+"p": "V5B 1S2",
+"lat": 49.27943,
+"lng": -122.96824,
+"ph": "604-299-9769",
+"w": "https://www.kensingtonmedicalclinic.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. In-person, virtual and phone visits are available.",
+"h": {
+"Mon": [
+[
+"07:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"07:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"07:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"07:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"07:00",
+"19:00"
+]
+],
+"Sat": [
+[
+"07:00",
+"17:00"
+]
+],
+"Sun": [
+[
+"07:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": [
+"Mandarin",
+"Spanish",
+"Vietnamese"
+]
+},
+{
+"id": "17658176",
+"n": "Medcare Plus Medical Clinic",
+"c": "Burnaby",
+"a": "7618 6th Street",
+"p": "V3N 0G6",
+"lat": 49.22244,
+"lng": -122.93169,
+"ph": "604-600-3911",
+"w": "https://medcareplus.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"16:00"
+]
+],
+"Sun": [
+[
+"10:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "95370672",
+"n": "Nava Medical Centre",
+"c": "Burnaby",
+"a": "318 Gilmore Avenue",
+"p": "V5C 4R1",
+"lat": 49.28181,
+"lng": -123.01401,
+"ph": "778-373-7700",
+"w": "https://www.navamedicalcentre.ca/home",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"10:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"10:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"10:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"10:00",
+"17:00"
+]
+]
+},
+"hn": "Closed statutory holidays",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658348",
+"n": "Station Square Medical Clinic",
+"c": "Burnaby",
+"a": "150-6200 McKay Avenue",
+"p": "V5H 4L7",
+"lat": 49.22787,
+"lng": -123.00446,
+"ph": "604-438-8288",
+"w": "https://stationsquare.cortico.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person or virtual assessment. Online booking is available or call the clinic to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"09:00",
+"21:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"21:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"21:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"21:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"21:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sun": [
+[
+"10:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 10:00 - 17:00; closed Christmas Day.",
+"wc": 1,
+"l": [
+"Cantonese",
+"Italian",
+"Mandarin"
+]
+},
+{
+"id": "79289908",
+"n": "TLC Medical Clinic",
+"c": "Burnaby",
+"a": "250-7155 Kingsway",
+"p": "V5E 2V1",
+"lat": 49.21862,
+"lng": -122.95557,
+"ph": "604-438-9991",
+"w": "https://www.tlcmedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712447",
+"n": "WELL Health Medical Centres",
+"c": "Burnaby",
+"a": "4453 Lougheed Highway",
+"p": "V5C 3Z2",
+"lat": 49.26673,
+"lng": -123.00491,
+"ph": "604-428-1363",
+"w": "https://wellclinics.ca/british-columbia/burnaby/spring-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"09:30",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:30",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658054",
+"n": "Welcome Medical Clinic",
+"c": "Burnaby",
+"a": "105-7885 6th Street",
+"p": "V3N 3N4",
+"lat": 49.2192,
+"lng": -122.92795,
+"ph": "604-526-1303",
+"w": "http://welcomemedical.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same or next-day in-person visit.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Clinic hours are subject to change; call to confirm. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17659803",
+"n": "Chetwynd Primary Care Clinic",
+"c": "Chetwynd",
+"a": "5125 50th Street SW",
+"p": "V0C 1J0",
+"lat": 55.70036,
+"lng": -121.63339,
+"ph": "250-788-7300",
+"w": "https://www.northernhealth.ca/find-a-facility/medical-clinics/chetwynd-primary-care-clinic",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person, virtual or phone appointment.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:30"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:30"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:30"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:30"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "54965056",
+"n": "Chilliwack Youth Health Centre",
+"c": "Chilliwack",
+"a": "7201 Vedder Road",
+"p": "V2R 4G5",
+"lat": 49.13416,
+"lng": -121.96124,
+"ph": "844-827-2473",
+"w": "https://chilliwackyhc.com/",
+"m": "walk",
+"v": 0,
+"y": 1,
+"how": "Provides free drop-in integrated medical and mental health services to youth and young adults in a youth-friendly, safe and non-judgmental environment. Doctors and counsellors are available for all aspects of medical, sexual, and mental health care needs. Referrals to community resources are provided as needed.",
+"h": {},
+"hn": "Services available Thursday; Drop-in Counselling 14:00 - 17:30 and Medical 13:30 - 16:30, appointment required.",
+"wc": 1,
+"l": []
+},
+{
+"id": "54965115",
+"n": "Chilliwack Youth Health Centre",
+"c": "Chilliwack",
+"a": "46361 Yale Road",
+"p": "V2P 2P8",
+"lat": 49.17452,
+"lng": -121.94304,
+"ph": "604-819-4603",
+"w": "https://chilliwackyhc.com/",
+"m": "walk",
+"v": 0,
+"y": 1,
+"how": "Provides free drop-in integrated medical and mental health services to youth and young adults in a youth-friendly, safe and non-judgmental environment. Doctors and counsellors are available for all aspects of medical, sexual, and mental health care needs. Referrals to community resources are provided as needed.",
+"h": {
+"Thu": [
+[
+"13:00",
+"17:30"
+]
+],
+"Tue": [
+[
+"13:30",
+"16:30"
+]
+]
+},
+"hn": "Drop-in services available; Counselling held Tue - and Medical held .",
+"wc": 1,
+"l": []
+},
+{
+"id": "41739339",
+"n": "Edwards Crossing Medical",
+"c": "Chilliwack",
+"a": "9-45955 Yale Road",
+"p": "V2P 2M4",
+"lat": 49.16818,
+"lng": -121.95839,
+"ph": "604-392-9009",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "Call to book a same-day appointment.",
+"h": {
+"Mon": [
+[
+"08:30",
+"15:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"15:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"15:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"15:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Saturday hours may be available; call to confirm. Closed statutory holidays, and for lunch 13:00 - 14:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "21984313",
+"n": "Horizon Access Clinic",
+"c": "Chilliwack",
+"a": "9105 Sunset Drive",
+"p": "V2P 3X8",
+"lat": 49.16838,
+"lng": -121.96795,
+"ph": "604-392-0881",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required but it is recommended that you line up before 8 am to be seen by the doctor.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"12:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "81568683",
+"n": "Metro Medical Clinic and Pharmacy",
+"c": "Chilliwack",
+"a": "202-45610 Yale Road",
+"p": "V2P 2N2",
+"lat": 49.15373,
+"lng": -121.96195,
+"ph": "604-702-1900",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Tue": [
+[
+"10:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"10:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Hindi",
+"Punjabi"
+]
+},
+{
+"id": "17638200",
+"n": "Spectrum Medical",
+"c": "Chilliwack",
+"a": "6640 Vedder Road",
+"p": "V2R 0J2",
+"lat": 49.12378,
+"lng": -121.95832,
+"ph": "604-846-6246",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"13:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"12:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17638456",
+"n": "Valleyview Treatment Centre",
+"c": "Cobble Hill",
+"a": "1400 Cowichan Bay Road",
+"p": "V8H 0K9",
+"lat": 48.7107,
+"lng": -123.60775,
+"ph": "250-743-9395",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required. It is recommended that you line up before clinic opening at 9 am, at which time names are taken for the day.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"15:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed for lunch 12:00 - 13:00, and on statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "34934864",
+"n": "Foothills Medical Clinic",
+"c": "Coquitlam",
+"a": "203-3387 David Avenue",
+"p": "V3E 0K4",
+"lat": 49.29337,
+"lng": -122.75547,
+"ph": "778-285-5859",
+"w": "https://www.foothillmedicalclinic.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"08:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"18:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"18:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"12:30"
+]
+],
+"Sun": [
+[
+"09:00",
+"12:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume; call first if arriving near closing time. Statutory holiday hours may be available; call to confirm. Closed Christmas and New Year's Day.",
+"wc": 1,
+"l": []
+},
+{
+"id": "60199095",
+"n": "Lamuria Medical Clinic",
+"c": "Coquitlam",
+"a": "210-329 North Road",
+"p": "V3K 3V8",
+"lat": 49.24347,
+"lng": -122.89055,
+"ph": "778-355-1255",
+"w": "https://www.drrlee.ca/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 0,
+"l": []
+},
+{
+"id": "41194945",
+"n": "Lincoln Medical Clinic",
+"c": "Coquitlam",
+"a": "201-3030 Lincoln Avenue",
+"p": "V3B 6B4",
+"lat": 49.27862,
+"lng": -122.79178,
+"ph": "604-552-7757",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same or next-day in-person visit.",
+"h": {
+"Mon": [
+[
+"09:30",
+"18:00"
+]
+],
+"Tue": [
+[
+"09:30",
+"18:00"
+]
+],
+"Wed": [
+[
+"09:30",
+"18:00"
+]
+],
+"Thu": [
+[
+"09:30",
+"19:00"
+]
+],
+"Fri": [
+[
+"09:30",
+"18:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "34460478",
+"n": "Mercy Medical Clinic",
+"c": "Coquitlam",
+"a": "1301 Lougheed Highway",
+"p": "V3K 6P9",
+"lat": 49.23546,
+"lng": -122.85633,
+"ph": "778-398-3080",
+"w": "https://www.mercymedicalclinics.com/coquitlam",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"09:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"18:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"18:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"14:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "79356936",
+"n": "Nova Care Medical Centre",
+"c": "Coquitlam",
+"a": "3-2773 Barnet Highway",
+"p": "V3B 1C2",
+"lat": 49.2782,
+"lng": -122.80634,
+"ph": "604-468-4085",
+"w": "https://www.novamedicalcentre.ca/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "Provides access to non-urgent medical care by phone or in-person visit for people who need health advice, assessment and or treatment for minor illness and injuries Appointments can be booked online, see website. Walk-ins may be accepted, it is recommended that you call before going to the clinic to confirm availability.",
+"h": {
+"Mon": [
+[
+"09:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"13:30"
+]
+],
+"Sat": [
+[
+"09:00",
+"12:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17660494",
+"n": "One Medical Clinic",
+"c": "Coquitlam",
+"a": "205-901 Lougheed Highway",
+"p": "V3K 0J3",
+"lat": 49.23707,
+"lng": -122.87261,
+"ph": "604-937-2520",
+"w": "https://onemedicalclinic.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Tue": [
+[
+"09:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": [
+"French",
+"Korean"
+]
+},
+{
+"id": "93973393",
+"n": "WELL Health Medical Centres",
+"c": "Courtenay",
+"a": "3199 Cliffe Avenue",
+"p": "V9N 2L9",
+"lat": 49.66663,
+"lng": -124.98093,
+"ph": "250-334-1512",
+"w": "https://wellclinics.ca/british-columbia/courtenay/courtenay-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"13:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"13:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"13:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"13:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"13:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 0,
+"l": []
+},
+{
+"id": "37606316",
+"n": "Mercy Medical Clinic",
+"c": "Delta",
+"a": "7155 120th Street",
+"p": "V4E 2B1",
+"lat": 49.13287,
+"lng": -122.89259,
+"ph": "778-330-3031",
+"w": "https://www.mercymedicalclinics.com/https-www-mercymedicalclinics-com-mmcdelta-html/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"08:30",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"17:00"
+]
+],
+"Sat": [
+[
+"08:30",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17659826",
+"n": "Airport Way Medical Clinic",
+"c": "Fort Nelson",
+"a": "5216 Airport Drive",
+"p": "V0C 1R0",
+"lat": 58.80795,
+"lng": -122.69551,
+"ph": "250-774-7838",
+"w": "https://www.facebook.com/airportwaymedicalclinic/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same or next-day in-person visit.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "55579045",
+"n": "North Peace Primary Care Clinic",
+"c": "Fort St. John",
+"a": "130-10504 100th Avenue",
+"p": "V1J 1Z2",
+"lat": 56.24677,
+"lng": -120.85593,
+"ph": "250-262-0016",
+"w": "https://nppcc.ca/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required. Clinic open to individuals who are not registered with a family physician only. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Fri": [
+[
+"08:30",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "18744267",
+"n": "Hope Medical Centre",
+"c": "Hope",
+"a": "735 4th Avenue",
+"p": "V0X 1L0",
+"lat": 49.3814,
+"lng": -121.44009,
+"ph": "604-869-5648",
+"w": "https://hopemed.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day by phone or in-person appointment.",
+"h": {
+"Mon": [
+[
+"13:30",
+"16:30"
+]
+],
+"Tue": [
+[
+"13:30",
+"16:30"
+]
+],
+"Wed": [
+[
+"13:30",
+"16:30"
+]
+],
+"Thu": [
+[
+"13:30",
+"16:30"
+]
+],
+"Fri": [
+[
+"13:30",
+"16:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "60156116",
+"n": "Kinetic Energy Health and Wellness Centre",
+"c": "Kamloops",
+"a": "207-450 Lansdowne Street",
+"p": "V2C 1Y4",
+"lat": 50.67667,
+"lng": -120.32837,
+"ph": "250-828-6637",
+"w": "https://www.kamloopskineticenergy.com/medical-doctor",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"07:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"07:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"07:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"07:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"07:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94636786",
+"n": "Academy Hill Medical Clinic",
+"c": "Kelowna",
+"a": "109-975 Academy Way",
+"p": "V1V 3C8",
+"lat": 49.93569,
+"lng": -119.39973,
+"ph": "250-300-3284",
+"w": "https://academyhillmedical.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17642964",
+"n": "Evolve Allied Health",
+"c": "Kelowna",
+"a": "114-1920 Summit Drive",
+"p": "V1V 3E9",
+"lat": 49.90156,
+"lng": -119.45336,
+"ph": "250-763-6322",
+"w": "https://evolvealliedhealth.ca/clinics/kelowna-glenmore/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see specific location for details.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17656057",
+"n": "Lakeshore Medical Centre",
+"c": "Kelowna",
+"a": "2280 Baron Road",
+"p": "V1X 7W3",
+"lat": 49.88102,
+"lng": -119.43177,
+"ph": "250-764-8878",
+"w": "https://divisionsbc.ca/central-okanagan/family-physicians/family-practice/family-practice-clinics/lakeshore-medical-clinic",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 10:00 - 16:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17655949",
+"n": "Orchard Medical Centre",
+"c": "Kelowna",
+"a": "104-1990 Cooper Road",
+"p": "V1Y 8K5",
+"lat": 49.87756,
+"lng": -119.44336,
+"ph": "250-861-3235",
+"w": "https://divisionsbc.ca/central-okanagan/family-physicians/family-practice/orchard-medical-centre",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required but it is recommended that you line up before 8 am to be seen by the doctor.",
+"h": {
+"Mon": [
+[
+"08:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 09:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94636899",
+"n": "Kimberley Medical Clinic",
+"c": "Kimberley",
+"a": "260 4th Avenue",
+"p": "V1A 2Y6",
+"lat": 49.68929,
+"lng": -115.98655,
+"ph": "250-427-4861",
+"w": "https://www.kimberleymedicalclinic.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"08:30",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94469743",
+"n": "Evolve Allied Health",
+"c": "Lake Country",
+"a": "802-11850 Oceola Road",
+"p": "V4V 2T5",
+"lat": 50.05479,
+"lng": -119.41177,
+"ph": "778-480-6890",
+"w": "https://evolvealliedhealth.ca/clinics/lake-country/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume; hours are subject to change. Weekend hours may be available; call to confirm. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"German",
+"Spanish"
+]
+},
+{
+"id": "17655212",
+"n": "Murals Medical Clinic",
+"c": "Langley",
+"a": "100-22314 Fraser Highway",
+"p": "V3A 8M6",
+"lat": 49.09092,
+"lng": -122.60624,
+"ph": "604-532-9944",
+"w": "https://muralsclinic.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same or next -day in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94571684",
+"n": "Reliance Medical Clinic",
+"c": "Langley",
+"a": "19851 Willowbrook Drive",
+"p": "V2Y 1A7",
+"lat": 49.11814,
+"lng": -122.67278,
+"ph": "604-546-2968",
+"w": "",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "No appointment required but it is recommended that you line up before 7 am to be seen by the doctor.",
+"h": {
+"Mon": [
+[
+"07:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"07:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"07:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"07:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"07:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "96359848",
+"n": "Urdocs",
+"c": "Langley",
+"a": "101-5568 206th Street",
+"p": "V3A 7T1",
+"lat": 49.10447,
+"lng": -122.65044,
+"ph": "604-427-4433",
+"w": "https://moai.urdocs.org/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:30",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:30",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94638168",
+"n": "Walnut Grove Medical",
+"c": "Langley",
+"a": "401-21183 88th Avenue",
+"p": "V1M 2G5",
+"lat": 49.1628,
+"lng": -122.63405,
+"ph": "604-882-1250",
+"w": "https://walnutgrovemedical.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day in-person appointment.",
+"h": {
+"Mon": [
+[
+"08:30",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": [
+"Arabic",
+"French",
+"Hindi"
+]
+},
+{
+"id": "17658400",
+"n": "Willoughby Medical Centre",
+"c": "Langley",
+"a": "20202 66th Avenue",
+"p": "V2Y 1P3",
+"lat": 49.12259,
+"lng": -122.66259,
+"ph": "604-514-8800",
+"w": "https://willoughbymedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a same or next-day phone, video or in-person visit.",
+"h": {
+"Mon": [
+[
+"07:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"07:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"07:30",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Saturday hours may be available; call or see website for current schedule. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94419423",
+"n": "Mackenzie Primary Care Clinic",
+"c": "Mackenzie",
+"a": "45 Centennial Drive",
+"p": "V0J 2C0",
+"lat": 55.33812,
+"lng": -123.10129,
+"ph": "250-997-4342",
+"w": "https://www.northernhealth.ca/find-a-facility/medical-clinics/mackenzie-primary-care-clinic",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"09:00",
+"12:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"12:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"12:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"12:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"12:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Phone lines open at 08:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17657910",
+"n": "Cottonwood Medical Clinic",
+"c": "Maple Ridge",
+"a": "102-12005 238B Street",
+"p": "V4R 1W1",
+"lat": 49.22069,
+"lng": -122.56148,
+"ph": "604-476-9705",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same or next-day in-person visit.",
+"h": {
+"Mon": [
+[
+"08:30",
+"20:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"20:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"20:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"20:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"20:00"
+]
+],
+"Sat": [
+[
+"08:30",
+"19:00"
+]
+],
+"Sun": [
+[
+"08:30",
+"19:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 08:30 - 19:00; closed Christmas Day.",
+"wc": 1,
+"l": []
+},
+{
+"id": "56297278",
+"n": "Pure Care Clinic",
+"c": "Maple Ridge",
+"a": "105-22470 Dewdney Trunk Road",
+"p": "V2X 5Z6",
+"lat": 49.21979,
+"lng": -122.60001,
+"ph": "604-477-8800",
+"w": "https://purecareclinic.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"07:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"07:00",
+"14:00"
+]
+],
+"Sun": [
+[
+"07:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "65917365",
+"n": "Masset Community Health",
+"c": "Masset",
+"a": "2520 Harrison Avenue",
+"p": "V0T 1M0",
+"lat": 54.01232,
+"lng": -132.15171,
+"ph": "250-626-4702",
+"w": "https://www.northernhealth.ca/find-a-facility/health-units/masset-community-health",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:30"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:30"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:30"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:30"
+]
+]
+},
+"hn": "Appointment required. Hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17656789",
+"n": "Mission Hills Medical Clinic",
+"c": "Mission",
+"a": "107-32471 Lougheed Highway",
+"p": "V2V 0C8",
+"lat": 49.133,
+"lng": -122.32574,
+"ph": "604-826-7751",
+"w": "https://missionhillsmedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. No walk-in accepted; appointment required through online booking.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94438974",
+"n": "TLC Medical Clinic",
+"c": "Mission",
+"a": "201-32818 7th Avenue",
+"p": "V2V 2C3",
+"lat": 49.14,
+"lng": -122.31609,
+"ph": "604-438-9960",
+"w": "https://www.tlcmedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "58586602",
+"n": "Elicare Medical",
+"c": "New Westminster",
+"a": "228B-610 Sixth Street",
+"p": "V3L 3C3",
+"lat": 49.21267,
+"lng": -122.92147,
+"ph": "604-545-0420",
+"w": "https://www.elicare.ca/royalcitymedical",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"12:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"12:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"12:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17661357",
+"n": "Foremed Clinic",
+"c": "New Westminster",
+"a": "420 Columbia Street",
+"p": "V3L 1B1",
+"lat": 49.20429,
+"lng": -122.90584,
+"ph": "604-522-2206",
+"w": "https://www.foremedclinic.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17638260",
+"n": "MH Medical Clinic",
+"c": "New Westminster",
+"a": "103-237 E Columbia Street",
+"p": "V3L 3W4",
+"lat": 49.22494,
+"lng": -122.89325,
+"ph": "604-553-4221",
+"w": "https://www.mhdoctors.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone or virtual unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {},
+"hn": "Walk-in available Monday and Saturday. Hours vary, call to confirm. Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "93828134",
+"n": "Medical Clinic on 12th",
+"c": "New Westminster",
+"a": "860 Twelfth Street",
+"p": "V3M 4K3",
+"lat": 49.21197,
+"lng": -122.93656,
+"ph": "604-553-8557",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"12:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"12:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 0,
+"l": []
+},
+{
+"id": "55059032",
+"n": "Carefiniti Health Corporation",
+"c": "North Vancouver",
+"a": "101-1277 Marine Drive",
+"p": "V7P 1T3",
+"lat": 49.32372,
+"lng": -123.10997,
+"ph": "604-985-3333",
+"w": "https://carefiniti.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day phone or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "75740497",
+"n": "Carefiniti Health Corporation",
+"c": "North Vancouver",
+"a": "3167 Mountain Highway",
+"p": "V7K 2H4",
+"lat": 49.33784,
+"lng": -123.03842,
+"ph": "604-984-3333",
+"w": "https://carefiniti.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day phone or in-person appointment.",
+"h": {
+"Mon": [
+[
+"10:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94571066",
+"n": "Carefiniti Health Corporation",
+"c": "North Vancouver",
+"a": "150-145 West 17th Street",
+"p": "V7M 3G4",
+"lat": 49.32388,
+"lng": -123.07442,
+"ph": "604-984-3333",
+"w": "https://carefiniti.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day phone or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "58217001",
+"n": "Legacies Health Centre",
+"c": "North Vancouver",
+"a": "1394 Main Street",
+"p": "V7J 1C6",
+"lat": 49.30728,
+"lng": -123.03444,
+"ph": "778-729-1302",
+"w": "https://legacieshealthcentre.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"07:30",
+"15:30"
+]
+],
+"Tue": [
+[
+"07:30",
+"15:30"
+]
+],
+"Wed": [
+[
+"07:30",
+"15:30"
+]
+],
+"Thu": [
+[
+"07:30",
+"15:30"
+]
+],
+"Fri": [
+[
+"07:30",
+"15:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17661470",
+"n": "Lynn Valley Medical and Travel Clinic",
+"c": "North Vancouver",
+"a": "102-1200 Lynn Valley Road",
+"p": "V7J 2A2",
+"lat": 49.33637,
+"lng": -123.039,
+"ph": "604-988-5389",
+"w": "https://www.lynnvalleymedical.com/home-2/walkinclinic/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day telephone or in-person appointment.",
+"h": {
+"Mon": [
+[
+"08:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"18:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"18:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"18:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"18:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 09:00 - 18:00. Closed Christmas and New Year's Day.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17636676",
+"n": "MD Medical Clinic",
+"c": "North Vancouver",
+"a": "102-1061 Marine Drive",
+"p": "V7P 1S6",
+"lat": 49.32371,
+"lng": -123.10377,
+"ph": "778-340-9171",
+"w": "https://mdmedicalclinic.com/north-vancouver/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "50426384",
+"n": "Medview Medical Clinic",
+"c": "North Vancouver",
+"a": "126 West 3rd Street",
+"p": "V7M 1E8",
+"lat": 49.31405,
+"lng": -123.07801,
+"ph": "604-990-9499",
+"w": "http://medviewclinic.com/walk-in-practice/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same or next-day in-person visit.",
+"h": {
+"Mon": [
+[
+"09:30",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:30",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17658974",
+"n": "Mount Seymour Medical Clinic",
+"c": "North Vancouver",
+"a": "333 Seymour Boulevard",
+"p": "V7J 2J4",
+"lat": 49.31158,
+"lng": -123.02441,
+"ph": "604-904-7712",
+"w": "https://healthwise.cortico.ca/mount-seymour-medical-clinic/book/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in or call to book an appointment.",
+"h": {
+"Tue": [
+[
+"08:30",
+"12:30"
+]
+],
+"Wed": [
+[
+"08:30",
+"12:30"
+]
+],
+"Thu": [
+[
+"08:30",
+"12:30"
+]
+],
+"Fri": [
+[
+"08:30",
+"12:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17657794",
+"n": "Park and Tilford Medical Treatment Centre",
+"c": "North Vancouver",
+"a": "333 Brooksbank Avenue",
+"p": "V7J 3S8",
+"lat": 49.30868,
+"lng": -123.04047,
+"ph": "604-983-2442",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"18:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"18:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"18:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"18:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 09:00 - 18:00; closed Christmas Day.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712423",
+"n": "WELL Health Medical Centres",
+"c": "North Vancouver",
+"a": "110-1100 Lonsdale Avenue",
+"p": "V7M 2H3",
+"lat": 49.31805,
+"lng": -123.07216,
+"ph": "604-904-8804",
+"w": "https://wellclinics.ca/british-columbia/north-vancouver/lonsdale-11th-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Clinic hours vary; call to confirm. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712430",
+"n": "WELL Health Medical Centres",
+"c": "North Vancouver",
+"a": "1256 Marine Drive",
+"p": "V7P 1T2",
+"lat": 49.32489,
+"lng": -123.10976,
+"ph": "604-986-0677",
+"w": "https://wellclinics.ca/british-columbia/north-vancouver/pemberton-marine-whmacc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"13:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours maybe available; call to confirm.",
+"wc": 1,
+"l": [
+"Farsi"
+]
+},
+{
+"id": "93887553",
+"n": "WELL Health Medical Centres",
+"c": "North Vancouver",
+"a": "108-1940 Lonsdale Avenue",
+"p": "V7M 2K2",
+"lat": 49.32674,
+"lng": -123.0717,
+"ph": "604-987-3347",
+"w": "https://wellclinics.ca/british-columbia/north-vancouver/lonsdale-19th-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"21:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"21:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": [
+"Farsi"
+]
+},
+{
+"id": "59604093",
+"n": "iHealthMD Medical Centre",
+"c": "North Vancouver",
+"a": "972 Marine Drive",
+"p": "V7P 0B7",
+"lat": 49.32335,
+"lng": -123.10002,
+"ph": "604-971-6737",
+"w": "https://ihealthmd.ca/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {},
+"hn": "Note that hours are subject to physician availability and patient volume. Hours vary; call to confirm.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17656047",
+"n": "Community Walk-in Clinic",
+"c": "Penticton",
+"a": "162-1848 Main Street",
+"p": "V2A 5H3",
+"lat": 49.47803,
+"lng": -119.58392,
+"ph": "250-493-5228",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"08:30",
+"15:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm. Closed Christmas Day.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17657432",
+"n": "Peach City Medical and Urgent Care Clinic",
+"c": "Penticton",
+"a": "166-2111 Main Street",
+"p": "V2A 6W6",
+"lat": 49.47281,
+"lng": -119.58388,
+"ph": "250-276-5050",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "84385338",
+"n": "Ford Road Medical Clinic",
+"c": "Pitt Meadows",
+"a": "19126 Ford Road",
+"p": "V3Y 2P1",
+"lat": 49.2223,
+"lng": -122.69189,
+"ph": "604-459-9995",
+"w": "https://fordroadwalkinclinic.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "38358446",
+"n": "New Pitt Meadows Medical Clinic",
+"c": "Pitt Meadows",
+"a": "12181 Harris Road",
+"p": "V3Y 2E9",
+"lat": 49.22404,
+"lng": -122.69022,
+"ph": "604-465-4911",
+"w": "https://newpittmeadowsmedicalclinic.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 09:00 - 17:00; closed for lunch 12:30 - 13:30.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17657802",
+"n": "Pitt River Medical Centre",
+"c": "Pitt Meadows",
+"a": "105-19070 Lougheed Highway",
+"p": "V3Y 2M6",
+"lat": 49.23157,
+"lng": -122.6928,
+"ph": "604-459-9454",
+"w": "https://www.pittrivermedicalcentre.com/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Tue": [
+[
+"11:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"11:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658147",
+"n": "Ursus Care Clinic",
+"c": "Pitt Meadows",
+"a": "203-19800 Lougheed Highway",
+"p": "V3Y 2W1",
+"lat": 49.22129,
+"lng": -122.67171,
+"ph": "604-465-9188",
+"w": "https://www.ursusclinic.ca/services#Walk-in",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same-day in-person appointment. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Tue": [
+[
+"09:00",
+"12:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Clinic hours vary; call to confirm. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17638818",
+"n": "West Coast Urgent Care Clinic",
+"c": "Port Alberni",
+"a": "3949 Maple Way",
+"p": "V9Y 0B2",
+"lat": 49.26357,
+"lng": -124.79203,
+"ph": "778-421-1219",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"11:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"11:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"11:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"11:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"11:00",
+"19:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed between 13:00 - 17:00, and on statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17662591",
+"n": "All Care Walk-in Clinic",
+"c": "Port Coquitlam",
+"a": "111-1465 Salisbury Avenue",
+"p": "V3B 6J3",
+"lat": 49.27276,
+"lng": -122.75482,
+"ph": "604-942-2266",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Farsi"
+]
+},
+{
+"id": "93650402",
+"n": "MD Medical Clinic",
+"c": "Port Coquitlam",
+"a": "3110-2180 Kelly Avenue",
+"p": "V3C 3B1",
+"lat": 49.25885,
+"lng": -122.77637,
+"ph": "604-474-5590",
+"w": "https://mdmedicalclinic.com/port-coquitlam/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Tue": [
+[
+"13:30",
+"18:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"14:00"
+]
+]
+},
+"hn": "Walk-in service available on Tuesdays and Thursdays. Phone appointments available Mon - Fri. Note that hours are subject to physician availability and patient volume.",
+"wc": 0,
+"l": []
+},
+{
+"id": "79357083",
+"n": "Oxford Medical Clinic",
+"c": "Port Coquitlam",
+"a": "3190-1971 Lougheed Highway",
+"p": "V3B 0K2",
+"lat": 49.2647,
+"lng": -122.76862,
+"ph": "604-552-3001",
+"w": "https://www.oxfordmedicalclinics.com/walk-in",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:00"
+]
+],
+"Sat": [
+[
+"08:30",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17661902",
+"n": "Viva Care",
+"c": "Port Coquitlam",
+"a": "2150 Hawkins Street",
+"p": "V3B 0G6",
+"lat": 49.25353,
+"lng": -122.73946,
+"ph": "778-216-1822",
+"w": "https://vivacare.ca/locations/port-coquitlam-bc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"12:00",
+"18:30"
+]
+],
+"Tue": [
+[
+"12:00",
+"18:30"
+]
+],
+"Sat": [
+[
+"11:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Arabic",
+"Spanish"
+]
+},
+{
+"id": "17658221",
+"n": "Newport Medical Clinic",
+"c": "Port Moody",
+"a": "100-205 Newport Drive",
+"p": "V3H 5C9",
+"lat": 49.28279,
+"lng": -122.82753,
+"ph": "604-461-0016",
+"w": "https://newportmedicalclinic.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"19:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658026",
+"n": "Powell River Medical Clinic",
+"c": "Powell River",
+"a": "4280 Joyce Avenue",
+"p": "V8A 3A2",
+"lat": 49.83207,
+"lng": -124.52033,
+"ph": "604-485-5501",
+"w": "https://www.powellriverclinic.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available or call the clinic to schedule an appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:30 - 14:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17659257",
+"n": "Salveo Medical Clinic",
+"c": "Prince George",
+"a": "2155 Ferry Avenue",
+"p": "V2N 5E8",
+"lat": 53.88746,
+"lng": -122.76933,
+"ph": "250-614-0005",
+"w": "https://www.primacy.ca/locations/salveo/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"08:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"19:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"15:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 09:00 - 15:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "76575367",
+"n": "Selkirk Medical Group",
+"c": "Revelstoke",
+"a": "201-101 First Street W",
+"p": "V0E 2S0",
+"lat": 50.99882,
+"lng": -118.19572,
+"ph": "250-837-9321",
+"w": "https://www.selkirkmedicalgroup.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day in-person appointment. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Mon": [
+[
+"09:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"19:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658728",
+"n": "Dr. Grace Chan Medical Clinic",
+"c": "Richmond",
+"a": "1471-8388 Capstan Way",
+"p": "V6X 4A7",
+"lat": 49.1879,
+"lng": -123.12843,
+"ph": "778-297-6636",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "Walk-in or call to book a same or next-day appointment.",
+"h": {
+"Mon": [
+[
+"10:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"10:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"10:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"18:00"
+]
+],
+"Fri": [
+[
+"10:00",
+"18:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"18:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "59830419",
+"n": "Elicare Medical",
+"c": "Richmond",
+"a": "140-5611 Cooney Road",
+"p": "V6X 3J6",
+"lat": 49.17247,
+"lng": -123.13193,
+"ph": "604-242-1862",
+"w": "https://www.elicare.ca/cooney",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume; hours are limited. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658293",
+"n": "Khazamipour Medical Services",
+"c": "Richmond",
+"a": "130-8120 Cook Road",
+"p": "V6Y 1T9",
+"lat": 49.16653,
+"lng": -123.13489,
+"ph": "604-231-1924",
+"w": "https://www.richmondclinic.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day telephone or virtual appointment.",
+"h": {
+"Mon": [
+[
+"10:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"10:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"10:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"10:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Arabic",
+"Cantonese",
+"Farsi",
+"French",
+"German",
+"Japanese",
+"Mandarin",
+"Spanish",
+"Tagalog"
+]
+},
+{
+"id": "55805970",
+"n": "Mega Fu Medical",
+"c": "Richmond",
+"a": "9251 Alderbridge Way",
+"p": "V6X 0N1",
+"lat": 49.17748,
+"lng": -123.12024,
+"ph": "778-218-4104",
+"w": "https://www.megafu.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:30",
+"17:30"
+]
+],
+"Tue": [
+[
+"09:30",
+"17:30"
+]
+],
+"Wed": [
+[
+"09:30",
+"17:30"
+]
+],
+"Thu": [
+[
+"09:30",
+"17:30"
+]
+],
+"Fri": [
+[
+"09:30",
+"14:30"
+]
+],
+"Sat": [
+[
+"09:00",
+"17:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": [
+"Cantonese",
+"Mandarin"
+]
+},
+{
+"id": "58188854",
+"n": "Richmond In-Store Medical Clinic",
+"c": "Richmond",
+"a": "4651 No. 3 Road",
+"p": "V6X 2C4",
+"lat": 49.17922,
+"lng": -123.13851,
+"ph": "604-303-7633",
+"w": "https://instoremed.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "79289999",
+"n": "TLC Medical Clinic",
+"c": "Richmond",
+"a": "120-8120 Cook Road",
+"p": "V6Y 1T9",
+"lat": 49.16626,
+"lng": -123.13523,
+"ph": "604-438-9991",
+"w": "https://www.tlcmedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94638474",
+"n": "Thrive Medical Clinic",
+"c": "Richmond",
+"a": "8060-11688 Steveston Highway",
+"p": "V7A 1N6",
+"lat": 49.13192,
+"lng": -123.09292,
+"ph": "604-227-4917",
+"w": "https://www.thrivemedicalclinic.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:30",
+"16:30"
+]
+],
+"Tue": [
+[
+"09:30",
+"16:30"
+]
+],
+"Wed": [
+[
+"09:30",
+"16:30"
+]
+],
+"Thu": [
+[
+"09:30",
+"16:30"
+]
+],
+"Fri": [
+[
+"09:30",
+"16:30"
+]
+],
+"Sat": [
+[
+"10:00",
+"14:00"
+]
+]
+},
+"hn": "Clinic hours are subject to change; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17659357",
+"n": "Ultima Medical Services",
+"c": "Richmond",
+"a": "3211 Grant McConachie Way",
+"p": "V7B 1Y7",
+"lat": 49.19461,
+"lng": -123.17625,
+"ph": "604-207-6900",
+"w": "https://www.yvrmedical.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same-day phone or in-person appointment. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712432",
+"n": "WELL Health Medical Centres",
+"c": "Richmond",
+"a": "150-7997 Westminster Highway",
+"p": "V6X 1A4",
+"lat": 49.17049,
+"lng": -123.13734,
+"ph": "778-297-4700",
+"w": "https://wellclinics.ca/british-columbia/richmond/richmond-central-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Cantonese",
+"Mandarin",
+"Russian"
+]
+},
+{
+"id": "17655672",
+"n": "Mount Ida Medical Centre",
+"c": "Salmon Arm",
+"a": "200 Trans-Canada Hwy SW",
+"p": "V1E 1V4",
+"lat": 50.69956,
+"lng": -119.2876,
+"ph": "250-833-1990",
+"w": "https://www.mtidaclinic.ca/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17656065",
+"n": "Salmon Arm Medical Clinic",
+"c": "Salmon Arm",
+"a": "581 Hudson Avenue NE",
+"p": "V1E 4N8",
+"lat": 50.70332,
+"lng": -119.27821,
+"ph": "250-832-6092",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"09:00",
+"19:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"19:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"19:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"19:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"19:30"
+]
+],
+"Sat": [
+[
+"09:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed for break 16:00 - 17:00. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17657786",
+"n": "Upstream Family Medicine",
+"c": "Sechelt",
+"a": "108-4330 Sunshine Coast Highway",
+"p": "V7Z 0A7",
+"lat": 49.44069,
+"lng": -123.70905,
+"ph": "604-885-6400",
+"w": "https://upstreamfamilymedicine.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same day in-person visit.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"French"
+]
+},
+{
+"id": "17656018",
+"n": "Sicamous Medical Clinic",
+"c": "Sicamous",
+"a": "217 Finlayson Street",
+"p": "V0E 2V0",
+"lat": 50.83689,
+"lng": -118.98931,
+"ph": "250-836-2817",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Mon": [
+[
+"08:30",
+"14:30"
+]
+],
+"Tue": [
+[
+"08:30",
+"14:30"
+]
+],
+"Wed": [
+[
+"08:30",
+"14:30"
+]
+],
+"Thu": [
+[
+"08:30",
+"14:30"
+]
+],
+"Fri": [
+[
+"08:30",
+"14:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "64802546",
+"n": "West Coast Family Medical Clinic",
+"c": "Sooke",
+"a": "6660 Sooke Road",
+"p": "V9Z 0A5",
+"lat": 48.37884,
+"lng": -123.72117,
+"ph": "250-642-4233",
+"w": "https://westcoastfamilymedical.com/urgent-care/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:30"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:30"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:30"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:30"
+]
+],
+"Fri": [
+[
+"08:30",
+"15:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00. Online booking opens at 06:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17657000",
+"n": "Sea To Sky Walk In Clinic",
+"c": "Squamish",
+"a": "103-40147 Glenalder Place",
+"p": "V8B 0G2",
+"lat": 49.73635,
+"lng": -123.13285,
+"ph": "604-898-5555",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"09:00",
+"13:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"13:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"13:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"13:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 09:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17636593",
+"n": "Bear Creek Medical Clinic",
+"c": "Surrey",
+"a": "105-9093 King George Blvd",
+"p": "V3V 5V7",
+"lat": 49.1676,
+"lng": -122.84638,
+"ph": "604-503-4947",
+"w": "https://bearcreekmedicalclinic.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": [
+"Dari",
+"Farsi",
+"Punjabi",
+"Urdu"
+]
+},
+{
+"id": "57248946",
+"n": "Beyond Health and Medical Centre",
+"c": "Surrey",
+"a": "101-19211 Fraser Highway",
+"p": "V3S 7C9",
+"lat": 49.11897,
+"lng": -122.6916,
+"ph": "604-245-5797",
+"w": "https://beyondhealth.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. In-person, virtual and phone visits are available.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Punjabi"
+]
+},
+{
+"id": "18449218",
+"n": "CareMax Medical Clinc",
+"c": "Surrey",
+"a": "101-7093 King George Blvd",
+"p": "V3W 5A2",
+"lat": 49.13073,
+"lng": -122.84621,
+"ph": "778-654-0011",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"09:00",
+"21:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"21:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"21:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"21:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"21:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"21:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"21:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "93954687",
+"n": "CityMed Medical and Pharmacy",
+"c": "Surrey",
+"a": "14818 60th Avenue",
+"p": "V3S 0B5",
+"lat": 49.11151,
+"lng": -122.81166,
+"ph": "604-503-9966",
+"w": "https://citymedhealth.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"18:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"18:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"18:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"18:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"18:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17638452",
+"n": "FocusMed Clinic",
+"c": "Surrey",
+"a": "200-15135 101st Avenue",
+"p": "V3R 7Z1",
+"lat": 49.18645,
+"lng": -122.80281,
+"ph": "604-259-3939",
+"w": "https://focusmedclinic.com/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required but it is recommended that you line up before 7:30 am to be seen by the doctor.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17656347",
+"n": "Hilltop Medical Clinic",
+"c": "Surrey",
+"a": "107-15331 16th Avenue",
+"p": "V4A 0C1",
+"lat": 49.03112,
+"lng": -122.79806,
+"ph": "604-531-5575",
+"w": "https://www.hilltopmedical.ca/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required but it is recommended that you line up before 8 am to be seen by the doctor.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658332",
+"n": "Kwantlen Medical Clinic",
+"c": "Surrey",
+"a": "12818 72nd Avenue",
+"p": "V3W 2M9",
+"lat": 49.13365,
+"lng": -122.86742,
+"ph": "604-572-8161",
+"w": "",
+"m": "phone",
+"v": 1,
+"y": 0,
+"how": "Provides medical care by phone and or video for non-urgent medical concerns such as fever, cold and flu symptoms, rashes, and minor injury, pain or infection. In-person services are not available. Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Hindi",
+"Punjabi"
+]
+},
+{
+"id": "49490161",
+"n": "Mercy Medical Clinic",
+"c": "Surrey",
+"a": "2332 160th Street",
+"p": "V3S 9N6",
+"lat": 49.04383,
+"lng": -122.77641,
+"ph": "778-358-5323",
+"w": "https://www.mercymedicalclinics.com/south-surrey",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:30"
+]
+],
+"Sat": [
+[
+"09:00",
+"14:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658193",
+"n": "Peninsula Medical Clinic",
+"c": "Surrey",
+"a": "15388 24th Avenue",
+"p": "V4A 2J2",
+"lat": 49.04558,
+"lng": -122.79639,
+"ph": "604-531-4131",
+"w": "http://www.peninsulamedicalclinic.ca/slide-view/services/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required for phone and walk-in visits. Call or visit to book a same or next-day appointment.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm. Closed Christmas Eve and Christmas Day.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94638541",
+"n": "Pulse Medical Clinic",
+"c": "Surrey",
+"a": "1-19567 64th Avenue",
+"p": "V3S 7H8",
+"lat": 49.11928,
+"lng": -122.68033,
+"ph": "778-369-9510",
+"w": "http://www.pulsemedical.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Hindi",
+"Korean",
+"Punjabi"
+]
+},
+{
+"id": "17658003",
+"n": "Scott Road Medical Clinic",
+"c": "Surrey",
+"a": "101-8338 120th Street",
+"p": "V3W 3N4",
+"lat": 49.15477,
+"lng": -122.88993,
+"ph": "604-593-5725",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule a phone appointment or same or next-day in-person visit.",
+"h": {
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Hindi",
+"Punjabi",
+"Urdu"
+]
+},
+{
+"id": "85627117",
+"n": "South Point Pharmacy & Medical Clinic",
+"c": "Surrey",
+"a": "102-3211 152nd Street",
+"p": "V3Z 1H8",
+"lat": 49.06021,
+"lng": -122.80144,
+"ph": "604-305-5447",
+"w": "https://www.southpointpharmacy.ca/",
+"m": "phone",
+"v": 1,
+"y": 0,
+"how": "Provides medical care by phone and or video for non-urgent medical concerns such as fever, cold and flu symptoms, rashes, and minor injury, pain or infection. In-person services are not available. Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17641021",
+"n": "Sullivan Medical Clinic",
+"c": "Surrey",
+"a": "108-15325 56th Avenue",
+"p": "V3S 0X9",
+"lat": 49.10451,
+"lng": -122.79867,
+"ph": "604-303-6342",
+"w": "https://www.sullivanmedicalclinic.ca/services",
+"m": "phone",
+"v": 1,
+"y": 0,
+"how": "Provides medical care by phone for non-urgent medical concerns such as fever, cold and flu symptoms, rashes, and minor injury, pain or infection. In-person services are not available. Online appointment booking is available; see website.",
+"h": {
+"Mon": [
+[
+"09:00",
+"15:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"15:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"15:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"15:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Clinic hours vary; call to confirm. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Mandarin",
+"Punjabi"
+]
+},
+{
+"id": "17656196",
+"n": "Surlang Medical Clinic",
+"c": "Surrey",
+"a": "106-19475 Fraser Highway",
+"p": "V3S 6K7",
+"lat": 49.11527,
+"lng": -122.68289,
+"ph": "604-533-5051",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "Walk-in or call to book an appointment.",
+"h": {
+"Mon": [
+[
+"09:30",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:30",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17661896",
+"n": "Viva Care",
+"c": "Surrey",
+"a": "1000-10355 152nd Street",
+"p": "V3R 1N3",
+"lat": 49.18883,
+"lng": -122.80434,
+"ph": "604-583-8482",
+"w": "https://vivacare.ca/locations/surrey-guildford/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Thu": [
+[
+"08:00",
+"11:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"11:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"11:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": [
+"Hindi",
+"Mandarin",
+"Punjabi"
+]
+},
+{
+"id": "49451810",
+"n": "Viva Care",
+"c": "Surrey",
+"a": "2151-10153 King George Blvd",
+"p": "V3T 2W3",
+"lat": 49.18588,
+"lng": -122.8459,
+"ph": "778-372-4474",
+"w": "https://vivacare.ca/locations/surrey-central-city/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Tue": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17660277",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "306-9014 152nd Street",
+"p": "V3R 4E7",
+"lat": 49.16646,
+"lng": -122.80121,
+"ph": "604-581-3550",
+"w": "https://wellclinics.ca/british-columbia/surrey/fleetwood-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"07:30",
+"14:00"
+]
+],
+"Tue": [
+[
+"07:30",
+"14:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"14:00"
+]
+],
+"Thu": [
+[
+"07:30",
+"14:00"
+]
+],
+"Fri": [
+[
+"07:30",
+"14:00"
+]
+],
+"Sat": [
+[
+"07:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712414",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "102-17770 56th Avenue",
+"p": "V3S 1C7",
+"lat": 49.10264,
+"lng": -122.7301,
+"ph": "604-574-7883",
+"w": "https://wellclinics.ca/british-columbia/surrey/clover-care-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"15:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"12:30"
+]
+],
+"Sun": [
+[
+"09:00",
+"12:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm. Closed Christmas Day.",
+"wc": 1,
+"l": [
+"Farsi",
+"Punjabi"
+]
+},
+{
+"id": "90712419",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "103-15157 56th Avenue",
+"p": "V3S 9A5",
+"lat": 49.10554,
+"lng": -122.80267,
+"ph": "604-574-0481",
+"w": "https://wellclinics.ca/british-columbia/surrey/panorama-village-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Clinic may stop accepting patients before the listed closing time. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712421",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "107-15240 56th Avenue",
+"p": "V3S 5K7",
+"lat": 49.10344,
+"lng": -122.79883,
+"ph": "778-574-1414",
+"w": "https://wellclinics.ca/british-columbia/surrey/colebrook-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:30"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:30"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays. Some weekends may be closed, call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712425",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "115-12080 Nordel Way",
+"p": "V3W 1P6",
+"lat": 49.16111,
+"lng": -122.88919,
+"ph": "604-543-0888",
+"w": "https://wellclinics.ca/british-columbia/surrey/nordel-crossing-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"07:00",
+"14:00"
+]
+],
+"Tue": [
+[
+"07:00",
+"14:00"
+]
+],
+"Wed": [
+[
+"07:00",
+"14:00"
+]
+],
+"Thu": [
+[
+"07:00",
+"14:00"
+]
+],
+"Fri": [
+[
+"07:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712439",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "204-18730 Fraser Highway",
+"p": "V3S 7Y4",
+"lat": 49.12347,
+"lng": -122.7033,
+"ph": "604-575-0501",
+"w": "https://wellclinics.ca/british-columbia/surrey/clayton-heights-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712445",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "3110-10153 King George Blvd",
+"p": "V3T 2W1",
+"lat": 49.18544,
+"lng": -122.84739,
+"ph": "604-951-0885",
+"w": "https://wellclinics.ca/british-columbia/surrey/central-city-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"07:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"07:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"07:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"07:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"07:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712452",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "8960 152nd Street",
+"p": "V3R 4E4",
+"lat": 49.16545,
+"lng": -122.80077,
+"ph": "604-588-8181",
+"w": "https://wellclinics.ca/british-columbia/surrey/evergreen-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"07:00",
+"14:00"
+]
+],
+"Tue": [
+[
+"07:00",
+"14:00"
+]
+],
+"Wed": [
+[
+"07:00",
+"14:00"
+]
+],
+"Thu": [
+[
+"07:00",
+"14:00"
+]
+],
+"Fri": [
+[
+"07:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90805165",
+"n": "WELL Health Medical Centres",
+"c": "Surrey",
+"a": "12852 96th Avenue",
+"p": "V3V 6A8",
+"lat": 49.17623,
+"lng": -122.86622,
+"ph": "604-584-3531",
+"w": "https://wellclinics.ca/british-columbia/surrey/cedar-hills-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"07:00",
+"14:00"
+]
+],
+"Tue": [
+[
+"07:00",
+"14:00"
+]
+],
+"Wed": [
+[
+"07:00",
+"14:00"
+]
+],
+"Thu": [
+[
+"07:00",
+"14:00"
+]
+],
+"Fri": [
+[
+"07:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "78307748",
+"n": "Walk In Virtual Doctors",
+"c": "Surrey",
+"a": "1-12818 72nd Avenue",
+"p": "V3W 2M9",
+"lat": 49.1335,
+"lng": -122.86725,
+"ph": "604-572-8161",
+"w": "https://walkin.ca/",
+"m": "phone",
+"v": 1,
+"y": 0,
+"how": "Provides medical care by phone and or video for non-urgent medical concerns such as fever, cold and flu symptoms, rashes, and minor injury, pain or infection. All appointments are virtual. Doctors may direct you to the clinic's physical location in Surrey, a local urgent care centre or emergency room for assessment if your issue cannot be addressed virtually or requires higher-level care.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Office hours as noted. Appointments available on a first-come, first-serve basis. Hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "83214683",
+"n": "We Care Medical and Pharmacy",
+"c": "Surrey",
+"a": "110-13588 88th Avenue",
+"p": "V3W 3K8",
+"lat": 49.16195,
+"lng": -122.84656,
+"ph": "778-565-7844",
+"w": "https://we-care.ca/pages/doctors-appointment-1",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed for lunch: 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "83214685",
+"n": "We Care Medical and Pharmacy",
+"c": "Surrey",
+"a": "100-6329 King George Blvd",
+"p": "V3X 1G1",
+"lat": 49.11833,
+"lng": -122.84594,
+"ph": "604-593-6934",
+"w": "https://we-care.ca/pages/doctors-appointment-1",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed for lunch: 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17653502",
+"n": "Valemount Health Centre",
+"c": "Valemount",
+"a": "1445 5th Avenue",
+"p": "V0E 2Z0",
+"lat": 52.83206,
+"lng": -119.27025,
+"ph": "250-566-9138",
+"w": "https://www.northernhealth.ca/find-a-facility/medical-clinics/valemount-health-centre",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:45",
+"11:00"
+]
+],
+"Tue": [
+[
+"08:45",
+"11:00"
+]
+],
+"Wed": [
+[
+"08:45",
+"11:00"
+]
+],
+"Thu": [
+[
+"08:45",
+"11:00"
+]
+],
+"Fri": [
+[
+"08:45",
+"11:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17657892",
+"n": "Choice Medical Clinic",
+"c": "Vancouver",
+"a": "817 W Hastings Street",
+"p": "V6C 3N9",
+"lat": 49.28633,
+"lng": -123.1151,
+"ph": "604-969-8900",
+"w": "https://choicemedicalclinic.ca/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required but it is recommended that you line up before 10am to be seen by the doctor.",
+"h": {
+"Mon": [
+[
+"10:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"10:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"10:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"18:00"
+]
+],
+"Fri": [
+[
+"10:00",
+"18:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": [
+"Farsi"
+]
+},
+{
+"id": "58216990",
+"n": "Coal Harbour Health Centre",
+"c": "Vancouver",
+"a": "622 Bute Street",
+"p": "V6E 3M1",
+"lat": 49.28802,
+"lng": -123.12385,
+"ph": "604-558-3313",
+"w": "http://www.chmed.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"08:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"19:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Clinic may stop accepting patients before the listed closing time. Statutory holiday hours: 09:00 - 16:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17640728",
+"n": "Commercial Drive Medical Clinic",
+"c": "Vancouver",
+"a": "1515 Commercial Drive",
+"p": "V5L 3Y1",
+"lat": 49.27111,
+"lng": -123.06967,
+"ph": "604-255-5922",
+"w": "https://commercialdrivemedicalclinic.com/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"08:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+],
+"Sat": [
+[
+"12:00",
+"19:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "58216925",
+"n": "Denman Medical Centre",
+"c": "Vancouver",
+"a": "1175 Denman Street",
+"p": "V6G 2N1",
+"lat": 49.28796,
+"lng": -123.14113,
+"ph": "604-428-7611",
+"w": "https://denmanmedicalcentre.com/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "Call to confirm availability and to book a phone or in-person appointment.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658984",
+"n": "Doc-Side Medical",
+"c": "Vancouver",
+"a": "678 E Hastings Street",
+"p": "V6A 2S5",
+"lat": 49.28383,
+"lng": -123.09958,
+"ph": "604-633-1234",
+"w": "",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day phone or in-person appointment.",
+"h": {
+"Mon": [
+[
+"12:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"12:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:30",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17658768",
+"n": "Downtown Vancouver Medical Clinic",
+"c": "Vancouver",
+"a": "1102 West Pender Street",
+"p": "V6E 2R9",
+"lat": 49.28762,
+"lng": -123.12082,
+"ph": "604-844-1913",
+"w": "",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"10:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"10:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"10:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"10:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17656069",
+"n": "Granville Medical Clinic",
+"c": "Vancouver",
+"a": "2578 Granville Street",
+"p": "V6H 3G8",
+"lat": 49.26291,
+"lng": -123.13856,
+"ph": "604-733-4700",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "Walk-in or call to book an appointment.",
+"h": {
+"Mon": [
+[
+"06:00",
+"12:00"
+]
+],
+"Tue": [
+[
+"06:00",
+"12:00"
+]
+],
+"Wed": [
+[
+"06:00",
+"12:00"
+]
+],
+"Thu": [
+[
+"06:00",
+"12:00"
+]
+],
+"Fri": [
+[
+"06:00",
+"12:00"
+]
+],
+"Sat": [
+[
+"06:00",
+"12:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "59549747",
+"n": "Keefer Medical Clinic",
+"c": "Vancouver",
+"a": "118 Keefer Street",
+"p": "V6A 1X4",
+"lat": 49.27929,
+"lng": -123.10195,
+"ph": "604-674-7403",
+"w": "https://keefermed.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are virtual unless the doctor determines there is a need for an in-person assessment. Online booking is available or call the clinic to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"08:30",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Cantonese",
+"Mandarin"
+]
+},
+{
+"id": "50704624",
+"n": "Khatsahlano Medical Clinics",
+"c": "Vancouver",
+"a": "2685 West Broadway",
+"p": "V6K 2G2",
+"lat": 49.26407,
+"lng": -123.16601,
+"ph": "604-731-9187",
+"w": "http://www.khatsclinic.ca/locations/khatsahlano-medical-clinic/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day phone appointment.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume; hours may be limited. Call or see website for current schedule.",
+"wc": 1,
+"l": []
+},
+{
+"id": "58188456",
+"n": "Loyal Medical Clinic",
+"c": "Vancouver",
+"a": "112-1055 W Georgia Street",
+"p": "V6E 3P1",
+"lat": 49.28541,
+"lng": -123.12195,
+"ph": "604-428-8313",
+"w": "https://www.loyalmedicalclinic.com/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day phone, video or in-person appointment.",
+"h": {
+"Mon": [
+[
+"10:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"10:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"10:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"10:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"Farsi"
+]
+},
+{
+"id": "94499280",
+"n": "MD 4 ME",
+"c": "Vancouver",
+"a": "103-2025 West Broadway",
+"p": "V6J 1Z6",
+"lat": 49.26398,
+"lng": -123.15131,
+"ph": "604-900-8494",
+"w": "https://www.md4me.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": [
+"French",
+"Hindi",
+"Malay",
+"Mandarin",
+"Punjabi",
+"Urdu"
+]
+},
+{
+"id": "94643767",
+"n": "Pure Medical Clinic Lelem",
+"c": "Vancouver",
+"a": "130-2320 Acadia Road",
+"p": "V6T 1L5",
+"lat": 49.26538,
+"lng": -123.23718,
+"ph": "604-635-1819",
+"w": "https://www.khatsclinic.ca/locations/pure-medical-clinic-lelem/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:00"
+]
+]
+},
+"hn": "Closed statutory holidays",
+"wc": 1,
+"l": [
+"French",
+"Persian"
+]
+},
+{
+"id": "17661225",
+"n": "South Vancouver Medical Clinic",
+"c": "Vancouver",
+"a": "350 SE Marine Drive",
+"p": "V5X 2S5",
+"lat": 49.21067,
+"lng": -123.10021,
+"ph": "604-323-0077",
+"w": "https://southvanmed.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Appointments can be booked online; see website.",
+"h": {
+"Mon": [
+[
+"09:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"18:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"18:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"14:00"
+]
+],
+"Sun": [
+[
+"10:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; see website to confirm. Closed Christmas Day.",
+"wc": 1,
+"l": [
+"Cantonese",
+"Mandarin",
+"Spanish"
+]
+},
+{
+"id": "79289971",
+"n": "TLC Medical Clinic",
+"c": "Vancouver",
+"a": "1418 East 41st Avenue",
+"p": "V5P 1J7",
+"lat": 49.23249,
+"lng": -123.07645,
+"ph": "604-438-9991",
+"w": "https://www.tlcmedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "79290195",
+"n": "TLC Medical Clinic",
+"c": "Vancouver",
+"a": "1519 West 57th Avenue",
+"p": "V6P 6E9",
+"lat": 49.21959,
+"lng": -123.14097,
+"ph": "604-438-9991",
+"w": "https://www.tlcmedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94445206",
+"n": "TLC Medical Clinic",
+"c": "Vancouver",
+"a": "725 SE Marine Drive",
+"p": "V5X 2T9",
+"lat": 49.21134,
+"lng": -123.09026,
+"ph": "604-438-9991",
+"w": "https://www.tlcmedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17640746",
+"n": "University Village Medical",
+"c": "Vancouver",
+"a": "228-2155 Allison Road",
+"p": "V6T 1T5",
+"lat": 49.26646,
+"lng": -123.24212,
+"ph": "604-222-2273",
+"w": "https://universityvillageclinic.com/medical",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "58173889",
+"n": "University Village Medical",
+"c": "Vancouver",
+"a": "5933 Birney Avenue",
+"p": "V6T 1W5",
+"lat": 49.25346,
+"lng": -123.23553,
+"ph": "604-222-2273",
+"w": "https://universityvillageclinic.com/medical",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "90712441",
+"n": "WELL Health Medical Centres",
+"c": "Vancouver",
+"a": "2077 West 42nd Avenue",
+"p": "V6M 2B4",
+"lat": 49.23373,
+"lng": -123.15353,
+"ph": "604-261-9494",
+"w": "https://wellclinics.ca/british-columbia/vancouver/kerrisdale-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"14:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume; hours may be limited. Call or see website for current schedule. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94001866",
+"n": "WELL Health Medical Centres",
+"c": "Vancouver",
+"a": "3185 Grandview Highway",
+"p": "V5M 2E9",
+"lat": 49.25895,
+"lng": -123.03669,
+"ph": "604-434-2222",
+"w": "https://wellclinics.ca/british-columbia/vancouver/grandview-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"14:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"14:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"14:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"14:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"14:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"16:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94001870",
+"n": "WELL Health Medical Centres",
+"c": "Vancouver",
+"a": "2032 Kingsway",
+"p": "V5N 2T3",
+"lat": 49.24471,
+"lng": -123.0648,
+"ph": "604-874-5555",
+"w": "https://wellclinics.ca/british-columbia/vancouver/kingsway-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"10:00",
+"14:00"
+]
+],
+"Tue": [
+[
+"10:00",
+"14:00"
+]
+],
+"Wed": [
+[
+"10:00",
+"14:00"
+]
+],
+"Thu": [
+[
+"10:00",
+"14:00"
+]
+],
+"Fri": [
+[
+"10:00",
+"14:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94637158",
+"n": "Yale Medical Centre",
+"c": "Vancouver",
+"a": "1280 Granville Street",
+"p": "V6Z 1M4",
+"lat": 49.27622,
+"lng": -123.12717,
+"ph": "604-568-3219",
+"w": "https://yalemedicalcentre.care/services/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Mon": [
+[
+"08:30",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17656331",
+"n": "Yaletown Medical Clinic",
+"c": "Vancouver",
+"a": "1296 Pacific Boulevard",
+"p": "V6Z 2V1",
+"lat": 49.27345,
+"lng": -123.12342,
+"ph": "604-633-2474",
+"w": "http://www.yaletownmedicalclinic.ca/",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required.",
+"h": {
+"Mon": [
+[
+"08:30",
+"20:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"20:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"20:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"20:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"20:00"
+]
+],
+"Sat": [
+[
+"10:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17656006",
+"n": "Colwood Family Practice",
+"c": "Victoria",
+"a": "102-1910 Sooke Road",
+"p": "V9B 1V7",
+"lat": 48.44196,
+"lng": -123.47072,
+"ph": "250-940-0877",
+"w": "https://www.colwoodfamilypractice.com/urgentappointmentclinic",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Call to schedule an in-person or phone appointment.",
+"h": {
+"Mon": [
+[
+"08:00",
+"15:30"
+]
+],
+"Tue": [
+[
+"08:00",
+"15:30"
+]
+],
+"Wed": [
+[
+"08:00",
+"15:30"
+]
+],
+"Thu": [
+[
+"08:00",
+"15:30"
+]
+],
+"Fri": [
+[
+"08:00",
+"15:30"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+},
+{
+"id": "17661353",
+"n": "Esquimalt Medical Clinic",
+"c": "Victoria",
+"a": "3-1153 Esquimalt Road",
+"p": "V9A 3N7",
+"lat": 48.42995,
+"lng": -123.40994,
+"ph": "778-265-4305",
+"w": "https://esquimaltmedicalclinic.com/community-clinic",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. In-person, virtual and phone visits are available.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17657987",
+"n": "Lifecare Medical Clinic",
+"c": "Victoria",
+"a": "360-1641 Hillside Avenue",
+"p": "V8T 5H1",
+"lat": 48.445,
+"lng": -123.33379,
+"ph": "250-410-3879",
+"w": "https://lifecaremedical.ca",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Appointments can be booked online; see website.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17655969",
+"n": "Oak Bay Medical Clinic",
+"c": "Victoria",
+"a": "101-1640 Oak Bay Avenue",
+"p": "V8R 1B2",
+"lat": 48.42648,
+"lng": -123.33437,
+"ph": "250-598-6744",
+"w": "https://www.oakbaymedicalclinic.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"08:30",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "32984414",
+"n": "Quadra Village Medical Clinic",
+"c": "Victoria",
+"a": "2631 Quadra Street",
+"p": "V8T 4E3",
+"lat": 48.43809,
+"lng": -123.3589,
+"ph": "250-383-5513",
+"w": "https://quadravillagepharmacy.com/medical-clinic/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:00 - 13:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17640704",
+"n": "Saanich Plaza Medical Clinic",
+"c": "Victoria",
+"a": "3544 Blanshard Street",
+"p": "V8X 1W3",
+"lat": 48.45635,
+"lng": -123.37417,
+"ph": "250-475-1101",
+"w": "https://www.saanichplazamedicalclinic.ca/walk-in-clinic",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Call to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:30"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:30"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:30"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:30"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:30"
+]
+],
+"Sat": [
+[
+"08:00",
+"13:00"
+]
+],
+"Sun": [
+[
+"10:00",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed for lunch 11:30 - 13:00, and on statutory holidays. Clinic hours on Sat and Sun are subject to change; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17660279",
+"n": "WELL Health Medical Centres",
+"c": "Victoria",
+"a": "1644 Hillside Avenue",
+"p": "V8T 2C5",
+"lat": 48.44655,
+"lng": -123.33585,
+"ph": "250-592-4212",
+"w": "https://wellclinics.ca/british-columbia/victoria/hillside-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "93885954",
+"n": "WELL Health Medical Centres",
+"c": "Victoria",
+"a": "14-3170 Tillicum Road",
+"p": "V9A 7C5",
+"lat": 48.45464,
+"lng": -123.39491,
+"ph": "250-381-8112",
+"w": "https://wellclinics.ca/british-columbia/victoria/tillicum-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"09:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "93886282",
+"n": "WELL Health Medical Centres",
+"c": "Victoria",
+"a": "3460 Saanich Road",
+"p": "V8Z 0B9",
+"lat": 48.45512,
+"lng": -123.3739,
+"ph": "250-590-8375",
+"w": "https://wellclinics.ca/british-columbia/victoria/victoria-uptown-whmc/",
+"m": "varies",
+"v": 1,
+"y": 0,
+"how": "The hours and appointment process varies per clinic; see the specific location for details.",
+"h": {
+"Mon": [
+[
+"08:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm.",
+"wc": 1,
+"l": []
+},
+{
+"id": "79166153",
+"n": "West Saanich Medical Clinic",
+"c": "Victoria",
+"a": "105-4442 W Saanich Road",
+"p": "V8Z 3E9",
+"lat": 48.49189,
+"lng": -123.38804,
+"ph": "250-590-8378",
+"w": "https://westsaanichmedical.com/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "All appointments are by phone unless the doctor determines there is a need for an in-person assessment. Email to schedule; no walk-in accepted.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94636656",
+"n": "Lakepoint Medical Clinic",
+"c": "West Kelowna",
+"a": "202-525 Highway 97 S",
+"p": "V1Z 4C9",
+"lat": 49.87977,
+"lng": -119.53533,
+"ph": "778-755-0700",
+"w": "https://www.lakepointmedical.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17659253",
+"n": "MD Medical Centre",
+"c": "West Kelowna",
+"a": "3020 Louie Drive",
+"p": "V4T 3E1",
+"lat": 49.84097,
+"lng": -119.61148,
+"ph": "250-768-9959",
+"w": "",
+"m": "walk",
+"v": 0,
+"y": 0,
+"how": "No appointment required. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"13:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays, and for lunch 12:15 - 13:30.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17656010",
+"n": "West Kelowna Medical Clinic",
+"c": "West Kelowna",
+"a": "105-2231 Louie Drive",
+"p": "V4T 3K3",
+"lat": 49.84199,
+"lng": -119.61007,
+"ph": "250-768-6985",
+"w": "https://www.westkelownamedical.com/walk-in-clinic",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"12:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"12:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"12:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"12:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"12:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17661614",
+"n": "Caulfield Village Medical Clinic",
+"c": "West Vancouver",
+"a": "220-5317 Headland Drive",
+"p": "V7W 3C5",
+"lat": 49.34732,
+"lng": -123.25356,
+"ph": "604-922-1544",
+"w": "",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"16:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"16:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"16:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:00"
+]
+],
+"Fri": [
+[
+"09:30",
+"16:00"
+]
+]
+},
+"hn": "Clinic opens Mon and Thu at 09:00, Tue and Wed at 08:00, and Fri at 09:30, at which time names are taken for the day. Note that hours are subject to physician availability and patient volume. Statutory holiday hours may be available; call to confirm. Closed Christmas and New Year's Day.",
+"wc": 1,
+"l": [
+"French"
+]
+},
+{
+"id": "17657914",
+"n": "Orca Medical Clinic",
+"c": "West Vancouver",
+"a": "101-1318 Marine Drive",
+"p": "V7T 1B5",
+"lat": 49.32734,
+"lng": -123.15212,
+"ph": "236-521-8153",
+"w": "https://www.orcamedical.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day virtual or in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"19:00"
+]
+],
+"Sat": [
+[
+"09:00",
+"17:00"
+]
+],
+"Sun": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Statutory holiday hours: 09:00 - 17:00.",
+"wc": 1,
+"l": []
+},
+{
+"id": "94638357",
+"n": "Park Medical Clinic",
+"c": "West Vancouver",
+"a": "204-1571 Bellevue Avenue",
+"p": "V7V 1A6",
+"lat": 49.32776,
+"lng": -123.15821,
+"ph": "866-935-8556",
+"w": "https://parkmedicalclinic.ca/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day in-person appointment.",
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume.",
+"wc": 1,
+"l": []
+},
+{
+"id": "17640742",
+"n": "Whistler 360 Health",
+"c": "Whistler",
+"a": "201-4380 Lorimer Road",
+"p": "V8E 1A7",
+"lat": 50.12005,
+"lng": -122.95515,
+"ph": "604-932-3977",
+"w": "https://www.whistler360health.org/",
+"m": "walk",
+"v": 1,
+"y": 0,
+"how": "Walk-in service available, or call to book a same or next-day in-person appointment. It is recommended that you call before going to the clinic to confirm hours and availability.",
+"h": {
+"Mon": [
+[
+"08:30",
+"20:00"
+]
+],
+"Tue": [
+[
+"08:30",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:30",
+"20:00"
+]
+],
+"Thu": [
+[
+"08:30",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:30",
+"17:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 1,
+"l": [
+"French",
+"Spanish"
+]
+},
+{
+"id": "93954689",
+"n": "CityMed Medical and Pharmacy",
+"c": "White Rock",
+"a": "4-1493 Foster Street",
+"p": "V4B 0C4",
+"lat": 49.02945,
+"lng": -122.80433,
+"ph": "604-385-1493",
+"w": "https://citymedhealth.ca/",
+"m": "appt",
+"v": 1,
+"y": 0,
+"how": "Appointment required; no walk-in accepted. Online booking is available or call the clinic to schedule.",
+"h": {
+"Mon": [
+[
+"09:00",
+"18:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"18:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"18:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"18:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"18:00"
+]
+]
+},
+"hn": "Note that hours are subject to physician availability and patient volume. Closed statutory holidays.",
+"wc": 0,
+"l": []
+}
+],
+"ers": [
+{
+"id": "17647116",
+"n": "",
+"org": "Interior Health",
+"c": "100 Mile House",
+"a": "555 Cedar Avenue S",
+"p": "V0K 2E0",
+"lat": 51.63871,
+"lng": -121.29238,
+"ph": "250-395-7600",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645046",
+"n": "",
+"org": "Fraser Health",
+"c": "Abbotsford",
+"a": "32900 Marshall Road",
+"p": "V2S 0C2",
+"lat": 49.03815,
+"lng": -122.313,
+"ph": "604-851-4700",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651543",
+"n": "",
+"org": "Island Health",
+"c": "Alert Bay",
+"a": "49 School Road",
+"p": "V0N 1A0",
+"lat": 50.58366,
+"lng": -126.92666,
+"ph": "250-974-5585",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "21397663",
+"n": "",
+"org": "Interior Health",
+"c": "Alexis Creek",
+"a": "2591 Morton Road",
+"p": "V0L 1A0",
+"lat": 52.08369,
+"lng": -123.27991,
+"ph": "250-394-4313",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653150",
+"n": "",
+"org": "Northern Health",
+"c": "Atlin",
+"a": "188 Discovery Avenue",
+"p": "V0W 1A0",
+"lat": 59.57483,
+"lng": -133.70432,
+"ph": "250-651-7677",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"09:00",
+"16:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:30"
+]
+]
+},
+"hn": "On-call nurse available for after-hours emergencies; closed for lunch 12:00 - 13:00",
+"k": 0
+},
+{
+"id": "55362730",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Bella Bella",
+"a": "88 Waglisla Street",
+"p": "V0T 1Z0",
+"lat": 52.16019,
+"lng": -128.14387,
+"ph": "250-957-2314",
+"w": "https://www.vch.ca/en/location-service/emergency-department-luxvalasuilas-heiltsuk-hospital",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "55362737",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Bella Coola",
+"a": "1025 Elcho Street",
+"p": "V0T 1C0",
+"lat": 52.37289,
+"lng": -126.76258,
+"ph": "250-799-5311",
+"w": "https://www.vch.ca/en/location-service/emergency-department-bella-coola-general-hospital",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645054",
+"n": "",
+"org": "Fraser Health",
+"c": "Burnaby",
+"a": "3935 Kincaid Street",
+"p": "V5G 2X6",
+"lat": 49.24878,
+"lng": -123.01684,
+"ph": "604-434-4211",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653143",
+"n": "",
+"org": "Northern Health",
+"c": "Burns Lake",
+"a": "741 Centre Street",
+"p": "V0J 1E0",
+"lat": 54.23557,
+"lng": -125.76002,
+"ph": "250-692-2400",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651535",
+"n": "",
+"org": "Island Health",
+"c": "Campbell River",
+"a": "375 2nd Avenue",
+"p": "V9W 3V1",
+"lat": 50.01113,
+"lng": -125.24316,
+"ph": "250-286-7100",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647122",
+"n": "",
+"org": "Interior Health",
+"c": "Castlegar",
+"a": "709 10th Street",
+"p": "V1N 2H7",
+"lat": 49.31439,
+"lng": -117.66,
+"ph": "250-365-7711",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:00",
+"20:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"20:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"20:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"20:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sun": [
+[
+"08:00",
+"20:00"
+]
+]
+},
+"hn": "Statutory holiday hours: 08:00 - 20:00",
+"k": 0
+},
+{
+"id": "17647133",
+"n": "",
+"org": "Interior Health",
+"c": "Chase",
+"a": "825 Thompson Avenue",
+"p": "V0E 1M0",
+"lat": 50.81824,
+"lng": -119.68568,
+"ph": "250-679-3312",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"09:00",
+"15:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"15:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"15:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"15:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"15:00"
+]
+]
+},
+"hn": "Closed statutory holidays",
+"k": 0
+},
+{
+"id": "17653159",
+"n": "",
+"org": "Northern Health",
+"c": "Chetwynd",
+"a": "5500 Hospital Road",
+"p": "V0C 1J0",
+"lat": 55.69597,
+"lng": -121.64632,
+"ph": "250-788-2236",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645048",
+"n": "",
+"org": "Fraser Health",
+"c": "Chilliwack",
+"a": "45600 Menholm Road",
+"p": "V2P 1P7",
+"lat": 49.16576,
+"lng": -121.96242,
+"ph": "604-795-4141",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647111",
+"n": "",
+"org": "Interior Health",
+"c": "Clearwater",
+"a": "640 Park Drive",
+"p": "V0E 1N0",
+"lat": 51.64695,
+"lng": -120.01823,
+"ph": "250-674-2244",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "55363068",
+"n": "",
+"org": "Island Health",
+"c": "Courtenay",
+"a": "101 Lerwick Road",
+"p": "V9N 0B9",
+"lat": 49.71243,
+"lng": -124.96957,
+"ph": "250-331-5900",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647108",
+"n": "",
+"org": "Interior Health",
+"c": "Cranbrook",
+"a": "13 24th Avenue N",
+"p": "V1C 3H9",
+"lat": 49.51248,
+"lng": -115.74869,
+"ph": "866-288-8082",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647099",
+"n": "",
+"org": "Interior Health",
+"c": "Creston",
+"a": "312 15th Avenue N",
+"p": "V0B 1G0",
+"lat": 49.0987,
+"lng": -116.50831,
+"ph": "250-428-2286",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653148",
+"n": "",
+"org": "Northern Health",
+"c": "Daajing Giids",
+"a": "3209 Oceanview Drive",
+"p": "V0T 1S0",
+"lat": 53.25487,
+"lng": -132.07053,
+"ph": "250-559-4900",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653153",
+"n": "",
+"org": "Northern Health",
+"c": "Dawson Creek",
+"a": "11100 13th Street",
+"p": "V1G 3W8",
+"lat": 55.74906,
+"lng": -120.23733,
+"ph": "250-782-8501",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653138",
+"n": "",
+"org": "Northern Health",
+"c": "Dease Lake",
+"a": "48875 Highway 37",
+"p": "V0C 1L0",
+"lat": 58.4418,
+"lng": -129.9921,
+"ph": "250-771-4444",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:30",
+"16:30"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:30"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:30"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:30"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:30"
+]
+]
+},
+"hn": "Call ahead for after-hours emergency care.",
+"k": 0
+},
+{
+"id": "17645057",
+"n": "",
+"org": "Fraser Health",
+"c": "Delta",
+"a": "5800 Mountain View Boulevard",
+"p": "V4K 3V6",
+"lat": 49.08461,
+"lng": -123.05993,
+"ph": "604-946-1121",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651537",
+"n": "",
+"org": "Island Health",
+"c": "Duncan",
+"a": "3045 Gibbins Road",
+"p": "V9L 1E5",
+"lat": 48.78501,
+"lng": -123.72332,
+"ph": "250-709-3000",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "21397690",
+"n": "",
+"org": "Interior Health",
+"c": "Edgewood",
+"a": "322 Monashee Avenue",
+"p": "V0G 1J0",
+"lat": 49.77841,
+"lng": -118.14615,
+"ph": "250-269-7313",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"16:00",
+"08:00"
+]
+],
+"Tue": [
+[
+"16:00",
+"08:00"
+]
+],
+"Wed": [
+[
+"16:00",
+"08:00"
+]
+],
+"Thu": [
+[
+"16:00",
+"08:00"
+]
+]
+},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647137",
+"n": "",
+"org": "Interior Health",
+"c": "Elkford",
+"a": "212 Alpine Way",
+"p": "V0B 1H0",
+"lat": 50.02131,
+"lng": -114.91818,
+"ph": "250-865-2247",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"09:00",
+"16:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:30"
+]
+]
+},
+"hn": "Closed statutory holidays. Hours subject to change; call ahead before going to the hospital. Elk Valley Hospital in Fernie is open 24-hours.",
+"k": 0
+},
+{
+"id": "17647109",
+"n": "",
+"org": "Interior Health",
+"c": "Fernie",
+"a": "1501 5th Avenue",
+"p": "V0B 1M0",
+"lat": 49.51284,
+"lng": -115.0566,
+"ph": "250-423-4453",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653136",
+"n": "",
+"org": "Northern Health",
+"c": "Fort Nelson",
+"a": "5315 Liard Street",
+"p": "V0C 1R0",
+"lat": 58.8091,
+"lng": -122.7031,
+"ph": "250-774-8100",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653140",
+"n": "",
+"org": "Northern Health",
+"c": "Fort St. James",
+"a": "606 Stuart Drive E",
+"p": "V0J 1P0",
+"lat": 54.44062,
+"lng": -124.24191,
+"ph": "250-996-8201",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653154",
+"n": "",
+"org": "Northern Health",
+"c": "Fort St. John",
+"a": "8407 112th Avenue",
+"p": "V1J 0J5",
+"lat": 56.25689,
+"lng": -120.81712,
+"ph": "250-262-5200",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653141",
+"n": "",
+"org": "Northern Health",
+"c": "Fraser Lake",
+"a": "130 Chowsunket Street",
+"p": "V0J 1S0",
+"lat": 54.05911,
+"lng": -124.84977,
+"ph": "250-699-6225",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651544",
+"n": "",
+"org": "Island Health",
+"c": "Gold River",
+"a": "601 Trumpeter Drive",
+"p": "V0P 1G0",
+"lat": 49.78125,
+"lng": -126.04877,
+"ph": "250-283-2626",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647106",
+"n": "",
+"org": "Interior Health",
+"c": "Golden",
+"a": "835 9th Avenue S",
+"p": "V0A 1H0",
+"lat": 51.29653,
+"lng": -116.9666,
+"ph": "250-344-5271",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647136",
+"n": "",
+"org": "Interior Health",
+"c": "Grand Forks",
+"a": "7649 22nd Street",
+"p": "V0H 1H2",
+"lat": 49.03036,
+"lng": -118.46784,
+"ph": "250-443-2100",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653157",
+"n": "",
+"org": "Northern Health",
+"c": "Hazelton",
+"a": "2510 Highway 62",
+"p": "V0J 1Y1",
+"lat": 55.25966,
+"lng": -127.6513,
+"ph": "250-842-5211",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645049",
+"n": "",
+"org": "Fraser Health",
+"c": "Hope",
+"a": "1275 7th Avenue",
+"p": "V0X 1L4",
+"lat": 49.3769,
+"lng": -121.42435,
+"ph": "604-869-5656",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653158",
+"n": "",
+"org": "Northern Health",
+"c": "Hudson's Hope",
+"a": "10309 Kyllo Street",
+"p": "V0C 1V0",
+"lat": 56.0266,
+"lng": -121.91487,
+"ph": "250-783-9991",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:30",
+"16:30"
+]
+],
+"Tue": [
+[
+"08:30",
+"16:30"
+]
+],
+"Wed": [
+[
+"08:30",
+"16:30"
+]
+],
+"Thu": [
+[
+"08:30",
+"16:30"
+]
+],
+"Fri": [
+[
+"08:30",
+"16:30"
+]
+]
+},
+"hn": "Service only available when doctor is on-site; call ahead before going to the hospital. Closed statutory holidays.",
+"k": 0
+},
+{
+"id": "17647104",
+"n": "",
+"org": "Interior Health",
+"c": "Invermere",
+"a": "850 10th Avenue",
+"p": "V0A 1K0",
+"lat": 50.50644,
+"lng": -116.03222,
+"ph": "250-342-9201",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647128",
+"n": "",
+"org": "Interior Health",
+"c": "Kamloops",
+"a": "311 Columbia Street",
+"p": "V2C 2T1",
+"lat": 50.67142,
+"lng": -120.33402,
+"ph": "250-374-5111",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647123",
+"n": "",
+"org": "Interior Health",
+"c": "Kaslo",
+"a": "673 A Avenue",
+"p": "V0G 1M0",
+"lat": 49.91388,
+"lng": -116.91409,
+"ph": "250-353-2211",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Closed statutory holidays",
+"k": 0
+},
+{
+"id": "17647125",
+"n": "",
+"org": "Interior Health",
+"c": "Kelowna",
+"a": "2268 Pandosy Street",
+"p": "V1Y 1T2",
+"lat": 49.87328,
+"lng": -119.49127,
+"ph": "888-877-4442",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "55195223",
+"n": "",
+"org": "Interior Health",
+"c": "Keremeos",
+"a": "700 3rd Street",
+"p": "V0X 1N3",
+"lat": 49.20514,
+"lng": -119.83173,
+"ph": "250-499-3000",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"17:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"17:00"
+]
+]
+},
+"hn": "Physician on-call after hours; call ahead to confirm availability. Closed statutory holidays.",
+"k": 0
+},
+{
+"id": "17653144",
+"n": "",
+"org": "Northern Health",
+"c": "Kitimat",
+"a": "920 S Lahakas Blvd",
+"p": "V8C 2S3",
+"lat": 54.05041,
+"lng": -128.64748,
+"ph": "250-632-2121",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645050",
+"n": "",
+"org": "Fraser Health",
+"c": "Langley",
+"a": "22051 Fraser Highway",
+"p": "V3A 4H4",
+"lat": 49.09318,
+"lng": -122.61396,
+"ph": "604-514-6000",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647112",
+"n": "",
+"org": "Interior Health",
+"c": "Lillooet",
+"a": "951 Murray Street",
+"p": "V0K 1V0",
+"lat": 50.68925,
+"lng": -121.93906,
+"ph": "855-656-4233",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647120",
+"n": "",
+"org": "Interior Health",
+"c": "Lytton",
+"a": "1535 St. Georges Road",
+"p": "V0K 1Z0",
+"lat": 50.26125,
+"lng": -121.5931,
+"ph": "250-455-2221",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653151",
+"n": "",
+"org": "Northern Health",
+"c": "Mackenzie",
+"a": "45 Centennial Drive",
+"p": "V0J 2C0",
+"lat": 55.33812,
+"lng": -123.10129,
+"ph": "250-997-3263",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645051",
+"n": "",
+"org": "Fraser Health",
+"c": "Maple Ridge",
+"a": "11666 Laity Street",
+"p": "V2X 7G5",
+"lat": 49.21479,
+"lng": -122.63195,
+"ph": "604-463-4111",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653147",
+"n": "",
+"org": "Northern Health",
+"c": "Masset",
+"a": "2520 Harrison Avenue",
+"p": "V0T 1M0",
+"lat": 54.01232,
+"lng": -132.15171,
+"ph": "250-626-4700",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653152",
+"n": "",
+"org": "Northern Health",
+"c": "McBride",
+"a": "1136 5th Avenue",
+"p": "V0J 2E0",
+"lat": 53.30091,
+"lng": -120.16308,
+"ph": "250-569-2251",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647100",
+"n": "",
+"org": "Interior Health",
+"c": "Merritt",
+"a": "3451 Voght Street",
+"p": "V1K 1C6",
+"lat": 50.12147,
+"lng": -120.77102,
+"ph": "250-378-2242",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645055",
+"n": "",
+"org": "Fraser Health",
+"c": "Mission",
+"a": "7324 Hurd Street",
+"p": "V2V 3H5",
+"lat": 49.13519,
+"lng": -122.33173,
+"ph": "604-826-6261",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647124",
+"n": "",
+"org": "Interior Health",
+"c": "Nakusp",
+"a": "97 1st Avenue NE",
+"p": "V0G 1R0",
+"lat": 50.23872,
+"lng": -117.79464,
+"ph": "250-265-3622",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651538",
+"n": "",
+"org": "Island Health",
+"c": "Nanaimo",
+"a": "1200 Dufferin Crescent",
+"p": "V9S 2B7",
+"lat": 49.1835,
+"lng": -123.96994,
+"ph": "250-755-7691",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647113",
+"n": "",
+"org": "Interior Health",
+"c": "Nelson",
+"a": "3 View Street",
+"p": "V1L 2V1",
+"lat": 49.49502,
+"lng": -117.28482,
+"ph": "250-352-3111",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647131",
+"n": "",
+"org": "Interior Health",
+"c": "New Denver",
+"a": "401 Galena Avenue",
+"p": "V0G 1S0",
+"lat": 49.98422,
+"lng": -117.37394,
+"ph": "250-358-7911",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:00",
+"20:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"20:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"20:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"20:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sun": [
+[
+"08:00",
+"20:00"
+]
+]
+},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645052",
+"n": "",
+"org": "Fraser Health",
+"c": "New Westminster",
+"a": "330 E Columbia Street",
+"p": "V3L 3W7",
+"lat": 49.22679,
+"lng": -122.89284,
+"ph": "604-520-4253",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "55362740",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "North Vancouver",
+"a": "231 East 15th Street",
+"p": "V7L 2L7",
+"lat": 49.32021,
+"lng": -123.06832,
+"ph": "604-988-3131",
+"w": "https://www.vch.ca/en/location-service/emergency-department-lions-gate-hospital",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647102",
+"n": "",
+"org": "Interior Health",
+"c": "Oliver",
+"a": "911 McKinney Road",
+"p": "V0H 1T3",
+"lat": 49.18429,
+"lng": -119.53841,
+"ph": "250-498-5000",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "55363051",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Pemberton",
+"a": "1403 Portage Road",
+"p": "V0N 2L0",
+"lat": 50.32076,
+"lng": -122.80448,
+"ph": "604-894-6633",
+"w": "https://www.vch.ca/en/location/pemberton-health-centre",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:30",
+"20:30"
+]
+],
+"Tue": [
+[
+"08:30",
+"20:30"
+]
+],
+"Wed": [
+[
+"08:30",
+"20:30"
+]
+],
+"Thu": [
+[
+"08:30",
+"20:30"
+]
+],
+"Fri": [
+[
+"08:30",
+"20:30"
+]
+],
+"Sat": [
+[
+"08:30",
+"20:30"
+]
+],
+"Sun": [
+[
+"08:30",
+"20:30"
+]
+]
+},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647107",
+"n": "",
+"org": "Interior Health",
+"c": "Penticton",
+"a": "550 Carmi Avenue",
+"p": "V2A 3G6",
+"lat": 49.48266,
+"lng": -119.57869,
+"ph": "250-492-4000",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651540",
+"n": "",
+"org": "Island Health",
+"c": "Port Alberni",
+"a": "3949 Port Alberni Highway",
+"p": "V9Y 4S1",
+"lat": 49.2488,
+"lng": -124.78179,
+"ph": "250-731-1370",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651542",
+"n": "",
+"org": "Island Health",
+"c": "Port Alice",
+"a": "1090 Marine Drive",
+"p": "V0N 2N0",
+"lat": 50.4255,
+"lng": -127.48722,
+"ph": "250-284-3555",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651532",
+"n": "",
+"org": "Island Health",
+"c": "Port Hardy",
+"a": "9120 Granville Street",
+"p": "V0N 2P0",
+"lat": 50.72024,
+"lng": -127.50321,
+"ph": "250-902-6011",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651531",
+"n": "",
+"org": "Island Health",
+"c": "Port McNeill",
+"a": "2750 Kingcome Place",
+"p": "V0N 2R0",
+"lat": 50.58026,
+"lng": -127.06738,
+"ph": "250-956-4461",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645053",
+"n": "",
+"org": "Fraser Health",
+"c": "Port Moody",
+"a": "475 Guildford Way",
+"p": "V3H 3W9",
+"lat": 49.28337,
+"lng": -122.8236,
+"ph": "604-461-2022",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "55362734",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Powell River",
+"a": "5000 Joyce Avenue",
+"p": "V8A 5R3",
+"lat": 49.85107,
+"lng": -124.52073,
+"ph": "604-485-3211",
+"w": "https://www.vch.ca/en/location-service/emergency-department-qathet-general-hospital",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653146",
+"n": "",
+"org": "Northern Health",
+"c": "Prince George",
+"a": "1475 Edmonton Street",
+"p": "V2M 1S2",
+"lat": 53.91125,
+"lng": -122.76315,
+"ph": "250-565-2000",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653160",
+"n": "",
+"org": "Northern Health",
+"c": "Prince Rupert",
+"a": "1305 Summit Avenue",
+"p": "V8J 2A6",
+"lat": 54.30427,
+"lng": -130.33218,
+"ph": "250-624-2171",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647097",
+"n": "",
+"org": "Interior Health",
+"c": "Princeton",
+"a": "98 Ridgewood Drive",
+"p": "V0X 1W0",
+"lat": 49.45344,
+"lng": -120.52623,
+"ph": "250-295-3233",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653156",
+"n": "",
+"org": "Northern Health",
+"c": "Quesnel",
+"a": "543 Front Street",
+"p": "V2J 2K7",
+"lat": 52.98174,
+"lng": -122.49882,
+"ph": "250-985-5600",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647117",
+"n": "",
+"org": "Interior Health",
+"c": "Revelstoke",
+"a": "1200 Newlands Road",
+"p": "V0E 2S0",
+"lat": 50.9768,
+"lng": -118.1919,
+"ph": "250-837-2131",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17649852",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Richmond",
+"a": "7000 Westminster Highway",
+"p": "V6X 1A2",
+"lat": 49.17016,
+"lng": -123.14755,
+"ph": "604-278-9711",
+"w": "https://www.vch.ca/en/location-service/emergency-department-richmond-hospital",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651533",
+"n": "",
+"org": "Island Health",
+"c": "Saanichton",
+"a": "2166 Mount Newton Cross Road",
+"p": "V8M 2B2",
+"lat": 48.5942,
+"lng": -123.41132,
+"ph": "250-544-7676",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647119",
+"n": "",
+"org": "Interior Health",
+"c": "Salmon Arm",
+"a": "601 10th Street NE",
+"p": "V1E 4N6",
+"lat": 50.70459,
+"lng": -119.27442,
+"ph": "250-833-3600",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651541",
+"n": "",
+"org": "Island Health",
+"c": "Salt Spring Island",
+"a": "135 Crofton Road",
+"p": "V8K 1T1",
+"lat": 48.86145,
+"lng": -123.5086,
+"ph": "250-538-4800",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "55362732",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Sechelt",
+"a": "5544 Sunshine Coast Highway",
+"p": "V0N 3A0",
+"lat": 49.47531,
+"lng": -123.74916,
+"ph": "604-885-2224",
+"w": "https://www.vch.ca/en/location-service/emergency-department-sechelt-shishalh-hospital",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653149",
+"n": "",
+"org": "Northern Health",
+"c": "Smithers",
+"a": "3950 8th Avenue",
+"p": "V0J 2N0",
+"lat": 54.78498,
+"lng": -127.16382,
+"ph": "250-847-2611",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647121",
+"n": "",
+"org": "Interior Health",
+"c": "Sparwood",
+"a": "570 Pine Avenue",
+"p": "V0B 2G0",
+"lat": 49.72145,
+"lng": -114.89267,
+"ph": "250-425-6212",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:00",
+"19:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"19:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"19:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"19:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"19:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"19:00"
+]
+],
+"Sun": [
+[
+"08:00",
+"19:00"
+]
+]
+},
+"hn": "Statutory holiday hours: 08:00 - 19:00",
+"k": 0
+},
+{
+"id": "55362743",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Squamish",
+"a": "38140 Behrner Drive",
+"p": "V8B 0J3",
+"lat": 49.70009,
+"lng": -123.14009,
+"ph": "604-892-5211",
+"w": "https://www.vch.ca/en/location-service/emergency-department-squamish-general-hospital",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653139",
+"n": "",
+"org": "Northern Health",
+"c": "Stewart",
+"a": "904 Brightwell Street",
+"p": "V0T 1W0",
+"lat": 55.93964,
+"lng": -129.99076,
+"ph": "250-636-2221",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17645047",
+"n": "",
+"org": "Fraser Health",
+"c": "Surrey",
+"a": "13750 96th Avenue",
+"p": "V3V 1Z2",
+"lat": 49.177,
+"lng": -122.84232,
+"ph": "604-581-2211",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17992333",
+"n": "Pediatric Emergency Department",
+"org": "Fraser Health",
+"c": "Surrey",
+"a": "13750 96th Avenue",
+"p": "V3V 1Z2",
+"lat": 49.177,
+"lng": -122.84232,
+"ph": "604-581-2211",
+"w": "https://www.fraserhealth.ca/Service-Directory/Services/child-and-youth-services/paediatric-emergency",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 1
+},
+{
+"id": "17651546",
+"n": "",
+"org": "Island Health",
+"c": "Tahsis",
+"a": "1085 S Maquinna Drive",
+"p": "V0P 1X0",
+"lat": 49.91339,
+"lng": -126.66324,
+"ph": "250-934-6372",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"09:00",
+"16:30"
+]
+],
+"Tue": [
+[
+"09:00",
+"16:30"
+]
+],
+"Wed": [
+[
+"09:00",
+"16:30"
+]
+],
+"Thu": [
+[
+"09:00",
+"16:30"
+]
+],
+"Fri": [
+[
+"09:00",
+"16:30"
+]
+]
+},
+"hn": "Call for after-hours availability",
+"k": 0
+},
+{
+"id": "17647134",
+"n": "",
+"org": "Interior Health",
+"c": "Tatla Lake",
+"a": "16452 Chilcotin-Bella Coola Hwy 20",
+"p": "V0L 1V0",
+"lat": 51.8989,
+"lng": -124.58324,
+"ph": "250-476-1114",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653145",
+"n": "",
+"org": "Northern Health",
+"c": "Terrace",
+"a": "2800 Tetrault Street",
+"p": "V8G 2W8",
+"lat": 54.51171,
+"lng": -128.59418,
+"ph": "250-635-2211",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651539",
+"n": "",
+"org": "Island Health",
+"c": "Tofino",
+"a": "261 Neill Street",
+"p": "V0R 2Z0",
+"lat": 49.15159,
+"lng": -125.9086,
+"ph": "250-725-4010",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647126",
+"n": "",
+"org": "Interior Health",
+"c": "Trail",
+"a": "1200 Hospital Bench",
+"p": "V1R 4M1",
+"lat": 49.10318,
+"lng": -117.70147,
+"ph": "250-368-3311",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17653137",
+"n": "",
+"org": "Northern Health",
+"c": "Tumbler Ridge",
+"a": "220 Front Street",
+"p": "V0C 2W0",
+"lat": 55.12537,
+"lng": -121.00198,
+"ph": "250-242-5271",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Nurse and doctor on-call after hours",
+"k": 0
+},
+{
+"id": "17653142",
+"n": "",
+"org": "Northern Health",
+"c": "Valemount",
+"a": "1445 5th Avenue",
+"p": "V0E 2Z0",
+"lat": 52.83206,
+"lng": -119.27025,
+"ph": "250-566-9138",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:45",
+"16:30"
+]
+],
+"Tue": [
+[
+"08:45",
+"16:30"
+]
+],
+"Wed": [
+[
+"08:45",
+"16:30"
+]
+],
+"Thu": [
+[
+"08:45",
+"16:30"
+]
+],
+"Fri": [
+[
+"08:45",
+"16:30"
+]
+]
+},
+"hn": "Nurse and doctor on-call after hours",
+"k": 0
+},
+{
+"id": "83644798",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Vancouver",
+"a": "2211 Wesbrook Mall",
+"p": "V6T 2B5",
+"lat": 49.26467,
+"lng": -123.24426,
+"ph": "604-822-7121",
+"w": "https://www.vch.ca/en/location-service/emergency-department-ubc-hospital",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:00",
+"20:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"20:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"20:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"20:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sun": [
+[
+"08:00",
+"20:00"
+]
+]
+},
+"hn": "Open all statutory holidays",
+"k": 0
+},
+{
+"id": "17649906",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Vancouver",
+"a": "920 West 10th Avenue",
+"p": "V5Z 1M9",
+"lat": 49.26201,
+"lng": -123.12449,
+"ph": "604-875-4111",
+"w": "https://www.vch.ca/en/location-service/emergency-department-vancouver-general-hospital",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17654693",
+"n": "",
+"org": "Providence Health Care Society",
+"c": "Vancouver",
+"a": "1081 Burrard Street",
+"p": "V6Z 1Y6",
+"lat": 49.28061,
+"lng": -123.12891,
+"ph": "604-682-2344",
+"w": "https://www.providencehealthcare.org/en/emergency",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17654694",
+"n": "",
+"org": "Providence Health Care Society",
+"c": "Vancouver",
+"a": "3080 Prince Edward Street",
+"p": "V5T 3N4",
+"lat": 49.2577,
+"lng": -123.09636,
+"ph": "604-874-1141",
+"w": "https://www.providencehealthcare.org/en/emergency",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:00",
+"20:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"20:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"20:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"20:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sun": [
+[
+"08:00",
+"20:00"
+]
+]
+},
+"hn": "",
+"k": 0
+},
+{
+"id": "52920600",
+"n": "BC Children's Hospital",
+"org": "BC Children's Hospital",
+"c": "Vancouver",
+"a": "4480 Oak Street",
+"p": "V6H 3V4",
+"lat": 49.24541,
+"lng": -123.12358,
+"ph": "604-875-2045",
+"w": "https://www.bcchildrens.ca/clinics-services/emergency-department",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 1
+},
+{
+"id": "17653155",
+"n": "",
+"org": "Northern Health",
+"c": "Vanderhoof",
+"a": "3255 Hospital Road",
+"p": "V0J 3A2",
+"lat": 54.02876,
+"lng": -124.00882,
+"ph": "250-567-2211",
+"w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647127",
+"n": "",
+"org": "Interior Health",
+"c": "Vernon",
+"a": "2101 32nd Street",
+"p": "V1T 5L2",
+"lat": 50.25693,
+"lng": -119.27375,
+"ph": "250-545-2211",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651534",
+"n": "",
+"org": "Island Health",
+"c": "Victoria",
+"a": "1952 Bay Street",
+"p": "V8R 1J8",
+"lat": 48.43406,
+"lng": -123.32654,
+"ph": "250-370-8000",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651536",
+"n": "",
+"org": "Island Health",
+"c": "Victoria",
+"a": "1 Hospital Way",
+"p": "V8Z 6R5",
+"lat": 48.46681,
+"lng": -123.43258,
+"ph": "250-727-4212",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "55363049",
+"n": "",
+"org": "Vancouver Coastal Health",
+"c": "Whistler",
+"a": "4380 Lorimer Road",
+"p": "V8E 1A7",
+"lat": 50.12046,
+"lng": -122.95491,
+"ph": "604-932-4911",
+"w": "https://www.vch.ca/en/location/whistler-health-care-centre",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:00",
+"22:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"22:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"22:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"22:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"22:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"22:00"
+]
+],
+"Sun": [
+[
+"08:00",
+"22:00"
+]
+]
+},
+"hn": "On call staff may be available for after-hours services",
+"k": 0
+},
+{
+"id": "17645056",
+"n": "",
+"org": "Fraser Health",
+"c": "White Rock",
+"a": "15521 Russell Avenue",
+"p": "V4B 2R4",
+"lat": 49.02979,
+"lng": -122.79363,
+"ph": "604-531-5512",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17647110",
+"n": "",
+"org": "Interior Health",
+"c": "Williams Lake",
+"a": "517 6th Avenue N",
+"p": "V2G 2G8",
+"lat": 52.13742,
+"lng": -122.14366,
+"ph": "250-392-4411",
+"w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
+"id": "17651545",
+"n": "",
+"org": "Island Health",
+"c": "Zeballos",
+"a": "500 Parkway Drive",
+"p": "V0P 2A0",
+"lat": 49.98901,
+"lng": -126.85107,
+"ph": "250-761-4274",
+"w": "https://www.islandhealth.ca/find-care",
+"h24": 0,
+"h": {
+"Mon": [
+[
+"09:00",
+"17:00"
+]
+],
+"Tue": [
+[
+"09:00",
+"17:00"
+]
+],
+"Wed": [
+[
+"09:00",
+"17:00"
+]
+],
+"Thu": [
+[
+"09:00",
+"17:00"
+]
+],
+"Fri": [
+[
+"09:00",
+"17:00"
+]
+]
+},
+"hn": "Call for after-hours availability",
+"k": 0
+}
+]
+}

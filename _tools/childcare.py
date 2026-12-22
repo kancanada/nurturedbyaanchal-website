@@ -312,6 +312,12 @@ def city_page(city, schools):
                  f'Most places here take <a href="#faq">fee reduction</a> instead. <a href="/childcare/10-a-day-centres/">See every $10 a Day centre in B.C.</a></p>')
     sch = schools.get(city)
     links = [f'<li><a href="/schools/{sch}/"><strong>Schools in {esc(city)}</strong><span>Ratings and catchment schools</span></a></li>'] if sch else []
+    try:   # Dec 22, 2026: link the city's walk-in clinic page (see _tools/doctors.py)
+        import doctors as _dr
+        if _dr.city_page_slug(city):
+            links.append(f'<li><a href="/doctors/{_dr.city_page_slug(city)}/"><strong>Walk-in clinics in {esc(city)}</strong><span>Clinics, hours and how to get a family doctor</span></a></li>')
+    except ImportError:
+        pass
     links += ['<li><a href="/schools/guides/kindergarten-registration-bc/"><strong>Kindergarten 2027</strong><span>Registration dates by district</span></a></li>',
               '<li><a href="/childcare/10-a-day-centres/"><strong>All $10 a Day centres</strong><span>Every city in B.C.</span></a></li>']
     near = [c for c in CITIES if c != city and (c in METRO) == (city in METRO)][:8]

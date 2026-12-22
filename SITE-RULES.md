@@ -34,6 +34,7 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 - `_tools/build.py`, `_tools/*_extra.py`, `_tools/news_specials.py`, `_tools/home_story.py`, `_tools/deals.py`, `_tools/recipe_cards.py`, `_tools/make_guide.py`, `_tools/xmas_guide.py`, `_tools/guide_template.py`
 - Everything for schools: `_tools/school*.py`, `_tools/schools_*.py`, `_tools/school_*.json`, `data/`
 - Everything for the childcare finder: `_tools/childcare*.py`, `assets/childcare.*`, `data/childcare*.json`, `.github/workflows/childcare-refresh.yml`. The data refreshes itself every Monday from B.C.'s open data; nobody edits listings by hand.
+- Everything for the doctors and walk-in clinic finder: `_tools/doctors*.py`, `assets/doctors.*`, `data/doctors*.json`, `.github/workflows/doctors-refresh.yml`. The data refreshes itself every Monday from HealthLink BC's open data. Never add "accepting new patients", wait times, ratings or reviews (no official source we may reuse publishes them).
 - `_tools/drafts.py` (drafts wait for Aanchal's approval; the Content Bot never edits, publishes or lists them)
 - `_tools/check_site.py`, `_tools/apply_held.py`, `_tools/qa.py`, `_tools/pins*.py`, `_tools/social_images.py`
 - `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, the IndexNow key file `a3d41164369bc0008949968f8b3f1e9d.txt` and `_tools/indexnow.py`, `404.html` (made by `build.py`), this file
@@ -67,6 +68,8 @@ Collections fill themselves: 30-minute (prep + cook), vegetarian (from the ingre
 **Schools pages**: not a writer's job. Don't add or edit them.
 
 **Childcare pages** (`/childcare/`): not a writer's job either. They are made from B.C.'s open data. A news story about child care can link to `/childcare/` or a city page like `/childcare/surrey/`.
+
+**Doctors pages** (`/doctors/`): not a writer's job. They are made from HealthLink BC's open data. A health news story can link to `/doctors/`, a city page like `/doctors/surrey/`, or `/doctors/emergency-departments/`.
 
 ## Required fields
 

@@ -1,0 +1,43 @@
+/* Doctor and walk-in clinic finder (/doctors/), Claude, Dec 22, 2026. Builds on assets/childcare.css (loaded first). */
+.dr-hero img{object-position:50% 28%}
+.dr-sos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.dr-sos p{margin:0}
+.dr-sos a{display:flex;gap:12px;align-items:center;height:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;text-decoration:none;color:inherit}
+.dr-sos b{font-size:1.5rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.dr-sos span{font-size:.88rem;line-height:1.35}
+.dr-sos-911{background:#B42318;color:#fff!important}
+.dr-sos-811{background:#E8F0F6;color:#173B57!important;border:1.5px solid #C9DCEA}
+.dr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.dr-big{display:block;padding:16px;border-radius:18px;background:var(--lime);color:var(--olive-dark);text-decoration:none}
+.dr-big strong{display:block;font-size:1.12rem}.dr-big span{font-size:.9rem}
+.dr-big-hcr{background:#173B57;color:#fff}
+.dr-hcr{background:#EEF3F8;border-radius:22px;padding:18px 20px;margin:18px 0;scroll-margin-top:12px}
+.dr-hcr h2{margin-top:0}
+.dr-ticks{padding-left:1.2em;margin:8px 0}
+.dr-ticks li{margin:4px 0}
+.dr-hcr-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0 0}
+.dr-truth{border:1.5px solid var(--mist);border-radius:18px;padding:16px 18px;margin:18px 0}
+.dr-truth h2{margin-top:0}
+.dr-ways{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dr-ways a{display:block;height:100%;box-sizing:border-box;padding:14px;border:1.5px solid var(--mist);border-radius:16px;text-decoration:none;color:inherit;background:#fff}
+.dr-ways a:hover,.dr-ways a:focus{border-color:var(--olive)}
+.dr-ways strong{display:block;margin-bottom:2px}.dr-ways span{font-size:.88rem;color:var(--muted)}
+.dr-row2{align-items:center}
+.dr-row2 select{width:100%;font:inherit;font-size:.98rem;padding:10px 12px;border:1.5px solid var(--mist);border-radius:12px;background:#fff;min-height:46px;box-sizing:border-box}
+.dr-ertoggle{display:flex;gap:8px;align-items:center;font-size:.92rem}
+.sr-legend .dr-k-walk{background:#3F6B2A}.sr-legend .dr-k-appt{background:#4C6474}.sr-legend .dr-k-er{background:#B42318;border-radius:3px}
+.dr-ericon{background:#B42318;border:2px solid #fff;border-radius:5px;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.dr-ericon span{font-size:16px;line-height:1}
+.cc-b.dr-b-walk{background:#3F6B2A;color:#fff}.cc-b.dr-b-appt{background:#E8ECEF;color:#29404F}
+.cc-b.dr-b-phone,.cc-b.dr-b-varies{background:#F2EFE6;color:#5C5232}.cc-b.dr-b-kids{background:#B42318;color:#fff}
+.dr-today{margin:4px 0;font-size:.9rem}
+.dr-open{color:#2F6B1E;font-weight:600}.dr-closed{color:var(--muted);font-weight:600}
+.dr-hrs{margin:6px 0 0;font-size:.88rem}
+.dr-hrs summary{cursor:pointer;color:var(--slate-dark)}
+.dr-hrs table{border-collapse:collapse;margin:6px 0}
+.dr-hrs th{text-align:left;font-weight:500;padding:2px 14px 2px 0}.dr-hrs td{padding:2px 0}
+.dr-hrs .dr-tod th,.dr-hrs .dr-tod td{font-weight:700}
+.dr-hrs p{margin:4px 0;color:var(--muted)}
+.dr-ernear{margin-top:18px;padding:14px 16px;border-radius:16px;background:#FDF1EF}
+.dr-ernear h3{margin:0 0 2px;font-size:1.05rem}
+@media (max-width:600px){.dr-sos,.dr-two,.dr-ways{grid-template-columns:1fr}.dr-hcr{padding:16px}}

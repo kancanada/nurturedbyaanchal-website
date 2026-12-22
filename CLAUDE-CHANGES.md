@@ -22,6 +22,31 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: Doctors and walk-in clinic finder (/doctors/)
+
+Anuj asked for a B.C. directory of family doctors and walk-in clinics, linked from the footer and the header menu.
+
+- **New pages:** `/doctors/` (hub: photo hero, 9-1-1 / 8-1-1 box, "Need a doctor today?" and "No family doctor?" cards,
+  map finder with address search, "Use my location", city and name search, filters for walk in, book same day, phone or
+  video, open now, weekends, evenings, wheelchair access and language, emergency departments on the map, Health Connect
+  Registry card, an honest "accepting new patients?" box, other ways to get care today, steps, city cards, every clinic by
+  city, FAQ), 16 city pages `/doctors/<city>/` (cities with 3+ clinics; each lists every clinic with usual hours and the 3
+  nearest emergency departments, and links to that city's daycare and school pages) and `/doctors/emergency-departments/`
+  (all 102, by health authority, with hours). FAQPage, ItemList (MedicalClinic) and BreadcrumbList markup. All in the sitemap.
+- **Data:** `data/doctors.json` from HealthLink BC's open "Walk-in Clinics in BC" (172) and "Emergency Rooms in BC" (102),
+  Open Government Licence - British Columbia, made by `_tools/doctors_refresh.py`. Weekly refresh:
+  `.github/workflows/doctors-refresh.yml` (Mondays 13:41 UTC, pushes only if the site check passes; stops if a file looks broken).
+- **On purpose, not here:** "accepting new patients" (no official public list since the College stopped showing it in 2018;
+  Pathways' terms forbid reuse), wait times, ratings, reviews. Urgent and primary care centres are linked to HealthLink BC,
+  not listed: that file is "Access Only" (no reuse without written permission). Never add any of these without Anuj and a
+  source whose licence allows it.
+- **Menu and links:** "Doctors and clinics" turned on in `FIND` in `build.py` (header Find menu and footer Find column);
+  about page and 404 lists; daycare city pages link their city's clinic page (`_tools/childcare.py`, `city_page` links).
+- **Files:** `_tools/doctors.py`, `_tools/doctors_refresh.py`, `assets/doctors.js`, `assets/doctors.css` (loads after
+  `assets/childcare.css`, whose card styles it reuses), `data/doctors*.json`, workflow above, `site-qa.yml` now checks
+  `/doctors/` and `/doctors/surrey/`, SITE-RULES.md.
+- **Photo:** "Doctor uses a stethoscope to examine a young patient", U.S. Department of Defense, public domain, via Wikimedia Commons.
+
 ## 2026-12-22: Daycare finder: address first, like the schools hub
 
 - /childcare/ and every city page now open with "Your home or work address" and a "Find daycare" button, then "Use my location" and "Search by name", one line on what you'll get, and city chips. The map, city dropdown, name box and filter chips fold behind "See all daycares and filters".
