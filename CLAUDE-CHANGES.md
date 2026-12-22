@@ -47,6 +47,8 @@ Anuj: the header should hold the finder tools in one dropdown, so it can take mo
 - **Adding a tool (for example Doctors and clinics):** uncomment or add one line in `FIND` near the top of
   `_tools/build.py`: `("Doctors and clinics", "/doctors/", "Family doctors taking patients, walk-in clinics", "doctor"),`.
   It then shows in the header dropdown and the footer on the next build. Icons ready: `school`, `calendar`, `home`, `doctor`.
+  The highlighted item follows the page's real address (`_find_mark()` in `write()`), so pages that pass only their section
+  to `header()` still mark the right one.
   Only add it once the page is live, so the menu never links to a missing page.
 - **Files:** `_tools/build.py` (`FIND`, `NAV`, `header()`, `footer()`, small inline menu script), `assets/site.css`
   (dropdown styles at the end, footer grid), and every rebuilt page (header and footer only).

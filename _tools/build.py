@@ -271,8 +271,25 @@ def _focal(body):
         return tag
     return _re.sub(r"<img [^>]*>", fix, body)
 
+def _find_mark(path, body):
+    """Marks the Find item for the page's real address (some pages pass only their section to header())."""
+    i = body.find('<div class="nav-drop-menu" id="nav-find">')
+    if i < 0:
+        return body
+    j = body.find("</div>", i)
+    block = body[i:j].replace(' aria-current="page"', "")
+    here = _find_current("/" + path.strip("/") + "/" if path.strip("/") else "/")
+    if here:
+        block = block.replace(f'<a href="{here}">', f'<a href="{here}" aria-current="page">', 1)
+    head = body[:i]
+    k = head.rfind('<div class="nav-drop')
+    head = head[:k] + head[k:].replace('<div class="nav-drop is-here">', '<div class="nav-drop">').replace(
+        '<div class="nav-drop">', '<div class="nav-drop is-here">' if here else '<div class="nav-drop">', 1)
+    return head + block + body[j:]
+
+
 def write(path, body):
-    body = _focal(body)
+    body = _find_mark(path, _focal(body))
     out = path.strip("/")
     if out:
         os.makedirs(out, exist_ok=True)
