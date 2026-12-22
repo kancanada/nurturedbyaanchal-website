@@ -462,7 +462,7 @@ def local_facts(city):
     kids = sorted(((km(_ctr(city), e), e) for e in ERS if e["k"]), key=lambda x: x[0])
     part = [(d, e) for d, e in ners[:4] if not e["h24"]]
     pts = []
-    pts.append(f"<li><strong>Walking in:</strong> {len(walk)} of {len(l)} clinics take walk-ins without an appointment"
+    pts.append(f"<li><strong>Walking in:</strong> {len(walk)} of {len(l)} clinics {'takes' if len(walk) == 1 else 'take'} walk-ins without an appointment"
                + (f" ({esc(names(walk))})" if walk else "") + "."
                + (f" {len(appt)} {'asks' if len(appt) == 1 else 'ask'} you to call or book online for a same-day visit." if appt else "")
                + (f" {len(virt)} {'sees' if len(virt) == 1 else 'see'} patients only by phone or video." if virt else "") + "</li>")
