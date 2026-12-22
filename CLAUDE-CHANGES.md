@@ -112,6 +112,8 @@ Anuj: the header should hold the finder tools in one dropdown, so it can take mo
   deploy, plus an hourly backstop, and sends everything changed since the last successful run, so nothing is missed.
   Manual run: Actions > IndexNow > Run workflow, with an optional single page address.
 - **Nobody needs to do anything:** Mikey, the Publisher and the held-work workflow publish as before; the pings follow.
+- **Retries:** a 403 (IndexNow still checking the key) or 429 answer is tried twice more, 60 seconds apart. The very
+  first send on Dec 22 failed once with 403 for this reason; the resend passed.
 - **Bing Webmaster Tools:** `BingSiteAuth.xml` at the site root verifies the site for Anuj's Bing account. Keep it: Bing
   drops the verification if it goes.
 - **Files:** the key file, `BingSiteAuth.xml`, `_tools/indexnow.py`, `.github/workflows/indexnow.yml`, `SITE-RULES.md` (one line).
