@@ -47,7 +47,9 @@ META = DATA["meta"] if DATA else {}
 BYCITY = {}
 for _c in CLINICS:
     BYCITY.setdefault(_c["c"], []).append(_c)
-CITIES = sorted([c for c, l in BYCITY.items() if len(l) >= CITY_MIN], key=lambda c: (-len(BYCITY[c]), c))
+_ER_CITIES = {e["c"] for e in ERS}
+# Dec 22, 2026 (Anuj: "make sure not to leave it thin"): a city page needs 4+ clinics, or 3+ and its own emergency department.
+CITIES = sorted([c for c, l in BYCITY.items() if len(l) >= 4 or (len(l) >= CITY_MIN and c in _ER_CITIES)], key=lambda c: (-len(BYCITY[c]), c))
 CSLUG = {c: slug(c) for c in CITIES}
 PATHS, MOD = [], {}
 
@@ -101,7 +103,7 @@ def km(a, b):
 def er_label(e):
     if e["n"]:
         return e["n"] if e["c"].lower() in e["n"].lower() or "Children" in e["n"] else f'{e["n"]}, {e["c"]}'
-    return f'Emergency department, {e["c"]}'
+    return f'{e["c"]} emergency (health centre)'
 
 
 def tel(p):
@@ -228,7 +230,7 @@ def steps_html():
 def about_data():
     return f"""<h2 id="about-data">About this data</h2>
 <ul class="sp-facts">
-<li><strong>What's here:</strong> walk-in clinics and emergency departments from HealthLink BC's open data (<a href="{META['walkin_url']}" rel="noopener" target="_blank">Walk-in Clinics in BC</a> and <a href="{META['er_url']}" rel="noopener" target="_blank">Emergency Rooms in BC</a>), checked {CHECKED}. HealthLink BC reviews each listing with the clinic at least every two years.</li>
+<li><strong>What's here:</strong> walk-in clinics and emergency departments from HealthLink BC's open data (<a href="{META['walkin_url']}" rel="noopener" target="_blank">Walk-in Clinics in BC</a> and <a href="{META['er_url']}" rel="noopener" target="_blank">Emergency Rooms in BC</a>), checked {CHECKED}. Hospital names come from HealthLink BC's open <a href="{META.get('hosp_url') or META['er_url']}" rel="noopener" target="_blank">Hospitals in BC</a> file; a few emergency departments in small health centres have no name there, so they show as the town's "emergency (health centre)". HealthLink BC reviews each listing with the clinic at least every two years.</li>
 <li><strong>What's not here:</strong> which doctors are accepting new patients, wait times, ratings and reviews. No official source we can reuse publishes them, so we don't guess.</li>
 <li><strong>Not every clinic is listed:</strong> HealthLink BC's list has {len(CLINICS)} walk-in clinics. Urgent and primary care centres are on <a href="{UPCC_URL}" rel="noopener" target="_blank">HealthLink BC's own page</a>, because that file isn't licensed for reuse. Search the <a href="{DIRECTORY_URL}" rel="noopener" target="_blank">HealthLink BC directory</a> for more.</li>
 <li><strong>Hours:</strong> the usual hours the clinic gave HealthLink BC. Clinics close early when they're full and change hours on holidays, so call first.</li>
@@ -324,6 +326,20 @@ def all_by_city():
     return "".join(out)
 
 
+def by_authority():
+    rows = {}
+    for city, l in BYCITY.items():
+        a = authority(city)
+        r = rows.setdefault(a, [0, 0, 0, 0])
+        r[0] += len(l); r[1] += sum(1 for c in l if c["m"] == "walk"); r[2] += sum(1 for c in l if c["h"].get("Sun"))
+    for e in ERS:
+        rows.setdefault(AUTH_OF.get(e["org"], e["org"]), [0, 0, 0, 0])[3] += 1
+    body = "".join(f"<tr><th>{esc(a)}</th><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>" for a, r in sorted(rows.items(), key=lambda x: -x[1][0]))
+    return (f'<div class="dr-tablewrap"><table class="dr-table"><caption>HealthLink BC\'s listings by health authority, checked {CHECKED}</caption>'
+            f"<thead><tr><th>Health authority</th><th>Walk-in clinics</th><th>Take walk-ins</th><th>Open Sundays</th><th>Emergency departments</th></tr></thead><tbody>{body}</tbody></table></div>"
+            "<p>Most listed walk-in clinics are in the Lower Mainland and Victoria. In much of the North and the Interior, the local hospital or health centre is where you go for same-day care, so call 8-1-1 to find out what's open near you.</p>")
+
+
 def hub():
     walk = sum(1 for c in CLINICS if c["m"] == "walk")
     wk = sum(1 for c in CLINICS if weekend(c))
@@ -345,6 +361,8 @@ def hub():
 {other_care()}
 <h2 id="steps">How to get a family doctor in B.C.</h2>
 {steps_html()}
+<h2 id="regions">Where the clinics are</h2>
+{by_authority()}
 <h2 id="cities">Walk-in clinics by city</h2>
 <ul class="cc-cities">{"".join(city_card(c) for c in CITIES)}</ul>
 <ul class="hub-tasks">
@@ -381,6 +399,118 @@ def other_slugs(city):
     return out
 
 
+AUTH_HOME = {}
+for _e in ERS:
+    _m = re.match(r"^(https?://[^/]+)", _e.get("w") or "")
+    if _m and _e["org"] not in AUTH_HOME and _e["org"] != "BC Children's Hospital":
+        AUTH_HOME[_e["org"]] = _m.group(1) + "/"
+AUTH_OF = {"Providence Health Care Society": "Vancouver Coastal Health", "BC Children's Hospital": "Vancouver Coastal Health"}
+
+
+def authority(city):
+    """The health authority that runs the emergency departments in or nearest to a city (from the ER file)."""
+    orgs = [e["org"] for e in ERS if e["c"] == city]
+    if not orgs:
+        orgs = [near_ers(city, 1)[0][1]["org"]]
+    a = max(set(orgs), key=orgs.count)
+    return AUTH_OF.get(a, a)
+
+
+def opens(c, days=DAYS[:5]):
+    return [r[0] for d in days for r in c["h"].get(d, [])]
+
+
+def closes(c, days=DAYS):
+    return [r[1] if r[1] > r[0] else "24:00" for d in days for r in c["h"].get(d, [])]
+
+
+def names(l, n=4):
+    l = [x["n"] + (" (for youth)" if x.get("y") else "") for x in l]
+    seen = []
+    for x in l:
+        if x not in seen:
+            seen.append(x)
+    return ", ".join(seen[:n]) + (f" and {len(seen) - n} more" if len(seen) > n else "")
+
+
+def day_cell(c, d):
+    r = c["h"].get(d)
+    return ", ".join(f"{t12(a)}–{t12(b)}" for a, b in r) if r else "Closed"
+
+
+def weekday_cell(c):
+    cells = {day_cell(c, d) for d in DAYS[:5]}
+    return cells.pop() if len(cells) == 1 else "Varies by day"
+
+
+def local_facts(city):
+    """Real numbers for this city, worked out from the clinics' own listings (not template text)."""
+    l = BYCITY[city]
+    walk = [c for c in l if c["m"] == "walk"]
+    appt = [c for c in l if c["m"] == "appt"]
+    virt = [c for c in l if c["m"] == "phone"]
+    sat = [c for c in l if c["h"].get("Sat")]
+    sun = [c for c in l if c["h"].get("Sun")]
+    eve = [c for c in l if any(x >= "18:00" for x in closes(c))]
+    early = sorted([c for c in l if opens(c)], key=lambda c: min(opens(c)))
+    late = sorted([c for c in l if closes(c)], key=lambda c: max(closes(c)), reverse=True)
+    line = [c for c in l if re.search(r"line up", c["how"], re.I)]
+    from collections import Counter
+    lang = Counter(x for c in l for x in c["l"]).most_common(4)
+    wc = sum(c["wc"] for c in l)
+    ners = near_ers(city, 6)
+    kids = sorted(((km(_ctr(city), e), e) for e in ERS if e["k"]), key=lambda x: x[0])
+    part = [(d, e) for d, e in ners[:4] if not e["h24"]]
+    pts = []
+    pts.append(f"<li><strong>Walking in:</strong> {len(walk)} of {len(l)} clinics take walk-ins without an appointment"
+               + (f" ({esc(names(walk))})" if walk else "") + "."
+               + (f" {len(appt)} {'asks' if len(appt) == 1 else 'ask'} you to call or book online for a same-day visit." if appt else "")
+               + (f" {len(virt)} {'sees' if len(virt) == 1 else 'see'} patients only by phone or video." if virt else "") + "</li>")
+    if early:
+        e0, l0 = early[0], late[0]
+        pts.append(f"<li><strong>Earliest and latest:</strong> {esc(e0['n'])} opens earliest on weekdays, at {t12(min(opens(e0)))}. "
+                   f"{esc(l0['n'])} stays open latest, until {t12(max(closes(l0)))}.</li>")
+    pts.append("<li><strong>Weekends:</strong> " + (f"{len(sat)} {'is' if len(sat) == 1 else 'are'} open on Saturday and {len(sun) or 'none'} on Sunday"
+               + (f", including {esc(names(sun))} on Sunday" if sun else "") + "." if (sat or sun) else "none of the listed clinics has weekend hours, so on weekends try an urgent and primary care centre or call 8-1-1.") + "</li>")
+    pts.append(f"<li><strong>Evenings:</strong> " + (f"{len(eve)} {'stays' if len(eve) == 1 else 'stay'} open past 6 PM on at least one day ({esc(names(eve))})." if eve else "none of the listed clinics stays open past 6 PM, so after hours your options are 8-1-1 or the emergency department.") + "</li>")
+    if line:
+        pts.append(f"<li><strong>Go early:</strong> {esc(names(line))} {'says' if len(line) == 1 else 'say'} to line up before opening to be seen.</li>")
+    if lang:
+        pts.append("<li><strong>Languages:</strong> besides English, doctors here speak " + ", ".join(f"{esc(x)} ({n} clinic{'s' if n != 1 else ''})" for x, n in lang) + ".</li>")
+    pts.append(f"<li><strong>Access:</strong> {wc} of {len(l)} list wheelchair access.</li>")
+    if kids:
+        d, k = kids[0]
+        pts.append(f"<li><strong>Children's emergency:</strong> the closest is {esc(er_label(k))}, about {d:.0f} km away. Any emergency department will see a child.</li>")
+    if part:
+        pts.append("<li><strong>Limited hours nearby:</strong> " + "; ".join(f"{esc(er_label(e))} isn't open around the clock" for _, e in part) + ". Check before you drive there at night.</li>")
+    return '<ul class="sp-facts">' + "".join(pts) + "</ul>"
+
+
+def _ctr(city):
+    l = BYCITY[city]
+    return {"lat": sum(c["lat"] for c in l) / len(l), "lng": sum(c["lng"] for c in l) / len(l)}
+
+
+def hours_table(city):
+    l = BYCITY[city]
+    rows = "".join(f"<tr><th>{esc(c['n'])}<small>{esc(c['a'])}</small></th><td>{esc(MODE[c['m']][0])}</td><td>{esc(weekday_cell(c))}</td>"
+                   f"<td>{esc(day_cell(c, 'Sat'))}</td><td>{esc(day_cell(c, 'Sun'))}</td></tr>" for c in l)
+    return (f'<div class="dr-tablewrap"><table class="dr-table"><caption>Usual hours of every walk-in clinic in {esc(city)}, from HealthLink BC</caption>'
+            f"<thead><tr><th>Clinic</th><th>How you're seen</th><th>Mon to Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody>{rows}</tbody></table></div>")
+
+
+def authority_block(city):
+    a = authority(city)
+    home = AUTH_HOME.get(a, "")
+    link = f'<a href="{home}" rel="noopener" target="_blank">{esc(a)}</a>' if home else esc(a)
+    own = [e for e in ERS if e["c"] == city]
+    hosp = f" Its emergency department{'s' if len(own) != 1 else ''} in {esc(city)}: " + "; ".join(esc(er_label(e)) for e in own) + "." if own else ""
+    return (f"<h2 id='authority'>Your health authority: {esc(a)}</h2>"
+            f"<p>{esc(city)} is in {link}'s area, going by the emergency departments that serve it.{hosp} "
+            f"{esc(a)} runs the public hospitals and public health services here. Its website lists local services, such as where to get children's routine vaccines, "
+            f"and 8-1-1 can point you to the right one.</p>")
+
+
 def city_page(city):
     l = BYCITY[city]
     walk = [c for c in l if c["m"] == "walk"]
@@ -399,7 +529,16 @@ def city_page(city):
          f"HealthLink BC's list has {len(l)} walk-in clinic{'s' if len(l) != 1 else ''} in {city}, checked {CHECKED}. {len(walk)} of them take walk-ins without an appointment; the rest ask you to call or book first, or see you by phone or video."),
         (f"How do I find a family doctor in {city}?",
          f"Join the <a href='{HCR_INFO}' rel='noopener' target='_blank'>Health Connect Registry</a> online or by calling 8-1-1. When a family doctor or nurse practitioner in your community has room, the local team contacts you. Calling family practices in {city} to ask about waitlists can help too."),
-        HUB_FAQ[1], HUB_FAQ[5],
+        (f"Which walk-in clinics in {city} are open on weekends?",
+         (f"Going by their usual hours, {len([c for c in l if c['h'].get('Sat')])} are open on Saturday and {len([c for c in l if c['h'].get('Sun')])} on Sunday: "
+          + "; ".join(f"{esc(c['n'])} ({esc(c['a'])}): Saturday {day_cell(c, 'Sat')}, Sunday {day_cell(c, 'Sun')}" for c in l if weekend(c)) + ". Call first, since weekend hours often change."
+          ) if any(weekend(c) for c in l) else f"None of the {len(l)} walk-in clinics HealthLink BC lists in {city} has weekend hours. Try an urgent and primary care centre, call 8-1-1, or go to emergency if it can't wait."),
+        (f"Which clinic in {city} takes walk-ins without an appointment?",
+         (f"These {len(walk)} say no appointment is needed: " + "; ".join(f"{esc(c['n'])}, {esc(c['a'])}" for c in walk) + ". Others ask you to book a same-day visit first.")
+         if walk else f"None of the listed clinics in {city} takes walk-ins without booking. Call or book online for a same-day visit."),
+        (f"Which hospital emergency is closest to {city}?",
+         f"Going by distance from {city}'s clinics: " + "; ".join(f"{esc(er_label(e))}, {esc(e['a'])} (about {d:.0f} km, {'open 24 hours' if e['h24'] else 'limited hours'})" for d, e in ners) + ". In an emergency, call 9-1-1."),
+        HUB_FAQ[1],
     ]
     body = f"""{hero(f"Walk-in clinics in {esc(city)}", f"{len(l)} clinics on a map with their usual hours, the nearest emergency departments, and how to get a family doctor in {esc(city)}.", cr_h)}
 <section class="sp-sec"><div class="wrap sp hub cc dr">
@@ -408,11 +547,15 @@ def city_page(city):
 <div class="cc-stats"><div><b>{len(l)}</b><span>walk-in clinics</span></div><div><b>{len(walk)}</b><span>take walk-ins</span></div><div><b>{wk}</b><span>open weekends</span></div><div><b>{ev}</b><span>open evenings</span></div></div>
 {tool_html(city)}
 {hcr_card(city)}
+<h2 id="local">Walk-in clinics in {esc(city)} at a glance</h2>
+{local_facts(city)}
+{hours_table(city)}
 <h2 id="all">Every walk-in clinic in {esc(city)}</h2>
 <ul class="cc-plain">{"".join(clinic_li(c) for c in l)}</ul>
 <h2 id="er">Nearest emergency departments</h2>
 <p>For anything life-threatening, call 9-1-1. These are the closest emergency departments to {esc(city)}'s clinics, as the crow flies.</p>
 <ul class="cc-plain">{"".join(er_li(e, d) for d, e in ners)}</ul>
+{authority_block(city)}
 {other_care()}
 <ul class="hub-tasks">{"".join(links)}</ul>
 <h2 id="faq">Questions parents ask</h2>

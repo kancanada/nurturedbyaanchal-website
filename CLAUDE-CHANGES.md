@@ -22,12 +22,29 @@ Newest entries go at the top.
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-22: Daycare city pages: real local substance on every page
 
 - Anuj's rule for today: nothing thin. Each of the 50 /childcare/<city>/ pages now adds, from B.C.'s files only: "Daycare in <city> at a glance" (counts by type, share of B.C. listings, fee reduction % vs B.C., $10 a Day centres and their licensed spaces by age, ages named in listings, which health authority inspects there with its inspection site), "Where the daycares are" (centres and home daycares by postal area, up to 12 rows), "How to get a daycare spot in <city>" (waitlist facts, the $10 a Day centres with the most under-3 spaces, fee reduction count) above the five steps, 2 or 3 extra city-specific FAQs (also in FAQPage markup), a link to the city's own kindergarten registration district page, and "Nearby" cities picked by distance instead of a fixed list.
 - /childcare/10-a-day-centres/: new "$10 a Day in B.C. at a glance" (spaces by age, communities with the most under-3 spaces, who runs the centres).
 - Smallest city page is now about 1,500 words of real listings and facts, so no page was set to noindex.
 - Files: _tools/childcare.py (city_local, kg_page, nearby, ten_glance), assets/childcare.css (.cc-areas).
+=======
+## 2026-12-22: Doctors finder: no thin pages (Anuj: "make sure not to leave it thin")
+
+- **City pages:** each now opens a "at a glance" section worked out from that city's own clinic listings: how many take
+  walk-ins (named), earliest and latest hours, weekend and evening clinics (named), "line up early" clinics, languages,
+  wheelchair access, the closest children's emergency, and nearby emergency departments without 24-hour hours. Then a
+  table of every clinic's usual weekday, Saturday and Sunday hours; a "Your health authority" section (from the
+  emergency departments that serve the city, with the authority's own site); and city-specific FAQ answers that name
+  the clinics (weekends, walk-ins without appointment, closest hospital emergency).
+- **Page rule:** a city page needs 4+ clinics, or 3+ and its own emergency department. West Vancouver and West Kelowna
+  (3 clinics, no emergency department) no longer have pages; their clinics stay in the map and the hub's by-city list.
+- **Hospital names:** emergency departments now carry their hospital's name from HealthLink BC's open "Hospitals in BC"
+  file (OGL-BC), matched on HealthLink's own location number or the same address (78 of 102). Small health centres
+  without a name there show as "<town> emergency (health centre)". The weekly workflow downloads the hospitals file too.
+- **Hub:** new "Where the clinics are" table by health authority (clinics, walk-ins, Sunday hours, emergency departments).
+>>>>>>> d0ad768 (Doctors finder: real local detail on city pages, hospital names for emergency departments, no thin city pages (Claude))
 
 ## 2026-12-22: Doctors and walk-in clinic finder (/doctors/)
 

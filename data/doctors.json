@@ -3,6 +3,7 @@
 "checked": "2026-12-22",
 "walkin_url": "https://catalogue.data.gov.bc.ca/dataset/walk-in-clinics-in-bc",
 "er_url": "https://catalogue.data.gov.bc.ca/dataset/emergency-rooms-in-bc",
+"hosp_url": "https://catalogue.data.gov.bc.ca/dataset/hospitals-in-bc",
 "clinics": 172,
 "ers": 102
 },
@@ -8842,7 +8843,7 @@
 "ers": [
 {
 "id": "17647116",
-"n": "",
+"n": "100 Mile District General Hospital",
 "org": "Interior Health",
 "c": "100 Mile House",
 "a": "555 Cedar Avenue S",
@@ -8851,6 +8852,7 @@
 "lng": -121.29238,
 "ph": "250-395-7600",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -8858,7 +8860,7 @@
 },
 {
 "id": "17645046",
-"n": "",
+"n": "Abbotsford Regional Hospital and Cancer Centre",
 "org": "Fraser Health",
 "c": "Abbotsford",
 "a": "32900 Marshall Road",
@@ -8867,6 +8869,7 @@
 "lng": -122.313,
 "ph": "604-851-4700",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -8874,7 +8877,7 @@
 },
 {
 "id": "17651543",
-"n": "",
+"n": "Cormorant Island Community Health Centre",
 "org": "Island Health",
 "c": "Alert Bay",
 "a": "49 School Road",
@@ -8883,6 +8886,7 @@
 "lng": -126.92666,
 "ph": "250-974-5585",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -8899,6 +8903,7 @@
 "lng": -123.27991,
 "ph": "250-394-4313",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -8915,6 +8920,7 @@
 "lng": -133.70432,
 "ph": "250-651-7677",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -8953,7 +8959,7 @@
 },
 {
 "id": "55362730",
-"n": "",
+"n": "?u?xva?la?su'ailas Heiltsuk Hospital",
 "org": "Vancouver Coastal Health",
 "c": "Bella Bella",
 "a": "88 Waglisla Street",
@@ -8962,6 +8968,7 @@
 "lng": -128.14387,
 "ph": "250-957-2314",
 "w": "https://www.vch.ca/en/location-service/emergency-department-luxvalasuilas-heiltsuk-hospital",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -8969,7 +8976,7 @@
 },
 {
 "id": "55362737",
-"n": "",
+"n": "Bella Coola General Hospital",
 "org": "Vancouver Coastal Health",
 "c": "Bella Coola",
 "a": "1025 Elcho Street",
@@ -8978,6 +8985,7 @@
 "lng": -126.76258,
 "ph": "250-799-5311",
 "w": "https://www.vch.ca/en/location-service/emergency-department-bella-coola-general-hospital",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -8985,7 +8993,7 @@
 },
 {
 "id": "17645054",
-"n": "",
+"n": "Burnaby Hospital",
 "org": "Fraser Health",
 "c": "Burnaby",
 "a": "3935 Kincaid Street",
@@ -8994,6 +9002,7 @@
 "lng": -123.01684,
 "ph": "604-434-4211",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9001,7 +9010,7 @@
 },
 {
 "id": "17653143",
-"n": "",
+"n": "Lakes District Hospital and Health Centre",
 "org": "Northern Health",
 "c": "Burns Lake",
 "a": "741 Centre Street",
@@ -9010,6 +9019,7 @@
 "lng": -125.76002,
 "ph": "250-692-2400",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9017,7 +9027,7 @@
 },
 {
 "id": "17651535",
-"n": "",
+"n": "North Island Hospital Campbell River and District",
 "org": "Island Health",
 "c": "Campbell River",
 "a": "375 2nd Avenue",
@@ -9026,6 +9036,7 @@
 "lng": -125.24316,
 "ph": "250-286-7100",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9042,6 +9053,7 @@
 "lng": -117.66,
 "ph": "250-365-7711",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9101,6 +9113,7 @@
 "lng": -119.68568,
 "ph": "250-679-3312",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9139,7 +9152,7 @@
 },
 {
 "id": "17653159",
-"n": "",
+"n": "Chetwynd Hospital and Health Centre",
 "org": "Northern Health",
 "c": "Chetwynd",
 "a": "5500 Hospital Road",
@@ -9148,6 +9161,7 @@
 "lng": -121.64632,
 "ph": "250-788-2236",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9155,7 +9169,7 @@
 },
 {
 "id": "17645048",
-"n": "",
+"n": "Chilliwack General Hospital",
 "org": "Fraser Health",
 "c": "Chilliwack",
 "a": "45600 Menholm Road",
@@ -9164,6 +9178,7 @@
 "lng": -121.96242,
 "ph": "604-795-4141",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9171,7 +9186,7 @@
 },
 {
 "id": "17647111",
-"n": "",
+"n": "Dr. Helmcken Memorial Hospital",
 "org": "Interior Health",
 "c": "Clearwater",
 "a": "640 Park Drive",
@@ -9180,6 +9195,7 @@
 "lng": -120.01823,
 "ph": "250-674-2244",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9187,7 +9203,7 @@
 },
 {
 "id": "55363068",
-"n": "",
+"n": "North Island Hospital Comox Valley",
 "org": "Island Health",
 "c": "Courtenay",
 "a": "101 Lerwick Road",
@@ -9196,6 +9212,7 @@
 "lng": -124.96957,
 "ph": "250-331-5900",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9203,7 +9220,7 @@
 },
 {
 "id": "17647108",
-"n": "",
+"n": "East Kootenay Regional Hospital",
 "org": "Interior Health",
 "c": "Cranbrook",
 "a": "13 24th Avenue N",
@@ -9212,6 +9229,7 @@
 "lng": -115.74869,
 "ph": "866-288-8082",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9219,7 +9237,7 @@
 },
 {
 "id": "17647099",
-"n": "",
+"n": "Creston Valley Hospital and Health Centre",
 "org": "Interior Health",
 "c": "Creston",
 "a": "312 15th Avenue N",
@@ -9228,6 +9246,7 @@
 "lng": -116.50831,
 "ph": "250-428-2286",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9235,7 +9254,7 @@
 },
 {
 "id": "17653148",
-"n": "",
+"n": "Haida Gwaii Hospital and Health Centre",
 "org": "Northern Health",
 "c": "Daajing Giids",
 "a": "3209 Oceanview Drive",
@@ -9244,6 +9263,7 @@
 "lng": -132.07053,
 "ph": "250-559-4900",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9251,7 +9271,7 @@
 },
 {
 "id": "17653153",
-"n": "",
+"n": "Dawson Creek and District Hospital",
 "org": "Northern Health",
 "c": "Dawson Creek",
 "a": "11100 13th Street",
@@ -9260,6 +9280,7 @@
 "lng": -120.23733,
 "ph": "250-782-8501",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9276,6 +9297,7 @@
 "lng": -129.9921,
 "ph": "250-771-4444",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9314,7 +9336,7 @@
 },
 {
 "id": "17645057",
-"n": "",
+"n": "Delta Hospital",
 "org": "Fraser Health",
 "c": "Delta",
 "a": "5800 Mountain View Boulevard",
@@ -9323,6 +9345,7 @@
 "lng": -123.05993,
 "ph": "604-946-1121",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9330,7 +9353,7 @@
 },
 {
 "id": "17651537",
-"n": "",
+"n": "Cowichan District Hospital",
 "org": "Island Health",
 "c": "Duncan",
 "a": "3045 Gibbins Road",
@@ -9339,6 +9362,7 @@
 "lng": -123.72332,
 "ph": "250-709-3000",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9355,6 +9379,7 @@
 "lng": -118.14615,
 "ph": "250-269-7313",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9396,6 +9421,7 @@
 "lng": -114.91818,
 "ph": "250-865-2247",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9434,7 +9460,7 @@
 },
 {
 "id": "17647109",
-"n": "",
+"n": "Elk Valley Hospital",
 "org": "Interior Health",
 "c": "Fernie",
 "a": "1501 5th Avenue",
@@ -9443,6 +9469,7 @@
 "lng": -115.0566,
 "ph": "250-423-4453",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9450,7 +9477,7 @@
 },
 {
 "id": "17653136",
-"n": "",
+"n": "Fort Nelson General Hospital",
 "org": "Northern Health",
 "c": "Fort Nelson",
 "a": "5315 Liard Street",
@@ -9459,6 +9486,7 @@
 "lng": -122.7031,
 "ph": "250-774-8100",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9466,7 +9494,7 @@
 },
 {
 "id": "17653140",
-"n": "",
+"n": "Nats'oojeh Hospital and Health Centre",
 "org": "Northern Health",
 "c": "Fort St. James",
 "a": "606 Stuart Drive E",
@@ -9475,6 +9503,7 @@
 "lng": -124.24191,
 "ph": "250-996-8201",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9482,7 +9511,7 @@
 },
 {
 "id": "17653154",
-"n": "",
+"n": "Fort St. John Hospital",
 "org": "Northern Health",
 "c": "Fort St. John",
 "a": "8407 112th Avenue",
@@ -9491,6 +9520,7 @@
 "lng": -120.81712,
 "ph": "250-262-5200",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9507,6 +9537,7 @@
 "lng": -124.84977,
 "ph": "250-699-6225",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9554,6 +9585,7 @@
 "lng": -126.04877,
 "ph": "250-283-2626",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 0,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9561,7 +9593,7 @@
 },
 {
 "id": "17647106",
-"n": "",
+"n": "Golden and District Hospital",
 "org": "Interior Health",
 "c": "Golden",
 "a": "835 9th Avenue S",
@@ -9570,6 +9602,7 @@
 "lng": -116.9666,
 "ph": "250-344-5271",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9577,7 +9610,7 @@
 },
 {
 "id": "17647136",
-"n": "",
+"n": "Boundary District Hospital",
 "org": "Interior Health",
 "c": "Grand Forks",
 "a": "7649 22nd Street",
@@ -9586,6 +9619,7 @@
 "lng": -118.46784,
 "ph": "250-443-2100",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9593,7 +9627,7 @@
 },
 {
 "id": "17653157",
-"n": "",
+"n": "Wrinch Memorial Hospital",
 "org": "Northern Health",
 "c": "Hazelton",
 "a": "2510 Highway 62",
@@ -9602,6 +9636,7 @@
 "lng": -127.6513,
 "ph": "250-842-5211",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9609,7 +9644,7 @@
 },
 {
 "id": "17645049",
-"n": "",
+"n": "Fraser Canyon Hospital",
 "org": "Fraser Health",
 "c": "Hope",
 "a": "1275 7th Avenue",
@@ -9618,6 +9653,7 @@
 "lng": -121.42435,
 "ph": "604-869-5656",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9634,6 +9670,7 @@
 "lng": -121.91487,
 "ph": "250-783-9991",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9672,7 +9709,7 @@
 },
 {
 "id": "17647104",
-"n": "",
+"n": "Invermere and District Hospital",
 "org": "Interior Health",
 "c": "Invermere",
 "a": "850 10th Avenue",
@@ -9681,6 +9718,7 @@
 "lng": -116.03222,
 "ph": "250-342-9201",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9688,7 +9726,7 @@
 },
 {
 "id": "17647128",
-"n": "",
+"n": "Royal Inland Hospital",
 "org": "Interior Health",
 "c": "Kamloops",
 "a": "311 Columbia Street",
@@ -9697,6 +9735,7 @@
 "lng": -120.33402,
 "ph": "250-374-5111",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9713,6 +9752,7 @@
 "lng": -116.91409,
 "ph": "250-353-2211",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9751,7 +9791,7 @@
 },
 {
 "id": "17647125",
-"n": "",
+"n": "Kelowna General Hospital",
 "org": "Interior Health",
 "c": "Kelowna",
 "a": "2268 Pandosy Street",
@@ -9760,6 +9800,7 @@
 "lng": -119.49127,
 "ph": "888-877-4442",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9776,6 +9817,7 @@
 "lng": -119.83173,
 "ph": "250-499-3000",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -9820,7 +9862,7 @@
 },
 {
 "id": "17653144",
-"n": "",
+"n": "Kitimat General Hospital and Health Centre",
 "org": "Northern Health",
 "c": "Kitimat",
 "a": "920 S Lahakas Blvd",
@@ -9829,6 +9871,7 @@
 "lng": -128.64748,
 "ph": "250-632-2121",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9836,7 +9879,7 @@
 },
 {
 "id": "17645050",
-"n": "",
+"n": "Langley Memorial Hospital",
 "org": "Fraser Health",
 "c": "Langley",
 "a": "22051 Fraser Highway",
@@ -9845,6 +9888,7 @@
 "lng": -122.61396,
 "ph": "604-514-6000",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9852,7 +9896,7 @@
 },
 {
 "id": "17647112",
-"n": "",
+"n": "Lillooet Hospital and Health Centre",
 "org": "Interior Health",
 "c": "Lillooet",
 "a": "951 Murray Street",
@@ -9861,6 +9905,7 @@
 "lng": -121.93906,
 "ph": "855-656-4233",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9877,6 +9922,7 @@
 "lng": -121.5931,
 "ph": "250-455-2221",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {},
 "hn": "",
@@ -9884,7 +9930,7 @@
 },
 {
 "id": "17653151",
-"n": "",
+"n": "Mackenzie and District Hospital and Health Centre",
 "org": "Northern Health",
 "c": "Mackenzie",
 "a": "45 Centennial Drive",
@@ -9893,6 +9939,7 @@
 "lng": -123.10129,
 "ph": "250-997-3263",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9900,7 +9947,7 @@
 },
 {
 "id": "17645051",
-"n": "",
+"n": "Ridge Meadows Hospital",
 "org": "Fraser Health",
 "c": "Maple Ridge",
 "a": "11666 Laity Street",
@@ -9909,6 +9956,7 @@
 "lng": -122.63195,
 "ph": "604-463-4111",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9916,7 +9964,7 @@
 },
 {
 "id": "17653147",
-"n": "",
+"n": "Northern Haida Gwaii Hospital and Health Centre",
 "org": "Northern Health",
 "c": "Masset",
 "a": "2520 Harrison Avenue",
@@ -9925,6 +9973,7 @@
 "lng": -132.15171,
 "ph": "250-626-4700",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9932,7 +9981,7 @@
 },
 {
 "id": "17653152",
-"n": "",
+"n": "McBride and District Hospital",
 "org": "Northern Health",
 "c": "McBride",
 "a": "1136 5th Avenue",
@@ -9941,6 +9990,7 @@
 "lng": -120.16308,
 "ph": "250-569-2251",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9948,7 +9998,7 @@
 },
 {
 "id": "17647100",
-"n": "",
+"n": "Nicola Valley Hospital and Health Centre",
 "org": "Interior Health",
 "c": "Merritt",
 "a": "3451 Voght Street",
@@ -9957,6 +10007,7 @@
 "lng": -120.77102,
 "ph": "250-378-2242",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9964,7 +10015,7 @@
 },
 {
 "id": "17645055",
-"n": "",
+"n": "Mission Memorial Hospital",
 "org": "Fraser Health",
 "c": "Mission",
 "a": "7324 Hurd Street",
@@ -9973,6 +10024,7 @@
 "lng": -122.33173,
 "ph": "604-826-6261",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9980,7 +10032,7 @@
 },
 {
 "id": "17647124",
-"n": "",
+"n": "Arrow Lakes Hospital",
 "org": "Interior Health",
 "c": "Nakusp",
 "a": "97 1st Avenue NE",
@@ -9989,6 +10041,7 @@
 "lng": -117.79464,
 "ph": "250-265-3622",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -9996,7 +10049,7 @@
 },
 {
 "id": "17651538",
-"n": "",
+"n": "Nanaimo Regional General Hospital",
 "org": "Island Health",
 "c": "Nanaimo",
 "a": "1200 Dufferin Crescent",
@@ -10005,6 +10058,7 @@
 "lng": -123.96994,
 "ph": "250-755-7691",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10012,7 +10066,7 @@
 },
 {
 "id": "17647113",
-"n": "",
+"n": "Kootenay Lake Hospital",
 "org": "Interior Health",
 "c": "Nelson",
 "a": "3 View Street",
@@ -10021,6 +10075,7 @@
 "lng": -117.28482,
 "ph": "250-352-3111",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10037,6 +10092,7 @@
 "lng": -117.37394,
 "ph": "250-358-7911",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -10087,7 +10143,7 @@
 },
 {
 "id": "17645052",
-"n": "",
+"n": "Royal Columbian Hospital",
 "org": "Fraser Health",
 "c": "New Westminster",
 "a": "330 E Columbia Street",
@@ -10096,6 +10152,7 @@
 "lng": -122.89284,
 "ph": "604-520-4253",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10103,7 +10160,7 @@
 },
 {
 "id": "55362740",
-"n": "",
+"n": "Lions Gate Hospital",
 "org": "Vancouver Coastal Health",
 "c": "North Vancouver",
 "a": "231 East 15th Street",
@@ -10112,6 +10169,7 @@
 "lng": -123.06832,
 "ph": "604-988-3131",
 "w": "https://www.vch.ca/en/location-service/emergency-department-lions-gate-hospital",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10119,7 +10177,7 @@
 },
 {
 "id": "17647102",
-"n": "",
+"n": "South Okanagan General Hospital",
 "org": "Interior Health",
 "c": "Oliver",
 "a": "911 McKinney Road",
@@ -10128,6 +10186,7 @@
 "lng": -119.53841,
 "ph": "250-498-5000",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10144,6 +10203,7 @@
 "lng": -122.80448,
 "ph": "604-894-6633",
 "w": "https://www.vch.ca/en/location/pemberton-health-centre",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -10194,7 +10254,7 @@
 },
 {
 "id": "17647107",
-"n": "",
+"n": "Penticton Regional Hospital",
 "org": "Interior Health",
 "c": "Penticton",
 "a": "550 Carmi Avenue",
@@ -10203,6 +10263,7 @@
 "lng": -119.57869,
 "ph": "250-492-4000",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10210,7 +10271,7 @@
 },
 {
 "id": "17651540",
-"n": "",
+"n": "West Coast General Hospital",
 "org": "Island Health",
 "c": "Port Alberni",
 "a": "3949 Port Alberni Highway",
@@ -10219,6 +10280,7 @@
 "lng": -124.78179,
 "ph": "250-731-1370",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10235,6 +10297,7 @@
 "lng": -127.48722,
 "ph": "250-284-3555",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 0,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10242,7 +10305,7 @@
 },
 {
 "id": "17651532",
-"n": "",
+"n": "Port Hardy Hospital",
 "org": "Island Health",
 "c": "Port Hardy",
 "a": "9120 Granville Street",
@@ -10251,6 +10314,7 @@
 "lng": -127.50321,
 "ph": "250-902-6011",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10258,7 +10322,7 @@
 },
 {
 "id": "17651531",
-"n": "",
+"n": "Port McNeill Hospital",
 "org": "Island Health",
 "c": "Port McNeill",
 "a": "2750 Kingcome Place",
@@ -10267,6 +10331,7 @@
 "lng": -127.06738,
 "ph": "250-956-4461",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10274,7 +10339,7 @@
 },
 {
 "id": "17645053",
-"n": "",
+"n": "Eagle Ridge Hospital",
 "org": "Fraser Health",
 "c": "Port Moody",
 "a": "475 Guildford Way",
@@ -10283,6 +10348,7 @@
 "lng": -122.8236,
 "ph": "604-461-2022",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10290,7 +10356,7 @@
 },
 {
 "id": "55362734",
-"n": "",
+"n": "qathet General Hospital",
 "org": "Vancouver Coastal Health",
 "c": "Powell River",
 "a": "5000 Joyce Avenue",
@@ -10299,6 +10365,7 @@
 "lng": -124.52073,
 "ph": "604-485-3211",
 "w": "https://www.vch.ca/en/location-service/emergency-department-qathet-general-hospital",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10306,7 +10373,7 @@
 },
 {
 "id": "17653146",
-"n": "",
+"n": "University Hospital of Northern British Columbia",
 "org": "Northern Health",
 "c": "Prince George",
 "a": "1475 Edmonton Street",
@@ -10315,6 +10382,7 @@
 "lng": -122.76315,
 "ph": "250-565-2000",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10322,7 +10390,7 @@
 },
 {
 "id": "17653160",
-"n": "",
+"n": "Prince Rupert Regional Hospital",
 "org": "Northern Health",
 "c": "Prince Rupert",
 "a": "1305 Summit Avenue",
@@ -10331,6 +10399,7 @@
 "lng": -130.33218,
 "ph": "250-624-2171",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10338,7 +10407,7 @@
 },
 {
 "id": "17647097",
-"n": "",
+"n": "Princeton General Hospital",
 "org": "Interior Health",
 "c": "Princeton",
 "a": "98 Ridgewood Drive",
@@ -10347,6 +10416,7 @@
 "lng": -120.52623,
 "ph": "250-295-3233",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10354,7 +10424,7 @@
 },
 {
 "id": "17653156",
-"n": "",
+"n": "G.R. Baker Memorial Hospital",
 "org": "Northern Health",
 "c": "Quesnel",
 "a": "543 Front Street",
@@ -10363,6 +10433,7 @@
 "lng": -122.49882,
 "ph": "250-985-5600",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10370,7 +10441,7 @@
 },
 {
 "id": "17647117",
-"n": "",
+"n": "Queen Victoria Hospital and Health Centre",
 "org": "Interior Health",
 "c": "Revelstoke",
 "a": "1200 Newlands Road",
@@ -10379,6 +10450,7 @@
 "lng": -118.1919,
 "ph": "250-837-2131",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10386,7 +10458,7 @@
 },
 {
 "id": "17649852",
-"n": "",
+"n": "Richmond Hospital",
 "org": "Vancouver Coastal Health",
 "c": "Richmond",
 "a": "7000 Westminster Highway",
@@ -10395,6 +10467,7 @@
 "lng": -123.14755,
 "ph": "604-278-9711",
 "w": "https://www.vch.ca/en/location-service/emergency-department-richmond-hospital",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10402,7 +10475,7 @@
 },
 {
 "id": "17651533",
-"n": "",
+"n": "Saanich Peninsula Hospital",
 "org": "Island Health",
 "c": "Saanichton",
 "a": "2166 Mount Newton Cross Road",
@@ -10411,6 +10484,7 @@
 "lng": -123.41132,
 "ph": "250-544-7676",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10418,7 +10492,7 @@
 },
 {
 "id": "17647119",
-"n": "",
+"n": "Shuswap Lake General Hospital",
 "org": "Interior Health",
 "c": "Salmon Arm",
 "a": "601 10th Street NE",
@@ -10427,6 +10501,7 @@
 "lng": -119.27442,
 "ph": "250-833-3600",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10434,7 +10509,7 @@
 },
 {
 "id": "17651541",
-"n": "",
+"n": "Lady Minto/Gulf Islands Hospital",
 "org": "Island Health",
 "c": "Salt Spring Island",
 "a": "135 Crofton Road",
@@ -10443,6 +10518,7 @@
 "lng": -123.5086,
 "ph": "250-538-4800",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10450,7 +10526,7 @@
 },
 {
 "id": "55362732",
-"n": "",
+"n": "Sechelt Hospital",
 "org": "Vancouver Coastal Health",
 "c": "Sechelt",
 "a": "5544 Sunshine Coast Highway",
@@ -10459,6 +10535,7 @@
 "lng": -123.74916,
 "ph": "604-885-2224",
 "w": "https://www.vch.ca/en/location-service/emergency-department-sechelt-shishalh-hospital",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10466,7 +10543,7 @@
 },
 {
 "id": "17653149",
-"n": "",
+"n": "Bulkley Valley District Hospital",
 "org": "Northern Health",
 "c": "Smithers",
 "a": "3950 8th Avenue",
@@ -10475,6 +10552,7 @@
 "lng": -127.16382,
 "ph": "250-847-2611",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10491,6 +10569,7 @@
 "lng": -114.89267,
 "ph": "250-425-6212",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -10541,7 +10620,7 @@
 },
 {
 "id": "55362743",
-"n": "",
+"n": "Squamish General Hospital",
 "org": "Vancouver Coastal Health",
 "c": "Squamish",
 "a": "38140 Behrner Drive",
@@ -10550,6 +10629,7 @@
 "lng": -123.14009,
 "ph": "604-892-5211",
 "w": "https://www.vch.ca/en/location-service/emergency-department-squamish-general-hospital",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10566,22 +10646,7 @@
 "lng": -129.99076,
 "ph": "250-636-2221",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
-"h24": 1,
-"h": {},
-"hn": "",
-"k": 0
-},
-{
-"id": "17645047",
-"n": "",
-"org": "Fraser Health",
-"c": "Surrey",
-"a": "13750 96th Avenue",
-"p": "V3V 1Z2",
-"lat": 49.177,
-"lng": -122.84232,
-"ph": "604-581-2211",
-"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 0,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10589,7 +10654,7 @@
 },
 {
 "id": "17992333",
-"n": "Pediatric Emergency Department",
+"n": "Pediatric Emergency Department at Surrey Memorial Hospital",
 "org": "Fraser Health",
 "c": "Surrey",
 "a": "13750 96th Avenue",
@@ -10598,10 +10663,28 @@
 "lng": -122.84232,
 "ph": "604-581-2211",
 "w": "https://www.fraserhealth.ca/Service-Directory/Services/child-and-youth-services/paediatric-emergency",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
 "k": 1
+},
+{
+"id": "17645047",
+"n": "Surrey Memorial Hospital",
+"org": "Fraser Health",
+"c": "Surrey",
+"a": "13750 96th Avenue",
+"p": "V3V 1Z2",
+"lat": 49.177,
+"lng": -122.84232,
+"ph": "604-581-2211",
+"w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
 },
 {
 "id": "17651546",
@@ -10614,6 +10697,7 @@
 "lng": -126.66324,
 "ph": "250-934-6372",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -10661,6 +10745,7 @@
 "lng": -124.58324,
 "ph": "250-476-1114",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 0,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10668,7 +10753,7 @@
 },
 {
 "id": "17653145",
-"n": "",
+"n": "Ksyen Regional Hospital",
 "org": "Northern Health",
 "c": "Terrace",
 "a": "2800 Tetrault Street",
@@ -10677,6 +10762,7 @@
 "lng": -128.59418,
 "ph": "250-635-2211",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10684,7 +10770,7 @@
 },
 {
 "id": "17651539",
-"n": "",
+"n": "Tofino General Hospital",
 "org": "Island Health",
 "c": "Tofino",
 "a": "261 Neill Street",
@@ -10693,6 +10779,7 @@
 "lng": -125.9086,
 "ph": "250-725-4010",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10700,7 +10787,7 @@
 },
 {
 "id": "17647126",
-"n": "",
+"n": "Kootenay Boundary Regional Hospital",
 "org": "Interior Health",
 "c": "Trail",
 "a": "1200 Hospital Bench",
@@ -10709,6 +10796,7 @@
 "lng": -117.70147,
 "ph": "250-368-3311",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10725,6 +10813,7 @@
 "lng": -121.00198,
 "ph": "250-242-5271",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -10772,6 +10861,7 @@
 "lng": -119.27025,
 "ph": "250-566-9138",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -10809,8 +10899,102 @@
 "k": 0
 },
 {
+"id": "52920600",
+"n": "BC Children's Hospital",
+"org": "BC Children's Hospital",
+"c": "Vancouver",
+"a": "4480 Oak Street",
+"p": "V6H 3V4",
+"lat": 49.24541,
+"lng": -123.12358,
+"ph": "604-875-2045",
+"w": "https://www.bcchildrens.ca/clinics-services/emergency-department",
+"named": 1,
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 1
+},
+{
+"id": "17654694",
+"n": "Mount Saint Joseph Hospital",
+"org": "Providence Health Care Society",
+"c": "Vancouver",
+"a": "3080 Prince Edward Street",
+"p": "V5T 3N4",
+"lat": 49.2577,
+"lng": -123.09636,
+"ph": "604-874-1141",
+"w": "https://www.providencehealthcare.org/en/emergency",
+"named": 1,
+"h24": 0,
+"h": {
+"Mon": [
+[
+"08:00",
+"20:00"
+]
+],
+"Tue": [
+[
+"08:00",
+"20:00"
+]
+],
+"Wed": [
+[
+"08:00",
+"20:00"
+]
+],
+"Thu": [
+[
+"08:00",
+"20:00"
+]
+],
+"Fri": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sat": [
+[
+"08:00",
+"20:00"
+]
+],
+"Sun": [
+[
+"08:00",
+"20:00"
+]
+]
+},
+"hn": "",
+"k": 0
+},
+{
+"id": "17654693",
+"n": "St. Paul's Hospital - Burrard Building",
+"org": "Providence Health Care Society",
+"c": "Vancouver",
+"a": "1081 Burrard Street",
+"p": "V6Z 1Y6",
+"lat": 49.28061,
+"lng": -123.12891,
+"ph": "604-682-2344",
+"w": "https://www.providencehealthcare.org/en/emergency",
+"named": 1,
+"h24": 1,
+"h": {},
+"hn": "",
+"k": 0
+},
+{
 "id": "83644798",
-"n": "",
+"n": "UBC Hospital - Koerner Pavilion",
 "org": "Vancouver Coastal Health",
 "c": "Vancouver",
 "a": "2211 Wesbrook Mall",
@@ -10819,6 +11003,7 @@
 "lng": -123.24426,
 "ph": "604-822-7121",
 "w": "https://www.vch.ca/en/location-service/emergency-department-ubc-hospital",
+"named": 1,
 "h24": 0,
 "h": {
 "Mon": [
@@ -10869,7 +11054,7 @@
 },
 {
 "id": "17649906",
-"n": "",
+"n": "Vancouver General Hospital - Jim Pattison Pavilion",
 "org": "Vancouver Coastal Health",
 "c": "Vancouver",
 "a": "920 West 10th Avenue",
@@ -10878,105 +11063,15 @@
 "lng": -123.12449,
 "ph": "604-875-4111",
 "w": "https://www.vch.ca/en/location-service/emergency-department-vancouver-general-hospital",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
 "k": 0
-},
-{
-"id": "17654693",
-"n": "",
-"org": "Providence Health Care Society",
-"c": "Vancouver",
-"a": "1081 Burrard Street",
-"p": "V6Z 1Y6",
-"lat": 49.28061,
-"lng": -123.12891,
-"ph": "604-682-2344",
-"w": "https://www.providencehealthcare.org/en/emergency",
-"h24": 1,
-"h": {},
-"hn": "",
-"k": 0
-},
-{
-"id": "17654694",
-"n": "",
-"org": "Providence Health Care Society",
-"c": "Vancouver",
-"a": "3080 Prince Edward Street",
-"p": "V5T 3N4",
-"lat": 49.2577,
-"lng": -123.09636,
-"ph": "604-874-1141",
-"w": "https://www.providencehealthcare.org/en/emergency",
-"h24": 0,
-"h": {
-"Mon": [
-[
-"08:00",
-"20:00"
-]
-],
-"Tue": [
-[
-"08:00",
-"20:00"
-]
-],
-"Wed": [
-[
-"08:00",
-"20:00"
-]
-],
-"Thu": [
-[
-"08:00",
-"20:00"
-]
-],
-"Fri": [
-[
-"08:00",
-"20:00"
-]
-],
-"Sat": [
-[
-"08:00",
-"20:00"
-]
-],
-"Sun": [
-[
-"08:00",
-"20:00"
-]
-]
-},
-"hn": "",
-"k": 0
-},
-{
-"id": "52920600",
-"n": "BC Children's Hospital",
-"org": "BC Children's Hospital",
-"c": "Vancouver",
-"a": "4480 Oak Street",
-"p": "V6H 3V4",
-"lat": 49.24541,
-"lng": -123.12358,
-"ph": "604-875-2045",
-"w": "https://www.bcchildrens.ca/clinics-services/emergency-department",
-"h24": 1,
-"h": {},
-"hn": "",
-"k": 1
 },
 {
 "id": "17653155",
-"n": "",
+"n": "St. John Hospital",
 "org": "Northern Health",
 "c": "Vanderhoof",
 "a": "3255 Hospital Road",
@@ -10985,6 +11080,7 @@
 "lng": -124.00882,
 "ph": "250-567-2211",
 "w": "https://www.northernhealth.ca/find-a-facility/hospitals",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -10992,7 +11088,7 @@
 },
 {
 "id": "17647127",
-"n": "",
+"n": "Vernon Jubilee Hospital",
 "org": "Interior Health",
 "c": "Vernon",
 "a": "2101 32nd Street",
@@ -11001,6 +11097,7 @@
 "lng": -119.27375,
 "ph": "250-545-2211",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -11008,7 +11105,7 @@
 },
 {
 "id": "17651534",
-"n": "",
+"n": "Royal Jubilee Hospital",
 "org": "Island Health",
 "c": "Victoria",
 "a": "1952 Bay Street",
@@ -11017,6 +11114,7 @@
 "lng": -123.32654,
 "ph": "250-370-8000",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -11024,7 +11122,7 @@
 },
 {
 "id": "17651536",
-"n": "",
+"n": "Victoria General Hospital",
 "org": "Island Health",
 "c": "Victoria",
 "a": "1 Hospital Way",
@@ -11033,6 +11131,7 @@
 "lng": -123.43258,
 "ph": "250-727-4212",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -11049,6 +11148,7 @@
 "lng": -122.95491,
 "ph": "604-932-4911",
 "w": "https://www.vch.ca/en/location/whistler-health-care-centre",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
@@ -11099,7 +11199,7 @@
 },
 {
 "id": "17645056",
-"n": "",
+"n": "Peace Arch Hospital",
 "org": "Fraser Health",
 "c": "White Rock",
 "a": "15521 Russell Avenue",
@@ -11108,6 +11208,7 @@
 "lng": -122.79363,
 "ph": "604-531-5512",
 "w": "https://www.fraserhealth.ca/patients-and-visitors/when-to-use-the-emergency/",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -11115,7 +11216,7 @@
 },
 {
 "id": "17647110",
-"n": "",
+"n": "Cariboo Memorial Hospital and Health Centre",
 "org": "Interior Health",
 "c": "Williams Lake",
 "a": "517 6th Avenue N",
@@ -11124,6 +11225,7 @@
 "lng": -122.14366,
 "ph": "250-392-4411",
 "w": "https://www.interiorhealth.ca/services/emergency-health-services",
+"named": 1,
 "h24": 1,
 "h": {},
 "hn": "",
@@ -11140,6 +11242,7 @@
 "lng": -126.85107,
 "ph": "250-761-4274",
 "w": "https://www.islandhealth.ca/find-care",
+"named": 0,
 "h24": 0,
 "h": {
 "Mon": [
