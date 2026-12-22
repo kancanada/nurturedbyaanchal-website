@@ -3,7 +3,7 @@
 # How it finds what changed: each run is named after the commit it sent, so the next run sends every page changed
 # since the last successful run. If one deploy is missed, the next run (or the hourly backstop) covers it.
 name: IndexNow
-run-name: IndexNow ${{ github.event.workflow_run.head_sha || github.sha }}
+run-name: ${{ inputs.url && format('IndexNow one page {0}', inputs.url) || format('IndexNow {0}', github.event.workflow_run.head_sha || github.sha) }}
 on:
   workflow_run:
     workflows: ['pages-build-deployment', 'pages build and deployment']
@@ -14,6 +14,9 @@ on:
     inputs:
       url:
         description: 'Send just this one page (full https address). Leave empty to send everything changed since the last run.'
+        required: false
+      since:
+        description: 'Send every page changed since this commit (leave empty for: since the last successful run).'
         required: false
 permissions:
   contents: read
@@ -38,10 +41,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           ONE_URL: ${{ inputs.url }}
+          SINCE: ${{ inputs.since }}
         run: |
           if [ -n "$ONE_URL" ]; then python3 _tools/indexnow.py --url "$ONE_URL"; exit $?; fi
           LAST=$(gh api "repos/$REPO/actions/workflows/indexnow.yml/runs?status=success&per_page=30" \
-                 --jq '[.workflow_runs[] | .display_title | select(startswith("IndexNow ")) | ltrimstr("IndexNow ")] | .[0] // ""')
+                 --jq '[.workflow_runs[] | .display_title | select(test("^IndexNow [0-9a-f]{40}$")) | ltrimstr("IndexNow ")] | .[0] // ""')
+          if [ -n "$SINCE" ]; then LAST="$SINCE"; fi
           if [ -z "$LAST" ] || ! git merge-base --is-ancestor "$LAST" HEAD 2>/dev/null; then LAST=$(git rev-parse HEAD~1); fi
           echo "Sending pages changed from $LAST to $(git rev-parse HEAD)"
           python3 _tools/indexnow.py --since "$LAST"
