@@ -30,6 +30,9 @@ FIND = [
     ("Daycares", "/childcare/", "Licensed daycares and $10 a day spots, on a map", "home"),
     ("Doctors and clinics", "/doctors/", "Walk-in clinics, and how to get a family doctor", "doctor"),   # Claude, Dec 22, 2026
 ]
+import find_help as _fh_menu   # Find help joins the menu only once it is live (find_help.LIVE)
+if _fh_menu.LIVE:
+    FIND.append(("Sitters, nannies, cleaners", "/find-help/", "Free to search and message, every profile checked", "home"))
 NAV = [("News", "/news/"), ("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About", "/about/"), ("Work with me", "/work-with-me/")]   # "Find" comes first; Brands and Contact in the footer
 
 try:
@@ -1258,11 +1261,16 @@ CHILDCARE_PATHS = _CC.build_all(write, head, header, footer)
 import doctors as _DR
 DOCTOR_PATHS = _DR.build_all(write, head, header, footer)
 
+# ================= FIND HELP: sitters, nannies, cleaners (Claude, Dec 22, 2026: see CLAUDE-CHANGES.md) =================
+# The pages stay noindex and out of the menu and sitemap until find_help.LIVE is turned on.
+import find_help as _FH
+FIND_HELP_PATHS = _FH.build_all(write, head, header, footer)
+
 # ================= SITEMAP =================
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
-paths += CHILDCARE_PATHS + DOCTOR_PATHS
+paths += CHILDCARE_PATHS + DOCTOR_PATHS + FIND_HELP_PATHS
 paths += [f"/recipes/{s}/" for _c, s in RECIPE_CATS] + [f"/recipes/{r['slug']}/" for r in RECIPES] + [f"/blog/{p['slug']}/" for p in POSTS] + [f"/news/{n['slug']}/" for n in NEWS_ITEMS if n['slug'] not in _NX.REDIRECTED] + [f"/news/{pg['slug']}/" for pg in PICKS] + _NX.PATHS + _BX.PATHS + _RX.PATHS
 if ADSENSE:
     open("ads.txt", "w").write(f"google.com, {ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
@@ -1273,7 +1281,7 @@ with open("sitemap.xml", "w") as f:
     _mod.update({f"/recipes/{x['slug']}/": iso(x, "updated") for x in RECIPES if x.get("date")})
     for _c, _s in RECIPE_CATS:
         _mod[f"/recipes/{_s}/"] = max(iso(x, "updated") for x in RECIPES if x.get("cat") == _c)
-    _mod.update(_NX.MOD); _mod.update(_BX.MOD); _mod.update(_RX.MOD); _mod.update(_CC.MOD); _mod.update(_DR.MOD)
+    _mod.update(_NX.MOD); _mod.update(_BX.MOD); _mod.update(_RX.MOD); _mod.update(_CC.MOD); _mod.update(_DR.MOD); _mod.update(_FH.MOD)
     try:
         _mod.update(_SP.SCHOOL_MOD)
     except NameError:

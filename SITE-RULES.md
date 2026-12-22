@@ -34,6 +34,7 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 - `_tools/build.py`, `_tools/*_extra.py`, `_tools/news_specials.py`, `_tools/home_story.py`, `_tools/deals.py`, `_tools/recipe_cards.py`, `_tools/make_guide.py`, `_tools/xmas_guide.py`, `_tools/guide_template.py`
 - Everything for schools: `_tools/school*.py`, `_tools/schools_*.py`, `_tools/school_*.json`, `data/`
 - Everything for the childcare finder: `_tools/childcare*.py`, `assets/childcare.*`, `data/childcare*.json`, `.github/workflows/childcare-refresh.yml`. The data refreshes itself every Monday from B.C.'s open data; nobody edits listings by hand.
+- Everything for Find help (sitters, nannies, cleaners): `_tools/find_help.py`, `assets/find-help*`, `_supabase/`. Caregivers edit their own profiles on the site and a person approves them; nobody adds or edits listings by hand. `assets/find-help-config.js` is Anuj's to fill in.
 - Everything for the doctors and walk-in clinic finder: `_tools/doctors*.py`, `assets/doctors.*`, `data/doctors*.json`, `.github/workflows/doctors-refresh.yml`. The data refreshes itself every Monday from HealthLink BC's open data. Never add "accepting new patients", wait times, ratings or reviews (no official source we may reuse publishes them).
 - `_tools/drafts.py` (drafts wait for Aanchal's approval; the Content Bot never edits, publishes or lists them)
 - `_tools/check_site.py`, `_tools/apply_held.py`, `_tools/qa.py`, `_tools/pins*.py`, `_tools/social_images.py`

@@ -22,6 +22,24 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: Find help (sitters, nannies, cleaners), built but not open yet
+
+- **What:** a free directory where babysitters, nannies and house cleaners in Metro Vancouver make profiles, and parents
+  search by address and message them for free. Anuj asked for it ("build it better than others. Simple yet powerful")
+  and chose the plan's picks: free Supabase backend in Canada, free for everyone, Metro Vancouver first, Nurtured by Aanchal brand.
+- **Pages:** `/find-help/` (search), `/find-help/profile/?id=`, `/find-help/join/` (caregiver profile editor),
+  `/find-help/inbox/`, `/find-help/admin/`, plus `/find-help/hiring-a-nanny-in-bc/`, `/find-help/safety/`, `/find-help/terms/`, `/find-help/privacy/`.
+- **Not live:** `LIVE = False` in `_tools/find_help.py` keeps every page noindex and out of the menu and sitemap, and
+  the pages say "Opening soon" until `assets/find-help-config.js` is filled. Setup steps: `_supabase/SETUP.md`.
+- **Backend:** `_supabase/schema.sql` (tables, row level security, search, messaging, storage rules; tested on a local
+  Postgres) and `_supabase/functions/notify/index.ts` (new-message email, no message text, at most hourly).
+- **Privacy rules built in:** no addresses stored (location rounded to about 1 km), contact details never public,
+  police check and first aid files deleted after a person looks, profiles hidden after 30 days without a sign-in,
+  edits to photo, name or "about" go back for review.
+- **Files:** `_tools/find_help.py` (new), `_tools/build.py` (3 small hooks near the doctors block, and a menu line that
+  only shows when live), `assets/find-help.js`, `assets/find-help.css`, `assets/find-help-config.js`, `_supabase/`, `SITE-RULES.md`.
+- **Google:** profile pages and city pages stay noindex until there are real listings (Anuj, Dec 22: nothing thin).
+
 ## 2026-12-22: Doctors and walk-in clinic finder (/doctors/)
 
 Anuj asked for a B.C. directory of family doctors and walk-in clinics, linked from the footer and the header menu.
