@@ -334,8 +334,8 @@ def by_authority():
         r[0] += len(l); r[1] += sum(1 for c in l if c["m"] == "walk"); r[2] += sum(1 for c in l if c["h"].get("Sun"))
     for e in ERS:
         rows.setdefault(AUTH_OF.get(e["org"], e["org"]), [0, 0, 0, 0])[3] += 1
-    body = "".join(f"<tr><th>{esc(a)}</th><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>" for a, r in sorted(rows.items(), key=lambda x: -x[1][0]))
-    return (f'<div class="dr-tablewrap"><table class="dr-table"><caption>HealthLink BC\'s listings by health authority, checked {CHECKED}</caption>'
+    body = "".join(f"<tr><th>{esc(a)}</th><td data-l=\"Walk-in clinics\">{r[0]}</td><td data-l=\"Take walk-ins\">{r[1]}</td><td data-l=\"Open Sundays\">{r[2]}</td><td data-l=\"Emergency departments\">{r[3]}</td></tr>" for a, r in sorted(rows.items(), key=lambda x: -x[1][0]))
+    return (f'<div class="dr-tablewrap tbl-scroll"><table class="dr-table"><caption>HealthLink BC\'s listings by health authority, checked {CHECKED}</caption>'
             f"<thead><tr><th>Health authority</th><th>Walk-in clinics</th><th>Take walk-ins</th><th>Open Sundays</th><th>Emergency departments</th></tr></thead><tbody>{body}</tbody></table></div>"
             "<p>Most listed walk-in clinics are in the Lower Mainland and Victoria. In much of the North and the Interior, the local hospital or health centre is where you go for same-day care, so call 8-1-1 to find out what's open near you.</p>")
 
@@ -493,9 +493,9 @@ def _ctr(city):
 
 def hours_table(city):
     l = BYCITY[city]
-    rows = "".join(f"<tr><th>{esc(c['n'])}<small>{esc(c['a'])}</small></th><td>{esc(MODE[c['m']][0])}</td><td>{esc(weekday_cell(c))}</td>"
-                   f"<td>{esc(day_cell(c, 'Sat'))}</td><td>{esc(day_cell(c, 'Sun'))}</td></tr>" for c in l)
-    return (f'<div class="dr-tablewrap"><table class="dr-table"><caption>Usual hours of every walk-in clinic in {esc(city)}, from HealthLink BC</caption>'
+    rows = "".join(f"<tr><th>{esc(c['n'])}<small>{esc(c['a'])}</small></th><td data-l=\"How you're seen\">{esc(MODE[c['m']][0])}</td><td data-l=\"Mon to Fri\">{esc(weekday_cell(c))}</td>"
+                   f"<td data-l=\"Sat\">{esc(day_cell(c, 'Sat'))}</td><td data-l=\"Sun\">{esc(day_cell(c, 'Sun'))}</td></tr>" for c in l)
+    return (f'<div class="dr-tablewrap tbl-scroll"><table class="dr-table"><caption>Usual hours of every walk-in clinic in {esc(city)}, from HealthLink BC</caption>'
             f"<thead><tr><th>Clinic</th><th>How you're seen</th><th>Mon to Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody>{rows}</tbody></table></div>")
 
 
