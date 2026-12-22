@@ -1,5 +1,5 @@
 /* Doctor and walk-in clinic finder (/doctors/), Claude, Dec 22, 2026. Builds on assets/childcare.css (loaded first). */
-.dr-hero img{object-position:50% 28%}
+.dr-hero img{object-position:50% 42%}
 .dr-sos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
 .dr-sos p{margin:0}
 .dr-sos a{display:flex;gap:12px;align-items:center;height:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;text-decoration:none;color:inherit}

@@ -88,7 +88,8 @@
       '<p class="cc-links">' + links.join('') + '</p></li>';
   }
   function erLine(e, d) {
-    var hrs = e.h24 ? 'Open 24 hours' : (Object.keys(e.h).length ? (openAt(e.h, NOW.d, NOW.t) ? 'Open now' : 'Closed now') + ' · ' + DAYS.filter(function (x) { return e.h[x]; }).map(function (x) { return x + ' ' + rng(e.h[x]); }).join('; ') : 'Call ahead for hours');
+    var ds = DAYS.filter(function (x) { return e.h[x]; }), same = ds.length === 7 && ds.every(function (x) { return rng(e.h[x]) === rng(e.h.Mon); });
+    var hrs = e.h24 ? 'Open 24 hours' : (ds.length ? (openAt(e.h, NOW.d, NOW.t) ? 'Open now' : 'Closed now') + ' · ' + (same ? 'Every day, ' + rng(e.h.Mon) : ds.map(function (x) { return x + ' ' + rng(e.h[x]); }).join('; ')) : 'Call ahead for hours');
     return '<li><strong>' + esc(e.n) + '</strong>' + (e.k ? ' <span class="cc-b dr-b-kids">Children</span>' : '') + (d != null ? ' <span class="cc-dist">' + d.toFixed(0) + ' km</span>' : '') +
       '<br><span class="cc-where">' + esc(e.a) + ', ' + esc(e.c) + (e.ph ? ' · <a href="tel:' + esc(tel(e.ph)) + '">' + esc(e.ph) + '</a>' : '') + '</span>' +
       '<br><span class="cc-ages"><b>' + esc(hrs) + '</b>' + (!e.h24 && e.hn ? ' · ' + esc(e.hn) : '') + '</span></li>';

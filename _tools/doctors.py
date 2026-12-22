@@ -19,7 +19,7 @@ esc = lambda t: html.escape(str(t or ""))
 CITY_MIN = 3   # a city gets its own page at 3+ clinics
 HERO = ("https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Doctor_uses_a_stethoscope_to_examine_a_young_patient.JPEG/1280px-Doctor_uses_a_stethoscope_to_examine_a_young_patient.JPEG",   # a standard thumb size (other widths get refused)
         "A smiling toddler on an exam table while a doctor listens to her chest with a stethoscope",
-        "Photo: U.S. Department of Defense, public domain, via Wikimedia Commons")
+        "Photo: U.S. DoD, public domain")
 HCR_REG = "https://hcr.healthlinkbc.ca/"
 HCR_INFO = "https://www.healthlinkbc.ca/find-care/health-connect-registry"
 UPCC_URL = "https://www.healthlinkbc.ca/health-services/urgent-and-primary-care-centres"
@@ -297,7 +297,9 @@ def clinic_li(c, show_city=False):
 
 
 def er_li(e, dist=None):
-    hrs = "Open 24 hours" if e["h24"] else ("; ".join(f"{d} {t}" for d, t in week_rows(e["h"]) if t != "Closed") if e["h"] else "Call ahead for hours")
+    wr = week_rows(e["h"]) if e["h"] else []
+    same = wr and all(t == wr[0][1] for _, t in wr) and wr[0][1] != "Closed"
+    hrs = "Open 24 hours" if e["h24"] else (f"Every day, {wr[0][1]}" if same else "; ".join(f"{d} {t}" for d, t in wr if t != "Closed") if wr else "Call ahead for hours")
     note = f' <span class="cc-ages">{esc(e["hn"])}</span>' if (not e["h24"] and e["hn"]) else ""
     d = f' <span class="cc-dist">{dist:.0f} km</span>' if dist is not None else ""
     kid = ' <span class="cc-b dr-b-kids">Children</span>' if e["k"] else ""
