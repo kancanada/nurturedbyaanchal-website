@@ -22,6 +22,18 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-22: IndexNow pings Bing when pages publish
+
+- **Why:** Anuj asked to add the site to Bing Webmaster Tools, since ChatGPT and Copilot search draw on Bing. IndexNow
+  tells Bing (and Yandex, Seznam, Naver) about a new or changed page right away instead of waiting for a crawl.
+- **What:** `a3d41164369bc0008949968f8b3f1e9d.txt` at the site root is the IndexNow key file (search engines read it to
+  confirm the pings come from this site; keep it, and keep its name and content). `_tools/indexnow.py` maps changed
+  `.html` files to page addresses and sends them. `.github/workflows/indexnow.yml` runs it after every GitHub Pages
+  deploy, plus an hourly backstop, and sends everything changed since the last successful run, so nothing is missed.
+  Manual run: Actions > IndexNow > Run workflow, with an optional single page address.
+- **Nobody needs to do anything:** Mikey, the Publisher and the held-work workflow publish as before; the pings follow.
+- **Files:** the key file, `_tools/indexnow.py`, `.github/workflows/indexnow.yml`, `SITE-RULES.md` (one line).
+
 ## 2026-12-22: Kindergarten registration hub (every B.C. school district)
 
 Anuj: "Start on both" (kindergarten hub and childcare finder; the childcare finder is a separate job).

@@ -1,0 +1,47 @@
+# Tell Bing (and the other IndexNow search engines) about new and changed pages right after GitHub Pages deploys them.
+# Added by Claude on Dec 22, 2026 at Anuj's request (Bing feeds ChatGPT and Copilot search). See CLAUDE-CHANGES.md.
+# How it finds what changed: each run is named after the commit it sent, so the next run sends every page changed
+# since the last successful run. If one deploy is missed, the next run (or the hourly backstop) covers it.
+name: IndexNow
+run-name: IndexNow ${{ github.event.workflow_run.head_sha || github.sha }}
+on:
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Send just this one page (full https address). Leave empty to send everything changed since the last run.'
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  ping:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Send changed pages to IndexNow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ONE_URL: ${{ inputs.url }}
+        run: |
+          if [ -n "$ONE_URL" ]; then python3 _tools/indexnow.py --url "$ONE_URL"; exit $?; fi
+          LAST=$(gh api "repos/$REPO/actions/workflows/indexnow.yml/runs?status=success&per_page=30" \
+                 --jq '[.workflow_runs[] | .display_title | select(startswith("IndexNow ")) | ltrimstr("IndexNow ")] | .[0] // ""')
+          if [ -z "$LAST" ] || ! git merge-base --is-ancestor "$LAST" HEAD 2>/dev/null; then LAST=$(git rev-parse HEAD~1); fi
+          echo "Sending pages changed from $LAST to $(git rev-parse HEAD)"
+          python3 _tools/indexnow.py --since "$LAST"

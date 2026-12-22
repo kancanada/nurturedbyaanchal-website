@@ -36,7 +36,7 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 - Everything for the childcare finder: `_tools/childcare*.py`, `assets/childcare.*`, `data/childcare*.json`, `.github/workflows/childcare-refresh.yml`. The data refreshes itself every Monday from B.C.'s open data; nobody edits listings by hand.
 - `_tools/drafts.py` (drafts wait for Aanchal's approval; the Content Bot never edits, publishes or lists them)
 - `_tools/check_site.py`, `_tools/apply_held.py`, `_tools/qa.py`, `_tools/pins*.py`, `_tools/social_images.py`
-- `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, `404.html` (made by `build.py`), this file
+- `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, the IndexNow key file `a3d41164369bc0008949968f8b3f1e9d.txt` and `_tools/indexnow.py`, `404.html` (made by `build.py`), this file
 - The main menu (`NAV` in `build.py`) and the footer
 - `_tools/work_with_me.py`: filled only through the website-designer channel, with Aanchal's own real figures, photo or media kit (never estimates). Each part stays hidden on the site until it is filled.
 
