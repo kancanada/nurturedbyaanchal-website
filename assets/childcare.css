@@ -61,4 +61,4 @@
 .cc-tenmore{font-size:.9rem;margin:14px 0 0;padding:8px 12px;background:#FBF1EA;border-radius:10px}
 .cc-answer .sr-sub{font-size:.88rem;color:var(--muted);margin:0 0 6px}
 .cc-hero img{object-position:50% 22%}
-@media (max-width:600px){.cc-hero img{height:230px}.cc-hero h1{font-size:1.7rem}.cc-hero p{font-size:.92rem}.cc-credit{font-size:.6rem;top:auto;bottom:6px;right:6px;padding:1px 6px}.cc-hero-txt{padding-bottom:26px}}
+@media (max-width:600px){.cc-hero img{height:230px}.cc-hero h1{font-size:1.7rem}.cc-hero p{font-size:.92rem}.cc-credit{font-size:.6rem;top:6px;right:6px;padding:1px 6px}.cc-hero-txt{padding-bottom:26px}}
