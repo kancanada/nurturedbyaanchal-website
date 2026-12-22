@@ -223,7 +223,7 @@ def city_card(c):
     g = sum(1 for x in l if x["t"] == "G"); f = len(l) - g
     tm, tx = ten_in(c)
     t = len(tm) + len(tx)
-    return (f'<li><a href="/childcare/{CSLUG[c]}/"><strong>{esc(c)}</strong>'
+    return (f'<li><a href="/childcare/{CSLUG[c]}/"><strong>Daycares in {esc(c)}</strong>'
             f'<span>{g} centre{"s" if g != 1 else ""} · {f} in a home{f" · {t} at $10 a Day" if t else ""}</span></a></li>')
 
 
@@ -250,7 +250,7 @@ def hub():
         letters.setdefault(c[0].upper(), []).append(c)
     az = "".join(f'<h3 class="sp-az-h">{L}</h3><p class="sp-az">' + " · ".join(f'<a href="/childcare/{CSLUG[c]}/">{esc(c)}</a>' for c in cs) + "</p>" for L, cs in letters.items())
     cr_h, cr_ld = crumbs([("Child care", "")])
-    body = f"""{hero("Find child care near you in B.C.", f"Search {len(CENTRES):,} licensed daycares, preschools and home daycares on a map, and see which ones are $10 a Day.")}
+    body = f"""{hero("Find a daycare near you in B.C.", f"Search {len(CENTRES):,} licensed daycares, preschools and home daycares on a map, and see which ones are $10 a Day.")}
 <section class="sp-sec"><div class="wrap sp hub cc">
 {trust()}
 {tool_html()}
@@ -260,9 +260,9 @@ def hub():
 <li><a href="/childcare/10-a-day-centres/"><strong>$10 a Day centres</strong><span>All {ten_total}, by city, with their spaces</span></a></li>
 <li><a href="/schools/"><strong>Schools next</strong><span>Find your catchment school</span></a></li>
 <li><a href="/schools/guides/kindergarten-registration-bc/"><strong>Kindergarten 2027</strong><span>Registration dates by district</span></a></li></ul>
-<h2 id="steps">How to find a child care spot</h2>
+<h2 id="steps">How to find a daycare spot</h2>
 {steps_html()}
-<h2 id="cities">Child care by city</h2>
+<h2 id="cities">Daycares by city</h2>
 <ul class="cc-cities">{cards}</ul>
 <details class="hub-az"><summary><h2 id="all-cities">All {len(CITIES)} cities A to Z</h2></summary>
 {az}
@@ -273,10 +273,10 @@ def hub():
 {about_data()}
 </div></section>
 """
-    item = {"@context": "https://schema.org", "@type": "ItemList", "name": "Child care in B.C. by city", "itemListElement": [
-        {"@type": "ListItem", "position": i, "url": f"{SITE}/childcare/{CSLUG[c]}/", "name": f"Child care in {c}"} for i, c in enumerate(CITIES, 1)]}
-    title = "B.C. child care finder: daycares and $10 a Day centres near you"
-    desc = f"Search {len(CENTRES):,} licensed daycares, preschools and home daycares in B.C. on a map. See $10 a Day centres and fee reduction, by city, from B.C.'s open data."
+    item = {"@context": "https://schema.org", "@type": "ItemList", "name": "Daycares in B.C. by city", "itemListElement": [
+        {"@type": "ListItem", "position": i, "url": f"{SITE}/childcare/{CSLUG[c]}/", "name": f"Daycares in {c}"} for i, c in enumerate(CITIES, 1)]}
+    title = "Daycare finder for B.C.: daycares and $10 a Day child care near you"
+    desc = f"Find a daycare near you: {len(CENTRES):,} licensed daycares, preschools and home daycares in B.C. on a map, with $10 a Day child care and fee reduction, by city."
     return title, desc, lds(cr_ld, item, faq_ld(HUB_FAQ)) + f'<meta property="og:image" content="{HERO[0]}">\n', body
 
 
@@ -300,7 +300,7 @@ def city_page(city, schools):
     cr_h, cr_ld = crumbs([("Child care", "/childcare/"), (city, "")])
     ten_rows = "".join(f'<li><strong>{esc(c["n"])}</strong>{(" · " + esc(c["a"])) if c["a"] else ""}<br><span class="cc-where">{esc(spaces(c.get("d")))}</span></li>' for c in tm)
     ten_rows += "".join(f'<li><strong>{esc(t["n"])}</strong>{(" · " + esc(t["o"])) if t.get("o") else ""}<br><span class="cc-where">{esc(spaces(t.get("d")))}</span></li>' for t in tx)
-    ten_block = (f'<h2 id="ten">$10 a Day centres in {esc(city)}</h2><p>{len(tm) + len(tx)} centre{"s" if len(tm) + len(tx) != 1 else ""} on the province\'s list, with licensed spaces by age. '
+    ten_block = (f'<h2 id="ten">$10 a Day daycares in {esc(city)}</h2><p>{len(tm) + len(tx)} centre{"s" if len(tm) + len(tx) != 1 else ""} on the province\'s list, with licensed spaces by age. '
                  f'Contact each centre to join its waitlist.</p><ul class="cc-ten">{ten_rows}</ul>') if (tm or tx) else (
                  f'<h2 id="ten">$10 a Day centres in {esc(city)}</h2><p>The province\'s list has no $10 a Day centre in {esc(city)} right now. '
                  f'Most places here take <a href="#faq">fee reduction</a> instead. <a href="/childcare/10-a-day-centres/">See every $10 a Day centre in B.C.</a></p>')
@@ -310,14 +310,14 @@ def city_page(city, schools):
               '<li><a href="/childcare/10-a-day-centres/"><strong>All $10 a Day centres</strong><span>Every city in B.C.</span></a></li>']
     near = [c for c in CITIES if c != city and (c in METRO) == (city in METRO)][:8]
     faq = [
-        (f"How many child care places are in {city}?",
+        (f"How many daycares are in {city}?",
          f"B.C.'s open data lists {len(g)} licensed group centre{'s' if len(g) != 1 else ''} and {len(f)} licensed home daycare{'s' if len(f) != 1 else ''} in {city}, checked {CHECKED}. {fee} of them take part in fee reduction."),
         (f"Are there $10 a Day daycares in {city}?",
          (f"Yes. The province lists {len(tm) + len(tx)} $10 a Day centre{'s' if len(tm) + len(tx) != 1 else ''} in {city}. Each one keeps its own waitlist, so contact them directly." if (tm or tx)
           else f"Not on the province's list right now. Fee reduction lowers fees at most other licensed places.")),
         HUB_FAQ[4], HUB_FAQ[1],
     ]
-    body = f"""{hero(f"Child care in {esc(city)}", f"{len(g)} daycares and preschools, {len(f)} home daycares{f' and {len(tm) + len(tx)} $10 a Day centres' if (tm or tx) else ''}, on a map.", cr_h)}
+    body = f"""{hero(f"Daycares in {esc(city)}", f"{len(g)} daycares and preschools, {len(f)} home daycares{f' and {len(tm) + len(tx)} $10 a Day centres' if (tm or tx) else ''}, on a map.", cr_h)}
 <section class="sp-sec"><div class="wrap sp hub cc">
 {trust()}
 <div class="cc-stats"><div><b>{len(g)}</b><span>group centres</span></div><div><b>{len(f)}</b><span>home daycares</span></div><div><b>{len(tm) + len(tx)}</b><span>$10 a Day centres</span></div><div><b>{fee}</b><span>with fee reduction</span></div></div>
@@ -327,7 +327,7 @@ def city_page(city, schools):
 <h2 id="all">Every listing in {esc(city)}</h2>
 <details class="cc-all" open><summary>Child care centres ({len(g)})</summary><ul class="cc-plain">{"".join(centre_li(c) for c in g)}</ul></details>
 <details class="cc-all"><summary>Care in a home ({len(f)})</summary><p class="cc-agenote">Licensed family child care runs in the provider's home, so we show the area, not the street address.</p><ul class="cc-plain">{"".join(centre_li(c) for c in f)}</ul></details>
-<h2 id="steps">How to find a spot in {esc(city)}</h2>
+<h2 id="steps">How to find a daycare spot in {esc(city)}</h2>
 {steps_html()}
 <h2 id="faq">Questions parents ask</h2>
 {faq_html(faq)}
@@ -340,8 +340,8 @@ def city_page(city, schools):
               **({"telephone": c["ph"]} if c["ph"] else {}), "geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lng"]}}}
              for i, c in enumerate(g[:100], 1)]
     item = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Licensed child care centres in {city}", "numberOfItems": len(g), "itemListElement": items}
-    title = f"Child care in {city}: daycares and $10 a Day centres"
-    desc = f"{len(g)} licensed daycares and preschools and {len(f)} home daycares in {city}, B.C., on a map. See $10 a Day centres and fee reduction, from B.C.'s open data."
+    title = f"Daycares in {city}: child care centres and $10 a Day"
+    desc = f"Find a daycare in {city}: {len(g)} licensed daycares and preschools and {len(f)} home daycares on a map, with $10 a Day child care and fee reduction, from B.C.'s open data."
     return title, desc, lds(cr_ld, item, faq_ld(faq)), body
 
 
@@ -364,7 +364,7 @@ def ten_page():
             f'Any family with a child enrolled at the centre. The province says there are no restrictions based on citizenship, and providers, not parents, apply to join the program (<a href="{TEN_FAQ_URL}" rel="noopener" target="_blank">province\'s questions page</a>).'),
            HUB_FAQ[2]]
     cr_h, cr_ld = crumbs([("Child care", "/childcare/"), ("$10 a Day centres", "")])
-    body = f"""{hero("$10 a Day child care centres in B.C.", f"All {n} centres on the province's list, by city, with their licensed spaces for each age group.", cr_h)}
+    body = f"""{hero("$10 a Day daycares in B.C.", f"All {n} centres on the province's list, by city, with their licensed spaces for each age group.", cr_h)}
 <section class="sp-sec"><div class="wrap sp hub cc">
 <p class="hub-trust">From the province's $10 a Day ChildCareBC centres list, updated {esc(META.get("ten_updated", ""))} · Checked {CHECKED}</p>
 <p>There's no central waitlist. To get a spot, contact each centre and ask to join its waitlist. Spaces are the centre's licensed spaces, not open spots.</p>
@@ -376,7 +376,7 @@ def ten_page():
 {about_data()}
 </div></section>
 """
-    title = "$10 a Day child care centres in B.C.: the full list by city"
+    title = "$10 a Day daycares in B.C.: the full list of child care centres by city"
     desc = f"All {n} $10 a Day ChildCareBC centres by city, with licensed spaces for under 3, 3 to 5 and school age, and how to join each centre's waitlist."
     return title, desc, lds(cr_ld, faq_ld(faq)), body
 

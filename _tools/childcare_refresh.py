@@ -58,6 +58,25 @@ def norm(n):
     return {w for w in n.split() if w not in stop}
 
 
+# Each health authority's current public inspection reports page, checked by hand on Dec 22, 2026.
+# The province's file carries old links (inspections.vcha.ca no longer answers), so every link is mapped to its
+# authority's page here; a link we can't place is dropped rather than shown dead. Check these once a year.
+AUTHORITY = [
+    (r"vcha?\.ca|vch\.ca", "https://inspections.vch.ca/"),                                            # Vancouver Coastal Health
+    (r"/fha/|/FHA/", "https://www.healthspace.ca/fha/childcare"),                                       # Fraser Health
+    (r"viha|island-health|islandhealth", "https://inspections.myhealthdepartment.com/island-health/program-ccfl"),  # Island Health
+    (r"interiorhealth", "https://hedgehogportal.interiorhealth.ca/ChildCare/Map"),                    # Interior Health
+    (r"/NHA/|northernhealth", "https://www.healthspace.ca/Clients/NHA/NHA_Website.nsf/CCFL-Frameset"),  # Northern Health
+]
+
+
+def authority_page(url):
+    for pat, page in AUTHORITY:
+        if url and re.search(pat, url, re.I):
+            return page
+    return ""
+
+
 def ten_a_day(path):
     """Rows of the gov.bc.ca list: city, facility, operator type, spaces by age."""
     h = open(path, encoding="utf-8", errors="replace").read()
@@ -116,11 +135,22 @@ def main(csv_path, ten_path, when):
                 "ph": r["PHONE"].strip(), "f": 1 if r.get("IS_CCFRI_AUTH") == "Y" else 0}
         if web and re.match(r"https?://[\w.-]+\.\w+", web):
             item["w"] = web
-        if re.match(r"https?://[\w.-]+\.\w+", insp):
-            item["r"] = insp
+        if authority_page(insp):
+            item["r"] = authority_page(insp)
         if ag:
             item["ag"] = sorted(set(ag))
         out.append(item)
+    # listings with no link: use the health authority that the other listings in the same city point to
+    from collections import Counter
+    city_r = {}
+    for it in out:
+        if it.get("r"):
+            city_r.setdefault(it["c"], Counter())[it["r"]] += 1
+    for it in out:
+        if not it.get("r") and it["c"] in city_r:
+            page, n = city_r[it["c"]].most_common(1)[0]
+            if n >= 0.8 * sum(city_r[it["c"]].values()):     # only where the city clearly belongs to one authority
+                it["r"] = page
     # match the $10 a Day list to the map data: same city, and the names share most of their words
     ten = ten_a_day(ten_path)
     bycity = {}

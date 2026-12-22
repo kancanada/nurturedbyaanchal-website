@@ -39,7 +39,7 @@
     if (s.ph) links.push('<a href="tel:' + esc(s.ph.replace(/[^0-9+]/g, '')) + '">Call ' + esc(s.ph) + '</a>');
     if (s.w) links.push('<a href="' + esc(s.w) + '" rel="noopener nofollow" target="_blank">Website</a>');
     if (s.a) links.push('<a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.a + ', ' + s.c + ', BC') + '" rel="noopener" target="_blank">Directions</a>');
-    if (s.ri >= 0 && D.r[s.ri]) links.push('<a href="' + esc(D.r[s.ri]) + '" rel="noopener nofollow" target="_blank">Inspection reports</a>');
+    if (s.ri >= 0 && D.r[s.ri]) links.push('<a href="' + esc(D.r[s.ri]) + '" rel="noopener nofollow" target="_blank" title="Opens the health authority\'s inspection site. Search the centre\'s name there.">Inspection reports</a>');
     return '<li class="cc-card"><div class="cc-top"><h3>' + esc(s.n) + '</h3>' + dist + '</div><p class="cc-tags">' + b + '</p>' +
       '<p class="cc-where">' + where + '</p>' +
       (s.ag.length ? '<p class="cc-ages">Ages: ' + s.ag.map(function (a) { return AGE[a] || a; }).join(', ') + '</p>' : '') +

@@ -1019,7 +1019,7 @@ def childcare_link(c):
         return ""
     if c not in _CC.CSLUG:
         return ""
-    return f'<p class="sp-cities">Younger kids? <a href="/childcare/{_CC.CSLUG[c]}/">Daycares and $10 a Day centres in {html.escape(c)}</a></p>'
+    return f'<p class="sp-cities">Younger kids? <a href="/childcare/{_CC.CSLUG[c]}/">Daycares in {html.escape(c)}, including $10 a Day</a></p>'
 
 
 def city_page(c):

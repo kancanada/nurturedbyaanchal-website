@@ -46,6 +46,18 @@ Anuj: "Start on both" (kindergarten hub and childcare finder; the childcare find
 - **Not in the main menu:** the menu stays as it is; the hub is linked from the schools section instead.
 - **Photos:** the Wikimedia Commons photos the news hub already uses for kindergarten stories, credited on each page.
 
+## 2026-12-22: Childcare finder: working inspection links, "daycare" first in titles
+
+- **Inspection links:** the province's file still carries old links (inspections.vcha.ca no longer answers). `AUTHORITY` in
+  `_tools/childcare_refresh.py` now maps every listing to its health authority's current inspection site (checked by hand
+  Dec 22: inspections.vch.ca, healthspace.ca/fha/childcare, Island Health on inspections.myhealthdepartment.com,
+  hedgehogportal.interiorhealth.ca, healthspace.ca NHA). Listings with no link get the authority the rest of their city uses
+  (only where 80%+ of the city agrees). Unknown links are dropped, never shown dead. The weekly refresh uses the same map.
+- **Titles:** "daycare" first in page titles and headings ("Daycare finder for B.C.", "Daycares in Surrey", "$10 a Day daycares
+  in B.C."), Anuj's yes on Dec 22. "Child care" stays in the official details; URLs unchanged.
+
+---
+
 ## 2026-12-22: B.C. childcare finder (/childcare/)
 
 Anuj asked for the next big traffic driver after schools ("Start on both": a childcare finder and a kindergarten hub,
