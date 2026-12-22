@@ -1042,3 +1042,28 @@ EXTRAS.update({'jeow-som-steak-salad-recipe-tiffy-cooks': {'name': 'jeow som ste
                                                                         ('Can I use this chutney with other dishes?',
                                                                          'Yes. It works as a spicy spread for uttapam, '
                                                                          'idli and toast, or stirred into upma.')]}})
+EXTRAS.update({'eggless-plum-cake-no-rum-indian-christmas-cake-kids': {'name': 'eggless plum cake',
+    'about': 'An eggless Indian plum cake is a spiced Christmas fruit cake held together with yogurt instead of eggs. Yogurt reacts with baking soda to give the cake its lift, and dried fruit simmered '
+             'in orange juice takes the place of fruit soaked in rum.',
+    'subs': [],
+    'tips': ['Chop the fruit before you simmer it, not after. Sticky cooked fruit is much harder to cut.',
+             'Let the fruit cool before it goes into the batter, or it melts the ghee and the cake turns greasy.',
+             'Use yogurt at room temperature. Cold yogurt makes melted ghee set in lumps.',
+             'Stop folding as soon as the flour disappears. Overmixing is the main reason eggless cakes turn dense.',
+             'Test the very centre with a skewer. Readers of several recipes found the middle needed longer than the edges.'],
+    'faqs': [('Why is it called plum cake if there are no plums?',
+              '"Plum" is an old English word for dried fruit such as raisins, so a plum cake was a fruit cake. This one does have prunes, which are dried plums.'),
+             ('Can toddlers eat plum cake?',
+              'Traditional plum cake has whole raisins, nuts and often rum. HealthLinkBC lists raisins and nuts as choking hazards for small children, so this version mashes the fruit, keeps nuts off '
+              'the kids\' half and has no rum. Offer a small, soft piece and sit with them while they eat. It contains wheat and dairy, so check with your doctor if your child has allergies.'),
+             ('Do I need to soak the fruit overnight?',
+              'No. Simmering chopped fruit in orange juice for 8 to 10 minutes softens it the same day. If you have time, you can cook the fruit the night before and keep it in the fridge, then bring it '
+              'to room temperature.'),
+             ('Can I use whole wheat flour (atta)?',
+              'Yes, but expect a denser cake. Indian Healthy Recipes suggests sieving wheat flour about three times to lighten it. A half and half mix is a good middle ground.'),
+             ('Can I use butter instead of ghee?',
+              'Yes. Use the same amount of melted, cooled unsalted butter.'),
+             ('Can I bake it in a loaf pan?',
+              'Yes, in a loaf pan of about 8.5 by 4.5 inches. A loaf is deeper, so start checking at 55 minutes and expect it to take a little longer.'),
+             ('How long does eggless plum cake keep?',
+              'Wrap it well and keep it in the fridge for up to a week, as Indian Healthy Recipes advises for its version. Let slices come to room temperature before serving.')]}})

@@ -1071,3 +1071,23 @@ METHODS.update({'masoor-dal-recipe-red-lentil-dal-toddlers': {'method': [('Cook 
                                                                        'Stir in {¼ tsp cardamom powder} and turn off the heat.',
                                                                        "Top the grown-ups' bowls with {2 tbsp chopped cashews or pistachios} and {1 "
                                                                        'tbsp golden raisins}, and serve warm.'])]}})
+METHODS.update({'eggless-plum-cake-no-rum-indian-christmas-cake-kids': {'method': [('Soften and mash the fruit',
+             ['Chop {½ cup raisins}, {½ cup soft pitted prunes}, {¼ cup dried apricots} and {¼ cup dried cranberries} finely, so no piece is bigger than a grain of rice.',
+              'Put the fruit in a small saucepan with {⅔ cup orange juice} and bring to a simmer on medium heat.',
+              'Turn the heat to low and simmer for 8 to 10 minutes, stirring often, until the juice is absorbed and the fruit is soft and sticky.',
+              'Take it off the heat and mash with a fork to a rough, jammy paste with no whole raisins left.',
+              'Stir in {1 tsp finely grated orange zest} and spread the fruit on a plate for 15 minutes, until it is no longer warm.']),
+            ('Make the batter',
+             ['Heat the oven to 325°F (160°C). Grease an 8 inch round pan with a little ghee and line the base with parchment.',
+              'Whisk {1½ cups all-purpose flour}, {1 tsp baking powder}, {½ tsp baking soda}, {½ tsp ground cinnamon}, {¼ tsp ground nutmeg}, {⅛ tsp ground cloves} and {¼ tsp salt} in a bowl.',
+              'In a large bowl, whisk {½ cup ghee} and {½ cup packed brown sugar} for 1 minute, until smooth and a little paler.',
+              'Whisk in {1 cup plain full-fat yogurt} and {1 tsp vanilla extract} until there are no lumps.',
+              'Add the flour mixture and fold with a spatula until you see no dry flour. Stop there.',
+              'Drop in the mashed fruit by the spoonful and fold 6 to 8 times, until it is spread through the batter. The batter will be thick.']),
+            ('Bake',
+             ['Scrape the batter into the pan and smooth the top.',
+              "Tip: for the grown-ups, press {¼ cup finely chopped almonds or cashews} onto one half of the top, and leave the kids' half plain.",
+              'Bake on the middle rack for 50 to 55 minutes, until the top is deep brown and a skewer pushed into the centre comes out clean.',
+              'If the top is dark but the skewer is wet, lay foil loosely over the cake and bake for 5 to 10 minutes more.',
+              'Cool in the pan for 15 minutes, then turn out onto a rack and cool completely, about 1 hour.',
+              "Cut into 10 slices. Cut the kids' pieces from the plain half."])]}})

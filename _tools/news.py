@@ -1081,10 +1081,10 @@ NEWS = [
               'https://www.bccdc.ca/about/news-stories/stories/2026/dpic-data-dashboard')]},
 
 {'slug': 'obounce-indoor-playground-park-royal-west-vancouver',
- 'title': "O'Bounce kids play centre opens at Park Royal, West Vancouver",
- 'updated': '2026-12-11T08:25:00-07:00',
- 'updated_label': 'December 11, 2026',
- 'summary': "O'Bounce, a new indoor playground with slides, a ball pit and a pretend kitchen, is open at Park Royal in West Vancouver. Prices, hours and the holiday 2-hour limit.",
+ 'title': "O'Bounce kids play centre in West Vancouver: hours, prices and holiday rules",
+ 'updated': '2026-12-21T06:25:00-07:00',
+ 'updated_label': 'December 21, 2026',
+ 'summary': "O'Bounce at Park Royal says its opening prices ended December 20 and prices go up from December 21. Hours, costs and the 2-hour holiday limit.",
  'date': '2026-12-03',
  'date_label': 'December 3, 2026',
  'read': '3 min read',
@@ -1094,7 +1094,9 @@ NEWS = [
  'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Park_Royal_Shopping_Centre_North_Wing_2025.JPG" rel="noopener">Canmenwalker</a>, <a '
            'href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, via Wikimedia Commons (Park Royal North, where O\'Bounce is)',
  'blocks': [('p',
-             "O'Bounce is a new kids' indoor play centre at Park Royal North, 755 Park Royal N in West Vancouver. It is open every day (10 a.m. to 7 p.m. Monday to Thursday, 10 a.m. to 9 p.m. Friday and Saturday, 11 a.m. to 7 p.m. Sunday, per Park Royal's listing on December 11), and general admission for one adult and one child is $32.99 before tax. "
+             "O'Bounce is a new kids' indoor play centre at Park Royal North, 755 Park Royal N in West Vancouver. It is open every day (10 a.m. to 7 p.m. Monday to Thursday, 10 a.m. to 9 p.m. Friday and Saturday, 11 a.m. to 7 p.m. Sunday, per Park Royal's listing on December 21). Prices are changing: O'Bounce says its opening prices, $32.99 before tax for one child and one adult, ended on December 20, and that prices go up from December 21, 2026. "
+             "It had not posted the new prices when we checked that morning, so confirm the cost before you go."),
+            ('p',
              "Rainy season is here, and so is a new place to let little ones run. O'Bounce opened its doors with a soft opening on Tuesday, "
              'November 24, according to the <a href="https://www.instagram.com/obounceparkroyal/" rel="noopener">O\'Bounce Instagram account</a>. <a '
              'href="https://parkroyal.ca/store/obounce-coming-soon" rel="noopener">Park Royal\'s store directory</a> now lists it as open in Park Royal North.'),
@@ -1106,37 +1108,39 @@ NEWS = [
              '• An interactive play structure with slides and a ball pit<br>• A treetop-style climbing course<br>• An arcade zone<br>• A pretend kitchen and a dress-up corner<br>• Party rooms for '
              'birthdays'),
             ('ig', 'https://www.instagram.com/reel/Dgaj5GhMODp/', "O'Bounce Park Royal on Instagram"),
-            ('h', 'Prices'),
-            ('p', "These are the prices O'Bounce posted on November 24. All prices are before tax, and the company says all sales are final."),
-            ('table',
-             ['Ticket', 'Price'],
-             [['General admission (1 adult + 1 child, per visit)', '$32.99'],
-              ['Extra adult', '$7.99 (as reported by 604 Now)'],
-              ['Monthly membership (1 adult + 1 child)', '$139'],
-              ['12-admission pass', '$329'],
-              ['Annual membership', '$599'],
-              ['Birthday party, 8 kids + 8 adults', '$560 (2 hours), $680 (3 hours), $830 (4 hours)']],
-             "O'Bounce prices"),
+            ('h', "O'Bounce prices: what changed on December 21"),
+            ('p', "The list below shows the opening prices, which O'Bounce says ended on December 20, 2026. Its own price list says prices increase from December 21, so expect to pay more than this. "
+             'We will update this page when the new prices are posted. All prices are before tax, and the company says all sales are final.'),
+            ('p', '• <strong>General admission (1 child + 1 adult, per visit):</strong> $32.99<br>• <strong>Extra adult (18 and up):</strong> $7.99<br>• <strong>Extra play time, Friday to Sunday and holidays:</strong> $5 per 30 minutes<br>• <strong>Grip socks, a pair:</strong> $3<br>• <strong>Baby under 12 months, with a paid sibling:</strong> free<br>• <strong>Monthly pass (1 child + 1 adult):</strong> $139, plus $80 for each extra child and adult<br>• <strong>12-admission pass, valid 2 years:</strong> $329<br>• <strong>Annual pass (1 child + 1 adult):</strong> $599, plus $250 for each extra child and adult<br>• <strong>Birthday party, 8 kids + 8 adults:</strong> $560 (2 hours), $680 (3 hours), $830 (4 hours)'),
             ('p',
-             'Monday to Thursday, general admission is unlimited play until closing. 604 Now reports that Friday to Sunday and on holidays, admission covers two hours, with extra time at $5 per 30 '
-             'minutes.'),
+             'Monday to Thursday, general admission is unlimited play. Friday to Sunday, and on the holidays O\'Bounce lists, it covers two hours. Kids need grip socks with rubber soles, and adults '
+             'need regular socks. The price list recommends the centre for children under 12 and says the treetop course only runs at set times, depending on capacity.'),
             ('h', 'Hours and location'),
             ('p',
              '• <strong>Monday to Thursday:</strong> 10 a.m. to 7 p.m.<br>• <strong>Friday and Saturday:</strong> 10 a.m. to 9 p.m.<br>• <strong>Sunday:</strong> 11 a.m. to 7 p.m.<br>• '
              '<strong>Where:</strong> 755 Park Royal N, West Vancouver (Park Royal North)<br>• <strong>Phone:</strong> 778-279-7888'),
             ('h', 'Heads-up for the holidays'),
-            ('p', "If you're planning a winter-break visit, O'Bounce says play will be limited to 2 hours per visit from December 18, 2026 to January 3, 2027, so every child gets a turn. "
-             'If you would rather get outside, <a href="/news/mount-seymour-day-use-pass-winter-2026-how-to-book/">Mount Seymour now needs a free day-use pass</a> from December 18.'),
+            ('p', "If you're planning a winter-break visit, O'Bounce says play will be limited to 2 hours per visit from December 18, 2026 to January 3, 2027, so every child gets a turn. That includes weekdays, and members and all-day pass holders too. O'Bounce points parents to its December store hours, so check "
+             'its Instagram before you drive over on December 24, 25, 26, 31 or January 1. If you would rather get outside, <a href="/news/mount-seymour-day-use-pass-winter-2026-how-to-book/">Mount Seymour now needs a free day-use pass</a> from December 18, and our list of '
+             '<a href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">pools and rinks open over the holidays</a> has cheaper ways to tire them out.'),
             ('h', 'Tips if you go with a toddler'),
             ('p',
-             '• Go on a weekday if you can, when admission is unlimited play.<br>• Check the play rules on their Instagram before you leave.<br>• If you have a membership in mind, try one visit '
+             '• After January 3, go Monday to Thursday if you can, when admission is unlimited play.<br>• Bring grip socks, or budget $3 a pair.<br>• Check the play rules on their Instagram before you leave.<br>• If you have a membership in mind, try one visit '
              "first to see how your little one likes it.<br>• Prices and rules for a new business can change, so check O'Bounce's Instagram before you go."),
             ('think',
              "Every B.C. mom knows the November to March struggle: it's raining, the playground is soaked, and your toddler has energy for three kids. New indoor spaces on the North Shore are good "
-             "news. At $32.99 for one adult and one child it's a treat, not an every-week thing for most families, so the weekday unlimited play is the better deal. Have you been yet? Tell me what "
-             'your kids thought.')],
- 'sources': [("O'Bounce Park Royal on Instagram: pricing (November 24, 2026), hours, and holiday 2-hour limit (November 30, 2026)", 'https://www.instagram.com/obounceparkroyal/'),
-             ("Park Royal: O'bounce store listing", 'https://parkroyal.ca/store/obounce-coming-soon'),
+             "news. Even at the opening price of $32.99 for one adult and one child it was a treat, not an every-week thing for most families, so the weekday unlimited play is the better deal. Have you been yet? Tell me what "
+             'your kids thought.'),
+            ('faq',
+             [("What are O'Bounce's hours?",
+               "Park Royal lists O'Bounce as open 10 a.m. to 7 p.m. Monday to Thursday, 10 a.m. to 9 p.m. Friday and Saturday, and 11 a.m. to 7 p.m. Sunday. Hours may differ on holidays."),
+              ("How much does O'Bounce cost?",
+               "The opening price was $32.99 before tax for one child and one adult, and it ended on December 20, 2026. O'Bounce says prices go up from December 21."),
+              ("Do you need socks at O'Bounce?",
+               'Yes. Kids need grip socks with rubber soles, sold there for $3 a pair, and adults need regular socks.'),
+              ("Where is O'Bounce?", 'At Park Royal North, 755 Park Royal N, West Vancouver.')])],
+ 'sources': [("O'Bounce Park Royal on Instagram: price list and holiday 2-hour limit (Pricing and Holiday highlights, checked December 21, 2026)", 'https://www.instagram.com/obounceparkroyal/'),
+             ("Park Royal: O'bounce store listing", 'https://parkroyal.ca/stores/obounce/'),
              ('604 Now: Vancouver just got a brand-new colourful indoor playground', 'https://604now.com/obounce-park-royal-shopping-centre-west-vancouver/')]},
 
 {'slug': 'bc-hunger-report-2026-food-banks-make-the-season-kind',
@@ -2598,6 +2602,86 @@ NEWS.append({'slug': 'west-heights-elementary-mission-kindergarten-students-walk
               'https://missioncityrecord.com/2026/12/11/kindergarten-students-walk-home-unnoticed-from-mission-school/'),
              ('Province of B.C.: West Heights Elementary school reports (address and district)', 'https://studentsuccess.gov.bc.ca/school/07575018'),
              ('Mission Public School District: West Heights Community Elementary', 'https://www.mpsd.ca/westheights')]})
+
+NEWS.append({'slug': 'pools-rinks-open-christmas-new-years-metro-vancouver-2026',
+ 'title': 'Pools and rinks open on Christmas Day in Metro Vancouver, and holiday hours to January 3',
+ 'summary': 'Which pools and skating rinks are open December 24 to January 3 in Vancouver, Surrey, Burnaby, Richmond and Coquitlam, including Christmas Day, from the city pages.',
+ 'date': '2026-12-21',
+ 'date_label': 'December 21, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-21T06:25:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2027-01-03',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/WCBlair-Pool.JPG?width=1600',
+ 'image_alt': 'Families playing with floats in an indoor wave pool with a big red water mushroom in Langley, B.C.',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:WCBlair-Pool.JPG" rel="noopener">Themightyquill</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, via Wikimedia Commons (W.C. Blair Recreation Centre in Langley, '
+           'January 2013; it is not one of the pools listed below)',
+ 'blocks': [('p',
+             'Yes, you can take the kids swimming on Christmas Day. Three Vancouver pools (Hillcrest, Renfrew and Killarney) and Richmond\'s Minoru Centre are open for a few hours on '
+             'Friday, December 25, and so are skating rinks in Surrey and Richmond. Public pools in Surrey and Coquitlam are closed that day.'),
+            ('p',
+             'School is out until Monday, January 4, and every city posts its holiday hours on a different page. We read the pages for Vancouver, Surrey, Burnaby, Richmond and Coquitlam and '
+             'put the pool and rink hours in one place. These are building or pool hours, checked December 21, so look at the day\'s swim or skate schedule before you pack the bag.'),
+            ('h', 'What is open on Christmas Day, December 25'),
+            ('p', '• <strong>Hillcrest pool, Vancouver:</strong> 10 a.m. to 2 p.m.<br>• <strong>Renfrew pool, Vancouver:</strong> 11 a.m. to 3 p.m.<br>• <strong>Killarney pool, Vancouver:</strong> noon to 4 p.m.<br>• <strong>Minoru Centre for Active Living, Richmond:</strong> noon to 4 p.m.<br>• <strong>Minoru Arenas skating, Richmond:</strong> noon to 4 p.m.<br>• <strong>Skating at Civic Plaza, Surrey (free):</strong> 1 to 4 p.m.<br>• <strong>Edmonds Community Centre, Burnaby:</strong> 11 a.m. to 3 p.m., select activities'),
+            ('p',
+             'If your little one would rather run than swim, Richmond\'s City Centre Community Centre is free on Christmas Day from 10 a.m. to 3 p.m. The city lists a Parent and Tot open gym '
+             'from 10:30 a.m. to 2:30 p.m. and Christmas crafts and snacks from 12:30 to 2 p.m. In Vancouver, two community centres are open: Hastings (10 a.m. to 2 p.m.) and Trout Lake '
+             '(9:30 a.m. to 2:30 p.m.).'),
+            ('h', 'Pool hours on Christmas Eve and Boxing Day'),
+            ('p', '• <strong>Hillcrest, Vancouver:</strong> Dec. 24, 6 a.m. to 5 p.m. Dec. 26, 6 a.m. to 9 p.m.<br>• <strong>Killarney, Vancouver:</strong> Dec. 24, 6:15 a.m. to 4 p.m. Dec. 26, 8 a.m. to 9 p.m.<br>• <strong>Renfrew, Vancouver:</strong> Dec. 24, 9 a.m. to 4:30 p.m. Dec. 26, 9 a.m. to 5 p.m.<br>• <strong>Kerrisdale, Vancouver:</strong> Dec. 24, 9 a.m. to 4 p.m. Dec. 26, 9 a.m. to 5 p.m.<br>• <strong>Templeton, Vancouver:</strong> Dec. 24, 6:30 a.m. to 4:30 p.m. Dec. 26, 9 a.m. to 7:30 p.m.<br>• <strong>Lord Byng, Vancouver:</strong> Dec. 24, 8 a.m. to 3:30 p.m. Dec. 26, 9 a.m. to 5 p.m.<br>• <strong>Britannia, Vancouver:</strong> Dec. 24, 6:30 a.m. to 4:30 p.m. Dec. 26, 11 a.m. to 4 p.m.<br>• <strong>Surrey: Guildford, Newton, Grandview Heights, Surrey Sport and Leisure:</strong> Dec. 24, 8 a.m. to 4 p.m. Dec. 26, noon to 4 p.m.<br>• <strong>Burnaby: Edmonds, Bonsor, Eileen Dailly:</strong> Dec. 24, 6 a.m. to 4 p.m. Dec. 26, 7 a.m. to 9 p.m.<br>• <strong>Minoru Centre, Richmond:</strong> Dec. 24, 6 a.m. to 5 p.m. Dec. 26, 7 a.m. to 9 p.m.<br>• <strong>Watermania, Richmond:</strong> Dec. 24, 6 a.m. to 5 p.m. Dec. 26, 10 a.m. to 9 p.m.<br>• <strong>City Centre Aquatic, Coquitlam:</strong> Dec. 24, 5:30 a.m. to 3 p.m. Dec. 26, 10:30 a.m. to 10:30 p.m.<br>• <strong>Poirier, Coquitlam:</strong> Dec. 24, 6 a.m. to 3 p.m. Dec. 26, 8 a.m. to 8 p.m.'),
+            ('p',
+             'Kensington pool in Vancouver is open from 9 a.m. to 4 p.m. on December 24 and closed on December 25 and 26. City Centre Aquatic Complex in Coquitlam also has a women-only swim '
+             'from 8 to 10 a.m. on both December 26 and January 1.'),
+            ('h', 'Pool hours on New Year\'s Eve and New Year\'s Day'),
+            ('p', '• <strong>Hillcrest, Vancouver:</strong> Dec. 31, 6 a.m. to 5 p.m. Jan. 1, 10 a.m. to 2 p.m.<br>• <strong>Killarney, Vancouver:</strong> Dec. 31, 6:15 a.m. to 4 p.m. Jan. 1, 1 to 9 p.m.<br>• <strong>Renfrew, Vancouver:</strong> Dec. 31, 9 a.m. to 4:30 p.m. Jan. 1, 11 a.m. to 3 p.m.<br>• <strong>Kerrisdale, Vancouver:</strong> Dec. 31, 9 a.m. to 4 p.m. Jan. 1, 9 a.m. to 4 p.m.<br>• <strong>Britannia, Vancouver:</strong> Dec. 31, 6:30 a.m. to 4 p.m. Jan. 1, 1 to 5 p.m.<br>• <strong>Templeton, Vancouver:</strong> Dec. 31, 6:30 a.m. to 4:30 p.m. Jan. 1, closed.<br>• <strong>Lord Byng, Vancouver:</strong> Dec. 31, 8 a.m. to 3:30 p.m. Jan. 1, closed.<br>• <strong>Surrey: Guildford, Newton, Grandview Heights, Surrey Sport and Leisure:</strong> Dec. 31, 8 a.m. to 4 p.m. Jan. 1, noon to 4 p.m.<br>• <strong>Burnaby: Edmonds, Bonsor, Eileen Dailly:</strong> Dec. 31, 6 a.m. to 6 p.m. Jan. 1, 7 a.m. to 9 p.m.<br>• <strong>Minoru Centre, Richmond:</strong> Dec. 31, 6 a.m. to 10 p.m. Jan. 1, 7 a.m. to 9 p.m.<br>• <strong>Watermania, Richmond:</strong> Dec. 31, 6 a.m. to 5 p.m. Jan. 1, 10 a.m. to 9 p.m.<br>• <strong>City Centre Aquatic, Coquitlam:</strong> Dec. 31, 5:30 a.m. to 3 p.m. Jan. 1, 10:30 a.m. to 10:30 p.m.<br>• <strong>Poirier, Coquitlam:</strong> Dec. 31, 6 a.m. to 3 p.m. Jan. 1, 8 a.m. to 8 p.m.'),
+            ('p',
+             'The days in between, December 27 to 30, are closer to normal. Hillcrest runs 6 a.m. to 9 p.m. all four days, and the four Surrey pools above run 8 a.m. to 8 p.m. Two to double '
+             'check: Kensington is closed on Monday, December 28, and Templeton opens only from 2 p.m. on Sunday, December 27.'),
+            ('h', 'Where to skate over the holidays'),
+            ('p',
+             '• <strong>Civic Plaza, Surrey:</strong> free outdoor skating under a tent, noon to 9 p.m. daily until January 3, except 1 to 4 p.m. on December 24, 25, 26, 31 and January 1. '
+             'Our <a href="/news/surrey-civic-plaza-free-outdoor-skating-2026/">Civic Plaza guide</a> has rentals and helmet rules.<br>'
+             '• <strong>Robson Square, Vancouver:</strong> free with your own skates. See our <a href="/news/robson-square-ice-rink-free-skating-2026/">Robson Square rink guide</a> for holiday hours.<br>'
+             '• <strong>Winter Wonderland, Minoru Arenas, Richmond:</strong> decorated indoor skating until January 3, with some sensory-friendly sessions.<br>'
+             '• <strong>Winter Ice Palace, Cloverdale Arena, Surrey:</strong> decorated indoor skating until January 3. Closed December 25. Boxing Day sessions are at 1:30, 3:30 and 5:30 p.m.<br>'
+             '• <strong>Rosemary Brown, Burnaby:</strong> the building is open 7 a.m. to 9 p.m. on December 26 and January 1, and closed December 25. Check the public skate times first.'),
+            ('h', 'Two dates to circle with little ones'),
+            ('p',
+             '• <strong>Santa at the Pool, December 24:</strong> Minoru Centre from 11 a.m. to noon, then Watermania from 1 to 2 p.m. Regular admission.<br>'
+             '• <strong>Inflatable obstacle course (Wibit) at Minoru Centre:</strong> December 26 and January 2, from 11 a.m. to 2 p.m.'),
+            ('h', 'Before you go with a toddler'),
+            ('p',
+             'Children under 7 need an adult in the water with them, within arm\'s reach, under Richmond\'s aquatic guidelines, and other cities have similar rules, so plan for one of you '
+             'to get wet. Surrey sells a Family Fun Pass for unlimited drop-in swimming, skating and gym time from December 19 to January 3, which may be worth it if you plan to go more than '
+             'once. Dry option: <a href="/news/obounce-indoor-playground-park-royal-west-vancouver/">O\'Bounce at Park Royal</a> is limiting play to 2 hours a visit until January 3.'),
+            ('think',
+             'Two weeks without school or routine is long with little kids, and it is usually raining. I like that a swim or a skate costs less than most holiday outings, and that the '
+             'Christmas Day hours give families who don\'t have a big dinner to host somewhere to go. Save this one for the day everyone has had enough of the living room.'),
+            ('faq',
+             [('Are any swimming pools open on Christmas Day in Vancouver?',
+               'Yes. The City of Vancouver lists three pools open on December 25, 2026: Hillcrest (10 a.m. to 2 p.m.), Renfrew (11 a.m. to 3 p.m.) and Killarney (noon to 4 p.m.).'),
+              ('Are Surrey recreation centres open on Christmas Day?',
+               'No. Surrey lists its recreation centres, pools and indoor arenas as closed on December 25. The free outdoor rink at Civic Plaza is open from 1 to 4 p.m.'),
+              ('Are pools open on Boxing Day?',
+               'Yes, in all five cities, mostly with shorter hours. In Surrey, five indoor pools open from noon to 4 p.m. on December 26, including South Surrey Indoor Pool.'),
+              ('When does school start again after winter break?',
+               'Monday, January 4, 2027, in Vancouver, Surrey and most Metro Vancouver school districts.')]),
+            ('ask', 'Where do you take the kids when it rains?', 'Tell me your go-to pool or rink for the holidays, and what makes it easy with a toddler.')],
+ 'sources': [('City of Vancouver: Holiday hours for City Hall and recreation facilities', 'https://vancouver.ca/parks-recreation-culture/holiday-hours-for-recreation-facilities.aspx'),
+             ('City of Surrey: Holiday hours at recreation facilities', 'https://www.surrey.ca/parks-recreation/recreation-facilities/holiday-hours-recreation-facilities'),
+             ('City of Surrey: Skating at the Plaza', 'https://www.surrey.ca/news-events/events/surrey-civic-plaza'),
+             ('City of Surrey: Winter Ice Palace', 'https://www.surrey.ca/news-events/events/winter-ice-palace'),
+             ('City of Surrey: Admissions and passes', 'https://www.surrey.ca/parks-recreation/activities-registration/admissions-passes'),
+             ('City of Burnaby: Edmonds Community Centre', 'https://www.burnaby.ca/recreation-and-arts/recreation-facilities/edmonds-community-centre'),
+             ('City of Burnaby: Bonsor Recreation Complex', 'https://www.burnaby.ca/recreation-and-arts/recreation-facilities/bonsor-recreation-complex'),
+             ('City of Burnaby: Eileen Dailly Leisure Pool', 'https://www.burnaby.ca/recreation-and-arts/recreation-facilities/eileen-dailly-leisure-pool-and-fitness-centre'),
+             ('City of Burnaby: Rosemary Brown Recreation Centre', 'https://www.burnaby.ca/recreation-and-arts/recreation-facilities/rosemary-brown-recreation-centre'),
+             ('City of Richmond: Holiday hours', 'https://www.richmond.ca/parks-recreation/registration/notice.htm'),
+             ('City of Richmond: Winter Break', 'https://www.richmond.ca/culture/calendar/special-events/winterbreak.htm'),
+             ('City of Richmond: Aquatic guidelines (Watermania schedule)', 'https://www.richmond.ca/__shared/assets/Watermania_Aquatic_and_Fitness_Schedule_Spring_Break78532.pdf'),
+             ('City of Coquitlam: City facility holiday hours', 'https://www.coquitlam.ca/1224/City-Facility-Holiday-Hours')]})
 
 import news_specials as _SPEC
 NEWS.extend(_SPEC.ITEMS)
