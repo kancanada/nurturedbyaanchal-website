@@ -1,4 +1,5 @@
 # News stories for /news/. Reporting in our own words, every source linked, at most one short quote per source.
+# Dec 22, 2026: new stories reach the site through held/ branches and the "Publish held work" workflow (SITE-RULES.md).
 # Fields: slug, title, summary, date (YYYY-MM-DD), date_label, read, image, image_alt, credit,
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
