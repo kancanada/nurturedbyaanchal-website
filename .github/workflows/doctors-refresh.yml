@@ -1,0 +1,51 @@
+# Doctor and walk-in clinic finder data refresh (Claude, Dec 22, 2026; see CLAUDE-CHANGES.md).
+# Every Monday: downloads HealthLink BC's open Walk-in Clinics and Emergency Rooms files (B.C. Data Catalogue,
+# Open Government Licence - British Columbia), rebuilds data/doctors.json and the /doctors/ pages, runs the site check
+# and pushes only on PASS. If a download looks broken (too few rows) the refresh stops and the old data stays live.
+name: Doctors data refresh
+on:
+  schedule:
+    - cron: '41 13 * * 1'   # Mondays, about 6:41 AM Vancouver
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: 'yes = only save the raw source files to the doctors-source branch (no site change)'
+        default: 'no'
+permissions:
+  contents: write
+concurrency:
+  group: doctors-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
+      - name: Download sources
+        run: |
+          mkdir -p /tmp/src
+          curl -fsSL --retry 3 -o /tmp/src/walkin.csv "https://catalogue.data.gov.bc.ca/dataset/5e2707c3-0aa4-4d2d-aedc-4dd0914b686a/resource/3ca6b086-c92b-4654-ae82-ff5723d00611/download/hlbc_walkinclinics.csv"
+          curl -fsSL --retry 3 -o /tmp/src/er.csv "https://catalogue.data.gov.bc.ca/dataset/88e982b2-0799-4e17-b000-9961ea05b0f0/resource/4b834874-089f-4512-b001-8534e597a1b6/download/hlbc_emergencyrooms.csv"
+          ls -la /tmp/src
+      - name: Save raw files to a side branch (probe only)
+        if: ${{ inputs.probe == 'yes' }}
+        run: |
+          git config user.name "Anuj Soni"
+          git config user.email "noreply@kancanada.com"
+          git checkout --orphan doctors-source
+          git rm -rfq .
+          cp /tmp/src/* .
+          git add -A && git commit -qm "Raw doctors source files" && git push -f origin doctors-source
+      - name: Rebuild, check and publish
+        if: ${{ inputs.probe != 'yes' }}
+        run: |
+          python3 _tools/doctors_refresh.py /tmp/src/walkin.csv /tmp/src/er.csv
+          python3 _tools/build.py > /dev/null
+          python3 _tools/check_site.py
+          git config user.name "Anuj Soni"
+          git config user.email "noreply@kancanada.com"
+          git add -A
+          git diff --cached --quiet || (git commit -qm "Weekly doctors data refresh" && git pull --rebase --autostash -q && git push)
