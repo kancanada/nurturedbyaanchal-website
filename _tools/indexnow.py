@@ -9,7 +9,7 @@ Run from the repo root:
 The key file sits at the site root (<KEY>.txt) so the search engines can check that the ping is really from this site.
 The workflow .github/workflows/indexnow.yml runs this after every GitHub Pages deploy.
 """
-import argparse, json, os, subprocess, sys, urllib.error, urllib.request
+import argparse, json, os, subprocess, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 HOST = "nurturedbyaanchal.com"
@@ -46,11 +46,18 @@ def send(urls):
         body = json.dumps({"host": HOST, "key": KEY, "keyLocation": f"https://{HOST}/{KEY}.txt", "urlList": chunk}).encode()
         req = urllib.request.Request(ENDPOINT, data=body, method="POST",
                                      headers={"Content-Type": "application/json; charset=utf-8"})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                code = r.status
-        except urllib.error.HTTPError as e:
-            code = e.code
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    code = r.status
+            except urllib.error.HTTPError as e:
+                code = e.code
+            # 403 can happen while IndexNow is still checking the key file (seen on the first send, Dec 22), 429 when busy.
+            if code in (403, 429) and attempt < 2:
+                print(f"IndexNow: answer {code}, trying again in 60 seconds")
+                time.sleep(60)
+                continue
+            break
         # 200 = received, 202 = received and key check pending. Anything else is a problem.
         print(f"IndexNow: sent {len(chunk)} URL(s), answer {code}")
         if code not in (200, 202):
