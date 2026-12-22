@@ -33,6 +33,9 @@ marked his Dec 21 work as a draft and nothing was published.
 - **`_tools/qa.py`:** two false alarms removed. The news hub swipe rows (`.nh-row`) and topic chips (`.nchips`) scroll
   sideways on purpose, so they are skipped like the other scrollers; the link check no longer reads links out of
   inline `<script>` code (the blog search template `/blog/'+p.s+'/` was flagged as a broken link).
+- **News hub:** the tag and time line on the photo tiles (`.nh-meta`) now wraps, so "Recalls · Yesterday" fits the narrow phone tiles.
+- Published Mikey's held Dec 20 and Dec 21 patches by hand with `apply_held.py` (same checks as the Publisher). The Dec 21 doc is
+  still named "... DRAFT, NOT READY TO PUBLISH", so both that name and the clean name are in `published_patches.txt`.
 - Checked with `qa.py` at 360, 390, 1024 and 1280 px on home, about, news, recipes, blog, schools, contact and newsletter: PASS.
 
 ---

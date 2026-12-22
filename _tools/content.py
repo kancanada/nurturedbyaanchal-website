@@ -1432,6 +1432,75 @@ RECIPES = [
 ]
 
 POSTS = [
+{'slug': 'why-families-are-getting-smaller-we-have-seen-the-receipts',
+ 'title': 'Why families are getting smaller: we have seen the receipts',
+ 'summary': 'Four kinds of shoes for a two-year-old, and nobody has looked at college yet. What it really costs to raise a child in Canada, and why families are getting smaller.',
+ 'date': '2026-12-21',
+ 'date_label': 'December 21, 2026',
+ 'published': '2026-12-21T06:20:00-07:00',
+ 'read': '5 min read',
+ 'topic': 'working-mom-life',
+ 'image': '/images/album/cozy-sweater.jpg',
+ 'blocks': [('p',
+             'The daycare list arrives by email. You read it on your phone in the parking lot, and then you read it again, because surely it can\'t mean all of this for one small person. Rain gear. '
+             'Snow gear. Indoor shoes. Labels for the labels. And then someone at the next family dinner asks when you\'re having the second one.'),
+            ('p',
+             '<strong>My son needs four kinds of shoes for play school. He is two.</strong>'),
+            ('yt', 'EVfKZtbs3J0', "4 kinds of shoes. 2 lunchboxes. Endless supplies. And he's two."),
+            ('p',
+             'A rain shoe, a snow shoe, an indoor shoe, an outdoor shoe. A change of clothes. A lunch box, and a second lunch box to hold the lunch box. A cooling pad for snacks that he will not '
+             'even eat. And that\'s just a random Tuesday.'),
+            ('h', 'It adds up before kindergarten'),
+            ('p',
+             'It\'s funny until you do the math. Statistics Canada worked out that a middle-income family with two parents and two children spends about <a '
+             'href="https://www150.statcan.gc.ca/n1/pub/11-627-m/11-627-m2023054-eng.htm" rel="noopener">$293,000 on one child</a> from birth to age 17. That averages out to <a '
+             'href="https://www.statcan.gc.ca/o1/en/plus/5111-how-much-do-canadian-families-spend-raising-child" rel="noopener">$17,235 a year</a>. And it is in 2017 dollars, so today\'s number '
+             'is higher. Here is how the spending splits, with shares rounded:'),
+            ('p', '• <strong>Housing:</strong> 29%<br>• <strong>Transportation:</strong> 20%<br>• <strong>Food:</strong> 17%<br>• <strong>Child care and education:</strong> 14%<br>• <strong>Clothing:</strong> 7%<br>• <strong>Health care:</strong> 4%<br>• <strong>Everything else:</strong> 10%'),
+            ('p',
+             'So the shoes are the part we laugh about. The roof, the car and the groceries are the part we don\'t. The small things just make you notice, because they show up in your bag every '
+             'single morning.'),
+            ('h', 'And I haven\'t even looked at college yet'),
+            ('p',
+             'After the supplies come the activities, the extracurricular classes, and whatever other random thing he needs to do. And then, one day, university. This year the average '
+             'undergraduate tuition for a Canadian student in B.C. is <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710012001" rel="noopener">$7,117</a>, before rent, food or '
+             'books. Have you seen what a renowned university costs on top of that?'),
+            ('quote', 'You want to give them the best the world has to offer. And the world sends you an invoice, with a decimal point at a threatening location.'),
+            ('p',
+             'That is the squeeze so many parents feel. Nobody is asking for luxury. You want your child to be warm, dry, fed and curious, and to have the same chances as the kid at the next '
+             'table. Each thing on the list is reasonable. It\'s the whole list that isn\'t.'),
+            ('h', 'It\'s not that we love kids any less'),
+            ('p',
+             'People ask why families are getting smaller as if something went wrong with us. In 2025, Canada\'s fertility rate stayed at its lowest ever, <a '
+             'href="https://www150.statcan.gc.ca/n1/daily-quotidien/260923/dq260923e-eng.pdf" rel="noopener">1.26 children per woman</a>. In B.C. it was <a '
+             'href="https://infonews.ca/news/7881673/in-numbers-b-c-is-dragging-down-the-national-fertility-rate/" rel="noopener">1.04</a>. That is closer to one child than two.'),
+            ('p',
+             'But wanting children hasn\'t gone away. When Statistics Canada asked Canadians aged 15 to 49 about their plans, <a '
+             'href="https://www150.statcan.gc.ca/n1/pub/75-006-x/2026002/article/00003-eng.htm" rel="noopener">46% said in 2024 that they want a child, or another child, some day</a>. In 2021 '
+             'it was 41%. The wish went up while the births stayed at a record low.'),
+            ('p',
+             'So what sits in between? For a lot of young adults, money. In 2022, <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/230920/dq230920a-eng.htm" rel="noopener">38% of '
+             'Canadians in their twenties</a> did not believe they could afford to have a child in the next three years. It\'s not that we love kids any less. It\'s just that we have seen the '
+             'receipts.'),
+            ('h', 'The fair pushback'),
+            ('p',
+             'Our parents raised more of us with less, and they will tell you so. They\'re right that a two-year-old doesn\'t need every class and every gadget. Some of what we buy is '
+             'pressure and not need, and it\'s fair to say no to that part.'),
+            ('p',
+             'Money isn\'t the whole story either. When the Angus Reid Institute asked Canadians who plan to stay childless why, <a '
+             'href="https://www.ctvnews.ca/canada/article/two-in-three-who-plan-to-remain-childless-said-it-just-wasnt-for-them-survey-finds/" rel="noopener">two in three said it just wasn\'t for '
+             'them</a>. That is a complete answer, and nobody owes the family dinner table a better one.'),
+            ('p',
+             'But "we managed" is not the same as "it costs the same." You can skip the extra class. You can\'t skip the roof, the groceries or the snow boots.'),
+            ('h', 'If the list is on your fridge right now'),
+            ('p',
+             'A few things that put money back, if you live in B.C. The <a href="/news/bc-education-savings-grant-ending-2028/">B.C. education savings grant</a> puts $1,200 into a child\'s RESP '
+             'without you adding a dollar, and it ends in 2028, so check your child\'s age now. The <a href="/news/canada-child-benefit-payment-dates-2027-bc/">2027 Canada Child Benefit '
+             'dates</a> are out, which helps when you plan the big months. And ask your daycare which items on the list are really used before you buy the second set.'),
+            ('p',
+             'And the next time someone asks when the second one is coming, you\'re allowed to smile and hand them the shoe list.'),
+            ('ask', 'How many shoes does your kid need?',
+             'Tell me the most ridiculous thing on your daycare or play school list. And if someone keeps asking you about baby number two, send them this.')]},
 {'slug': 'aurat-hi-aurat-ki-dushman-hai-women-supporting-women',
  'title': "Aurat hi aurat ki dushman hai? Different choices, same womanhood",
  'summary': "Back to work too soon, or quit your career? Every choice gets judged, often by other women. Is a woman really a woman's worst enemy? What the research says.",
@@ -3743,3 +3812,58 @@ RECIPES += [{'slug': 'jeow-som-steak-salad-recipe-tiffy-cooks',
             'href="https://commons.wikimedia.org/wiki/File:Mysore_masala_dosa_in_Mysuru,_July_2013.jpg" '
             'rel="noopener">Sunnya343</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener '
             'license">CC BY-SA 4.0</a>, via Wikimedia Commons. Not the creator\'s photo.'}]
+# Dec 21, 2026 (Content Bot): Google Trends "christmas plum cake recipe" +70% in Canada, past 7 days
+RECIPES += [{'slug': 'eggless-plum-cake-no-rum-indian-christmas-cake-kids',
+  'title': 'Eggless plum cake without rum: an Indian Christmas cake for kids',
+  'seo_title': 'Christmas plum cake recipe, eggless and no rum (for kids)',
+  'cat': 'Weekend',
+  'summary': 'An Indian Christmas plum cake with no eggs, no rum and no overnight soak. The fruit is simmered in orange juice and mashed, so there are no whole raisins in a toddler\'s slice.',
+  'prep': 25,
+  'cook': 65,
+  'servings': 10,
+  'yield': '10 slices',
+  'date': '2026-12-21',
+  'colour': '#7A3B2E',
+  'source': 'researched',
+  'cuisine': 'Indian',
+  'image': 'https://images.unsplash.com/photo-1702812528292-c7ac49f05092?w=1200&h=800&fit=crop&crop=entropy&q=80&auto=format',
+  'credit': 'Photo via Unsplash (a Christmas fruit cake with whole raisins; in this recipe the fruit is mashed)',
+  'ingredients': ['½ cup (75 g) raisins',
+                  '½ cup (85 g) soft pitted prunes',
+                  '¼ cup (40 g) dried apricots',
+                  '¼ cup (30 g) dried cranberries',
+                  '⅔ cup (160 mL) orange juice, from 2 to 3 oranges',
+                  '1 tsp finely grated orange zest',
+                  '1½ cups (190 g) all-purpose flour',
+                  '1 tsp baking powder',
+                  '½ tsp baking soda',
+                  '½ tsp ground cinnamon',
+                  '¼ tsp ground nutmeg',
+                  '⅛ tsp ground cloves',
+                  '¼ tsp salt',
+                  '½ cup (110 g) ghee, melted and cooled, plus a little for the pan',
+                  '½ cup (100 g) packed brown sugar',
+                  '1 cup (250 g) plain full-fat yogurt, at room temperature',
+                  '1 tsp vanilla extract (alcohol-free if you need it)',
+                  '¼ cup finely chopped almonds or cashews, for the grown-ups\' half only (optional)'],
+  'steps': ['Chop the dried fruit finely and simmer it in the orange juice for 8 to 10 minutes until the juice is gone. Mash to a rough, jammy paste, stir in the zest and cool.',
+            'Heat the oven to 325°F (160°C). Grease an 8 inch round pan and line the base with parchment.',
+            'Whisk the flour, baking powder, baking soda, spices and salt. In a second bowl, whisk the ghee and brown sugar, then the yogurt and vanilla.',
+            'Fold the dry ingredients into the wet, then fold in the mashed fruit.',
+            'Spread in the pan. Press the chopped nuts onto one half for the grown-ups, and leave the other half plain.',
+            'Bake for 50 to 55 minutes, until a skewer in the centre comes out clean. Cool completely before slicing.'],
+  'story': ['Plum cake is India\'s Christmas cake: a dark, spiced fruit cake that usually has no plums in it at all. The name is an old English one for cakes made with dried fruit. <a '
+            'href="https://www.goya.in/blog/the-origin-of-the-great-indian-christmas-cake" rel="noopener">Goya</a> traces the Indian version to Thalassery, Kerala, in 1883, when a British planter '
+            'asked a local baker, Mambally Bapu, to copy a plum cake he had brought from England. Most traditional recipes soak the fruit in rum and use eggs. This one uses neither.',
+            'What we learned from the top versions: we compared five eggless recipes and read about 220 reader comments on three of them. <a href="https://bakewithshivesh.com/?p=4502" '
+            'rel="noopener">Bake with Shivesh</a> skips the soak by simmering the fruit in orange juice, then bakes low, at 160°C for 50 to 55 minutes. <a '
+            'href="https://myfoodstory.com/eggless-plum-cake/" rel="noopener">My Food Story</a> does the same with apple juice and also bakes at 160°C. <a '
+            'href="https://www.indianhealthyrecipes.com/?p=35411" rel="noopener">Indian Healthy Recipes</a> softens the fruit in hot water. <a '
+            'href="https://www.vegrecipesofindia.com/eggless-fruit-cake-recipe/" rel="noopener">Veg Recipes of India</a> soaks it overnight in apple juice and adds dark caramel, and <a '
+            'href="https://www.egglesscooking.com/christmas-plum-cake-recipe/" rel="noopener">Eggless Cooking</a> soaks for 24 hours. We went with the simmer, because you can start today.',
+            'Where home bakers get stuck: the comments keep coming back to the same few things. The middle is still wet when the top looks done, the fruit sinks, the crumb turns heavy with whole '
+            'wheat flour, and people ask whether ghee or butter can replace the oil. The low oven, the mashed fruit and the tips below are there for those.',
+            'For toddlers: <a href="https://www.healthlinkbc.ca/healthwise/preventing-choking-small-children" rel="noopener">HealthLinkBC</a> lists raisins and nuts among foods that can be choking '
+            'hazards for small children. So here the fruit is chopped, simmered soft and mashed into the batter, and the nuts go on one half of the top only. It has ½ cup of sugar for the whole '
+            'cake, less than the ¾ cup in the Shivesh recipe it is closest to, because the fruit is sweet already. It is still cake, so a small slice is plenty, eaten sitting down.',
+            'This is our own version, built from the methods above. It is a researched recipe, not a family one.']}]

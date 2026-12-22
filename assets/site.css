@@ -1059,3 +1059,5 @@ section:has(> .nhub),section:has(> .bhub){padding-top:24px}
   .wx-pick{order:1;flex:1 1 130px;margin-left:0}.wx-pick select{width:100%}
   .wx-fc{order:2;flex-direction:column;flex-basis:100%;gap:6px;padding-top:8px;border-top:1px solid var(--mist)}
 }
+/* News hub phone fix (Claude, Dec 22, 2026): tag and time wrap in narrow photo tiles instead of running past the edge */
+.nh-over .nh-meta,.nh-card .nh-meta,.nh-sq .nh-meta{flex-wrap:wrap;row-gap:4px}
