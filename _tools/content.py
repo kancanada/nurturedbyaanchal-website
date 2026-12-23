@@ -4028,3 +4028,54 @@ POSTS += [
         ],
     },
 ]
+
+
+# Recipe, Wednesday Dec 23, 2026 (Content Bot). Google Trends Canada, past 7 days: "indian cookies recipe" rising (+50%) under "indian recipe".
+RECIPES += [{'slug': 'nankhatai-recipe-eggless-indian-cookies-ghee-kids',
+  'title': 'Nankhatai recipe: eggless Indian cookies with ghee (toddler-friendly)',
+  'seo_title': 'Nankhatai recipe: eggless Indian cookies with ghee, for kids',
+  'cat': 'Weekend',
+  'summary': 'Nankhatai are crumbly, cardamom-scented Indian cookies made with ghee and no eggs. Chilled dough stops them spreading, and smaller plain cookies for toddlers.',
+  'prep': 45,
+  'cook': 16,
+  'servings': 16,
+  'yield': '16 cookies',
+  'date': '2026-12-23',
+  'colour': '#C98A3E',
+  'source': 'researched',
+  'cuisine': 'Indian',
+  'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Nankhatai.jpg?width=1200',
+  'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Nankhatai.jpg" rel="noopener">S.M. Samee</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener '
+            'license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+  'ingredients': ['1 cup (125 g) all-purpose flour',
+                  '⅓ cup (40 g) besan (gram flour)',
+                  '2 tbsp (20 g) fine semolina (sooji)',
+                  '½ tsp baking powder',
+                  '½ tsp cardamom powder',
+                  'Pinch of salt',
+                  '½ cup (100 g) ghee, soft and semi-solid, not melted',
+                  '½ cup (65 g) powdered sugar',
+                  '1 to 2 tbsp extra ghee, only if the dough is crumbly',
+                  '1 tbsp finely chopped pistachios, for the grown-ups\' cookies only (optional)'],
+  'steps': ['Sift the flour, besan, semolina, baking powder, cardamom and salt together.',
+            'Whisk the soft ghee and powdered sugar for 3 to 4 minutes until pale and fluffy.',
+            'Mix in the dry ingredients with your fingertips until the dough holds together. Do not knead. Chill for 30 minutes.',
+            'Heat the oven to 350°F (175°C). Roll 1 tablespoon balls, flatten them a little and set them 5 cm apart on a lined tray. Make a few smaller plain ones for toddlers.',
+            'Bake for 14 to 16 minutes, until the bottoms are light golden and the tops crack. Take the small ones out a few minutes earlier.',
+            'Cool on the tray for 10 minutes, then on a rack until completely cool.'],
+  'story': ['Nankhatai are Indian shortbread cookies: flour, ghee, sugar and cardamom, with no eggs. They are a bakery staple across India and a festive bake, and they keep for weeks in a jar, '
+            'which makes them an easy cookie for a holiday tin. "Indian cookies recipe" was one of the rising searches in Canada on Google Trends this week.',
+            'What we learned from the top versions: we compared four popular recipes and read the reader comments shown on each page (the four pages list more than 700 comments between them). <a '
+            'href="https://www.indianhealthyrecipes.com/nankhatai-recipe" rel="noopener">Indian Healthy Recipes</a> makes a small batch with a little besan and baking powder, and bakes it hot and '
+            'fast, at 180°C for about 10 minutes. <a href="https://vegrecipesofindia.com/nankhatai-recipe/" rel="noopener">Veg Recipes of India</a> uses besan and sooji, insists the ghee be '
+            'semi-solid, never melted, and bakes for 20 to 25 minutes. <a href="https://cookwithmanali.com/nankhatai" rel="noopener">Cook with Manali</a> uses no baking powder at all and calls '
+            'chilling the dough mandatory. <a href="https://www.ruchiskitchen.com/nankhatai-recipe/" rel="noopener">Ruchi\'s Kitchen</a> also chills the dough, adds no liquid, and bakes at 350°F '
+            'for 14 to 16 minutes. We kept the besan and sooji, the semi-solid ghee, the chill and the moderate oven.',
+            'Where home bakers get stuck: the comments keep coming back to cookies that spread flat, cookies that come out hard like a store biscuit instead of melting in the mouth, dark bottoms, and '
+            'dough too crumbly to roll. Overbaking is the usual cause of hard cookies, and warm dough or melted ghee the usual cause of spreading. Two readers of one recipe found supermarket besan '
+            'made the cookies taste bitter, so taste a pinch of yours first.',
+            'For toddlers: one reader of the Indian Healthy Recipes version said the cookies were hard for her toddler to chew. So the kids\' cookies here are smaller, plain, and come out of the oven a '
+            'few minutes early, while they are still pale and crumbly. <a href="https://www.healthlinkbc.ca/healthwise/preventing-choking-small-children" rel="noopener">HealthLinkBC</a> lists nuts '
+            'among foods that can be choking hazards for small children, so the pistachios go on the grown-ups\' cookies only. The whole batch has ½ cup of powdered sugar, less than the ¾ cup Veg '
+            'Recipes of India uses for the same amount of flour. They are still cookies, so one small one, eaten sitting down, is plenty. They contain wheat, dairy (ghee) and chickpea flour.',
+            'This is our own version, built from the methods above. It is a researched recipe, not a family one.']}]

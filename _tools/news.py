@@ -4,6 +4,69 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'mokryeon-fishcake-hotpot-recall-bc-undeclared-egg',
+ 'title': 'Recall: Mokryeon Fishcake Hotpot in B.C., egg not on the label',
+ 'summary': 'The CFIA recalled Mokryeon brand Fishcake Hotpot (358 g), sold in B.C. and online, because it may contain egg that is not on the label. The UPC to check and what to do.',
+ 'date': '2026-12-23',
+ 'date_label': 'December 23, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-23T07:40:00-07:00',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Eomuk-tang.jpg?width=1600',
+ 'image_alt': 'A bowl of Korean fish cake soup with folded fish cakes on skewers, white radish, a parsley sprig and sliced red chilli',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Eomuk-tang.jpg" rel="noopener">Chloe Lim</a>, <a href="https://creativecommons.org/licenses/by/2.0/" '
+           'rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (fish cake soup, for illustration, not the recalled product)',
+ 'blocks': [('p',
+             'If anyone in your home is allergic to egg, check the freezer for a Korean fish cake hotpot. On December 22, the <a '
+             'href="https://recalls-rappels.canada.ca/en/alert-recall/mokryeon-brand-fishcake-hotpot-recalled-due-undeclared-egg" rel="noopener">Canadian Food Inspection Agency (CFIA)</a> '
+             'recalled Mokryeon brand Fishcake Hotpot because it may contain egg that is not declared on the label. The recall lists British Columbia and online sales as the distribution.'),
+            ('p',
+             'Fish cake hotpot is a warming winter meal, and it is easy to assume a fish product has no egg in it. That is exactly why an undeclared allergen matters. This recall only affects people '
+             'who are allergic or sensitive to egg. Egg is one of the priority food allergens in Canada, and it is common in young children.'),
+            ('h', 'Which product is recalled'),
+            ('table',
+             ['Product', 'UPC', 'Code'],
+             [['Mokryeon Fishcake Hotpot, 358 g', '8 809028 891315', '2027-OC-15']],
+             'The recalled product (source: CFIA, December 22, 2026)'),
+            ('p',
+             'One detail to watch for: the CFIA notes that the brand name appears on the package in Korean characters only. If you cannot read the brand name, check the UPC under the barcode instead: 8 809028 891315. '
+             'The recalling firm is Sandol Enterprise Ltd.'),
+            ('p',
+             'The CFIA lists this as a Class 1 recall, its highest-risk category. It says the recall was triggered by its own test results, and that there have been no reported reactions. It is running '
+             'a food safety investigation, which it says may lead to other products being recalled.'),
+            ('h', 'What to do if you have it'),
+            ('p',
+             '• <strong>Check the UPC and code</strong> on any fish cake hotpot in your freezer against the table above.<br>'
+             '• <strong>Do not eat or serve it</strong> to anyone allergic or sensitive to egg. The CFIA warns it may cause a serious or life-threatening reaction.<br>'
+             '• <strong>Throw it out or return it</strong> to the store where you bought it.<br>'
+             '• <strong>Tell anyone who cooks for your child</strong>, like grandparents, a nanny or daycare, if they shop at the same stores.<br>'
+             '• <strong>Questions?</strong> The CFIA takes public enquiries at 1-613-773-2342 or information@inspection.gc.ca.'),
+            ('h', 'How egg is supposed to appear on a label in Canada'),
+            ('p',
+             'Under Canada\'s allergen labelling rules, egg has to be named on the label as "egg", either in the ingredient list or in a "Contains" statement, the <a '
+             'href="https://inspection.canada.ca/en/food-labels/labelling/industry/food-allergen-labelling" rel="noopener">CFIA explains</a>. Health Canada\'s <a '
+             'href="https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/eggs-priority-food-allergen.html" rel="noopener">guide to egg allergy</a> lists '
+             'older names you may still see, such as albumin and words starting with "ovo", and advises people with an egg allergy to avoid foods that have no ingredient list.'),
+            ('p',
+             'For imported foods, the English or French label should include that information. When it is missing or wrong, a recall like this one is how families find out. For other allergy '
+             'recalls this month, see the <a href="/news/presidents-choice-gluten-free-chicken-nuggets-recall-wheat/">PC gluten-free chicken nuggets recall</a> and the <a '
+             'href="/news/amrit-organic-natural-hing-recall-undeclared-wheat-bc/">hing recall for undeclared wheat</a>, or browse our <a href="/news/recalls/">recall tracker</a>.'),
+            ('think',
+             'Many of us shop at Korean, Chinese and South Asian grocery stores every week, and a lot of what we buy there has a label we can only partly read. If your child has an egg allergy, take '
+             'two minutes tonight to check the freezer, and send this to a friend who shops at the same stores.'),
+            ('faq',
+             [('Which fish cake product is recalled in B.C.?',
+               'Mokryeon brand Fishcake Hotpot, 358 g, UPC 8 809028 891315, code 2027-OC-15. The brand name is printed in Korean characters only.'),
+              ('Why was Mokryeon Fishcake Hotpot recalled?', 'The CFIA says it may contain egg that is not declared on the label. The problem was found through CFIA test results.'),
+              ('Where was it sold?', 'The CFIA lists British Columbia and online sales.'),
+              ('Has anyone had a reaction?', 'The CFIA says there have been no reported reactions associated with this product.'),
+              ('What should I do with it?', 'Do not eat it if you are allergic or sensitive to egg. Throw it out or return it to the store where you bought it.')]),
+            ('ask', 'Does your child have an egg allergy?', 'Tell me which foods surprised you by having egg in them. Other parents are always looking for tips.')],
+ 'sources': [('Canadian Food Inspection Agency, December 22, 2026: Mokryeon brand Fishcake Hotpot recalled due to undeclared egg',
+              'https://recalls-rappels.canada.ca/en/alert-recall/mokryeon-brand-fishcake-hotpot-recalled-due-undeclared-egg'),
+             ('Health Canada: Eggs, a priority food allergen', 'https://www.canada.ca/en/health-canada/services/food-nutrition/reports-publications/food-safety/eggs-priority-food-allergen.html'),
+             ('Canadian Food Inspection Agency: Industry resource, food allergen labelling', 'https://inspection.canada.ca/en/food-labels/labelling/industry/food-allergen-labelling'),
+             ('Government of Canada: Recalls and safety alerts', 'https://recalls-rappels.canada.ca/en')]},
 {'slug': 'bottle-holder-pillow-plush-recall-amazon-ca-aeviko',
  'title': 'Recall: Bottle Holder Pillow Plush on Amazon.ca, choking risk',
  'summary': 'Health Canada recalled a plush bottle holder pillow sold on Amazon.ca from July to November 2026. The ASIN numbers, why it is banned and how to get a refund.',
@@ -1164,9 +1227,9 @@ NEWS = [
 
 {'slug': 'obounce-indoor-playground-park-royal-west-vancouver',
  'title': "O'Bounce kids play centre in West Vancouver: hours, prices and holiday rules",
- 'updated': '2026-12-21T06:25:00-07:00',
- 'updated_label': 'December 21, 2026',
- 'summary': "O'Bounce at Park Royal says its opening prices ended December 20 and prices go up from December 21. Hours, costs and the 2-hour holiday limit.",
+ 'updated': '2026-12-23T07:40:00-07:00',
+ 'updated_label': 'December 23, 2026',
+ 'summary': "O'Bounce at Park Royal: hours, prices, the 2-hour holiday limit, and its robot dance shows on Dec. 26, 27 and 31 and Jan. 1 to 3, 2027.",
  'date': '2026-12-03',
  'date_label': 'December 3, 2026',
  'read': '3 min read',
@@ -1205,6 +1268,7 @@ NEWS = [
             ('p', "If you're planning a winter-break visit, O'Bounce says play will be limited to 2 hours per visit from December 18, 2026 to January 3, 2027, so every child gets a turn. That includes weekdays, and members and all-day pass holders too. O'Bounce points parents to its December store hours, so check "
              'its Instagram before you drive over on December 24, 25, 26, 31 or January 1. If you would rather get outside, <a href="/news/mount-seymour-day-use-pass-winter-2026-how-to-book/">Mount Seymour now needs a free day-use pass</a> from December 18, and our list of '
              '<a href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">pools and rinks open over the holidays</a> has cheaper ways to tire them out.'),
+            ('p', "<strong>New, December 23:</strong> O'Bounce says its robot will dance live over the holidays, with shows at 12:30 p.m. and 3:30 p.m. on December 26, 27 and 31, and on January 1, 2 and 3, according to <a href=\"https://www.instagram.com/p/DhRJOjHzef5/\" rel=\"noopener\">its December 22 Instagram post</a>. It also posted on December 21 that kids can get a photo with Santa, without listing the dates, so check before you go if that is the plan."),
             ('h', 'Tips if you go with a toddler'),
             ('p',
              '• After January 3, go Monday to Thursday if you can, when admission is unlimited play.<br>• Bring grip socks, or budget $3 a pair.<br>• Check the play rules on their Instagram before you leave.<br>• If you have a membership in mind, try one visit '
@@ -1220,8 +1284,11 @@ NEWS = [
                "The opening price was $32.99 before tax for one child and one adult, and it ended on December 20, 2026. O'Bounce says prices go up from December 21."),
               ("Do you need socks at O'Bounce?",
                'Yes. Kids need grip socks with rubber soles, sold there for $3 a pair, and adults need regular socks.'),
-              ("Where is O'Bounce?", 'At Park Royal North, 755 Park Royal N, West Vancouver.')])],
+              ("Where is O'Bounce?", 'At Park Royal North, 755 Park Royal N, West Vancouver.'),
+              ("What's on at O'Bounce over the holidays?",
+               "O'Bounce says its robot dance shows run at 12:30 p.m. and 3:30 p.m. on December 26, 27 and 31, 2026 and January 1, 2 and 3, 2027. Play is limited to 2 hours per visit from December 18 to January 3.")])],
  'sources': [("O'Bounce Park Royal on Instagram: price list and holiday 2-hour limit (Pricing and Holiday highlights, checked December 21, 2026)", 'https://www.instagram.com/obounceparkroyal/'),
+             ("O'Bounce Park Royal on Instagram, December 22, 2026: robot showtimes over the holidays", 'https://www.instagram.com/p/DhRJOjHzef5/'),
              ("Park Royal: O'bounce store listing", 'https://parkroyal.ca/stores/obounce/'),
              ('604 Now: Vancouver just got a brand-new colourful indoor playground', 'https://604now.com/obounce-park-royal-shopping-centre-west-vancouver/')]},
 

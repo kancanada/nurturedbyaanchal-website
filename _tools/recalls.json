@@ -1,7 +1,15 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "note": "One row per recall covered in our stories. Add a row the day a recall story is published. link = our story, with #anchor when the story covers several recalls (anchor = the h2 heading, lower case, words joined by -).",
  "rows": [
+  {
+   "date": "2026-12-23",
+   "product": "Mokryeon Fishcake Hotpot, 358 g",
+   "brand": "Mokryeon (Sandol Enterprise Ltd.)",
+   "reason": "May contain egg not on the label",
+   "category": "Food",
+   "link": "/news/mokryeon-fishcake-hotpot-recall-bc-undeclared-egg/"
+  },
   {
    "date": "2026-12-22",
    "product": "Sprayway De-Icer SW-758 (16 oz. aerosol)",

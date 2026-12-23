@@ -1067,3 +1067,28 @@ EXTRAS.update({'eggless-plum-cake-no-rum-indian-christmas-cake-kids': {'name': '
               'Yes, in a loaf pan of about 8.5 by 4.5 inches. A loaf is deeper, so start checking at 55 minutes and expect it to take a little longer.'),
              ('How long does eggless plum cake keep?',
               'Wrap it well and keep it in the fridge for up to a week, as Indian Healthy Recipes advises for its version. Let slices come to room temperature before serving.')]}})
+EXTRAS.update({'nankhatai-recipe-eggless-indian-cookies-ghee-kids': {'name': 'nankhatai',
+    'about': 'Nankhatai are eggless Indian shortbread cookies made with flour, ghee, sugar and cardamom. Besan (gram flour) gives them a nutty taste and a little semolina makes them crisp at the '
+             'edges, while the ghee keeps the middle tender and crumbly.',
+    'subs': [],
+    'tips': ['Get the ghee right before you start: it should be soft and grainy, like soft butter. If it has melted, chill it for 10 to 15 minutes.',
+             'Do not knead the dough. Press it together just until it holds, or the cookies turn hard.',
+             'Chill the dough for 30 minutes. Warm dough is the main reason nankhatai spread flat.',
+             'Take them out while the tops are still pale. They feel soft when hot and firm up as they cool.',
+             'Leave them on the tray for 10 minutes before you move them. Hot nankhatai break easily.'],
+    'faqs': [('Can toddlers eat nankhatai?',
+              'They are a sweet treat, so keep them for an occasional small one. This recipe makes smaller, plain cookies for kids and takes them out early so they stay crumbly rather than hard, and '
+              'keeps nuts off them, since HealthLinkBC lists nuts as a choking hazard for small children. Sit with your child while they eat. Nankhatai contain wheat, dairy and chickpea flour, so '
+              'check with your doctor if your child has allergies.'),
+             ('Why did my nankhatai spread flat?',
+              'Usually the dough was too warm or the ghee was melted. Chill the dough for 30 minutes, keep the balls about 1.5 cm thick, and bake them straight from the fridge if your kitchen is warm.'),
+             ('Why are my nankhatai hard?',
+              'They were most likely overbaked or the dough was kneaded. Take them out when only the bottoms are light golden. They harden a little as they cool.'),
+             ('Do nankhatai need baking powder?',
+              'No. Cook with Manali makes them without it. A little baking powder helps them puff and crack on top. If you make them with whole wheat flour (atta), Indian Healthy Recipes says to keep it.'),
+             ('Can I use butter instead of ghee?',
+              'Yes. Use the same amount of soft unsalted butter. Ghee gives the crispest, most traditional result.'),
+             ('Can I make nankhatai without an oven?',
+              'Indian Healthy Recipes bakes them in a heavy pan or pressure cooker on a layer of salt, covered, on low heat, checking after 10 minutes. Expect them to brown less evenly.'),
+             ('How long do nankhatai keep?',
+              'Cool them completely and keep them in an airtight jar at room temperature for 2 to 3 weeks, as Indian Healthy Recipes and Ruchi\'s Kitchen advise.')]}})
