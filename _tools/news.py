@@ -3013,3 +3013,117 @@ NEWS.append({'slug': 'library-holiday-hours-metro-vancouver-christmas-2026',
              ('Richmond Public Library: Hours and locations', 'https://www.yourlibrary.ca/hours-and-locations/'),
              ('Coquitlam Public Library: 2026 holiday hours', 'https://coqlibrary.ca/news/2026-hours/'),
              ('Fraser Valley Regional Library: Chilliwack Library', 'https://www.fvrl.bc.ca/node/94')]})
+
+
+# Dec 23, 2026 (Claude, website-designer channel, after the no-news alert): two same-day stories.
+NEWS.append({'slug': 'panda-mart-toy-recalls-ding-da-sloth-beitawanze-maze-box-choking',
+ 'title': 'Recall: Ding Da sloth plush and Beitawanze maze box toys from Panda Mart, choking risk',
+ 'summary': 'Health Canada recalled two Panda Mart toys on December 23: a Ding Da sloth plush whose eyes and nose can come off, and a Beitawanze wooden maze box that can release small parts.',
+ 'date': '2026-12-23',
+ 'date_label': 'December 23, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-23T10:00:00-07:00',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Child_and_adult_play_with_picture_cards_on_a_classroom_rug.jpg?width=1600',
+ 'image_alt': 'A young child and an adult playing with picture cards on a classroom rug',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Child_and_adult_play_with_picture_cards_on_a_classroom_rug.jpg" rel="noopener">Shixart1985</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (not the recalled toys)',
+ 'blocks': [('p',
+             'If a sloth plush or a wooden maze box from Panda Mart is wrapped under your tree, check it before Christmas morning. On December 23, Health Canada recalled two toys '
+             'imported by Panda Mart because small pieces can come off and a young child could choke on them. Both failed Canada\'s Toys Regulations in Health Canada\'s own testing.'),
+            ('h', 'Ding Da sloth stuffed animal toy'),
+            ('p',
+             'The <a href="https://recalls-rappels.canada.ca/en/alert-recall/ding-da-sloth-stuffed-animal-toy-recalled-due-choking-hazard" rel="noopener">Ding Da Sloth Stuffed Animal Toy</a> '
+             'is a furry brown sloth with a cream-white face, reddish-brown eye patches and black eyes and nose. Health Canada says its hard plastic eyes and nose can come off, which is a '
+             'choking risk for young children.'),
+            ('table',
+             ['Detail', 'Ding Da sloth plush'],
+             [['UPC', '1 911820 042547 (on the pink hang tag)'],
+              ['Sold in Canada', '235, May to December 2026'],
+              ['Imported by', 'Panda Mart, Toronto'],
+              ['Recall number', 'RA-83153']],
+             'Source: Health Canada, December 23, 2026'),
+            ('h', 'Beitawanze maze box'),
+            ('p',
+             'The <a href="https://recalls-rappels.canada.ca/en/alert-recall/beitawanze-maze-box-recalled-due-choking-and-laceration-hazards" rel="noopener">Beitawanze Maze Box</a> '
+             'is a wooden activity and shape-sorting toy with orange carrots that have green fabric leaves, colourful sorting pieces, a window with small coloured balls and a blue wand. '
+             'Health Canada says it can release small parts, a choking risk for children under 3, and can expose sharp edges that could cut.'),
+            ('table',
+             ['Detail', 'Beitawanze maze box'],
+             [['Item number', 'BTE-042'],
+              ['UPC', '6 920251 000427 (on the box)'],
+              ['Sold in Canada', '18, February to November 2026'],
+              ['Recall number', 'RA-83154']],
+             'Source: Health Canada, December 23, 2026'),
+            ('p',
+             'As of December 15, Panda Mart had no reports of incidents or injuries in Canada for either toy, according to the recalls. Both were made in China.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Take it away from your child now</strong>, even if it is still wrapped.<br>'
+             '• <strong>Return it to Panda Mart for a refund</strong>, or throw it out. Panda Mart\'s phone number and email are in each Health Canada recall notice.<br>'
+             '• <strong>Don\'t pass it on.</strong> Health Canada says recalled products can\'t be sold, given away or redistributed in Canada.<br>'
+             '• <strong>Report a problem</strong> with Health Canada\'s <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html" '
+             'rel="noopener">incident report form</a>.'),
+            ('p', 'Our <a href="/news/recalls/">recall tracker</a> lists every recall we have covered.'),
+            ('think',
+             'Two days before Christmas is the worst time to find this out, and the best time to check. Cheap plush toys and small-part toys are what end up in stockings. Before the kids '
+             'open anything, give the eyes, noses and little pieces a firm tug. If anything wiggles, it goes up on a shelf.'),
+            ('faq',
+             [('Which Panda Mart toys were recalled in December 2026?',
+               'Health Canada recalled the Ding Da Sloth Stuffed Animal Toy (UPC 1 911820 042547) and the Beitawanze Maze Box (item BTE-042, UPC 6 920251 000427) on December 23, 2026.'),
+              ('Why was the Ding Da sloth toy recalled?',
+               'Its hard plastic eyes and nose can come off, which is a choking risk for young children, according to Health Canada.'),
+              ('How do I get a refund for a recalled Panda Mart toy?',
+               'Health Canada says to stop using the toy and either throw it out or return it to Panda Mart for a refund.')]),
+            ('ask', 'Found a toy that worries you?', 'Tell me what it is and where you bought it, and I\'ll check whether there is a recall.')],
+ 'sources': [('Health Canada, December 23, 2026: Ding Da Sloth Stuffed Animal Toy recalled due to choking hazard',
+              'https://recalls-rappels.canada.ca/en/alert-recall/ding-da-sloth-stuffed-animal-toy-recalled-due-choking-hazard'),
+             ('Health Canada, December 23, 2026: Beitawanze Maze Box recalled due to choking and laceration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/beitawanze-maze-box-recalled-due-choking-and-laceration-hazards'),
+             ('Health Canada: Consumer product incident report form', 'https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html')]})
+
+NEWS.append({'slug': 'norad-santa-tracker-2026-how-to-track-santa-with-kids',
+ 'title': 'NORAD Santa Tracker 2026: how to track Santa with your kids on Christmas Eve',
+ 'summary': 'NORAD Tracks Santa starts on December 24. The website, the free apps and the 1-877-HI-NORAD phone line, and a few tips for little ones in B.C.',
+ 'date': '2026-12-23',
+ 'date_label': 'December 23, 2026',
+ 'read': '2 min read',
+ 'published': '2026-12-23T09:50:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2026-12-25',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Mother_and_daughter_standing_near_window_at_Christmas_time._(51749209306).jpg?width=1600',
+ 'image_alt': 'A mother and her young daughter by a window at Christmas time',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mother_and_daughter_standing_near_window_at_Christmas_time._(51749209306).jpg" rel="noopener">Nenad Stojkovic</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons',
+ 'blocks': [('p',
+             'Santa tracking starts on Christmas Eve. The <a href="https://www.noradsanta.org/" rel="noopener">official NORAD Tracks Santa website</a> asks families to come back on '
+             '<strong>December 24</strong> to follow Santa\'s flight around the world. On the morning of December 23, its countdown clock pointed to about 1 a.m. on December 24, Vancouver '
+             'time, so the map will be live long before breakfast.'),
+            ('p',
+             'NORAD, the North American Aerospace Defense Command, is run jointly by Canada and the United States, and it has tracked Santa for families every Christmas Eve for decades.'),
+            ('h', 'Ways to track Santa'),
+            ('p',
+             '• <strong>Website:</strong> noradsanta.org, with a countdown, Santa\'s Village games, music and movies until then.<br>'
+             '• <strong>Free apps:</strong> NORAD Santa Tracker for Android on Google Play and for iPhone on the App Store, linked from the website.<br>'
+             '• <strong>Phone:</strong> 1-877-HI-NORAD (1-877-446-6723), listed on the website for calls on Christmas Eve.<br>'
+             '• <strong>Social media:</strong> NORAD Tracks Santa posts on X, Facebook, YouTube and Instagram.'),
+            ('h', 'Tips for little ones'),
+            ('p',
+             '• <strong>Check where Santa is at dinner time.</strong> Santa reaches Asia and Europe hours before he gets to B.C., so by the afternoon kids can watch him get closer.<br>'
+             '• <strong>Use it as a bedtime cue.</strong> Plenty of parents tell kids Santa only comes once everyone is asleep, and the map makes that easy to explain.<br>'
+             '• <strong>Calling the phone line?</strong> Expect a wait on Christmas Eve, and stay with younger kids while they talk.'),
+            ('p',
+             'Planning the rest of the break? See <a href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">pools and rinks open on Christmas Day</a> and the <a '
+             'href="/news/translink-holiday-service-christmas-new-years-eve-2026/">holiday transit schedule</a>.'),
+            ('think',
+             'Santa tracking is one of those small traditions that costs nothing and makes Christmas Eve feel bigger. I like pulling up the map after dinner, then using "he\'s almost here" to '
+             'get everyone into pyjamas.'),
+            ('faq',
+             [('When does NORAD start tracking Santa in 2026?',
+               'NORAD Tracks Santa starts on December 24, 2026. Its countdown pointed to about 1 a.m. Vancouver time on December 24.'),
+              ('What is the NORAD Santa phone number?',
+               'The NORAD Tracks Santa website lists 1-877-HI-NORAD (1-877-446-6723).'),
+              ('Is there a NORAD Santa app?',
+               'Yes. NORAD Santa Tracker is free on Google Play and the App Store, linked from noradsanta.org.')]),
+            ('ask', 'How does your family do Christmas Eve?', 'Tell me your favourite little tradition, and I\'ll share the best ones.')],
+ 'sources': [('NORAD Tracks Santa (official website)', 'https://www.noradsanta.org/')]})
