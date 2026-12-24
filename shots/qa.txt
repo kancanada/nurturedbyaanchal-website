@@ -1,0 +1,6 @@
+QA checked 8 pages at 360, 390, 1024, 1280 px
+
+/blog/best-vancouver-neighbourhoods-elementary-schools/
+  - placeholder text: '>None<'
+
+FAIL: 1 problems on 1 pages
