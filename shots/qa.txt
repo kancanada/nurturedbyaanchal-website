@@ -1,0 +1,2 @@
+QA checked 5 pages at 360, 390, 1024, 1280 px
+PASS: no problems found
