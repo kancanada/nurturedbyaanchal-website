@@ -2668,6 +2668,22 @@ NEWS.append({
  'blocks': [('faq', _WK1218.FAQ)],
 })
 
+import guide_weekend_20261225 as _WK1225
+NEWS.append({
+ 'slug': 'things-to-do-in-vancouver-this-weekend-december-25-27-2026',
+ 'title': 'Things to do in Vancouver this weekend with kids: Christmas Day to December 27, 2026',
+ 'summary': 'What is open on Christmas Day and Boxing Day weekend in Vancouver with kids: free skating and lights on Dec 25, then light shows, a free village and Science World magic.',
+ 'date': '2026-12-24', 'date_label': 'December 24, 2026', 'published': '2026-12-24T06:20:00-08:00', 'read': '5 min read',
+ 'layout': 'guide', 'guide': 'guide_weekend_20261225',
+ 'image': _WK1225.HERO[0], 'image_alt': 'Lit arches along the path and coloured lights reflected in Lafarge Lake at night, Coquitlam',
+ 'credit': _WK1225.HERO[1],
+ 'sources': [(e['name'], e['url'] if e['url'].startswith('http') else 'https://nurturedbyaanchal.com' + e['url']) for e in _WK1225.EVENTS]
+            + [('Noel Surrey with the Magic of Bright Nights', 'http://www.noelfestival.com/'),
+               ('Science World: plan your visit', 'https://www.scienceworld.ca/your-visit/')],
+ 'blocks': [('faq', _WK1225.FAQ)],
+})
+
+
 NEWS.append({'slug': 'west-heights-elementary-mission-kindergarten-students-walked-home-unnoticed',
  'title': 'West Heights Elementary: 2 kindergartners walked home unnoticed',
  'summary': 'Two kindergarten students left West Heights Elementary in Mission during the school day and got home before staff noticed. What happened, what the district says, and what to ask.',
