@@ -40,7 +40,7 @@ class Pic:
 
 
 def metro_map():
-    p = Pic(1200, 1180)
+    p = Pic(1200, 1215)
     p.t(48, 36, "Metro Vancouver's public", 50, bold=True); p.t(48, 96, "elementary schools, on one map", 50, bold=True)
     p.t(48, 172, "Each dot is a school. Colour: its reading and math", 28, MUT); p.t(48, 210, "scores against the B.C. average, 2023-24 to 2025-26.", 28, MUT)
     p.legend(276)
@@ -54,7 +54,7 @@ def metro_map():
                         ("Richmond", -123.165, 49.112), ("Delta", -123.075, 49.045), ("Surrey", -122.737, 49.142), ("South Surrey", -122.80, 49.083), ("Langley", -122.62, 49.196),
                         ("New West", -123.012, 49.187), ("Coquitlam", -122.80, 49.318), ("Maple Ridge", -122.575, 49.262)):
         X, Y = xy(lng, lat); p.t(X, Y, n, 30, bold=True, a="mm", halo=4)
-    p.t(48, 1140, "Data: B.C. Ministry of Education and Child Care (OGL-BC). nurturedbyaanchal.com", 21, MUT, a="lm")
+    p.t(48, 1180, "Data: B.C. Ministry of Education and Child Care (OGL-BC). nurturedbyaanchal.com", 21, MUT, a="lm")
     p.save("metro-vancouver-elementary-schools-map.jpg")
 
 

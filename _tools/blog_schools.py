@@ -16,6 +16,9 @@ def sch(name, city=None):
     s = next(x for x in ST.D["schools"] if x["n"] == name and (not city or x["c"] == city)); return f'{L(s)} ({s["rt"]})'
 def alink(k):
     return f'<a href="/schools/{A.CITY_PAGE.get(k, k.lower().replace(" ", "-"))}/">{html.escape(k)}</a>'
+def cell(x, w):
+    """Table cell that keeps whole words on a phone."""
+    return f'<span style="display:inline-block;min-width:{w}px;overflow-wrap:normal">{x}</span>'
 def hlink(k):
     return f'<a href="/schools/vancouver/{A.NB.slug(k)}/">{html.escape(k)}</a>'
 tp = lambda k: usd(A.PRICES[k][0]); hp = lambda k: usd(A.PRICES[k][1])
@@ -37,11 +40,11 @@ ITEMS.append({
  "image": "/images/schools/metro-vancouver-elementary-schools-map.jpg", "site_link": ("Type your address and see your school", "/schools/"),
  "blocks": [
   ("p", f'In most of B.C., your home address decides which public school has to consider your child first. So choosing an area also means choosing a short list of schools. We took the provincial reading and math results for {NM} public elementary and middle schools in Metro Vancouver, grouped them by area, and put the price of a typical home beside each one.'),
-  ("img", "/images/schools/metro-vancouver-elementary-schools-map.jpg", "Map of Metro Vancouver with one dot for each public elementary school. Dots for schools well above the B.C. average cluster in West Vancouver, Vancouver's west side and Richmond.", (1200, 1180)),
+  ("img", "/images/schools/metro-vancouver-elementary-schools-map.jpg", "Map of Metro Vancouver with one dot for each public elementary school. Dots for schools well above the B.C. average cluster in West Vancouver, Vancouver's west side and Richmond.", (1200, 1215)),
   ("h", "Every area, ranked by school scores"),
-  ("p", f'The first number is how far the area\'s public schools score above or below the B.C. average on the Grade 4 and 7 tests, over three school years ({YRS}). A typical B.C. student scores around 470, so 40 points is a big gap. The next column counts schools that score at or above the average. Tap an area to see all its schools, or a school to see its own page.'),
-  ("table", ["Area", "Points vs B.C.", "Schools at or above average", "Highest rated (out of 10)", "Typical townhouse", "Typical house"],
-   [[alink(k), pts(r["avg"]), f'{r["ok"]} of {r["n"]}', f'{L(r["best"])} ({r["best"]["rt"]})', tp(k), hp(k)] for k, r in M],
+  ("p", f'The first number is how far the area\'s public schools score above or below the B.C. average on the Grade 4 and 7 tests, over three school years ({YRS}). A typical B.C. student scores around 470, so 40 points is a big gap. Next to it is what a typical home costs, then how many schools score at or above the average. On a phone, swipe the table sideways to see it all. Tap an area for all its schools, or a school for its own page.'),
+  ("table", ["Area", "Points vs B.C.", "Typical townhouse", "Typical house", "Schools at or above average", "Highest rated (out of 10)"],
+   [[cell(alink(k), 104), pts(r["avg"]), tp(k), hp(k), f'{r["ok"]} of {r["n"]}', cell(f'{L(r["best"])} ({r["best"]["rt"]})', 210)] for k, r in M],
    "Metro Vancouver areas ranked by public elementary school test scores, with benchmark home prices"),
   ("p", f'<small>Prices are benchmark prices for {A.PRICE_MONTH}, the estimated price of a typical home in that area, from {GVR} and the {FV}. The row for Surrey north of South Surrey uses the board\'s "Surrey" area; its "North Surrey" area was lower, at $677,500 for a townhouse. "At or above average" includes schools within 15 points of the B.C. average.</small>'),
   ("h", "Where good scores cost less"),
@@ -80,7 +83,7 @@ ITEMS.append({
 # ---------- 2. Vancouver neighbourhoods ----------
 top7 = H[:7]; t7 = sum(n for _, r in top7 for _, n in r["placed"]); tot = sum(A.PLACED.values())
 def pl(r):
-    return "; ".join(f'{n} from {html.escape(s["n"].replace(" Community Elementary", "").replace(" Elementary", "").replace(" Community", ""))}' for s, n in sorted(r["placed"], key=lambda x: -x[1])) or "None"
+    return "; ".join(f'{n} from {html.escape(s["n"].replace(" Community Elementary", "").replace(" Elementary", "").replace(" Community", ""))}' for s, n in sorted(r["placed"], key=lambda x: -x[1])) or "0"
 ITEMS.append({
  "slug": "best-vancouver-neighbourhoods-elementary-schools", "topic": "vancouver-family-life",
  "title": "Best Vancouver neighbourhoods for elementary schools",
@@ -92,9 +95,9 @@ ITEMS.append({
   ("p", f'Two things decide whether a Vancouver neighbourhood works for your child\'s school. One is how the schools do. The other is whether there is room when you register. We put both side by side for all 22 neighbourhoods, using provincial test results and the school board\'s own kindergarten count.'),
   ("img", "/images/schools/vancouver-neighbourhoods-elementary-scores-map.jpg", "Map of Vancouver's 22 neighbourhoods coloured by average public elementary school scores. West Point Grey, Dunbar-Southlands, Shaughnessy, Oakridge, Kerrisdale, Arbutus Ridge and South Cambie are well above the B.C. average.", (1200, 1250)),
   ("h", "All 22 neighbourhoods, side by side"),
-  ("p", f'Points show how far the neighbourhood\'s public schools score above or below the B.C. average in Grade 4 and 7 reading and math ({YRS}). The last column is from a {VSBK}: how many children who applied for kindergarten at their catchment school had been placed at another one, as of March 16, 2026.'),
-  ("table", ["Neighbourhood", "Points vs B.C.", "Schools at or above average", "Highest rated (out of 10)", "Catchment children placed at another school, 2026"],
-   [[hlink(k), pts(r["avg"]), f'{r["ok"]} of {r["n"]}', f'{L(r["best"])} ({r["best"]["rt"]})', pl(r)] for k, r in H],
+  ("p", f'Points show how far the neighbourhood\'s public schools score above or below the B.C. average in Grade 4 and 7 reading and math ({YRS}). The next column is from a {VSBK}: children who applied for kindergarten at their catchment school and had been placed at another one, as of March 16, 2026. "6 from Lord Kitchener" means six children in that catchment didn\'t get in there.'),
+  ("table", ["Neighbourhood", "Points vs B.C.", "Children placed at another school", "Schools at or above average", "Highest rated (out of 10)"],
+   [[cell(hlink(k), 104), pts(r["avg"]), cell(pl(r), 130), f'{r["ok"]} of {r["n"]}', cell(f'{L(r["best"])} ({r["best"]["rt"]})', 210)] for k, r in H],
    "Vancouver neighbourhoods ranked by public elementary school test scores, with kindergarten placements"),
   ("p", '<small>Annexes are counted with their main school, as the board does. General Wolfe in Riley Park isn\'t on the board\'s list, so we can\'t say how its kindergarten filled. Seaside, in Coal Harbour, had 15 children placed elsewhere, the most of any school. It has no test results in our data yet, so it isn\'t in the table.</small>'),
   ("h", "The west side has the scores, and mostly had room"),
