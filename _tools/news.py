@@ -2673,7 +2673,7 @@ NEWS.append({
  'slug': 'things-to-do-in-vancouver-this-weekend-december-25-27-2026',
  'title': 'Things to do in Vancouver this weekend with kids: Christmas Day to December 27, 2026',
  'summary': 'What is open on Christmas Day and Boxing Day weekend in Vancouver with kids: free skating and lights on Dec 25, then light shows, a free village and Science World magic.',
- 'date': '2026-12-24', 'date_label': 'December 24, 2026', 'published': '2026-12-24T06:20:00-08:00', 'read': '5 min read',
+ 'date': '2026-12-24', 'date_label': 'December 24, 2026', 'published': '2026-12-24T06:20:00-07:00', 'read': '5 min read',
  'layout': 'guide', 'guide': 'guide_weekend_20261225',
  'image': _WK1225.HERO[0], 'image_alt': 'Lit arches along the path and coloured lights reflected in Lafarge Lake at night, Coquitlam',
  'credit': _WK1225.HERO[1],

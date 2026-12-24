@@ -70,6 +70,7 @@ def page(feature, schools, H):
 <p>Know one of these schools? Open its page and share a tip for families thinking about it. Tips are read before they appear, and we never name teachers, staff or children.</p>
 {H.remind_html("Vancouver")}
 <h2>Other Vancouver neighbourhoods</h2>
+<p><a href="/blog/best-vancouver-neighbourhoods-elementary-schools/">See all 22 neighbourhoods side by side</a>, with where kindergarten filled up in 2026.</p>
 <p class="sp-cities">{" · ".join(f'<a href="/schools/vancouver/{slug(f["properties"]["name"])}/">{html.escape(f["properties"]["name"])}</a>' for f in areas() if f["properties"]["name"] != name)}</p>
 <p><small>Neighbourhood boundaries: City of Vancouver local areas, contains information licensed under the Open Government Licence – Vancouver. School results: B.C. Ministry of Education and Child Care FSA open data, Open Government Licence – British Columbia.</small></p>
 </div></section>

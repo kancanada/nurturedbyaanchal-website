@@ -136,13 +136,13 @@ EVENT_LD = {
     'robson': ('2026-11-30', '2027-02-28', 'Robson Square, Vancouver'),
     'surrey': ('2026-11-26', '2027-02-15', 'Surrey Civic Plaza, Surrey'),
     'laf': ('2026-11-27', '2027-02-16', 'Town Centre Park, Coquitlam'),
-    'swim': ('2026-12-25T10:00:00-08:00', '2026-12-25T16:00:00-08:00', 'Vancouver and Richmond pools'),
+    'swim': ('2026-12-25T10:00:00-07:00', '2026-12-25T16:00:00-07:00', 'Vancouver and Richmond pools'),
     'vdf': ('2026-11-27', '2027-01-03', 'VanDusen Botanical Garden, Vancouver'),
     'cap': ('2026-11-20', '2027-01-10', 'Capilano Suspension Bridge Park, North Vancouver'),
     'noel': ('2026-11-27', '2026-12-29', 'Cloverdale Fairgrounds, Surrey'),
     'glow': ('2026-11-19', '2027-01-02', 'Glow Langley, Langley'),
     'bvm': ('2026-11-25', '2027-01-03', 'Burnaby Village Museum, Burnaby'),
-    'sw': ('2026-12-27T12:00:00-08:00', '2026-12-30T15:00:00-08:00', 'Science World, Vancouver'),
+    'sw': ('2026-12-27T12:00:00-07:00', '2026-12-30T15:00:00-07:00', 'Science World, Vancouver'),
 }
 
 NOT_THIS_YEAR = ("VanDusen Festival of Lights, Canyon Lights, Noel Surrey, Glow Langley and Burnaby Village Museum are all closed on Friday, December 25. "

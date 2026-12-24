@@ -22,6 +22,22 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-24: School posts from parents' searches (waiting for Anuj's yes to publish)
+
+Anuj: "There are some good ones like best BC school districts and areas to live in with best schools. I think we should do some blogs on
+those and then link them back to our school search school section."
+
+- **Two new blog posts** in `_tools/blog_schools.py` (added to `POSTS` at the end of `content.py`):
+  `/blog/best-areas-to-live-metro-vancouver-elementary-schools/` and `/blog/best-vancouver-neighbourhoods-elementary-schools/`.
+  The tables are built from our FSA data through `_tools/school_areas.py`. No first-person experience is claimed for Aanchal.
+- **"Best school districts"** already had a page (`/news/best-school-districts-bc-2026-ranked-fsa/`), so it was improved, not repeated:
+  graduation rates beside test scores for 11 Metro Vancouver districts, a chart, one more FAQ, a shorter title that fits in search results, and links to the two posts. Same address.
+- **Figures typed in by hand, with their dates, in `school_areas.py`:** benchmark home prices (November 2026), six-year completion rates (2024/25),
+  Vancouver kindergarten placements (March 16, 2026). Change the date when you change a figure.
+- **Maps and charts:** our own, in `images/schools/`, drawn by `_tools/school_post_images.py`. Run it by hand after a data refresh.
+- **Links back:** the schools hub, 15 Metro Vancouver city pages and the 22 Vancouver neighbourhood pages link to the posts.
+- **Also fixed:** the `-08:00` times in the December 25 weekend guide that had failed the Site check since that morning.
+
 ## 2026-12-23 (night): TransLink holiday story rebuilt, with its own graphic
 
 Anuj: "Put a nice graphic. This is catching a lot of traction. See which links on top. Make it better than those. Get it on top."

@@ -4079,3 +4079,7 @@ RECIPES += [{'slug': 'nankhatai-recipe-eggless-indian-cookies-ghee-kids',
             'among foods that can be choking hazards for small children, so the pistachios go on the grown-ups\' cookies only. The whole batch has ½ cup of powdered sugar, less than the ¾ cup Veg '
             'Recipes of India uses for the same amount of flour. They are still cookies, so one small one, eaten sitting down, is plenty. They contain wheat, dairy (ghee) and chickpea flour.',
             'This is our own version, built from the methods above. It is a researched recipe, not a family one.']}]
+
+# School posts from parents' searches (Claude, Dec 24, 2026): written in blog_schools.py, tables built from our own data.
+import blog_schools as _SCH
+POSTS.extend(_SCH.ITEMS)

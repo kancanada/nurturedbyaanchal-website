@@ -948,6 +948,17 @@ def ranked(lst):
     return lst
 
 
+METRO_BLOG = {"Vancouver", "Burnaby", "Richmond", "North Vancouver", "West Vancouver", "New Westminster", "Coquitlam", "Port Coquitlam", "Port Moody",
+              "Surrey", "White Rock", "Langley", "Delta", "Maple Ridge", "Pitt Meadows"}
+
+
+def area_links(c=None):
+    """Links from the hub and the Metro Vancouver city pages to the two area posts on the blog."""
+    a = '<a href="/blog/best-areas-to-live-metro-vancouver-elementary-schools/">Best areas in Metro Vancouver for schools</a> · '
+    v = '<a href="/blog/best-vancouver-neighbourhoods-elementary-schools/">Vancouver neighbourhoods compared</a> · '
+    return a + v if c in (None, "Vancouver") else a if c in METRO_BLOG else ""
+
+
 def nb_links(c):
     if c != "Vancouver":
         return ""
@@ -1072,7 +1083,7 @@ def city_page(c):
 {remind_html(c)}
 <h2>How these rankings work</h2>
 <p>{RATING_NOTE} Ratings come from each school's average score on the province's Grade 4 and 7 reading and math tests (FSA) over the last three years, compared with the B.C. average. {BASIS}. Online schools are listed separately on the <a href="/schools/online/">online schools page</a>.</p>
-<p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · <a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>
+<p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · {area_links(c)}<a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>
 {ex_faq}
 {nb_links(c)}
 <h2>Other cities</h2><p class="sp-cities">{others} · <a href="/schools/#all-cities">All cities A to Z</a></p>
@@ -1155,7 +1166,7 @@ def index_page():
 {tasks}
 {lists}
 <h2 id="cities">Rankings by city</h2><ul class="sp-citylist">{cards}</ul>
-<p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · <a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>
+<p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · {area_links()}<a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>
 <h2 id="guides">Guides for parents</h2>
 <ul class="sp-facts"><li><a href="/schools/kindergarten-registration/">Kindergarten registration in every B.C. district</a></li><li><a href="/schools/guides/french-immersion-bc/">French immersion in B.C.</a></li><li><a href="/schools/guides/catchment-and-cross-boundary/">Catchments and cross-boundary requests</a></li><li><a href="/schools/guides/how-to-tour-a-school/">How to tour a school</a></li><li><a href="/schools/guides/public-vs-independent-school-costs/">Public vs independent school costs</a></li><li><a href="{METHOD}">How our ratings work</a></li></ul>
 {remind_html("your city")}
