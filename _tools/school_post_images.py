@@ -72,7 +72,7 @@ def hood_map():
     short = {"Dunbar-Southlands": "Dunbar-|Southlands", "Kensington-Cedar Cottage": "Kensington-|Cedar Cottage", "Renfrew-Collingwood": "Renfrew-|Collingwood", "Victoria-Fraserview": "Victoria-|Fraserview",
              "Grandview-Woodland": "Grandview-|Woodland", "Hastings-Sunrise": "Hastings-|Sunrise", "West Point Grey": "West|Point Grey", "Arbutus Ridge": "Arbutus|Ridge", "South Cambie": "South|Cambie",
              "Mount Pleasant": "Mount|Pleasant", "Riley Park": "Riley|Park"}
-    off = {"Dunbar-Southlands": (22, -70), "South Cambie": (-3, 0), "West End": (18, 6), "Downtown": (-6, 8), "Kerrisdale": (0, -10), "Marpole": (-10, 0), "Kitsilano": (0, -4)}
+    off = {"Dunbar-Southlands": (22, -70), "South Cambie": (2, -34), "Shaughnessy": (1, 44), "West End": (18, 6), "Downtown": (-6, 8), "Kerrisdale": (0, -10), "Marpole": (-10, 0), "Kitsilano": (0, -4)}
     for f in feats:
         c = COL[band(H[f["properties"]["name"]]["avg"])]
         for q in polys(f["geometry"]):
@@ -86,8 +86,8 @@ def hood_map():
         X, Y = xy((cx, cy)); dx, dy = off.get(n, (0, 0)); X += dx; Y += dy
         b = band(H[n]["avg"]); ink = (255, 255, 255) if b in ("wa", "wb") else INK
         ls = short.get(n, n).split("|"); h = 34 + 23 * len(ls); y = Y - h / 2
-        p.t(X, y, f'{H[n]["avg"]:+.0f}'.replace("-", "\u2212") if round(H[n]["avg"]) else "0", 33, ink, True, "ma")
-        for i, l in enumerate(ls): p.t(X, y + 40 + i * 23, l, 16 if n == "South Cambie" else 18 if n in ("Shaughnessy", "Strathcona", "Grandview-Woodland") else 20, ink, a="ma")
+        p.t(X, y, f'{H[n]["avg"]:+.0f}'.replace("-", "\u2212") if round(H[n]["avg"]) else "0", 26 if n == "South Cambie" else 33, ink, True, "ma")
+        for i, l in enumerate(ls): p.t(X, y + 40 + i * 23, l, 15 if n == "South Cambie" else 18 if n in ("Shaughnessy", "Strathcona", "Grandview-Woodland") else 20, ink, a="ma")
     p.t(48, 1178, "Neighbourhoods with one or two schools can swing from year to year.", 23, MUT, a="lm")
     p.t(48, 1214, "Data: B.C. education ministry (OGL-BC); City of Vancouver local areas. nurturedbyaanchal.com", 20, MUT, a="lm")
     p.save("vancouver-neighbourhoods-elementary-scores-map.jpg")
