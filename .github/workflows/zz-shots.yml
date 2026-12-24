@@ -16,28 +16,28 @@ jobs:
       - run: pip install pillow playwright
       - run: |
           set +e
-          P="/blog/best-areas-to-live-metro-vancouver-elementary-schools/ /blog/best-vancouver-neighbourhoods-elementary-schools/ /news/best-school-districts-bc-2026-ranked-fsa/ /schools/vancouver/marpole/ /schools/richmond/"
           mkdir -p shots
-          python3 _tools/qa.py $P > shots/qa.txt 2>&1
           python3 -m http.server 8801 >/dev/null 2>&1 &
           sleep 2
           python3 - <<'PY'
-          import os
           from playwright.sync_api import sync_playwright
-          P={'areas':'/blog/best-areas-to-live-metro-vancouver-elementary-schools/','hoods':'/blog/best-vancouver-neighbourhoods-elementary-schools/'}
+          P={'1':'/blog/best-areas-to-live-metro-vancouver-elementary-schools/','2':'/blog/best-vancouver-neighbourhoods-elementary-schools/','3':'/news/best-school-districts-bc-2026-ranked-fsa/'}
+          CSS="""header.site-header,footer,.keep,.deals-cta,section.news,section.news-more,.crumbs,.socials,ins,iframe{display:none!important}
+          *{position:static!important} html,body{background:#fff!important}
+          .tbl-scroll{overflow:visible!important} table{width:100%!important;font-size:10.5px!important;table-layout:auto} td,th{padding:5px 6px!important} td *,th *{min-width:0!important}
+          tr,img,figure{break-inside:avoid} h2,h3{break-after:avoid}
+          """
           with sync_playwright() as p:
               b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
-              for w in (390,1280):
-                  pg=b.new_page(viewport={'width':w,'height':900})
-                  for n,u in P.items():
-                      pg.goto('http://localhost:8801'+u,wait_until='load'); pg.wait_for_timeout(1200)
-                      h=pg.evaluate("()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');return document.body.scrollHeight}")
-                      for y in range(0,h,900):
-                          pg.evaluate(f'()=>window.scrollTo(0,{y})'); pg.wait_for_timeout(80)
-                      pg.evaluate('()=>window.scrollTo(0,0)'); pg.wait_for_timeout(500)
-                      pg.screenshot(path=f'shots/{n}-{w}.jpg',full_page=True,type='jpeg',quality=70)
+              pg=b.new_page(viewport={'width':800,'height':1000})
+              for n,u in P.items():
+                  pg.goto('http://localhost:8801'+u,wait_until='load')
+                  pg.emulate_media(media='screen')
+                  pg.evaluate("()=>document.querySelectorAll('img').forEach(i=>i.loading='eager')")
+                  pg.add_style_tag(content=CSS); pg.wait_for_timeout(2500)
+                  pg.pdf(path=f'shots/review-{n}.pdf',format='Letter',print_background=True,margin={'top':'14mm','bottom':'14mm','left':'10mm','right':'10mm'})
               b.close()
           PY
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add shots; git commit -qm "Draft screenshots"; git push
-# run 2
+# run 3
