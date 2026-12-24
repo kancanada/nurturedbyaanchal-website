@@ -27,6 +27,10 @@ SHORT = {"Money and benefits": "Money", "Schools and child care": "Schools", "He
 
 C = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 CARD_PHOTOS = {
+    "translink-holiday-service-christmas-new-years-eve-2026": (
+        "/images/news/holiday-train-illustration.jpg",
+        "Illustration of a train crossing a snowy scene with mountains and evergreens",
+        "Holiday train illustration by Nurtured by Aanchal"),
     "bank-of-canada-rate-hike-december-2026-bc-families": (
         C + "Toddler_in_festive_sweater_engages_with_family_while_exploring_a_storybook_during_a_cozy_indoor_gathering.jpg?width=960",
         "A toddler in a festive sweater looking at a storybook with family at home",
@@ -137,7 +141,9 @@ def page_one(B, NX, items, pager_html):
     wk_data = NX._load("news_this_week.json", {"lines": []})
     # The lead is always the newest story (Anuj, Dec 22, 2026: "Headlines are 3 days old"). A "lead" pin in
     # news_this_week.json is no longer used for the hub.
-    lead = items[0]
+    # One exception (Dec 23, 2026, Anuj: "Get it on top"): a story can lead on named dates only, with
+    # "lead_on": ["YYYY-MM-DD", ...]. It drops back by itself on the first build after those dates.
+    lead = next((n for n in items if str(NX.TODAY) in n.get("lead_on", [])), items[0])
     side = [n for n in items if n is not lead and B["news_topic"](n) in ("Recalls", "Health and safety") and n.get("image")][:2]
     top_slugs = {lead["slug"]} | {n["slug"] for n in side}
 

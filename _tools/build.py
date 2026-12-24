@@ -682,7 +682,7 @@ def render_blocks(blocks):
         elif kind == "yt":
             out.append(f'<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{val}" title="{html.escape(b[2])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="credit">{b[2]}</p>')
         elif kind == "img":
-            out.append(f'<figure class="post-img"><img src="{val}" alt="{html.escape(b[2] or img_alt(val))}" loading="lazy"></figure>')
+            out.append(f'<figure class="post-img"><img src="{val}" alt="{html.escape(b[2] or img_alt(val))}"{f' width="{b[3][0]}" height="{b[3][1]}"' if len(b) > 3 else ""} loading="lazy"></figure>')
         elif kind == "ig":
             out.append(ig_embed(val, html.escape(b[2])))
         elif kind == "table":
@@ -854,7 +854,7 @@ for n in NEWS_ITEMS:
           "articleSection": news_topic(n), "isAccessibleForFree": True,
           "citation": [u for _, u in n["sources"]],
           "mainEntityOfPage": f'{SITE}/news/{n["slug"]}/'}
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{absurl(n["image"])}">\n' + article_meta(n, "News") + _NX.crumb_ld(SITE, [("Home", "/"), ("News", "/news/")] + ([(news_topic(n), f"/news/{_NX.TOPIC_SLUG[news_topic(n)]}/")] if news_topic(n) in _NX.TOPIC_SLUG else []) + [(n["title"], f'/news/{n["slug"]}/')])
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{absurl(n["image"])}">\n' + (f'<meta property="og:image:width" content="{n["image_size"][0]}">\n<meta property="og:image:height" content="{n["image_size"][1]}">\n' if n.get("image_size") else "") + article_meta(n, "News") + _NX.crumb_ld(SITE, [("Home", "/"), ("News", "/news/")] + ([(news_topic(n), f"/news/{_NX.TOPIC_SLUG[news_topic(n)]}/")] if news_topic(n) in _NX.TOPIC_SLUG else []) + [(n["title"], f'/news/{n["slug"]}/')])
     _faq = [q for b in n["blocks"] if b[0] == "faq" for q in b[1]]
     if _faq:
         extra += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -895,8 +895,8 @@ for n in NEWS_ITEMS:
     write(f'/news/{n["slug"]}/', head(n["title"], n["summary"], f'/news/{n["slug"]}/', extra)
           + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"').replace('<h1>', news_crumb(news_topic(n)) + '<h1>', 1)
           + f"""<section><div class="wrap prose post">
-    {_NX.ended_html(n)}{byline(n, n.get("read","4 min read"))}{_NX.author_note(n)}
-    <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"><figcaption class="credit">{n["credit"]}</figcaption></figure>
+    {_NX.ended_html(n)}{byline(n, n.get("read","4 min read"))}{_NX.author_note(n)}{f'<div class="short-answer"><p>{n["answer"]}</p></div>' if n.get("answer") else ""}
+    <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"{f' width="{n["image_size"][0]}" height="{n["image_size"][1]}"' if n.get("image_size") else ""}><figcaption class="credit">{n["credit"]}</figcaption></figure>
     {render_blocks(n["blocks"])}
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
     <p><small>This is a summary in my own words of reporting by the outlets above. Check the original sources and official notices for full details. Nothing here is legal, financial or medical advice. <a href="/news/how-we-report/">How we report</a>.</small></p>

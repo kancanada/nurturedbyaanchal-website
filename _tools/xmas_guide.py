@@ -138,6 +138,7 @@ FAQ = [
  ('How much are Vancouver Christmas Market tickets?', 'Timed tickets start at $7.99 and go up on the day. Kids 6 and under are free.'),
  ('Where can I see free Christmas lights near Vancouver?', 'Lights at Lafarge in Coquitlam is free every night from 4 to 11 p.m., and Granville Island, Burnaby Village Museum and the Shipyards have free lights too.'),
  ('Is there a Santa Claus parade in Vancouver in 2026?', 'None has been announced downtown. The Port Coquitlam Parade of Lights is Dec 5 at 5 p.m., and the CPKC Holiday Train stops in Port Moody and Port Coquitlam on Dec 20.'),
+ ('Is SkyTrain running over Christmas?', 'Yes, every day. See our <a href="/news/translink-holiday-service-christmas-new-years-eve-2026/">TransLink holiday schedule</a> for the last SkyTrain and SeaBus each day from Dec 24 to Jan 1.'),
 ]
 
 # ISO dates and venue for Event schema (start, end, venue/address locality)

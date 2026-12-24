@@ -22,6 +22,21 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-23 (night): TransLink holiday story rebuilt, with its own graphic
+
+Anuj: "Put a nice graphic. This is catching a lot of traction. See which links on top. Make it better than those. Get it on top."
+
+- **`_tools/news.py`**, story `translink-holiday-service-christmas-new-years-eve-2026`: rewritten. Times now come from TransLink's live
+  holiday service page (the Dec 17 release had three different New Year's Eve last trains). Added Dec 28, first and last trains for every
+  day, elevator closures for strollers and fares for kids. A dated correction note is at the bottom.
+- **New optional story fields** (`build.py`, `news_hub.py`): `answer` (short box above the photo), `image_size` (width, height),
+  a size on an `img` block, and `lead_on` (dates on which a story leads the news hub; after them the newest story leads again).
+  Writers should not use `lead_on` unless Anuj asks.
+- **Images:** `images/news/` (our own drawings, no TransLink logo or map). The script that draws them is in the project files,
+  `translink-holiday-graphic/make_graphic.py`.
+- **Links to it:** home page "Start here" (gone after Jan 1), This week, the Christmas markets guide FAQ, and five holiday outing stories.
+- **After Jan 1, 2027:** the story shows "This ended" by itself. Don't change its address.
+
 ## 2026-12-22 (morning): News hub lead is always the newest story; QA no longer blocks news on other pages
 
 Anuj, 7:24 AM: "Headlines are 3 days old." The hub's lead was pinned by the `lead` slug in `news_this_week.json`

@@ -2838,67 +2838,172 @@ NEWS.extend(_SPEC.ITEMS)
 
 # Dec 22, 2026 (Claude, website-designer channel, at Anuj's request for same-day news): three holiday-week stories.
 NEWS.append({'slug': 'translink-holiday-service-christmas-new-years-eve-2026',
- 'title': 'TransLink holiday schedule 2026: Christmas Day service and free rides on New Year\'s Eve',
- 'summary': 'How buses, SkyTrain, SeaBus and West Coast Express run on Dec. 24, 25, 26 and 31 and Jan. 1, plus free transit from 5 p.m. New Year\'s Eve to 5 a.m.',
+ 'title': 'TransLink holiday schedule 2026: Christmas Day, Boxing Day and New Year\'s Eve last trains',
+ 'summary': 'SkyTrain, bus, SeaBus and West Coast Express hours for Dec. 24 to Jan. 1: the last train each night, free rides on New Year\'s Eve, and stations with no elevator.',
  'date': '2026-12-22',
  'date_label': 'December 22, 2026',
- 'read': '3 min read',
+ 'read': '5 min read',
  'published': '2026-12-22T07:20:00-07:00',
+ 'updated': '2026-12-23T20:33:00-07:00',
+ 'updated_label': 'December 23, 2026, 8:33 p.m.',
  'topic': 'Things to do',
  'ends': '2027-01-01',
- 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Mother_and_daughter_standing_near_window_at_Christmas_time._(51749209306).jpg?width=1600',
- 'image_alt': 'A mother and her young daughter by a window at Christmas time',
- 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mother_and_daughter_standing_near_window_at_Christmas_time._(51749209306).jpg" rel="noopener">Nenad Stojkovic</a>, <a '
-           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (a family photo, not a TransLink photo)',
+ 'lead_on': ['2026-12-23', '2026-12-24', '2026-12-25', '2026-12-30', '2026-12-31'],
+ 'image': '/images/news/translink-holiday-schedule-2026.jpg',
+ 'image_size': (1600, 900),
+ 'image_alt': 'Illustration of a train crossing a snowy Vancouver scene with the words: TransLink holiday schedule 2026, Christmas Eve to New Year\'s Day, free from 5 p.m. New Year\'s Eve to 5 a.m.',
+ 'credit': 'Illustration: Nurtured by Aanchal',
+ 'answer': '<strong>Yes, transit runs every day of the holidays.</strong> Christmas Day and New Year\'s Day use the Sunday/holiday schedule, Boxing Day uses Saturday, and December 24, 28 and 31 use '
+           'weekday. On <strong>Christmas Day the last SkyTrain from Waterfront to King George is at 12:16 a.m. and the last SeaBus is at 11:22 p.m.</strong> Transit is <strong>free from 5 p.m. '
+           'New Year\'s Eve to 5 a.m. New Year\'s Day</strong>.',
  'blocks': [('p',
-             'Transit in Metro Vancouver runs on a Sunday schedule on Christmas Day, a Saturday schedule on Boxing Day, and it is <strong>free from 5 p.m. on New Year\'s Eve to 5 a.m. on '
-             'New Year\'s Day</strong>. West Coast Express does not run on December 25, December 26 or January 1. Here is each day, from <a href="https://www.translink.ca/holidayservice" '
-             'rel="noopener">TransLink\'s holiday service page</a>, read on December 22.'),
-            ('h', 'Holiday transit schedule, day by day'),
+             '<strong>Jump to:</strong> <a href="#holiday-schedule-at-a-glance">At a glance</a> · <a href="#last-skytrain-and-seabus-each-night">Last trains</a> · '
+             '<a href="#christmas-eve-thursday-december-24">Christmas Eve</a> · <a href="#christmas-day-friday-december-25">Christmas Day</a> · <a href="#boxing-day-saturday-december-26">Boxing Day</a> · '
+             '<a href="#new-years-eve-free-transit-thursday-december-31">New Year\'s Eve</a> · <a href="#with-a-stroller-stations-with-no-elevator-right-now">Strollers and elevators</a> · '
+             '<a href="#fares-and-kids">Fares and kids</a>'),
+            ('h', 'Holiday schedule at a glance'),
+            ('img', '/images/news/translink-holiday-schedule-2026-day-by-day.webp',
+             'TransLink holiday schedule 2026, day by day. December 24: weekday schedule, last SkyTrain to King George 1:16 a.m., last SeaBus 1:22 a.m. December 25: Sunday/holiday schedule, 12:16 a.m. and '
+             '11:22 p.m. December 26: Saturday schedule, 1:16 a.m. and 1:22 a.m. December 28: weekday schedule, 1:16 a.m. and 1:22 a.m. December 31: weekday schedule with later service, 2:16 a.m. and '
+             '2:22 a.m., free from 5 p.m. January 1: Sunday/holiday schedule, 12:16 a.m. and 11:22 p.m.', (1080, 1350)),
             ('table',
-             ['Day', 'Buses and SeaBus', 'SkyTrain', 'West Coast Express'],
-             [['Thu, Dec. 24', 'Regular weekday', 'Weekday, with less rush-hour service', 'Weekday, with early trains home'],
-              ['Fri, Dec. 25', 'Sunday/holiday (no Bowen Island buses)', 'Sunday/holiday, reduced on Expo and Millennium lines', 'No service'],
-              ['Sat, Dec. 26', 'Saturday', 'Saturday', 'No service'],
-              ['Thu, Dec. 31', 'Extended weekday, 63 extra buses', 'Extended weekday, last trains about an hour later', 'Weekday; 5:30 and 6:20 p.m. trains free'],
-              ['Fri, Jan. 1', 'Sunday/holiday', 'Sunday/holiday, reduced on Expo and Millennium lines', 'No service']],
-             'Source: TransLink holiday service page and its December 17, 2026 release'),
+             ['Day', 'Bus and SeaBus', 'SkyTrain', 'West Coast Express'],
+             [['<strong>Thu, Dec. 24</strong><br>Christmas Eve', 'Weekday', 'Weekday, fewer rush-hour trains', 'Runs, with early trains home'],
+              ['<strong>Fri, Dec. 25</strong><br>Christmas Day', 'Sunday/holiday. No Bowen Island buses', 'Sunday/holiday, fewer Expo and Millennium trains', 'No service'],
+              ['<strong>Sat, Dec. 26</strong><br>Boxing Day', 'Saturday', 'Saturday', 'No service'],
+              ['<strong>Mon, Dec. 28</strong><br>Boxing Day observed', 'Weekday', 'Weekday, fewer rush-hour trains', 'No service'],
+              ['<strong>Thu, Dec. 31</strong><br>New Year\'s Eve', 'Weekday, runs later. 63 extra buses', 'Weekday, last trains an hour later', 'Runs. 5:30 and 6:20 p.m. trains are free'],
+              ['<strong>Fri, Jan. 1</strong><br>New Year\'s Day', 'Sunday/holiday', 'Sunday/holiday, fewer Expo and Millennium trains', 'No service']],
+             'Holiday service by day. Source: TransLink'),
             ('p',
-             'On Christmas Eve and New Year\'s Eve, West Coast Express adds earlier trains home, leaving Waterfront at 1, 3, 4:20, 5:30 and 6:20 p.m. The Canada Line runs its regular '
-             'Sunday service on Christmas Day and New Year\'s Day.'),
-            ('h', 'Free transit on New Year\'s Eve'),
+             'From <a href="https://www.translink.ca/schedules-and-maps/service-changes" rel="noopener">TransLink\'s holiday service page</a>, read again on the evening of December 23. December 27, 29 and 30 '
+             'have no holiday changes listed.'),
+            ('h', 'Last SkyTrain and SeaBus each night'),
+            ('p', 'These are the last departures. Times after midnight belong to the night before, so "Christmas Day, 12:16 a.m." means 16 minutes after Christmas Day ends.'),
+            ('table',
+             ['Last trip leaving', 'Dec. 25 and Jan. 1', 'Dec. 26', 'Dec. 24 and 28', 'Dec. 31'],
+             [['Waterfront to <strong>King George</strong>', '12:16 a.m.', '1:16 a.m.', '1:16 a.m.', '<strong>2:16 a.m.</strong>'],
+              ['Waterfront to <strong>Production Way</strong>', '11:43 p.m.', '12:43 a.m.', '12:39 a.m.', '<strong>1:52 a.m.</strong>*'],
+              ['Waterfront to <strong>Lougheed</strong>', '12:11 a.m.', '1:12 a.m.', '1:11 a.m.', '<strong>2:11 a.m.</strong>'],
+              ['VCC-Clark to <strong>Lafarge Lake-Douglas</strong>', '12:22 a.m.', '1:22 a.m.', '1:22 a.m.', '<strong>2:24 a.m.</strong>*'],
+              ['Waterfront to <strong>YVR-Airport</strong>', '1:08 a.m.', '1:08 a.m.', '1:08 a.m.', '<strong>2:08 a.m.</strong>*'],
+              ['Waterfront to <strong>Richmond-Brighouse</strong>', '1:15 a.m.', '1:15 a.m.', '1:15 a.m.', '<strong>2:15 a.m.</strong>'],
+              ['SeaBus to <strong>Lonsdale Quay</strong>', '11:22 p.m.', '1:22 a.m.', '1:22 a.m.', '<strong>2:22 a.m.</strong>']],
+             'Last departures by day. Source: TransLink SkyTrain, SeaBus and holiday service pages'),
             ('p',
-             'TransLink and ICBC are making every bus, SkyTrain, SeaBus and West Coast Express trip free from <strong>5 p.m. Thursday, December 31 to 5 a.m. Friday, January 1</strong>, '
-             'according to <a href="https://www.translink.ca/news/2026/december/translink%20offers%20free%20transit%20and%20extra%20service%20this%20new%20years%20eve" rel="noopener">'
-             'TransLink\'s December 17 release</a>. Fare gates stay open, so you don\'t need to tap a Compass card or your phone.'),
+             '<strong>*TransLink has posted two versions of these New Year\'s Eve times.</strong> The table uses its holiday service page. Its December 17 release has earlier ones: 1:40 a.m. to Production Way, '
+             '2:05 a.m. to YVR and 2:22 a.m. to Lafarge Lake. Plan for the earlier time and you are safe either way.'),
+            ('p', '<strong>Coming back downtown?</strong> Those last trains leave earlier:'),
+            ('table',
+             ['Last trip to downtown', 'Dec. 25 and Jan. 1', 'Dec. 26', 'Dec. 24 and 28'],
+             [['King George to Waterfront', '11:38 p.m.', '12:38 a.m.', '12:38 a.m.'],
+              ['Production Way to Waterfront', '11:44 p.m.', '12:31 a.m.', '12:30 a.m.'],
+              ['Lafarge Lake-Douglas to VCC-Clark', '11:58 p.m.', '12:58 a.m.', '1:00 a.m.'],
+              ['YVR-Airport to Waterfront', '12:54 a.m.', '12:54 a.m.', '12:54 a.m.'],
+              ['Richmond-Brighouse to Waterfront', '12:46 a.m.', '12:46 a.m.', '12:46 a.m.'],
+              ['SeaBus from Lonsdale Quay', '11:00 p.m.', '1:00 a.m.', '1:00 a.m.']],
+             'Last departures toward downtown by day. Source: TransLink SkyTrain and SeaBus schedules'),
             ('p',
-             'Last SkyTrains from Waterfront that night leave at 2:16 a.m. to King George, 2:11 a.m. to Lougheed, 1:40 a.m. to Production Way-University, 2:05 a.m. to YVR-Airport and 2:15 a.m. '
-             'to Richmond-Brighouse. The last SeaBus leaves Waterfront at 2:22 a.m., and NightBus keeps running after SkyTrain stops.'),
-            ('h', 'If you are going out with kids'),
+             'For New Year\'s Eve, TransLink has only published one return time: the last train from Lafarge Lake-Douglas to VCC-Clark, at 1:59 a.m. (1:58 in the release). The times for the other days come from '
+             'TransLink\'s regular <a href="https://www.translink.ca/schedules-and-maps/skytrain" rel="noopener">SkyTrain</a> and <a href="https://www.translink.ca/schedules-and-maps/seabus" rel="noopener">SeaBus</a> '
+             'timetables for that type of day. TransLink calls its SkyTrain times estimates, so leave a train or two of cushion.'),
+            ('h', 'Christmas Eve: Thursday, December 24'),
             ('p',
-             '• <strong>Early fireworks or a family countdown?</strong> Free rides start at 5 p.m., so an early evening out costs nothing to get there.<br>'
-             '• <strong>Lost a mitten or a stroller toy?</strong> TransLink\'s Lost Property Office closes at 2 p.m. on December 24 and 31, and it is closed December 25, 26 and January 1.<br>'
-             '• <strong>Check before you leave</strong> with TransLink\'s Transit Alerts, or call Customer Information at 604-953-3333.'),
+             '• <strong>Buses and SeaBus:</strong> regular weekday schedule.<br>'
+             '• <strong>SkyTrain:</strong> weekday schedule with fewer trains at rush hour. First train from Waterfront to King George is at 5:29 a.m.<br>'
+             '• <strong>West Coast Express:</strong> trains leave Waterfront earlier, at 1, 3, 4:20, 5:30 and 6:20 p.m. Morning trains don\'t change.<br>'
+             '• <strong>Lost something?</strong> The Lost Property Office and Customer Service Centre close at 2 p.m. on December 24 and 31, and both are closed December 25, 26, 28 and January 1.'),
+            ('h', 'Christmas Day: Friday, December 25'),
             ('p',
-             'Planning a swim or a skate instead? Our <a href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">pools and rinks holiday hours</a> list what is open on '
-             'Christmas Day.'),
+             '• <strong>Buses:</strong> Sunday/holiday schedule. Bowen Island buses don\'t run.<br>'
+             '• <strong>SkyTrain:</strong> trains start later. The first one from Waterfront to King George is at 7:48 a.m., and to Production Way at 7:44 a.m. The Expo and Millennium lines have fewer trains all day. '
+             'The Canada Line runs its regular Sunday service.<br>'
+             '• <strong>SeaBus:</strong> first sailing from Waterfront at 8:16 a.m. and from Lonsdale Quay at 8:02 a.m. Every 15 minutes until just after 9 p.m., then every 30 minutes.<br>'
+             '• <strong>West Coast Express:</strong> no service.<br>'
+             '• <strong>Heading to the airport early?</strong> Before 7:30 a.m. the Cordova Street entrance at Waterfront is closed. Use the one on Granville at Hastings for the Canada Line.'),
+            ('h', 'Boxing Day: Saturday, December 26'),
+            ('p',
+             '• <strong>Buses, SkyTrain and SeaBus:</strong> Saturday schedule. First train from Waterfront to King George is at 6:47 a.m., and the first SeaBus from Waterfront is at 6:16 a.m.<br>'
+             '• <strong>West Coast Express:</strong> no service.'),
+            ('h', 'Boxing Day observed: Monday, December 28'),
+            ('p',
+             'This is the day that catches people out. Buses, SkyTrain and SeaBus run like a normal weekday, with fewer SkyTrains at rush hour, but <strong>West Coast Express does not run</strong>. TransLink warns '
+             'that some online trip planners may still show trains that day.'),
+            ('h', 'New Year\'s Eve free transit: Thursday, December 31'),
+            ('p',
+             'TransLink and ICBC are making bus, SkyTrain, SeaBus and West Coast Express trips <strong>free from 5 p.m. to 5 a.m.</strong>, according to '
+             '<a href="https://www.translink.ca/news/2026/december/translink%20offers%20free%20transit%20and%20extra%20service%20this%20new%20years%20eve" rel="noopener">TransLink\'s December 17 release</a>.'),
+            ('p',
+             '• <strong>No tapping.</strong> Fare gates stay open. If you tapped in before 5 p.m., tap out so you\'re charged the right fare.<br>'
+             '• <strong>Not everything runs until 5 a.m.</strong> SkyTrain and SeaBus stop a little after 2 a.m. (see the last trains above). NightBus carries on in Vancouver, Richmond, North Vancouver, Burnaby, '
+             'Coquitlam, Port Moody, New Westminster and Surrey.<br>'
+             '• <strong>25 bus routes run later:</strong> R1, R2, R4, 99, 100, 106, 128, 130, 151, 188, 209, 230, 236, 319, 320, 321, 351, 401, 408, 410, 501, 502, 555, 601 and 701.<br>'
+             '• <strong>SeaBus:</strong> every 15 minutes until 1:22 a.m., then every 30 minutes until 2:22 a.m.<br>'
+             '• <strong>West Coast Express:</strong> leaves Waterfront at 1, 3, 4:20, 5:30 and 6:20 p.m. The last two are free.'),
+            ('h', 'New Year\'s Day: Friday, January 1'),
+            ('p',
+             'Same as Christmas Day: Sunday/holiday schedule, with fewer trains on the Expo and Millennium lines, the first SkyTrain from Waterfront to King George at 7:48 a.m., and no West Coast Express. Rides '
+             'are free until 5 a.m., then regular fares are back.'),
+            ('h', 'With a stroller: stations with no elevator right now'),
+            ('p',
+             'Several SkyTrain elevators are out over the holidays, some until spring. If you have a stroller, these are the ones to plan around, from <a href="https://www.translink.ca/alerts" rel="noopener">'
+             'TransLink\'s alerts</a> on the evening of December 23:'),
+            ('table',
+             ['Station', 'What is out', 'What to do'],
+             [['<strong>Burrard</strong>', 'Elevator closed until spring 2027', 'Use Granville Station, a short walk along Dunsmuir'],
+              ['<strong>Patterson</strong>', 'Elevator closed until spring 2027', 'Use Metrotown'],
+              ['<strong>29th Avenue</strong>', 'Elevator closed until spring 2027', 'Use Joyce-Collingwood'],
+              ['<strong>Oakridge-41st</strong>', 'Street elevator out until further notice', 'Use King Edward or Langara-49th'],
+              ['<strong>King George</strong>', 'Platform 1 elevator closed until spring 2027', 'Use Platform 2, or get off at Surrey Central and take the R1'],
+              ['<strong>Production Way</strong>', 'Elevator to the platform out since December 23', 'Check alerts before you go'],
+              ['<strong>Commercial-Broadway</strong>', 'Expo Line platform 5 elevator out December 24, 8 a.m. to 4 p.m.', 'Go after 4 p.m. if you can']],
+             'SkyTrain stations with elevators out. Source: TransLink alerts, December 23, 2026'),
+            ('p',
+             'On the bus, a stroller can be up to 61 cm by 122 cm (24 by 48 inches). Ask the driver for the ramp, hold on to the stroller and keep the brakes on, says '
+             '<a href="https://www.translink.ca/rider-guide/etiquette-on-transit" rel="noopener">TransLink</a>.'),
+            ('h', 'Fares and kids'),
+            ('p',
+             '• <strong>Kids 12 and under ride free</strong> every day, on every TransLink service.<br>'
+             '• <strong>Teens 13 to 18</strong> pay the lower concession fare with ID. Tapping a bank card always charges the adult fare, so give them a concession Compass Card.<br>'
+             '• <strong>One-zone fare all day</strong> on December 25, 26 and January 1, however far you go. December 24, 28 and 31 run on weekday schedules, so regular daytime zones apply.<br>'
+             '• <strong>From the airport,</strong> some fares starting at YVR cost $6.50 more.<br>'
+             '• <strong>A little fun for the ride:</strong> TransLink\'s Reindeer Buses, with antlers and red noses, are out in December. Look for the reindeer icon in the Transit app.'),
+            ('p',
+             '<strong>Going somewhere?</strong> See <a href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">pools and rinks open over the holidays</a>, '
+             '<a href="/news/christmas-markets-vancouver-2026-lower-mainland-guide/">Christmas markets and lights</a>, the <a href="/news/robson-square-ice-rink-free-skating-2026/">free rink at Robson Square</a> and '
+             '<a href="/news/library-holiday-hours-metro-vancouver-christmas-2026/">library holiday hours</a>. Before you leave, check TransLink\'s alerts or call 604-953-3333.'),
             ('think',
-             'Free transit on New Year\'s Eve is the easiest win for families: no parking, no tapping kids through the gates, and nobody has to stay sober to drive. If your little ones '
-             'only make it to 9 p.m., the early start at 5 p.m. still covers you.'),
+             'Free transit on New Year\'s Eve is the easiest win for families: no parking, and no tapping kids through the gates. If your little ones only make it to 9 p.m., the 5 p.m. start still covers you both ways.'),
+            ('h', 'Questions people ask'),
             ('faq',
-             [('Is transit running on Christmas Day in Vancouver?',
-               'Yes. Buses, SkyTrain and SeaBus run on a Sunday/holiday schedule on December 25, 2026. West Coast Express does not run.'),
-              ('Is transit free on New Year\'s Eve 2026 in Metro Vancouver?',
-               'Yes. TransLink and ICBC are offering free transit from 5 p.m. on December 31, 2026 to 5 a.m. on January 1, 2027, on buses, SkyTrain, SeaBus and West Coast Express.'),
+             [('Is SkyTrain running on Christmas Day 2026?',
+               'Yes. SkyTrain runs on a Sunday/holiday schedule on December 25, 2026, with fewer trains on the Expo and Millennium lines. The first train from Waterfront to King George is at 7:48 a.m. and the last is at 12:16 a.m.'),
+              ('What time is the last SeaBus on Christmas Day?',
+               'The last SeaBus on the Sunday/holiday schedule leaves Waterfront at 11:22 p.m. and Lonsdale Quay at 11 p.m.'),
+              ('Is transit free on Christmas Day in Vancouver?',
+               'No. Regular fares apply on Christmas Day, but one zone covers any distance, and kids 12 and under ride free. Free transit is only on New Year\'s Eve, from 5 p.m. to 5 a.m.'),
+              ('What schedule do buses run on Boxing Day 2026?',
+               'Saturday, December 26 is a Saturday schedule for buses, SkyTrain and SeaBus. Monday, December 28 is a regular weekday schedule.'),
+              ('What time is free transit on New Year\'s Eve 2026?',
+               'From 5 p.m. on Thursday, December 31, 2026 to 5 a.m. on Friday, January 1, 2027, on buses, SkyTrain, SeaBus and West Coast Express.'),
               ('What time is the last SkyTrain on New Year\'s Eve 2026?',
-               'From Waterfront, the last trains leave at 2:16 a.m. to King George and 2:11 a.m. to Lougheed, according to TransLink.'),
-              ('Does West Coast Express run on Boxing Day?',
-               'No. West Coast Express does not run on December 25, December 26 or January 1.')]),
+               'From Waterfront, the last trains leave at 2:16 a.m. to King George, 2:11 a.m. to Lougheed and 2:15 a.m. to Richmond-Brighouse, about an hour later than usual.'),
+              ('Does West Coast Express run on December 28?',
+               'No. West Coast Express does not run on December 25, 26, 28 or January 1. TransLink says some trip planners may wrongly show trains on December 28.')]),
+            ('p',
+             '<small><strong>Correction, December 23:</strong> the first version of this story used only the last-train times in TransLink\'s December 17 release. It now uses TransLink\'s holiday service page, and adds '
+             'December 28, daily first and last trains, and elevator closures.</small>'),
             ('ask', 'Heading out on New Year\'s Eve with the kids?', 'Tell me where you are going, and I\'ll add the family-friendly spots to our list.')],
- 'sources': [('TransLink: Holiday service', 'https://www.translink.ca/holidayservice'),
+ 'sources': [('TransLink: Service changes and holiday service', 'https://www.translink.ca/schedules-and-maps/service-changes'),
              ('TransLink, December 17, 2026: TransLink offers free transit and extra service this New Year\'s Eve',
               'https://www.translink.ca/news/2026/december/translink%20offers%20free%20transit%20and%20extra%20service%20this%20new%20years%20eve'),
-             ('TransLink: Holiday guide', 'https://www.translink.ca/rider-guide/holiday-guide')]})
+             ('TransLink: SkyTrain schedules', 'https://www.translink.ca/schedules-and-maps/skytrain'),
+             ('TransLink: SeaBus schedules', 'https://www.translink.ca/schedules-and-maps/seabus'),
+             ('TransLink: Alerts and advisories', 'https://www.translink.ca/alerts'),
+             ('The Buzzer (TransLink): How to ride transit free on New Year\'s Eve', 'https://buzzer.translink.ca/2026/12/how-to-ride-transit-free-on-new-years-eve'),
+             ('TransLink: Holiday guide', 'https://www.translink.ca/rider-guide/holiday-guide'),
+             ('TransLink: Transit for new riders (fares)', 'https://www.translink.ca/rider-guide/transit-for-new-riders/english'),
+             ('TransLink: Etiquette on transit (strollers)', 'https://www.translink.ca/rider-guide/etiquette-on-transit')]})
 
 NEWS.append({'slug': 'sprayway-de-icer-recall-canada-child-resistant-packaging',
  'title': 'Recall: Sprayway De-Icer (SW-758) in Canada, no child-resistant packaging',
@@ -3127,3 +3232,12 @@ NEWS.append({'slug': 'norad-santa-tracker-2026-how-to-track-santa-with-kids',
                'Yes. NORAD Santa Tracker is free on Google Play and the App Store, linked from noradsanta.org.')]),
             ('ask', 'How does your family do Christmas Eve?', 'Tell me your favourite little tradition, and I\'ll share the best ones.')],
  'sources': [('NORAD Tracks Santa (official website)', 'https://www.noradsanta.org/')]})
+
+# Dec 23, 2026 (Claude, website-designer channel): holiday outing stories point to the transit schedule (above "What I think" or the questions).
+_TRANSIT_LINK = ('p', '<strong>Getting there by transit?</strong> Our <a href="/news/translink-holiday-service-christmas-new-years-eve-2026/">TransLink holiday schedule</a> has the last SkyTrain and SeaBus for each '
+                      'day from December 24 to January 1, plus stations with no elevator.')
+for _n in NEWS:
+    if _n['slug'] in ('pools-rinks-open-christmas-new-years-metro-vancouver-2026', 'library-holiday-hours-metro-vancouver-christmas-2026', 'robson-square-ice-rink-free-skating-2026',
+                      'surrey-civic-plaza-free-outdoor-skating-2026', 'langley-christmas-village-free-family-market-2026') and _TRANSIT_LINK not in _n['blocks']:
+        _k = next((i for i, b in enumerate(_n['blocks']) if b[0] in ('think', 'faq', 'ask')), len(_n['blocks']))
+        _n['blocks'] = list(_n['blocks'][:_k]) + [_TRANSIT_LINK] + list(_n['blocks'][_k:])

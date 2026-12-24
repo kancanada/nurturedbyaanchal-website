@@ -19,6 +19,14 @@ def reel_wall(IG):
     return cards
 
 
+def _holiday_li():
+    """Holiday week only: the transit schedule in Start here. Gone on the first build after Jan 1, 2027."""
+    from datetime import datetime, timedelta, timezone
+    if str(datetime.now(timezone(timedelta(hours=-7))).date()) > "2027-01-01":
+        return ""
+    return '<li><a href="/news/translink-holiday-service-christmas-new-years-eve-2026/"><strong>TransLink holiday schedule</strong><span>Last trains each day and free New Year\'s Eve rides</span></a></li>'
+
+
 def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
     rec = "".join(
         f'<a class="r-card" href="/recipes/{r["slug"]}/"><img src="{r["image"]}" alt="{html.escape(r["title"])}" loading="lazy"><span class="r-meta">{r["prep"] + r["cook"]} min · {html.escape(r.get("cat",""))}</span><h3>{html.escape(r["title"])}</h3></a>'
@@ -47,6 +55,7 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
 <nav class="start-here" aria-label="Start here">
   <div class="wrap"><p class="start-h">Start here</p>
     <ul>
+      {_holiday_li()}
       <li><a href="/schools/"><strong>B.C. school rankings</strong><span>Your catchment school and good schools near you</span></a></li>
       <li><a href="/childcare/"><strong>Child care finder</strong><span>Daycares and $10 a Day centres near you</span></a></li>
       <li><a href="/news/recalls/"><strong>Recalls</strong><span>Baby, kids' and food recalls in Canada</span></a></li>
