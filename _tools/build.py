@@ -682,7 +682,7 @@ def render_blocks(blocks):
         elif kind == "yt":
             out.append(f'<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{val}" title="{html.escape(b[2])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="credit">{b[2]}</p>')
         elif kind == "img":
-            out.append(f'<figure class="post-img"><img src="{val}" alt="{html.escape(b[2] or img_alt(val))}"{f' width="{b[3][0]}" height="{b[3][1]}"' if len(b) > 3 else ""} loading="lazy"></figure>')
+            out.append(f'<figure class="post-img"><img src="{val}" alt="{html.escape(b[2] or img_alt(val))}"{f' width="{b[3][0]}" height="{b[3][1]}" style="width:100%;height:auto"' if len(b) > 3 else ""} loading="lazy"></figure>')
         elif kind == "ig":
             out.append(ig_embed(val, html.escape(b[2])))
         elif kind == "table":
@@ -896,7 +896,7 @@ for n in NEWS_ITEMS:
           + header("/news/") + page_title(html.escape(n["title"]), html.escape(n["summary"])).replace('class="page-title"','class="page-title post-title"').replace('<h1>', news_crumb(news_topic(n)) + '<h1>', 1)
           + f"""<section><div class="wrap prose post">
     {_NX.ended_html(n)}{byline(n, n.get("read","4 min read"))}{_NX.author_note(n)}{f'<div class="short-answer"><p>{n["answer"]}</p></div>' if n.get("answer") else ""}
-    <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"{f' width="{n["image_size"][0]}" height="{n["image_size"][1]}"' if n.get("image_size") else ""}><figcaption class="credit">{n["credit"]}</figcaption></figure>
+    <figure class="post-img"><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"{f' width="{n["image_size"][0]}" height="{n["image_size"][1]}" style="width:100%;height:auto"' if n.get("image_size") else ""}><figcaption class="credit">{n["credit"]}</figcaption></figure>
     {render_blocks(n["blocks"])}
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
     <p><small>This is a summary in my own words of reporting by the outlets above. Check the original sources and official notices for full details. Nothing here is legal, financial or medical advice. <a href="/news/how-we-report/">How we report</a>.</small></p>
