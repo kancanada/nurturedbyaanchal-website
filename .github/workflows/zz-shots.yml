@@ -16,7 +16,7 @@ jobs:
       - run: pip install pillow playwright
       - run: |
           set +e
-          P="/blog/best-areas-to-live-metro-vancouver-elementary-schools/ /blog/best-vancouver-neighbourhoods-elementary-schools/ /news/best-school-districts-bc-2026-ranked-fsa/ /schools/ /schools/vancouver/ /schools/vancouver/kitsilano/ /schools/burnaby/ /blog/"
+          P="/blog/best-areas-to-live-metro-vancouver-elementary-schools/ /blog/best-vancouver-neighbourhoods-elementary-schools/ /news/best-school-districts-bc-2026-ranked-fsa/ /schools/vancouver/marpole/ /schools/richmond/"
           mkdir -p shots
           python3 _tools/qa.py $P > shots/qa.txt 2>&1
           python3 -m http.server 8801 >/dev/null 2>&1 &
@@ -24,7 +24,7 @@ jobs:
           python3 - <<'PY'
           import os
           from playwright.sync_api import sync_playwright
-          P={'areas':'/blog/best-areas-to-live-metro-vancouver-elementary-schools/','hoods':'/blog/best-vancouver-neighbourhoods-elementary-schools/','districts':'/news/best-school-districts-bc-2026-ranked-fsa/','blog':'/blog/'}
+          P={'areas':'/blog/best-areas-to-live-metro-vancouver-elementary-schools/','hoods':'/blog/best-vancouver-neighbourhoods-elementary-schools/'}
           with sync_playwright() as p:
               b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
               for w in (390,1280):
@@ -40,3 +40,4 @@ jobs:
           PY
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add shots; git commit -qm "Draft screenshots"; git push
+# run 2
