@@ -3267,9 +3267,9 @@ NEWS.append({'slug': 'panda-mart-baby-toys-xylophone-recall-choking-cut-risk',
  'read': '3 min read',
  'published': '2026-12-25T15:40:00-07:00',
  'topic': 'Recalls',
- 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Toy_xylophone.jpg?width=1600',
- 'image_alt': 'A wooden toy xylophone with coloured bars and a wooden mallet',
- 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Toy_xylophone.jpg" rel="noopener">Frédérique Voisin-Demery</a>, <a '
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Children_engage_in_creative_play_with_colorful_materials_in_a_vibrant_learning_environment.jpg?width=1600',
+ 'image_alt': 'Young children playing with modelling clay at small classroom tables',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Children_engage_in_creative_play_with_colorful_materials_in_a_vibrant_learning_environment.jpg" rel="noopener">Shixart1985</a>, <a '
            'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (not the recalled toy)',
  'blocks': [('p',
              'If a pink toy xylophone from Panda Mart came out of the wrapping paper this morning, check it before your little one plays with it. On December 24, '
@@ -3294,7 +3294,7 @@ NEWS.append({'slug': 'panda-mart-baby-toys-xylophone-recall-choking-cut-risk',
             ('p',
              'If you have already thrown out the box, compare the toy with the photos of the product and packaging in the '
              '<a href="https://recalls-rappels.canada.ca/en/alert-recall/baby-toys-xylophone-recalled-due-choking-and-laceration-hazards" rel="noopener">Health Canada notice</a>. '
-             'The photo at the top of this story is a different, wooden xylophone, not the recalled toy.'),
+             'The photo at the top of this story shows children at play, not the recalled toy.'),
             ('h', 'What to do if you have one'),
             ('p',
              '• <strong>Take it away from your child now</strong> and put it somewhere they can\'t reach.<br>'
