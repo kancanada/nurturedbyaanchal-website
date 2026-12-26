@@ -22,7 +22,7 @@ Newest entries go at the top.
 
 ---
 
-## 2026-12-24: School posts from parents' searches (waiting for Anuj's yes to publish)
+## 2026-12-26: School posts from parents' searches (Anuj: "Publish both", Dec 26)
 
 Anuj: "There are some good ones like best BC school districts and areas to live in with best schools. I think we should do some blogs on
 those and then link them back to our school search school section."
