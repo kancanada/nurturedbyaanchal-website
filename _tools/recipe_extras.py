@@ -1092,3 +1092,30 @@ EXTRAS.update({'nankhatai-recipe-eggless-indian-cookies-ghee-kids': {'name': 'na
               'Indian Healthy Recipes bakes them in a heavy pan or pressure cooker on a layer of salt, covered, on low heat, checking after 10 minutes. Expect them to brown less evenly.'),
              ('How long do nankhatai keep?',
               'Cool them completely and keep them in an airtight jar at room temperature for 2 to 3 weeks, as Indian Healthy Recipes and Ruchi\'s Kitchen advise.')]}})
+EXTRAS.update({'chana-masala-recipe-mild-toddlers-instant-pot-stovetop': {'name': 'chana masala',
+    'about': 'Chana masala is a North Indian curry of white chickpeas (kabuli chana) simmered in an onion, ginger, garlic and fresh tomato masala with coriander, cumin and garam masala. '
+             'Amchur (dry mango powder) gives it a gentle tang and kasuri methi a savoury finish.',
+    'subs': [],
+    'tips': ['Soak the chickpeas for at least 8 hours. They roughly double in size, so use a big bowl.',
+             'Check one chickpea before you make the masala: it should squash easily between your thumb and finger with no chalky centre. If not, cook it 5 minutes more.',
+             'Keep the chickpea cooking water. It is starchy and thickens the gravy far better than plain water.',
+             'Cook the onion until it is truly golden, 8 to 10 minutes. Pale onion is the usual reason a chana masala tastes flat.',
+             'Mash a spoonful of chickpeas against the side of the pot while it simmers. It thickens the gravy without any cream.'],
+    'faqs': [('Can toddlers eat chana masala?',
+              'Yes, as long as it is mild and the chickpeas are soft and mashed. This recipe spoons out the kids\' portion before the chilli goes in. HealthLinkBC says round, firm foods '
+              'should be chopped completely for children under 4, so mash or flatten each chickpea for little ones and sit with them while they eat.'),
+             ('Can I use canned chickpeas?',
+              'Yes. Swasthi and Ministry of Curry both use two 15 oz (about 400 mL) cans in place of 1 cup of dried chickpeas. Rinse them, skip the soaking and pressure cooking, and simmer '
+              'them in the masala with about 1½ cups of water for 15 minutes.'),
+             ('Why are my chickpeas still hard?',
+              'Usually they are old or were not soaked long enough. Ministry of Curry notes older chickpeas can need 5 to 10 minutes more in the Instant Pot, and Swasthi suggests using '
+              'chickpeas less than 12 months old.'),
+             ('How do I cook chana masala without a pressure cooker?',
+              'Swasthi soaks the chickpeas overnight with a little baking soda, then boils them in about 3 cups of water for 45 minutes to an hour, until soft, before they go into the masala.'),
+             ('Why add a tea bag to chana masala?',
+              'Only for colour. Veg Recipes of India adds a black tea bag (or dried amla) while the chickpeas cook, which turns them the dark brown of restaurant chole. Take it out before '
+              'you add the chickpeas to the masala. Leave it out if you prefer.'),
+             ('Why is my chana masala watery?',
+              'Simmer it uncovered for 5 to 10 minutes more and mash a few chickpeas into the gravy. Cook with Manali gave the same fix to a reader whose version came out thin.'),
+             ('Does chana masala freeze well?',
+              'Yes. Cook with Manali freezes it for up to 2 months. Cool it, freeze it in portions, and thaw it in the fridge overnight before reheating with a splash of water.')]}})

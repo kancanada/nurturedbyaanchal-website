@@ -2673,7 +2673,7 @@ NEWS.append({
  'slug': 'things-to-do-in-vancouver-this-weekend-december-25-27-2026',
  'title': 'Things to do in Vancouver this weekend with kids: Christmas Day to December 27, 2026',
  'summary': 'What is open on Christmas Day and Boxing Day weekend in Vancouver with kids: free skating and lights on Dec 25, then light shows, a free village and Science World magic.',
- 'date': '2026-12-24', 'date_label': 'December 24, 2026', 'published': '2026-12-24T06:20:00-08:00', 'read': '5 min read',
+ 'date': '2026-12-24', 'date_label': 'December 24, 2026', 'published': '2026-12-24T06:20:00-07:00', 'read': '5 min read',
  'layout': 'guide', 'guide': 'guide_weekend_20261225',
  'image': _WK1225.HERO[0], 'image_alt': 'Lit arches along the path and coloured lights reflected in Lafarge Lake at night, Coquitlam',
  'credit': _WK1225.HERO[1],
@@ -3257,3 +3257,131 @@ for _n in NEWS:
                       'surrey-civic-plaza-free-outdoor-skating-2026', 'langley-christmas-village-free-family-market-2026') and _TRANSIT_LINK not in _n['blocks']:
         _k = next((i for i, b in enumerate(_n['blocks']) if b[0] in ('think', 'faq', 'ask')), len(_n['blocks']))
         _n['blocks'] = list(_n['blocks'][:_k]) + [_TRANSIT_LINK] + list(_n['blocks'][_k:])
+
+# Dec 25, 2026 (Content Bot): two recall stories from Health Canada / CFIA notices dated Dec 24.
+NEWS.append({'slug': 'panda-mart-baby-toys-xylophone-recall-choking-cut-risk',
+ 'title': 'Recall: Panda Mart Baby Toys Xylophone in Canada, choking and cut risk',
+ 'summary': 'Health Canada recalled a pink toy xylophone sold at Panda Mart on December 24: it can release small parts and expose sharp edges. How to spot it and get a refund.',
+ 'date': '2026-12-25',
+ 'date_label': 'December 25, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-25T15:40:00-07:00',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Toy_xylophone.jpg?width=1600',
+ 'image_alt': 'A wooden toy xylophone with coloured bars and a wooden mallet',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Toy_xylophone.jpg" rel="noopener">Frédérique Voisin-Demery</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (not the recalled toy)',
+ 'blocks': [('p',
+             'If a pink toy xylophone from Panda Mart came out of the wrapping paper this morning, check it before your little one plays with it. On December 24, '
+             '<a href="https://recalls-rappels.canada.ca/en/alert-recall/baby-toys-xylophone-recalled-due-choking-and-laceration-hazards" rel="noopener">Health Canada recalled the Baby Toys Xylophone</a>, '
+             'a toy instrument imported by Panda Mart, because it can release small parts that a child under 3 could choke on, and it can expose sharp edges that could cut.'),
+            ('p',
+             'Health Canada found the problem through its own sampling and testing program. The toy does not meet Canada\'s Toys Regulations under the Canada Consumer Product Safety Act. '
+             'As of December 21, the company had no reports of incidents or injuries in Canada.'),
+            ('h', 'How to tell if you have the recalled xylophone'),
+            ('p',
+             'The recalled toy has a pink plastic body with eight coloured metal bars on top and eight coloured piano-style keys along the front. It comes with a white plastic mallet for '
+             'striking the metal bars. Look for the item number and UPC on the packaging.'),
+            ('table',
+             ['Detail', 'Baby Toys Xylophone'],
+             [['Item number', 'X2914005'],
+              ['UPC', '1 911829 140053 (on the packaging)'],
+              ['Sold in Canada', '198, October to December 2026'],
+              ['Sold by', 'Panda Mart (importer, Toronto)'],
+              ['Made in', 'China'],
+              ['Recall number', 'RA-83155']],
+             'Source: Health Canada, December 24, 2026'),
+            ('p',
+             'If you have already thrown out the box, compare the toy with the photos of the product and packaging in the '
+             '<a href="https://recalls-rappels.canada.ca/en/alert-recall/baby-toys-xylophone-recalled-due-choking-and-laceration-hazards" rel="noopener">Health Canada notice</a>. '
+             'The photo at the top of this story is a different, wooden xylophone, not the recalled toy.'),
+            ('h', 'What to do if you have one'),
+            ('p',
+             '• <strong>Take it away from your child now</strong> and put it somewhere they can\'t reach.<br>'
+             '• <strong>Return it to Panda Mart for a refund</strong>, or throw it out. Health Canada lists Panda Mart\'s customer line as (416) 757-5557, 9 a.m. to 9 p.m. Eastern, every day, '
+             'and its email as info.p@pandamartcanada.ca.<br>'
+             '• <strong>Don\'t give it away or resell it.</strong> Recalled products can\'t be sold, given away or redistributed in Canada.<br>'
+             '• <strong>Report a problem</strong> with Health Canada\'s <a href="https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html" '
+             'rel="noopener">incident report form</a>.'),
+            ('h', 'Third Panda Mart toy recall this week'),
+            ('p',
+             'This is the third toy imported by Panda Mart that Health Canada has recalled in two days. On December 23 it recalled a Ding Da sloth plush whose eyes and nose can come off '
+             'and a Beitawanze wooden maze box that can release small parts. Our story on those <a href="/news/panda-mart-toy-recalls-ding-da-sloth-beitawanze-maze-box-choking/">two Panda Mart toy recalls</a> '
+             'has their UPCs, and our <a href="/news/recalls/">recall tracker</a> lists every recall we have covered.'),
+            ('think',
+             'Toy recalls landing on Christmas Eve are the ones we miss, because everyone is busy wrapping. If you shopped at Panda Mart for stocking stuffers, take two minutes today and '
+             'check the boxes against these three recalls. Anything with small pieces goes up on a shelf until you know.'),
+            ('faq',
+             [('Which xylophone was recalled at Panda Mart?',
+               'The Baby Toys Xylophone, item number X2914005, UPC 1 911829 140053. It has a pink plastic body, eight coloured metal bars, eight piano-style keys and a white plastic mallet. '
+               'Health Canada recalled it on December 24, 2026.'),
+              ('Why was the Baby Toys Xylophone recalled?',
+               'Health Canada says it can release small parts, a choking hazard for children under 3, and can expose sharp edges, a cut hazard. It does not meet Canada\'s Toys Regulations.'),
+              ('How do I get a refund?',
+               'Stop using the toy and return it to Panda Mart for a refund, or throw it out. Panda Mart\'s phone and email are in the Health Canada recall notice.'),
+              ('What other Panda Mart toys were recalled in December 2026?',
+               'The Ding Da Sloth Stuffed Animal Toy and the Beitawanze Maze Box, both on December 23, 2026. See our '
+               '<a href="/news/panda-mart-toy-recalls-ding-da-sloth-beitawanze-maze-box-choking/">Panda Mart toy recalls</a> story.')]),
+            ('ask', 'Found a toy that worries you?', 'Tell me what it is and where you bought it, and I\'ll check whether there is a recall.')],
+ 'sources': [('Health Canada, December 24, 2026: Baby Toys Xylophone recalled due to choking and laceration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/baby-toys-xylophone-recalled-due-choking-and-laceration-hazards'),
+             ('Health Canada, December 23, 2026: Ding Da Sloth Stuffed Animal Toy recalled due to choking hazard',
+              'https://recalls-rappels.canada.ca/en/alert-recall/ding-da-sloth-stuffed-animal-toy-recalled-due-choking-hazard'),
+             ('Health Canada, December 23, 2026: Beitawanze Maze Box recalled due to choking and laceration hazards',
+              'https://recalls-rappels.canada.ca/en/alert-recall/beitawanze-maze-box-recalled-due-choking-and-laceration-hazards'),
+             ('Health Canada: Consumer product incident report form', 'https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html')]})
+
+NEWS.append({'slug': 'terra-coffee-marshmallow-bliss-hot-chocolate-recall-bc-soy',
+ 'title': 'Recall: Terra Coffee Marshmallow Bliss Hot Chocolate in B.C., soy not on the label',
+ 'summary': 'Terra Coffee Marshmallow Bliss Hot Chocolate, 400 g and 100 g, is recalled in B.C., Ontario and Quebec because it contains soy that is not on the label. Codes to check.',
+ 'date': '2026-12-25',
+ 'date_label': 'December 25, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-25T15:45:00-07:00',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Hot_chocolate_with_marshmellow.jpg?width=1600',
+ 'image_alt': 'A blue mug of hot chocolate topped with mini marshmallows, with a spoon in it',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Hot_chocolate_with_marshmellow.jpg" rel="noopener">gran</a>, <a '
+           'href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY 3.0</a>, via Wikimedia Commons (not the recalled product)',
+ 'blocks': [('p',
+             'If someone in your house has a soy allergy, check the hot chocolate tin before the next cozy mug. On December 24, the Canadian Food Inspection Agency (CFIA) posted a recall of '
+             '<a href="https://recalls-rappels.canada.ca/en/alert-recall/terra-coffee-brand-marshmallow-bliss-hot-chocolate-recalled-due-undeclared-soy" rel="noopener">Terra Coffee '
+             'Marshmallow Bliss Hot Chocolate</a> because it contains soy that is not declared on the label. It was sold in British Columbia, Ontario and Quebec.'),
+            ('p',
+             'The CFIA lists it as a Class 1 recall, its highest risk level. The company, Terra Café &amp; Thé ltée, started the recall itself, and the CFIA says there have been no reported '
+             'reactions. The CFIA is investigating, which may lead to other products being recalled.'),
+            ('h', 'Which hot chocolate is recalled'),
+            ('table',
+             ['Size', 'UPC', 'Codes on the package'],
+             [['400 g', '0 66166 10291 0', 'LOT: 01:MA: 08-28 and LOT: 03: MA:10-28'],
+              ['400 g', '0 66166 10291 0', '5301G601'],
+              ['100 g', 'No UPC', '01:MA:08-28']],
+             'Source: Canadian Food Inspection Agency, December 24, 2026 (recall RA-83184)'),
+            ('p',
+             'The 100 g size has no UPC, so check the code printed on the package. Only these codes are part of the recall.'),
+            ('h', 'What to do if you have it'),
+            ('p',
+             '• <strong>If you or your child is allergic to soy, don\'t drink it.</strong> The CFIA warns that the product could cause a serious or life-threatening reaction in people '
+             'with a soy allergy.<br>'
+             '• <strong>Throw it out or return it</strong> to the store where you bought it.<br>'
+             '• <strong>Don\'t serve it or pass it on</strong>, even to a family without allergies, since you can\'t know who else will drink it.<br>'
+             '• <strong>Questions:</strong> the CFIA\'s public line is 1-613-773-2342, or email information@inspection.gc.ca.'),
+            ('p',
+             'People without a soy allergy or sensitivity are not the concern here: the recall is about a missing allergen on the label, not about contamination. '
+             'Our <a href="/news/recalls/">recall tracker</a> lists every recall we have covered, including this week\'s '
+             '<a href="/news/mokryeon-fishcake-hotpot-recall-bc-undeclared-egg/">Mokryeon fishcake hotpot recall</a> for egg not on the label.'),
+            ('think',
+             'For families managing a food allergy, the label is the whole system. When it is wrong, everything you do to keep your child safe falls apart. Hot chocolate is a holiday gift '
+             'and a stocking treat, so if one of these tins came to you as a present, check the code before it goes in the cupboard.'),
+            ('faq',
+             [('Why is Terra Coffee hot chocolate being recalled?',
+               'Terra Coffee Marshmallow Bliss Hot Chocolate contains soy that is not declared on the label, according to the CFIA recall posted December 24, 2026.'),
+              ('Was the recalled hot chocolate sold in B.C.?',
+               'Yes. The CFIA lists the distribution as British Columbia, Ontario and Quebec.'),
+              ('Which sizes and codes are recalled?',
+               'The 400 g size, UPC 0 66166 10291 0, with codes LOT: 01:MA: 08-28, LOT: 03: MA:10-28 or 5301G601, and the 100 g size with code 01:MA:08-28.'),
+              ('Can I drink it if I don\'t have a soy allergy?',
+               'The CFIA\'s warning is for people who are allergic or sensitive to soy. It says recalled products should not be served, sold or distributed, and should be thrown out or returned.')]),
+            ('ask', 'Does your family live with a food allergy?', 'Tell me which labels you have learned to double-check, and I\'ll share the best tips with other parents.')],
+ 'sources': [('Canadian Food Inspection Agency, December 24, 2026: Terra Coffee brand Marshmallow Bliss Hot Chocolate recalled due to undeclared soy',
+              'https://recalls-rappels.canada.ca/en/alert-recall/terra-coffee-brand-marshmallow-bliss-hot-chocolate-recalled-due-undeclared-soy')]})
