@@ -4080,6 +4080,73 @@ RECIPES += [{'slug': 'nankhatai-recipe-eggless-indian-cookies-ghee-kids',
             'Recipes of India uses for the same amount of flour. They are still cookies, so one small one, eaten sitting down, is plenty. They contain wheat, dairy (ghee) and chickpea flour.',
             'This is our own version, built from the methods above. It is a researched recipe, not a family one.']}]
 
+
+# Recipe, Friday Dec 25, 2026 (Content Bot). Google Trends Canada, past 7 days, "indian recipe": rising query "chana masala recipe" (Breakout).
+RECIPES += [{'slug': 'chana-masala-recipe-mild-toddlers-instant-pot-stovetop',
+  'title': 'Chana masala recipe: mild chickpea curry for toddlers, Instant Pot or stovetop',
+  'seo_title': 'Chana masala recipe, mild for toddlers (Instant Pot or stovetop)',
+  'cat': 'Weeknight dinners',
+  'summary': 'A chana masala recipe with dried chickpeas, fresh tomatoes and ghee. The kids\' bowl comes out before the chilli goes in, with the chickpeas mashed for little ones.',
+  'prep': 10,
+  'cook': 45,
+  'servings': 4,
+  'date': '2026-12-25',
+  'colour': '#B5541C',
+  'source': 'researched',
+  'cuisine': 'Indian',
+  'pressure': True,
+  'freezer': True,
+  'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Chana_masala.jpg?width=1200',
+  'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Chana_masala.jpg" rel="noopener">Simon Law</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener '
+            'license">CC BY-SA 2.0</a>, via Wikimedia Commons',
+  'ingredients': ['1 cup (200 g) dried chickpeas (kabuli chana)',
+                  '4 cups water, for soaking',
+                  '2½ cups water, for cooking the chickpeas',
+                  '½ tsp salt, for the chickpeas',
+                  '1 black tea bag (optional, for a darker colour)',
+                  '2 tbsp ghee',
+                  '1 bay leaf',
+                  '1 tsp cumin seeds',
+                  '1 large onion, finely chopped',
+                  '1 tbsp ginger-garlic paste',
+                  '3 medium ripe tomatoes, puréed',
+                  '½ tsp salt, for the masala (adjust for the grown-ups at the table)',
+                  '¼ tsp turmeric',
+                  '2 tsp coriander powder',
+                  '½ tsp cumin powder',
+                  '½ tsp garam masala',
+                  '1 tsp Kashmiri chilli powder, for the grown-ups',
+                  '½ tsp amchur (dry mango powder), or 1 tsp lemon juice',
+                  '1 tsp kasuri methi (dried fenugreek leaves)',
+                  '2 tbsp chopped coriander'],
+  'steps': ['Soak the chickpeas in plenty of water overnight, or for at least 8 hours, then drain.',
+            'Pressure cook them with fresh water and a little salt (20 minutes on high in an Instant Pot, or 5 to 6 whistles on the stove) until one squashes easily. Keep the cooking water.',
+            'Fry cumin and a bay leaf in ghee, then the onion until golden, the ginger-garlic paste, and the puréed fresh tomatoes until the ghee shines at the edges.',
+            'Stir in the ground spices, then the chickpeas and their cooking water, mash a few, and simmer for 15 minutes until thick.',
+            "Add amchur and kasuri methi, then spoon out the kids' portion and mash it for little ones.",
+            "Stir Kashmiri chilli into the grown-ups' pot, simmer 2 minutes, and finish with coriander."],
+  'story': ['Chana masala is white chickpeas (kabuli chana) simmered in a spiced onion and tomato masala until the gravy turns thick and glossy. It is a North Indian everyday dish, cooked at '
+            'home, sold at street stalls and served at almost every Indian restaurant, and it is one of the easiest vegetarian dinners to make ahead. "Chana masala recipe" was a breakout '
+            'search in Canada on Google Trends this week.',
+            'What we learned from the top versions: we compared five popular recipes, and the four that show reader comments list more than 850 between them; we read the comments shown on '
+            'each page. <a href="https://www.indianhealthyrecipes.com/chana-masala/" rel="noopener">Indian Healthy Recipes</a> (Swasthi) soaks 1 cup of dried chickpeas for at least 8 hours, '
+            'pressure cooks them 18 minutes in an Instant Pot or for 5 to 6 whistles on the stove, and simmers them in the masala for 15 minutes. <a href="https://cookwithmanali.com/chana-masala/" '
+            'rel="noopener">Cook with Manali</a> cooks them longer, 25 minutes in an Instant Pot, and finishes with kasuri methi. <a href="https://ministryofcurry.com/instant-pot-chana-masala/" '
+            'rel="noopener">Ministry of Curry</a> goes to 35 minutes and notes that older chickpeas can need 5 to 10 minutes more. <a href="https://www.vegrecipesofindia.com/chana-masala-recipe/" '
+            'rel="noopener">Veg Recipes of India</a> adds a black tea bag or dried amla while the chickpeas cook, for the dark colour of restaurant chana, and <a '
+            'href="https://hebbarskitchen.com/chana-masala-recipe-chole-masala/" rel="noopener">Hebbar\'s Kitchen</a> uses ghee and mashes some chickpeas to thicken the gravy. '
+            'Times differ because chickpeas do: we start at 20 minutes and tell you how to check.',
+            'Where home cooks get stuck: a watery, bland gravy (one Cook with Manali reader; the fix the author gave was a longer simmer and mashing some chickpeas), confusion over how much '
+            'water goes in where, and how many cans replace 1 cup of dried chickpeas (two 15 oz cans, Swasthi and Ministry of Curry both say). Old chickpeas that never turn soft are the other '
+            'common trap, which is why Swasthi suggests using chickpeas less than a year old.',
+            'For toddlers: a Cook with Manali reader cooking for a toddler who wanted no heat asked how to add the chilli later, and the author suggested adding it at the end for the grown-ups. '
+            'That is what this recipe does: the kids\' portion comes out before the Kashmiri chilli goes in. <a href="https://www.healthlinkbc.ca/healthwise/preventing-choking-small-children" '
+            'rel="noopener">HealthLinkBC</a> says not to give round, firm foods to children under 4 unless they are chopped completely, and to mash beans, so mash or flatten each chickpea '
+            'for little ones. <a href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">HealthLinkBC</a> also suggests giving '
+            'children ages 1 to 3 the family\'s food with little or no added salt. Serve it with <a href="/recipes/soft-roti-recipe-whole-wheat-chapati/">soft roti</a>, '
+            '<a href="/recipes/puri-recipe-soft-puffy-whole-wheat-poori/">puri</a> or plain rice.',
+            'This is our own version, built from the methods above. It is a researched recipe, not a family one.']}]
+
 # School posts from parents' searches (Claude, Dec 24, 2026): written in blog_schools.py, tables built from our own data.
 import blog_schools as _SCH
 POSTS.extend(_SCH.ITEMS)

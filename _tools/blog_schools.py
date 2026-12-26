@@ -5,7 +5,7 @@ import html
 import school_areas as A
 import school_stats as ST
 
-DATE, LABEL, TIME = "2026-12-26", "December 26, 2026", "2026-12-26T11:45:00-07:00"
+DATE, LABEL, TIME = "2026-12-26", "December 26, 2026", "2026-12-26T12:30:00-07:00"
 YRS = "2023-24 to 2025-26"
 M = A.metro(); MD = dict(M); H = A.hoods(); HD = dict(H); NE = A.surrey_northeast()
 NM = sum(r["n"] for _, r in M); NH = sum(r["n"] for _, r in H)

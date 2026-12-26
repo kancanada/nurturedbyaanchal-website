@@ -29,7 +29,7 @@ ITEMS.append({
  'title': 'Best school districts in B.C. for 2026-27, ranked',
  'summary': f'Which B.C. school districts score highest on the Grade 4 and 7 reading and math tests? {_n} districts ranked from three years of FSA results, with the top public school in each.',
  'date': '2026-12-19', 'date_label': 'December 19, 2026', 'read': '5 min read', 'published': '2026-12-19T14:30:00-07:00',
- 'updated': '2026-12-26T11:45:00-07:00', 'updated_label': 'December 26, 2026',
+ 'updated': '2026-12-26T12:30:00-07:00', 'updated_label': 'December 26, 2026',
  'image': WOLFE[0], 'image_alt': WOLFE[1], 'credit': WOLFE[2],
  'blocks': [
   ('p', 'If you are choosing where to live with young kids, the school district matters as much as the school. We took the provincial reading and math test results (the FSA, written by '
