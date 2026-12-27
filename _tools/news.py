@@ -3763,3 +3763,87 @@ NEWS.append({'slug': 'what-changes-january-1-2027-bc-families-rent-cap-paycheque
              ('Government of B.C.: Provincial budget tax changes (Budget 2026)', 'https://www2.gov.bc.ca/gov/content/taxes/tax-updates/budget-changes'),
              ('Department of Finance Canada, December 16, 2026: Legislation passes to ease grocery costs', 'https://www.canada.ca/en/department-finance/news/2026/12/legislation-passes-to-ease-grocery-costs-support-homeownership-and-encourage-homebuilding.html'),
              ('Canada Revenue Agency: Payment dates for CRA administered benefits and credits', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html')]})
+
+# Dec 27, 2026 (Content Bot, newsroom batch): New Year's Day polar bear swims, every time checked on the organizer's own page Dec 27.
+NEWS.append({'slug': 'polar-bear-swim-2027-vancouver-english-bay-deep-cove-delta-kids',
+ 'title': 'Polar Bear Swim Jan. 1, 2027: English Bay at 2:30 p.m., Deep Cove at 2 p.m., and Delta',
+ 'summary': "Vancouver's 107th Polar Bear Swim is free on Jan. 1, 2027, with the dip at 2:30 p.m. Deep Cove's Penguin Plunge is at 2 p.m. Kids must be with an adult.",
+ 'date': '2026-12-27',
+ 'date_label': 'December 27, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-27T11:53:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2027-01-02',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Polar_Bear_Swim_2023_%2852600980956%29.jpg?width=1600',
+ 'image_alt': 'A crowd seen from behind faces the main stage at English Bay, with a blue Polar Bear Swim Vancouver banner on the left',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Polar_Bear_Swim_2023_(52600980956).jpg" rel="noopener">GoToVan</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (the main stage at the January 1, 2023 swim)',
+ 'blocks': [('p',
+             'Vancouver\'s Polar Bear Swim is back at English Bay on <strong>Friday, January 1, 2027</strong>, and it is free to swim and free to watch. The festival runs '
+             '<strong>11:30 a.m. to 4 p.m.</strong> and the swim itself starts at <strong>2:30 p.m.</strong>, according to the '
+             '<a href="https://vancouver.ca/parks-recreation-culture/polar-bear-swim.aspx" rel="noopener">City of Vancouver</a>. It is the 107th year.'),
+            ('p',
+             'If you have little ones, there are two things to know before you go. The city says <strong>children must be with an adult</strong>, and it has a family area on the beach. '
+             'And if a 2:30 p.m. plunge clashes with nap time, Deep Cove\'s Penguin Plunge goes earlier, at 2 p.m. Below are the three swims near Vancouver that have posted their 2027 times.'),
+            ('h', 'English Bay, Vancouver: swim at 2:30 p.m.'),
+            ('p',
+             '<strong>Where:</strong> English Bay Beach, in the West End<br><strong>When:</strong> 11:30 a.m. to 4 p.m., swim at 2:30 p.m.<br><strong>Cost:</strong> free'),
+            ('p',
+             'The <a href="https://vancouver.ca/parks-recreation-culture/polar-bear-swim.aspx" rel="noopener">city\'s schedule</a> starts with a welcome at 11:30 a.m., then a DJ and live music. '
+             'The costume contest is on the main stage at <strong>1:20 p.m.</strong>, the pre-swim welcome is at 2:20 p.m., and the 100-yard race awards follow at 3 p.m. '
+             'Swimmers get a button, picked up on the beach after the swim. If you register ahead on the city\'s page, you get a commemorative certificate and the safety tips by email.'),
+            ('p',
+             'For families, the <a href="https://vancouver.ca/news-calendar/polar-bear-swim-2027.aspx" rel="noopener">city\'s announcement</a> lists warming tents, change rooms and washrooms, '
+             'a family area and an accessible beach mat. Food trucks are on site. Lockers are limited and free, so pack light. Dogs are not allowed in the swim.'),
+            ('h', 'The city\'s safety rules'),
+            ('p',
+             '• Children must be accompanied by an adult. The city gives no minimum age.<br>'
+             '• Stay in the water for less than 15 minutes.<br>'
+             '• Take your warm layers off only when it is time to swim. The start is a flag and a siren.<br>'
+             '• No alcohol, which the city says raises the risk of hypothermia.<br>'
+             '• The city says people with heart conditions should not take part.'),
+            ('h', 'Getting to English Bay'),
+            ('p',
+             'Roads around the beach close from <strong>11 a.m. to 5 p.m.</strong>: Beach Avenue and Pacific Street from Morton to Jervis, plus parts of Denman, Bidwell and Burnaby streets. '
+             'Parking is limited or gone on Denman, Davie, Bidwell and Burnaby, and the city suggests parking in Stanley Park and walking. By bus, the 23 stops right by the beach and runs from '
+             'Main Street, Stadium and Yaletown SkyTrain stations, and the 5 and 6 run nearby. Some stops move from 8 a.m. to 6 p.m.'),
+            ('p',
+             'Note that free New Year\'s transit ends at 5 a.m. on January 1, so you need a fare for the swim. Our <a href="/news/translink-holiday-service-christmas-new-years-eve-2026/">TransLink holiday schedule</a> '
+             'has the holiday service details.'),
+            ('h', 'Deep Cove Penguin Plunge, North Vancouver: plunge at 2 p.m.'),
+            ('p',
+             '<strong>Where:</strong> Panorama Park, Deep Cove<br><strong>When:</strong> 12:30 to 3 p.m., plunge at 2 p.m. sharp, costume judging at 1:30 p.m.<br><strong>Cost:</strong> free, with donations to Royal Canadian Marine Search and Rescue Station 2'),
+            ('p',
+             'The <a href="https://penguinplunge.ca/" rel="noopener">Penguin Plunge</a> is run by Deep Cove Kayak and Coast Outdoors. You sign in at the tent above the playground and get a pin, '
+             'and there are bonfires, food and live music. Parking in Deep Cove is tight, so carpool or take transit.'),
+            ('h', 'Delta Polar Bear Swim: Centennial Beach'),
+            ('p',
+             '<strong>Where:</strong> Centennial Beach, Boundary Bay Regional Park<br><strong>When:</strong> 11:30 a.m. to 2 p.m.<br><strong>Plunge time:</strong> not posted on the city\'s page yet'),
+            ('p',
+             'The <a href="https://www.delta.ca/community-culture/happening-delta/events-calendar/polar-bear-swim" rel="noopener">City of Delta</a> lists its swim from 11:30 a.m. to 2 p.m. '
+             'Another events site gives different times, so check Delta\'s page or call Delta City Events at 604-952-3048 before you go.'),
+            ('h', 'White Rock and Port Moody'),
+            ('p',
+             'Both towns usually hold a New Year\'s Day plunge, but neither had posted 2027 details on its official page when we checked on December 27. White Rock\'s '
+             '<a href="https://explorewhiterock.com/polar-bear-plunge/" rel="noopener">plunge page</a> still showed an earlier year. We\'ll add them if they post times.'),
+            ('think',
+             'I love a tradition that is free and gets the whole family outside on the first day of the year. You don\'t have to get in the water to be part of it: cheering from the sand counts. '
+             'Will your family be swimming or watching?'),
+            ('faq',
+             [('What time is the Polar Bear Swim in Vancouver on January 1, 2027?',
+               'The swim starts at 2:30 p.m. at English Bay Beach. The free festival runs from 11:30 a.m. to 4 p.m., with a costume contest at 1:20 p.m.'),
+              ('Can kids do the Polar Bear Swim?',
+               'Yes, at English Bay children must be accompanied by an adult. The City of Vancouver gives no minimum age, and it asks everyone to stay in the water for less than 15 minutes.'),
+              ('Is the Polar Bear Swim free?',
+               'Yes. The English Bay swim is free to join and watch. Deep Cove\'s Penguin Plunge is free too, with donations going to Royal Canadian Marine Search and Rescue.'),
+              ('Do I need to register for the Polar Bear Swim?',
+               'No, but if you register ahead on the City of Vancouver page, you get a commemorative certificate and safety tips. Swimmers get a button on the beach after the swim.'),
+              ('Where do I park for the Polar Bear Swim?',
+               'Roads around English Bay close from 11 a.m. to 5 p.m. and nearby street parking is limited. The city suggests parking in Stanley Park and walking, or taking the 23, 5 or 6 bus.')]),
+            ('ask', 'Is your family taking the plunge?', 'Tell me which swim you\'re going to, or one I missed near you, and I\'ll add the ones I can check.')],
+ 'sources': [('City of Vancouver: Polar Bear Swim, January 1, 2027', 'https://vancouver.ca/parks-recreation-culture/polar-bear-swim.aspx'),
+             ('City of Vancouver news release: Polar Bear Swim 2027', 'https://vancouver.ca/news-calendar/polar-bear-swim-2027.aspx'),
+             ('Deep Cove Penguin Plunge 2027', 'https://penguinplunge.ca/'),
+             ('City of Delta: Polar Bear Swim 2027', 'https://www.delta.ca/community-culture/happening-delta/events-calendar/polar-bear-swim'),
+             ('Destination Vancouver: polar bear swims in the Vancouver area (second check of times)', 'https://www.destinationvancouver.com/inspirations/events/vancouver-s-polar-bear-wim-everything-you-need-to-know'),
+             ('Explore White Rock: Polar Bear Plunge', 'https://explorewhiterock.com/polar-bear-plunge/')]})
