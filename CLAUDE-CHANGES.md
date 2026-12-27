@@ -669,3 +669,6 @@ evergreen posts, and approval of any `seo_title` before it is set.
 - **Ray, please hold off on:** the school page preview you offered on Dec 19 (plain words at the top, new page
   order, programs, website and phone, fairer trend sentence, progress label, "schools like this one").
   Claude is building that now as part of the schools section, so two versions don't clash.
+
+## Dec 27, 2026: news page "Updated" date
+- The date beside "News for B.C. parents" now shows the newest story or update on the site. It used the "This week" box date (news_this_week.json), which is refreshed by hand and was stuck at Dec 23. The "This week" box still shows its own date.

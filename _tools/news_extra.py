@@ -204,7 +204,8 @@ def hub_pages(B):
             pk = "".join(f'<li class="nc"><a href="/news/{p["slug"]}/"><img src="{esc(p["products"][0]["image"])}" alt="" loading="lazy" width="96" height="96" style="object-fit:contain;background:#fff">'
                          f'<span class="nc-txt"><span class="topic-label">Picks</span><span class="nc-h">{esc(p["title"])}</span></span></a></li>' for p in picks[:4])
             top, week, latest1, soon, recalls, weekend, P = _NH.page_one(B, _this_module(), chunk, pager("/news/", page, pages))
-            upd = _load("news_this_week.json", {}).get("updated")
+            # Header date = the newest story or update on the site (Dec 27, 2026). It used the "This week" box date, which is refreshed by hand.
+            upd = max(((n.get("updated") or n.get("published") or n.get("date") or "")[:10] for n in items), default=None) or _load("news_this_week.json", {}).get("updated")
             body = (f'<div class="wrap nhub nh">{crumb_html()}<div class="nh-title"><div><h1>News for B.C. parents</h1>'
                     f'<p class="nlead">What to check, what\'s due and what to do with the kids. Every source linked.</p></div>'
                     + (f'<p class="nsub">Updated {nice_date(upd)}</p>' if upd else "") + f'</div>{_WX.strip()}{chips()}'
