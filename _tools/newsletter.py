@@ -2,6 +2,20 @@
 # Fields: date (YYYY-MM-DD), date_label, title, summary, note (list of paragraphs in her voice, no invented experiences),
 #   blogs / news / recipes (lists of slugs that exist on the site), brand (name from BRANDS in deals.py)
 ISSUES = [
+    {'date': '2026-12-27',
+     'date_label': 'December 27, 2026',
+     'title': 'Nurtured by Aanchal weekly: December 27, 2026',
+     'summary': 'This week: why women leave work, whose surname kids carry, us versus the problem, Sunday urgent care hours, holiday transit, a toy recall and two recipes.',
+     'note': ['Hi, it\'s Aanchal.',
+              'I hope the holidays are being kind to you. This week on the blog came back to the choices women make and get judged for: why so many talented women leave work, '
+              'whose surname the children carry, and why a marriage works better as the two of you against the problem than men against women.',
+              'If you have little ones, save the urgent care story before you need it. After 5 p.m. on a Sunday, every public urgent care centre in Vancouver is closed, so it lists where you can still go. '
+              'There is also the last train each night through New Year\'s Day, and a Panda Mart baby toy recall to check against the Christmas gifts.',
+              'Two recipes are below for the slow days of the break. Pick one thing from this email, save the rest for later, and rest when you can this week.'],
+     'blogs': ['sandeep-das-raj-shamani-why-women-leave-work', 'padukone-singh-should-kids-carry-both-parents-surnames', 'stop-making-it-men-vs-women-us-vs-the-problem'],
+     'news': ['sunday-urgent-care-hours-metro-vancouver', 'translink-holiday-service-christmas-new-years-eve-2026', 'panda-mart-baby-toys-xylophone-recall-choking-cut-risk'],
+     'recipes': ['chana-masala-recipe-mild-toddlers-instant-pot-stovetop', 'nankhatai-recipe-eggless-indian-cookies-ghee-kids'],
+     'brand': 'Loulou Lollipop'},
     {'date': '2026-12-20',
      'date_label': 'December 20, 2026',
      'title': 'Nurtured by Aanchal weekly: December 20, 2026',

@@ -3583,3 +3583,85 @@ NEWS.append({'slug': 'terra-coffee-marshmallow-bliss-hot-chocolate-recall-bc-soy
             ('ask', 'Does your family live with a food allergy?', 'Tell me which labels you have learned to double-check, and I\'ll share the best tips with other parents.')],
  'sources': [('Canadian Food Inspection Agency, December 24, 2026: Terra Coffee brand Marshmallow Bliss Hot Chocolate recalled due to undeclared soy',
               'https://recalls-rappels.canada.ca/en/alert-recall/terra-coffee-brand-marshmallow-bliss-hot-chocolate-recalled-due-undeclared-soy')]})
+
+# Dec 27, 2026 (Content Bot): early New Year's Eve countdowns for families, every event checked on the organizer's page Dec 27.
+NEWS.append({'slug': 'new-years-eve-2026-kids-metro-vancouver-noon-countdowns',
+ 'title': "New Year's Eve with kids in Metro Vancouver: noon countdowns and 7 p.m. fireworks",
+ 'summary': "13 early countdowns for little kids on Dec. 31, 2026, at 10 Vancouver libraries, Burnaby, MONOVA and a Surrey disco, plus Grouse's 7 p.m. fireworks.",
+ 'date': '2026-12-27',
+ 'date_label': 'December 27, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-27T11:40:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2027-01-01',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Fireworks_vancouver.jpg?width=1600',
+ 'image_alt': 'Gold fireworks bursting over a lit-up bridge in Vancouver at dusk',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Fireworks_vancouver.jpg" rel="noopener">Thom Quine</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (summer fireworks in Vancouver, 2005, not a New Year\'s Eve show)',
+ 'blocks': [('p',
+             'Your toddler doesn\'t have to stay up until midnight to ring in 2027. On Thursday, December 31, there are at least <strong>13 early countdowns for kids</strong> across Metro Vancouver: '
+             'noon parties at 10 Vancouver Public Library branches, a Noon Year\'s Eve Party in Burnaby, a noon ball drop at the Museum of North Vancouver, and an evening family disco in Surrey. '
+             'Grouse Mountain also lists <strong>fireworks at 7 p.m.</strong>, five hours before its midnight show. We checked every one on the organizer\'s own page on December 27.'),
+            ('p',
+             'One thing is different this year. B.C. now stays on Pacific time, seven hours behind UTC, all year, according to the '
+             '<a href="https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time" rel="noopener">B.C. government</a>. New York and Toronto are on winter time, '
+             'so the gap is now two hours: <strong>the Times Square ball drops at 10 p.m. in B.C., not 9 p.m.</strong> as in past years. If your plan is a TV countdown before bed, plan for an hour later.'),
+            ('h', 'Noon countdowns at Vancouver Public Library'),
+            ('p',
+             'Ten VPL branches have a "Happy Noon Year Celebration" on December 31, with stories, songs, crafts and a countdown at noon instead of midnight, according to the '
+             '<a href="https://vpl.bibliocommons.com/v2/events?q=noon%20year" rel="noopener">VPL events calendar</a>. They are free.'),
+            ('p', '• <strong>Central Library:</strong> 11 a.m. to noon, young children, drop-in<br>• <strong>South Hill:</strong> 11 a.m. to noon, ages 2 to 5<br>• <strong>nə́c̓aʔmat ct Strathcona:</strong> 11:30 a.m. to noon, all ages, drop-in<br>• <strong>Terry Salman:</strong> 11:30 a.m. to noon, all ages, drop-in<br>• <strong>Hastings:</strong> 11:30 a.m. to noon, ages 0 to 5<br>• <strong>Joe Fortes:</strong> 11:30 a.m. to 12:15 p.m., ages 2 to 5<br>• <strong>Collingwood:</strong> 11:30 a.m. to 12:30 p.m., all ages<br>• <strong>Firehall:</strong> 11:30 a.m. to 12:30 p.m., all ages, drop-in<br>• <strong>Kerrisdale:</strong> 11:30 a.m. to 12:30 p.m., ages 2 to 5<br>• <strong>West Point Grey:</strong> 11:30 a.m. to 12:30 p.m., ages 2 to 5, drop-in'),
+            ('p', 'Drop-in is shown where VPL says so. For the others, open the event on the <a href="https://vpl.bibliocommons.com/v2/events?q=noon%20year" rel="noopener">VPL calendar</a> before you go, in case it asks you to register. Checked December 27, 2026.'),
+            ('h', 'Burnaby: Noon Year\'s Eve Party'),
+            ('p',
+             'Burnaby Public Library\'s <a href="https://bpl.bc.ca/events/noon-years-eve-party" rel="noopener">Noon Year\'s Eve Party</a> starts at <strong>11 a.m.</strong> and runs about an hour, with dancing, '
+             'crafts, a photo booth and a countdown at noon. It is for kids aged 2 to 7 and their families. It is a drop-in, with no registration, at the Temporary Cameron branch in the City of Lougheed '
+             'Shopping Centre, 110 - 9855 Austin Ave.'),
+            ('h', 'North Vancouver: New Year\'s at Noon at MONOVA'),
+            ('p',
+             'MONOVA, the Museum of North Vancouver at 115 West Esplanade, runs <a href="https://monova.ca/events/" rel="noopener">New Year\'s at Noon</a> from <strong>10 a.m. to 1 p.m.</strong>, with New Year '
+             'traditions from around the world, refreshments and a ball drop, all before lunch. It is for all ages and pay-what-you-can. You can '
+             '<a href="https://www.eventbrite.ca/e/new-years-at-noon-tickets-2003674813304" rel="noopener">register online</a>, and the museum says drop-ins are welcome.'),
+            ('h', 'Surrey: New Year\'s Eve Family Disco'),
+            ('p',
+             'The City of Surrey\'s <a href="https://www.surrey.ca/news-events/events/new-years-eve-family-disco" rel="noopener">New Year\'s Eve Family Disco</a> is at Clayton Community Centre, 7155 187A Street, '
+             'from <strong>6:30 to 9 p.m.</strong> It has music, dancing and an early countdown with a ball drop. Tickets are <strong>$10 for ages 0 to 16 and $15 for 17 and up</strong>, through the city\'s event page.'),
+            ('h', 'Grouse Mountain: fireworks at 7 p.m.'),
+            ('p',
+             '<a href="https://www.grousemountain.com/events/new-year-s-eve-at-grouse-mountain" rel="noopener">Grouse Mountain\'s New Year\'s Eve page</a> lists fireworks at <strong>7 p.m. and midnight</strong>. '
+             'From 5 p.m. there is a craft station (until 9 p.m.), owl talks at 5 and 6 p.m., a light walk scavenger hunt and an outdoor DJ skate party, plus free hot chocolate on the Altitudes patio from 5 to 8 p.m. '
+             'while it lasts.'),
+            ('p',
+             'Grouse says the entertainment is included with Mountain Admission or a pass, and that skiing, ziplining and snowshoe tours cost extra. The page does not give a New Year\'s Eve admission price, so check '
+             'it when you buy. Grouse strongly encourages buying ahead and says sales stop when it reaches capacity. Its free Winter Shuttle runs between Canada Place and the mountain until 2 a.m. for people with a '
+             'valid ticket or pass, first come, first served.'),
+            ('h', 'Getting there: transit is free from 5 p.m.'),
+            ('p',
+             'TransLink and ICBC are making bus, SkyTrain, SeaBus and West Coast Express trips free from 5 p.m. on December 31 to 5 a.m. on January 1. The library parties and MONOVA are before that, so bring your '
+             'Compass card for those. Our <a href="/news/translink-holiday-service-christmas-new-years-eve-2026/">TransLink holiday schedule</a> has the last trains and the stations with no elevator, if you have a stroller.'),
+            ('p',
+             'If the day goes sideways and someone gets sick, our <a href="/news/sunday-urgent-care-hours-metro-vancouver/">urgent care hours story</a> and the <a href="/doctors/">walk-in clinic finder</a> can help. '
+             'Hours on January 1 can differ, so call ahead.'),
+            ('think',
+             'For most parents of little ones, midnight was never really on the table, and that\'s okay. A noon countdown gives kids the cheering and the balloons, and gives you a normal bedtime. '
+             'Most of these are free, too. How is your family ringing in 2027?'),
+            ('faq',
+             [('Where can kids celebrate New Year\'s Eve at noon in Vancouver?',
+               'Ten Vancouver Public Library branches have a Happy Noon Year Celebration on December 31, 2026, between 11 a.m. and 12:30 p.m.: Central, South Hill, nə́c̓aʔmat ct Strathcona, Terry Salman, Hastings, '
+               'Joe Fortes, Collingwood, Firehall, Kerrisdale and West Point Grey. Burnaby Public Library and MONOVA in North Vancouver also hold noon countdowns.'),
+              ('What time are the early fireworks on Grouse Mountain?',
+               'Grouse Mountain lists New Year\'s Eve fireworks at 7 p.m. and at midnight on December 31, 2026. Its entertainment is included with Mountain Admission or a pass.'),
+              ('What time is the Times Square ball drop in Vancouver?',
+               '10 p.m. B.C. now stays on Pacific time (UTC-7) all year, while New York is on Eastern Standard Time (UTC-5) in winter, so midnight in New York is 10 p.m. in B.C. In past winters it was 9 p.m.'),
+              ('Is transit free on New Year\'s Eve 2026?',
+               'Yes. TransLink and ICBC are making bus, SkyTrain, SeaBus and West Coast Express trips free from 5 p.m. on December 31 to 5 a.m. on January 1, 2027.'),
+              ('How much is the Surrey New Year\'s Eve Family Disco?',
+               '$10 for ages 0 to 16 and $15 for ages 17 and up. It runs from 6:30 to 9 p.m. on December 31 at Clayton Community Centre, with an early countdown and ball drop.')]),
+            ('ask', 'Know another early countdown?', 'Tell me about a kid-friendly New Year\'s event near you, and I\'ll add the ones I can check.')],
+ 'sources': [('Vancouver Public Library: events calendar, Happy Noon Year Celebration (checked December 27, 2026)', 'https://vpl.bibliocommons.com/v2/events?q=noon%20year'),
+             ('Burnaby Public Library: Noon Year\'s Eve Party', 'https://bpl.bc.ca/events/noon-years-eve-party'),
+             ('MONOVA: Museum of North Vancouver, programs and events', 'https://monova.ca/events/'),
+             ('City of Surrey: New Year\'s Eve Family Disco', 'https://www.surrey.ca/news-events/events/new-years-eve-family-disco'),
+             ('Grouse Mountain: New Year\'s Eve at Grouse Mountain', 'https://www.grousemountain.com/events/new-year-s-eve-at-grouse-mountain'),
+             ('TransLink, December 17, 2026: free transit and extra service this New Year\'s Eve', 'https://www.translink.ca/news/2026/december/translink%20offers%20free%20transit%20and%20extra%20service%20this%20new%20years%20eve'),
+             ('Government of B.C.: B.C.\'s new time zone (Pacific time)', 'https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time')]})
