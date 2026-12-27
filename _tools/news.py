@@ -4,6 +4,114 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'sunday-urgent-care-hours-metro-vancouver',
+ 'title': 'Sick child on a Sunday evening? Where urgent care is still open',
+ 'summary': 'Sunday hours and phone numbers for all 19 public urgent care centres in Metro Vancouver. Vancouver, Richmond and North Vancouver close at 5 p.m. Ten others run later.',
+ 'date': '2026-12-27',
+ 'date_label': 'December 27, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-27T00:35:00-07:00',
+ 'topic': 'Health and safety',
+ 'image': '/images/news/sunday-urgent-care-hours-metro-vancouver.jpg',
+ 'image_size': (1600, 900),
+ 'image_alt': 'Chart of Sunday urgent care closing times: Surrey-Whalley 9 p.m., eight more Fraser Health centres 8 p.m., Edmonds 6 p.m., Vancouver, Richmond and North Vancouver 5 p.m., '
+              'South Delta 3 p.m.',
+ 'credit': 'Chart: Nurtured by Aanchal, from posted hours checked December 27, 2026',
+ 'blocks': [('p', 'If your child gets sick on a Sunday evening, where you live decides how late urgent care is open.'),
+            ('p',
+             'All eight public urgent and primary care centres in Vancouver, Richmond and North Vancouver post a 5 p.m. closing on Sundays. Ten centres run later, and every one of them is '
+             'in the Fraser Health region. The latest is Surrey-Whalley, which is open until 9 p.m.'),
+            ('p',
+             'So a parent in Vancouver at 5:30 p.m. may want to look at Metrotown in Burnaby, which is open until 8. Call before you drive: <a href="tel:+16044514888">604-451-4888</a>.'),
+            ('p',
+             "<strong>If it's an emergency, don't use this list.</strong> Trouble breathing, loss of consciousness or a mental health crisis means calling 911 or going to the nearest "
+             'emergency department, <a href="https://www.bcchildrens.ca/clinics-services/emergency-department" rel="noopener">BC Children&#x27;s Hospital</a> says. Its own emergency '
+             'department is open 24 hours and takes patients <a href="https://edwaittimes.ca/legacy" rel="noopener">16 and under</a>. We also list <a '
+             'href="/doctors/emergency-departments/">emergency departments in B.C.</a>'),
+            ('h', 'Sunday hours at all 19 centres'),
+            ('p',
+             '<strong>Open until 9 p.m. (from 9 a.m.)</strong><br>• <a href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/E/3/urgent-primary-care-centre---surrey" '
+             'rel="noopener">Surrey-Whalley</a>: <a href="tel:+16045722610">604-572-2610</a>'),
+            ('p',
+             '<strong>Open until 8 p.m. (from 9 a.m.)</strong><br>• <a '
+             'href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/0/1/urgent-and-primary-care-centre---surrey-newton" rel="noopener">Surrey-Newton</a>: <a '
+             'href="tel:+16045722625">604-572-2625</a><br>• <a '
+             'href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/5/8/Service---Cloverdale-Urgent-and-Primary-Care-Centre" rel="noopener">Cloverdale</a>, Surrey: <a '
+             'href="tel:+16045722636">604-572-2636</a><br>• <a '
+             'href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/9/F/Service---South-Surrey-Urgent-and-Primary-Care-Centre" rel="noopener">South Surrey</a>: <a '
+             'href="tel:+16045877872">604-587-7872</a><br>• <a href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/D/7/metrotown-urgent-and-primary-care-centre" '
+             'rel="noopener">Metrotown</a>, Burnaby: <a href="tel:+16044514888">604-451-4888</a><br>• <a '
+             'href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/F/9/urgent-and-primary-care-centre---port-moody" rel="noopener">Port Moody</a>: <a '
+             'href="tel:+16044693123">604-469-3123</a><br>• <a '
+             'href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/5/8/Service---Port-Coquitlam-Urgent-and-Primary-Care-Centre" rel="noopener">Port Coquitlam</a>: <a '
+             'href="tel:+16045877853">604-587-7853</a><br>• <a href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/F/C/urgent-primary-care-centre---ridge-meadows" '
+             'rel="noopener">Ridge Meadows</a>, Maple Ridge: <a href="tel:+16044764650">604-476-4650</a><br>• <a '
+             'href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/F/4/urgent-and-primary-care-centre-langley" rel="noopener">Langley</a>: <a '
+             'href="tel:+16045147477">604-514-7477</a>'),
+            ('p',
+             '<strong>Open until 6 p.m. (from noon)</strong><br>• <a href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/9/D/urgent-primary-care-centre---edmonds" '
+             'rel="noopener">Edmonds</a>, Burnaby: <a href="tel:+16045193787">604-519-3787</a>'),
+            ('p',
+             '<strong>Open until 5 p.m. (from 9 a.m.)</strong><br>• <a href="https://www.vch.ca/en/location/vancouver-city-centre-urgent-primary-care-centre/plan-your-visit" '
+             'rel="noopener">City Centre</a>, Vancouver: <a href="tel:+16044161811">604-416-1811</a><br>• <a '
+             'href="https://www.vch.ca/en/location/reach-urgent-and-primary-care-centre/plan-your-visit" rel="noopener">REACH</a>, Vancouver: <a '
+             'href="tel:+16042163138">604-216-3138</a><br>• <a href="https://www.vch.ca/en/location/northeast-urgent-and-primary-care-centre-upcc/plan-your-visit" '
+             'rel="noopener">Northeast</a>, Vancouver: <a href="tel:+16046752599">604-675-2599</a><br>• <a '
+             'href="https://www.vch.ca/en/location/southeast-urgent-and-primary-care-centre/plan-your-visit" rel="noopener">Southeast</a>, Vancouver: <a '
+             'href="tel:+16046753210">604-675-3210</a><br>• <a href="https://www.vch.ca/en/location/ubc-urgent-and-primary-care-centre-upcc/plan-your-visit" rel="noopener">UBC</a>, '
+             'Vancouver: <a href="tel:+12364666196">236-466-6196</a><br>• <a href="https://www.vch.ca/en/location/richmond-city-centre-urgent-and-primary-care-centre/plan-your-visit" '
+             'rel="noopener">Richmond City Centre</a>: <a href="tel:+16046752768">604-675-2768</a><br>• <a '
+             'href="https://www.vch.ca/en/location/richmond-east-urgent-and-primary-care-centre-upcc/plan-your-visit" rel="noopener">Richmond East</a>: <a '
+             'href="tel:+16042445560">604-244-5560</a><br>• <a href="https://www.healthlinkbc.ca/find-care/find-health-services/program/north-vancouver-urgent-and-primary-care-centre" '
+             'rel="noopener">North Vancouver</a>: <a href="tel:+16049731600">604-973-1600</a>'),
+            ('p',
+             '<strong>Open until 3 p.m. (from 9 a.m.)</strong><br>• <a '
+             'href="https://www.fraserhealth.ca/Service-Directory/Service-at-Location/7/8/Service---South-Delta-After-Hours-Urgent-and-Primary-Care-Centre" rel="noopener">South Delta</a>: '
+             '<a href="tel:+16049534525">604-953-4525</a>'),
+            ('p',
+             'Go early if you can. Vancouver Coastal Health says its centres may stop taking new patients before closing on busy days, and HealthLink BC says they take the last patient '
+             'about an hour before closing.'),
+            ('h', 'Walk in, or call first?'),
+            ('p', 'It depends which health authority runs the centre.'),
+            ('p',
+             "<strong>Vancouver, Richmond and North Vancouver:</strong> walk in. These centres don't take appointments. You can check the estimated wait at <a "
+             'href="https://edwaittimes.ca" rel="noopener">edwaittimes.ca</a> before you leave home.'),
+            ('p',
+             '<strong>Burnaby, the Tri-Cities, Surrey, Langley, Delta and Maple Ridge:</strong> you register first, by phone or in person. A nurse then calls you, usually within two hours, '
+             'and may give you a time to come in. <a href="https://www.fraserhealth.ca/Service-Directory/Services/primary-care-services/urgent-and-primary-care-centre" '
+             'rel="noopener">Fraser Health</a> says showing up in person doesn\'t get you seen faster. Calling from home could save you a wait with a sick child.'),
+            ('p', "Have your child's BC Services Card ready for either one."),
+            ('h', 'What urgent care is for'),
+            ('p',
+             "These centres are for problems that need attention within 12 to 24 hours but aren't life-threatening. <a "
+             'href="https://www.healthlinkbc.ca/health-services/urgent-and-primary-care-centres" rel="noopener">HealthLink BC</a> lists high fevers, minor cuts that need stitches and '
+             'asthma attacks as examples. The region\'s <a href="https://edwaittimes.ca/legacy" rel="noopener">wait times site</a> lists the centres it covers as open to all ages.'),
+            ('h', 'Not sure, or everything is closed?'),
+            ('p',
+             '• <strong>Call 8-1-1.</strong> HealthLink BC can connect you with a health professional.<br>• <strong>Fraser Health Virtual Care:</strong> 1-800-314-0999, 10 a.m. to 10 p.m., '
+             'seven days a week.<br>• <strong>Walk-in clinics:</strong> some open on Sundays. <a href="/doctors/">Look up clinics near you</a>, then call before you go.'),
+            ('h', "What about New Year's Day?"),
+            ('p',
+             'Friday, January 1 is a statutory holiday. The health authorities say their centres open on statutory holidays, but some hours differ from a normal Friday. REACH in Vancouver, '
+             "for one, is open 9 a.m. to 5 p.m. Check the centre's page or call that morning."),
+            ('h', 'How we did this'),
+            ('p',
+             '• <strong>Source:</strong> the public pages of Fraser Health, Vancouver Coastal Health and HealthLink BC, checked December 27, 2026.<br>• <strong>What we counted:</strong> '
+             'the 19 public urgent and primary care centres in Metro Vancouver and their posted Sunday urgent care hours.<br>• <strong>What we left out:</strong> private clinics, hospital '
+             'emergency departments, and centres in Abbotsford, Mission and Chilliwack.<br>• <strong>Limits:</strong> these are posted hours. We have not phoned the centres. The wait times '
+             'site lists Surrey-Newton until 9 p.m. We used 8 p.m., the time Fraser Health posts.<br>• <strong>Seen a mistake?</strong> <a href="/contact/">Tell us</a> and we\'ll fix it.'),
+            ('faq',
+             [('Is any public urgent care centre in Vancouver open after 5 p.m. on Sunday?',
+               'Not by posted hours. All five urgent and primary care centres in Vancouver post a 5 p.m. Sunday closing. Metrotown in Burnaby posts 9 a.m. to 8 p.m.'),
+              ('Which urgent care centre is open latest on Sundays in Metro Vancouver?',
+               'Surrey-Whalley, at 9639 137A Street, posts 9 a.m. to 9 p.m. seven days a week, including statutory holidays.'),
+              ('Do I need an appointment for urgent care?',
+               'Vancouver Coastal Health centres are walk-in only. Fraser Health centres ask you to register by phone or in person, and a nurse then calls you.')])],
+ 'sources': [('Fraser Health: Urgent and Primary Care Centres', 'https://www.fraserhealth.ca/Service-Directory/Services/primary-care-services/urgent-and-primary-care-centre'),
+             ('Vancouver Coastal Health: Vancouver City Centre UPCC, plan your visit', 'https://www.vch.ca/en/location/vancouver-city-centre-urgent-primary-care-centre/plan-your-visit'),
+             ('HealthLink BC: Urgent and primary care centres', 'https://www.healthlinkbc.ca/health-services/urgent-and-primary-care-centres'),
+             ("BC Children's Hospital: Emergency Department", 'https://www.bcchildrens.ca/clinics-services/emergency-department'),
+             ('Emergency Department Wait Times (UPCC listings)', 'https://edwaittimes.ca/legacy')]},
 {'slug': 'mokryeon-fishcake-hotpot-recall-bc-undeclared-egg',
  'title': 'Recall: Mokryeon Fishcake Hotpot in B.C., egg not on the label',
  'summary': 'The CFIA recalled Mokryeon brand Fishcake Hotpot (358 g), sold in B.C. and online, because it may contain egg that is not on the label. The UPC to check and what to do.',
