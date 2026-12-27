@@ -3665,3 +3665,101 @@ NEWS.append({'slug': 'new-years-eve-2026-kids-metro-vancouver-noon-countdowns',
              ('Grouse Mountain: New Year\'s Eve at Grouse Mountain', 'https://www.grousemountain.com/events/new-year-s-eve-at-grouse-mountain'),
              ('TransLink, December 17, 2026: free transit and extra service this New Year\'s Eve', 'https://www.translink.ca/news/2026/december/translink%20offers%20free%20transit%20and%20extra%20service%20this%20new%20years%20eve'),
              ('Government of B.C.: B.C.\'s new time zone (Pacific time)', 'https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time')]})
+
+# Dec 27, 2026 (Content Bot, second batch): what changes on Jan. 1, 2027 for B.C. families. Every figure checked on the official page Dec 27.
+NEWS.append({'slug': 'what-changes-january-1-2027-bc-families-rent-cap-paycheques-tfsa',
+ 'title': 'What changes Jan. 1, 2027 for B.C. families: 2.2% rent cap, paycheques, $7,500 TFSA',
+ 'summary': 'From Jan. 1, 2027, B.C. rent increases are capped at 2.2%, CPP takes a little less from paycheques, EI a little more, B.C. tax brackets stop rising and TFSA room grows to $7,500.',
+ 'date': '2026-12-27',
+ 'date_label': 'December 27, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-27T11:55:00-07:00',
+ 'topic': 'Money and benefits',
+ 'image': 'https://images.unsplash.com/photo-1443041630902-3ad09447e1a8?w=1600&h=900&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'A hand holding two Canadian 20 dollar bills against a green patterned background',
+ 'credit': 'Photo via Unsplash',
+ 'blocks': [('p',
+             'Several money rules change for B.C. families on <strong>Friday, January 1, 2027</strong>. The most useful one if you rent: the most your landlord can raise your rent in 2027 is '
+             '<strong>2.2%</strong>, down from 2.3% this year, according to the '
+             '<a href="https://www2.gov.bc.ca/gov/content/housing-tenancy/residential-tenancies/rent-rtb/rent-increases" rel="noopener">B.C. government</a>. '
+             'Your first paycheque of the year will also look slightly different, because the Canada Pension Plan rate goes down and Employment Insurance goes up.'),
+            ('p',
+             'None of these is huge on its own. Together they decide a bit of what lands in your account each month, so here is each change, who it affects and what, if anything, to do. '
+             'Every number below comes from the official government page, checked on December 27, 2026.'),
+            ('h', 'The changes at a glance'),
+            ('table',
+             ['What', '2026', 'From Jan. 1, 2027'],
+             [['B.C. maximum rent increase', '2.3%', '2.2%'],
+              ['CPP rate for employees', '5.95%', '5.75%'],
+              ['Most an employee pays into CPP (base)', '$4,230.45', '$4,209.00'],
+              ['EI rate for employees (outside Quebec)', '1.63%', '1.64%'],
+              ['Most an employee pays into EI', '$1,123.07', '$1,161.12'],
+              ['TFSA new room for the year', '$7,000', '$7,500'],
+              ['B.C. income tax brackets', 'Raised with inflation', 'Frozen at 2026 levels until 2030']],
+             'Sources: B.C. government (rent, tax brackets) and Canada Revenue Agency (CPP, EI, TFSA), checked December 27, 2026'),
+            ('h', 'Renters: the 2.2% cap'),
+            ('p',
+             'B.C. set the 2027 limit on <a href="https://news.gov.bc.ca/34197" rel="noopener">August 27, 2026</a>, and it applies to rent increases that take effect from January 1, 2027. '
+             'On a $2,500 rent, 2.2% is $55 a month at most. The province\'s '
+             '<a href="https://www2.gov.bc.ca/gov/content/housing-tenancy/residential-tenancies/rent-rtb/rent-increases" rel="noopener">rent increase rules</a> also say:'),
+            ('p',
+             '• Your landlord can raise the rent only once every 12 months.<br>'
+             '• They must give you at least <strong>three full months\' notice</strong> in writing, on the official form (RTB-7), with the exact amount and the date it starts.<br>'
+             '• They can\'t round up, and they can\'t add unused increases from earlier years.<br>'
+             '• You don\'t have to pay an increase above the limit, or one without proper notice. Talk to your landlord first, then you can apply for dispute resolution with the Residential Tenancy Branch.'),
+            ('p',
+             'Because of the three-month rule, a notice you get in late December can\'t take effect before April 2027. If you\'re handed one, check the amount against 2.2% before you pay it.'),
+            ('h', 'Paycheques: a little less CPP, a little more EI'),
+            ('p',
+             'The <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html" rel="noopener">CRA\'s CPP table</a> '
+             'shows the employee rate falling from 5.95% to <strong>5.75%</strong> in 2027, while the earnings it applies to rise to $76,700. The most an employee pays into base CPP drops from $4,230.45 to $4,209.00. '
+             'The <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html" rel="noopener">EI rate</a> '
+             'moves the other way, from 1.63% to <strong>1.64%</strong>, and the most you pay rises from $1,123.07 to $1,161.12.'),
+            ('p',
+             'What that means in real money, by our own math from the CRA rates: on a $50,000 salary, CPP takes about <strong>$93 less</strong> over the year and EI about <strong>$5 more</strong>. '
+             'Income tax and any raise you get will move your take-home pay too, so your own numbers will differ.'),
+            ('h', 'Income tax: B.C. brackets stop rising for four years'),
+            ('p',
+             'Federal tax brackets and personal amounts go up with inflation, by 2.6% for 2027, and the federal basic personal amount rises to $16,879, according to the '
+             '<a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html" rel="noopener">CRA\'s 2027 payroll formulas</a>. '
+             'B.C.\'s don\'t. In Budget 2026 the province <a href="https://www2.gov.bc.ca/gov/content/taxes/tax-updates/budget-changes" rel="noopener">paused indexing</a> '
+             'of its tax brackets and most non-refundable credits at 2026 levels for the 2027 to 2030 tax years. If your pay goes up, more of it can fall into a higher B.C. bracket than it would have before.'),
+            ('h', 'Savings: $7,500 of new TFSA room'),
+            ('p',
+             'The <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" rel="noopener">CRA\'s limits table</a> '
+             'sets the 2027 Tax-Free Savings Account limit at <strong>$7,500</strong>, up from $7,000, the first rise since 2024. The RRSP dollar limit for 2027 is $35,390. '
+             'Money you took out of a TFSA in 2026 is added back to your room on January 1. Your own room is in your CRA My Account.'),
+            ('h', 'Coming in early 2027: a one-time grocery benefit top-up'),
+            ('p',
+             'This one doesn\'t start on January 1, but it is close. Bill C-42 became law on December 16, 2026, and pays a one-time <strong>2027 Canada Groceries and Essentials Benefit Supplement</strong> '
+             'in early 2027, equal to half of a household\'s 2026-27 benefit, according to the '
+             '<a href="https://www.canada.ca/en/department-finance/news/2026/12/legislation-passes-to-ease-grocery-costs-support-homeownership-and-encourage-homebuilding.html" rel="noopener">Department of Finance</a>. '
+             'It is up to <strong>$339</strong> for a single person and up to <strong>$679</strong> for a couple with two children.'),
+            ('p',
+             'The CRA hasn\'t posted a date for the supplement yet. The regular grocery benefit payment is on <strong>January 5</strong> and the Canada Child Benefit on <strong>January 20</strong>, according to the '
+             '<a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html" rel="noopener">CRA payment calendar</a>. '
+             'Our <a href="/news/canada-child-benefit-payment-dates/">Canada Child Benefit dates page</a> has every 2027 date.'),
+            ('think',
+             'None of these will change your life on its own, but small amounts add up in a family budget. If you rent, the one worth acting on is the 2.2% cap: check any increase notice before you pay it. '
+             'And if you\'ve been meaning to start saving for your little one, January is a natural time to look at that new TFSA room.'),
+            ('faq',
+             [('What is the maximum rent increase in B.C. for 2027?',
+               '2.2%, for rent increases that take effect from January 1, 2027. It was 2.3% in 2026. Your landlord can raise the rent only once every 12 months, with at least three full months\' written notice on form RTB-7.'),
+              ('Is the CPP rate going down in 2027?',
+               'Yes. The CRA lists the employee CPP rate at 5.75% for 2027, down from 5.95%. The maximum base contribution for an employee is $4,209.00, down from $4,230.45. The second CPP contribution (CPP2) stays at 4% on earnings between $76,700 and $87,400.'),
+              ('What is the TFSA limit for 2027?',
+               '$7,500 of new room, up from $7,000 in 2026, according to the CRA. Withdrawals made in 2026 are added back to your room on January 1, 2027.'),
+              ('Are B.C. tax brackets indexed in 2027?',
+               'No. B.C. paused indexing of its personal income tax brackets and most non-refundable credits at 2026 levels for the 2027 to 2030 tax years. Federal brackets are indexed by 2.6% for 2027.'),
+              ('When is the 2027 grocery benefit supplement paid?',
+               'The Department of Finance says early 2027. As of December 27, 2026, the CRA had not posted a payment date. The regular Canada Groceries and Essentials Benefit payment is on January 5, 2027.')]),
+            ('ask', 'Which change matters most to your family?', 'Tell me what you want explained next about money and benefits in B.C., and I\'ll look into it.')],
+ 'sources': [('Government of B.C.: Rent increases (2027 limit 2.2%, updated August 27, 2026)', 'https://www2.gov.bc.ca/gov/content/housing-tenancy/residential-tenancies/rent-rtb/rent-increases'),
+             ('Government of B.C. news release, August 27, 2026: 2027 annual allowable rent increase', 'https://news.gov.bc.ca/34197'),
+             ('Canada Revenue Agency: CPP contribution rates, maximums and exemptions', 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html'),
+             ('Canada Revenue Agency: EI premium rates and maximums', 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html'),
+             ('Canada Revenue Agency: MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and YAMPE', 'https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html'),
+             ('Canada Revenue Agency: Payroll Deductions Formulas, effective January 1, 2027', 'https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html'),
+             ('Government of B.C.: Provincial budget tax changes (Budget 2026)', 'https://www2.gov.bc.ca/gov/content/taxes/tax-updates/budget-changes'),
+             ('Department of Finance Canada, December 16, 2026: Legislation passes to ease grocery costs', 'https://www.canada.ca/en/department-finance/news/2026/12/legislation-passes-to-ease-grocery-costs-support-homeownership-and-encourage-homebuilding.html'),
+             ('Canada Revenue Agency: Payment dates for CRA administered benefits and credits', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html')]})
