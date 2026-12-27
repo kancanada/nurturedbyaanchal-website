@@ -4,6 +4,151 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'free-rsv-shot-babies-bc-compared-other-provinces',
+ 'title': 'Free RSV shot for babies: how B.C. compares with other provinces',
+ 'summary': 'B.C. gives the free RSV antibody shot to higher-risk babies only. We checked the rules in every other province and territory for the 2026-27 season.',
+ 'date': '2026-12-27',
+ 'date_label': 'December 27, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-27T12:53:00-07:00',
+ 'topic': 'Health and safety',
+ 'image': '/images/news/free-rsv-shot-babies-canada-map-2026-27.jpg',
+ 'image_size': (1600, 900),
+ 'image_alt': 'Map of Canada: B.C. is coloured orange for higher-risk babies only, and the other 12 provinces and territories are green for all babies born during RSV season',
+ 'credit': 'Map: Nurtured by Aanchal, from provincial and territorial health sources checked December 27, 2026. Outlines: Natural Earth',
+ 'blocks': [('p',
+             'In B.C., the free RSV antibody shot goes only to <a href="https://cms.psbchealthhub.ca/sites/default/files/2025-09/Protecting%20Your%20Baby%20from%20RSV_2025-26.pdf" '
+             'rel="noopener">babies at higher risk of severe illness</a>. The 12 other provinces and territories offer it to all babies born during RSV season, though the exact dates and '
+             "rules differ. Alberta's program covers babies born in hospital."),
+            ('p',
+             'If you\'re expecting in B.C. this winter, your baby may not qualify. <a href="https://www.vch.ca/en/health-topics/respiratory-syncytial-virus-rsv" rel="noopener">Vancouver '
+             'Coastal Health</a> says most babies, about 90%, will not be eligible. B.C. <a href="https://www.psbchealthhub.ca/alerts-and-updates/1121" rel="noopener">recommends an RSV '
+             'vaccine in pregnancy</a> for them instead, but that one <a href="https://www.healthlinkbc.ca/healthlinkbc-files/respiratory-syncytial-virus-rsv-vaccine" rel="noopener">is not '
+             'free</a>.'),
+            ('p',
+             'RSV is a virus that affects the lungs and airways. The baby shot, nirsevimab (sold as Beyfortus), is <a '
+             'href="https://www.canada.ca/en/public-health/services/immunization-vaccines/provincial-territorial-routine-vaccination-programs-infants-children.html" rel="noopener">an '
+             'antibody, not a vaccine</a>. In B.C., RSV season <a href="https://support.bcpharmacy.ca/hc/en-us/articles/41504702826132-Respiratory-Syncytial-Virus-RSV-Vaccines" '
+             'rel="noopener">usually runs from October to March</a>.'),
+            ('h', 'Who gets it free in B.C. this season'),
+            ('p',
+             '<a '
+             'href="https://www.fraserhealth.ca/employees/medical-health-officer-updates/What-health-care-providers-need-to-know-about-the-2026-2027-Infant-RSV-Immunoprophylaxis-Program" '
+             'rel="noopener">Fraser Health</a>, which runs the provincial program, lists these groups for 2026-27:<br>• Babies born before 35 weeks of pregnancy, after March 31, 2026<br>• '
+             'Babies under 6 months in some remote or isolated Indigenous communities, or in congregate (group) settings'),
+            ('p',
+             'B.C.\'s <a href="https://cms.psbchealthhub.ca/sites/default/files/2025-09/Protecting%20Your%20Baby%20from%20RSV_2025-26.pdf" rel="noopener">handout for parents</a> also lists '
+             'babies with significant heart, lung, immune, genetic or metabolic conditions. Some higher-risk children can qualify in their second season. Your care team can tell you if '
+             'your baby is eligible.'),
+            ('h', 'How every other province and territory compares'),
+            ('p',
+             'These are the main rules for the free baby shot in 2026-27. Most also cover some higher-risk children in a second season.<br>• <strong>Alberta:</strong> babies born in an '
+             'Alberta hospital November 1 to March 31, plus higher-risk babies (<a href="https://www.albertahealthservices.ca/info/rsvprogram.aspx" rel="noopener">Alberta Health '
+             'Services</a>)<br>• <strong>Saskatchewan:</strong> babies born October 1 to March 31 (<a '
+             'href="https://www.saskatchewan.ca/government/health-care-administration-and-provider-resources/treatment-procedures-and-guidelines/public-health-issues/respiratory-illnesses/RSV-Infant-Immunization-Program" '
+             'rel="noopener">Government of Saskatchewan</a>)<br>• <strong>Manitoba:</strong> all babies in their first RSV season (<a '
+             'href="https://www.gov.mb.ca/health/publichealth/cdc/docs/hcp/2026/expanded-paediatric-rsv-immunoprophylaxis-program.pdf" rel="noopener">Manitoba Health</a>)<br>• '
+             '<strong>Ontario:</strong> babies born April 1 or after who are under 8 months old (<a '
+             'href="https://www.ontario.ca/files/2026-09/moh-infant-high-risk-children-rsv-factsheet-hcp-en-2026-09-25.pdf" rel="noopener">Ontario Ministry of Health</a>)<br>• '
+             '<strong>Quebec:</strong> babies born from September 30, and babies under 6 months old on that date (<a '
+             'href="https://msss.gouv.qc.ca/professionnels/maladies-infectieuses/infections-virus-respiratoire-syncytial-vrs/immunisation-et-prevention/" rel="noopener">Quebec health '
+             'ministry, in French</a>)<br>• <strong>New Brunswick:</strong> all newborns, in their first RSV season (<a '
+             'href="https://www.gnb.ca/en/news/n-b.2026.10.free-rsv-immunization-for-all-new-brunswick-newborns.html" rel="noopener">Government of New Brunswick</a>)<br>• <strong>Nova '
+             'Scotia:</strong> babies born on or after May 1, 2026 who are under 8 months old (<a '
+             'href="https://novascotia.ca/dhw/CDPC/documents/rsv-infant-immunization-information-healthcare-professionals.pdf" rel="noopener">Government of Nova Scotia</a>)<br>• '
+             '<strong>Prince Edward Island:</strong> babies 8 months or younger entering their first RSV season (<a '
+             'href="https://www.princeedwardisland.ca/en/information/health-pei/flu-covid-19-and-rsv-vaccination" rel="noopener">Health PEI</a>)<br>• <strong>Newfoundland and '
+             'Labrador:</strong> babies under 6 months old, born on or after May 1, 2026 (<a href="https://www.gov.nl.ca/releases/2026/health/1005n04/" rel="noopener">Government of '
+             'Newfoundland and Labrador</a>)<br>• <strong>Yukon:</strong> all babies 8 months and younger during RSV season (<a '
+             'href="https://yukon.ca/en/health-and-wellness/babies-and-childrens-health/get-information-about-respiratory-syncytial-virus" rel="noopener">Government of Yukon</a>)<br>• '
+             '<strong>Northwest Territories:</strong> babies born during RSV season, and babies up to 3 months old when it starts (<a '
+             'href="https://www.hss.gov.nt.ca/en/services/respiratory-syncytial-virus-rsv" rel="noopener">Government of the Northwest Territories</a>)<br>• <strong>Nunavut:</strong> all '
+             'babies at birth (<a href="https://www.gov.nu.ca/sites/default/files/documents/2025-11/11_0_specialized_and_annual_immunization_protocols_Nov_2025.pdf" rel="noopener">Nunavut '
+             'Immunization Manual, November 2025</a>)'),
+            ('p',
+             'A few of those pages list who is eligible but don\'t mention cost. For those, we used <a href="https://www.vaccinesinpregnancycanada.ca/vaccines/rsv" rel="noopener">Vaccines '
+             'in Pregnancy Canada</a>, which lists the shot as free in all 12.'),
+            ('p',
+             'Two of these programs are new. Alberta announced its change on <a href="https://lunghealth.ca/alberta-becomes-ninth-province-to-offer-free-rsv-immunization-to-all-newborns/" '
+             'rel="noopener">September 14, 2026</a>, and New Brunswick on <a href="https://www.gnb.ca/en/news/n-b.2026.10.free-rsv-immunization-for-all-new-brunswick-newborns.html" '
+             'rel="noopener">October 1, 2026</a>. We\'re not the first to notice the gap: an October article in the journal <a href="https://academic.oup.com/pch/article/31/8/841/8916428" '
+             'rel="noopener">Paediatrics &amp; Child Health</a> also named B.C. as the exception.'),
+            ('h', "B.C.'s cost study"),
+            ('p',
+             'A B.C. study found that giving the shot to every baby was not cost-effective. It put the cost at about $339,669 for each extra year of healthy life, against a limit of '
+             '$50,000. Giving it only to babies at higher risk saved money compared with the older drug B.C. used. The study appeared in the journal Vaccine in November 2025 and was <a '
+             'href="https://www.bccdc.ca/resource-gallery/Documents/2026%20WCIF%20Feb%2018%20RSV%20-%20Pascal%20Lavoie%20-%20Jeffrey%20Wong.pdf" rel="noopener">presented in a BC Centre for '
+             'Disease Control webinar</a>.'),
+            ('p',
+             "In April 2026, Canada's vaccine advisers, the National Advisory Committee on Immunization, <a "
+             'href="https://www.canada.ca/en/public-health/services/publications/vaccines-immunization/national-advisory-committee-immunization-summary-updated-guidance-infants-children-respiratory-syncytial-virus-use-monoclonal-antibodies-nirsevimab-clesrovimab-rsvpref-vaccine.html" '
+             'rel="noopener">strongly recommended</a> programs that protect all infants. Each province and territory decides what it pays for.'),
+            ('h', 'The RSV vaccine in pregnancy'),
+            ('p',
+             '• <strong>When:</strong> between 28 and 36 weeks, and at least two weeks before birth, <a '
+             'href="https://www.healthlinkbc.ca/healthlinkbc-files/respiratory-syncytial-virus-rsv-vaccine" rel="noopener">HealthLink BC</a> says.<br>• <strong>Cost in B.C.:</strong> about '
+             '<a href="https://bcmj.org/articles/rsv-immunization-pregnancy-and-infancy" rel="noopener">$250 to $300</a>. Many extended health plans <a '
+             'href="https://www.bccdc.ca/resource-gallery/Documents/2026%20WCIF%20Feb%2018%20RSV%20-%20Pascal%20Lavoie%20-%20Jeffrey%20Wong.pdf" rel="noopener">cover 80 to 100%</a>.<br>• '
+             '<strong>First Nations Health Authority clients:</strong> covered for <a '
+             'href="https://support.bcpharmacy.ca/hc/en-us/articles/41504702826132-Respiratory-Syncytial-Virus-RSV-Vaccines" rel="noopener">eligible pregnant clients</a> until the end of '
+             'March 2027.<br>• <strong>Elsewhere:</strong> Ontario is the only province where it\'s free, according to <a href="https://www.vaccinesinpregnancycanada.ca/vaccines/rsv" '
+             'rel="noopener">Vaccines in Pregnancy Canada</a>.'),
+            ('h', 'Can you buy the baby shot in B.C.?'),
+            ('p',
+             'The <a href="https://support.bcpharmacy.ca/hc/en-us/articles/41504702826132-Respiratory-Syncytial-Virus-RSV-Vaccines" rel="noopener">BC Pharmacy Association</a> says '
+             'pharmacies can sell it privately with a prescription. A 2025 <a href="https://bcmj.org/articles/rsv-immunization-pregnancy-and-infancy" rel="noopener">BC Medical Journal '
+             'article</a> gave two prices for a dose, $750 and about $905. Ask your pharmacist what it costs now.'),
+            ('h', 'How we did this'),
+            ('p',
+             '• <strong>What we checked:</strong> public information for all 13 provinces and territories, on December 27, 2026.<br>• <strong>Nunavut:</strong> the page we link is dated '
+             "November 2025. A newer October 2026 edition of the manual still lists the shot, but we couldn't confirm its wording on who is eligible.<br>• <strong>B.C.:</strong> we did not "
+             "contact the B.C. Ministry of Health before publishing. If the Ministry responds or the rules change, we'll update this page.<br>• <strong>Seen a mistake?</strong> <a "
+             'href="/contact/">Tell us</a> and we\'ll fix it.'),
+            ('p', '<strong>This is not medical advice.</strong> Talk to your doctor, midwife or pharmacist about your baby.'),
+            ('faq',
+             [('Is the RSV shot free for babies in B.C.?',
+               'Only for babies at higher risk, such as those born before 35 weeks or with certain medical conditions. <a '
+               'href="https://www.vch.ca/en/health-topics/respiratory-syncytial-virus-rsv" rel="noopener">Vancouver Coastal Health</a> says about 90% of babies will not be eligible.'),
+              ('Which provinces give the RSV shot free to all babies?',
+               'Every province and territory except B.C. offers it to all babies born during RSV season, according to <a href="https://www.vaccinesinpregnancycanada.ca/vaccines/rsv" '
+               'rel="noopener">Vaccines in Pregnancy Canada</a> and each government\'s own information. Alberta covers babies born in hospital.'),
+              ('Is the RSV vaccine in pregnancy free in B.C.?',
+               'No. <a href="https://www.healthlinkbc.ca/healthlinkbc-files/respiratory-syncytial-virus-rsv-vaccine" rel="noopener">HealthLink BC</a> says it is recommended but not free. '
+               'Eligible <a href="https://support.bcpharmacy.ca/hc/en-us/articles/41504702826132-Respiratory-Syncytial-Virus-RSV-Vaccines" rel="noopener">First Nations Health Authority '
+               'clients</a> are covered.')])],
+ 'sources': [('Fraser Health, September 2026: 2026-2027 Infant RSV Immunoprophylaxis Program',
+              'https://www.fraserhealth.ca/employees/medical-health-officer-updates/What-health-care-providers-need-to-know-about-the-2026-2027-Infant-RSV-Immunoprophylaxis-Program'),
+             ('Vancouver Coastal Health: Respiratory syncytial virus (RSV)', 'https://www.vch.ca/en/health-topics/respiratory-syncytial-virus-rsv'),
+             ('B.C. parent handout, July 26, 2026: Protecting your baby from RSV',
+              'https://cms.psbchealthhub.ca/sites/default/files/2025-09/Protecting%20Your%20Baby%20from%20RSV_2025-26.pdf'),
+             ('Perinatal Services BC: 2026-2027 BC RSV season information', 'https://www.psbchealthhub.ca/alerts-and-updates/1121'),
+             ('HealthLink BC, September 22, 2026: RSV vaccine', 'https://www.healthlinkbc.ca/healthlinkbc-files/respiratory-syncytial-virus-rsv-vaccine'),
+             ('BC Centre for Disease Control webinar, February 18, 2026: RSV immunization strategies',
+              'https://www.bccdc.ca/resource-gallery/Documents/2026%20WCIF%20Feb%2018%20RSV%20-%20Pascal%20Lavoie%20-%20Jeffrey%20Wong.pdf'),
+             ('BC Medical Journal, December 2025: RSV immunization in pregnancy and infancy', 'https://bcmj.org/articles/rsv-immunization-pregnancy-and-infancy'),
+             ('BC Pharmacy Association: RSV vaccines', 'https://support.bcpharmacy.ca/hc/en-us/articles/41504702826132-Respiratory-Syncytial-Virus-RSV-Vaccines'),
+             ('National Advisory Committee on Immunization, April 10, 2026: summary',
+              'https://www.canada.ca/en/public-health/services/publications/vaccines-immunization/national-advisory-committee-immunization-summary-updated-guidance-infants-children-respiratory-syncytial-virus-use-monoclonal-antibodies-nirsevimab-clesrovimab-rsvpref-vaccine.html'),
+             ('Government of Canada: Provincial and territorial infant immunization schedules',
+              'https://www.canada.ca/en/public-health/services/immunization-vaccines/provincial-territorial-routine-vaccination-programs-infants-children.html'),
+             ('Vaccines in Pregnancy Canada: RSV', 'https://www.vaccinesinpregnancycanada.ca/vaccines/rsv'),
+             ('Paediatrics & Child Health, October 2026: Prevention of paediatric RSV hospitalizations', 'https://academic.oup.com/pch/article/31/8/841/8916428'),
+             ('Lung Health Foundation, September 2026: Alberta RSV program', 'https://lunghealth.ca/alberta-becomes-ninth-province-to-offer-free-rsv-immunization-to-all-newborns/'),
+             ('Alberta Health Services: infant RSV program', 'https://www.albertahealthservices.ca/info/rsvprogram.aspx'),
+             ('Government of Saskatchewan: infant RSV program',
+              'https://www.saskatchewan.ca/government/health-care-administration-and-provider-resources/treatment-procedures-and-guidelines/public-health-issues/respiratory-illnesses/RSV-Infant-Immunization-Program'),
+             ('Manitoba Health: infant RSV program', 'https://www.gov.mb.ca/health/publichealth/cdc/docs/hcp/2026/expanded-paediatric-rsv-immunoprophylaxis-program.pdf'),
+             ('Ontario Ministry of Health: infant RSV program', 'https://www.ontario.ca/files/2026-09/moh-infant-high-risk-children-rsv-factsheet-hcp-en-2026-09-25.pdf'),
+             ('Quebec health ministry, in French: infant RSV program',
+              'https://msss.gouv.qc.ca/professionnels/maladies-infectieuses/infections-virus-respiratoire-syncytial-vrs/immunisation-et-prevention/'),
+             ('Government of New Brunswick: infant RSV program', 'https://www.gnb.ca/en/news/n-b.2026.10.free-rsv-immunization-for-all-new-brunswick-newborns.html'),
+             ('Government of Nova Scotia: infant RSV program', 'https://novascotia.ca/dhw/CDPC/documents/rsv-infant-immunization-information-healthcare-professionals.pdf'),
+             ('Health PEI: infant RSV program', 'https://www.princeedwardisland.ca/en/information/health-pei/flu-covid-19-and-rsv-vaccination'),
+             ('Government of Newfoundland and Labrador: infant RSV program', 'https://www.gov.nl.ca/releases/2026/health/1005n04/'),
+             ('Government of Yukon: infant RSV program', 'https://yukon.ca/en/health-and-wellness/babies-and-childrens-health/get-information-about-respiratory-syncytial-virus'),
+             ('Government of the Northwest Territories: infant RSV program', 'https://www.hss.gov.nt.ca/en/services/respiratory-syncytial-virus-rsv'),
+             ('Nunavut Immunization Manual, November 2025: infant RSV program',
+              'https://www.gov.nu.ca/sites/default/files/documents/2025-11/11_0_specialized_and_annual_immunization_protocols_Nov_2025.pdf')]},
 {'slug': 'sunday-urgent-care-hours-metro-vancouver',
  'title': 'Sick child on a Sunday evening? Where urgent care is still open',
  'summary': 'Sunday hours and phone numbers for all 19 public urgent care centres in Metro Vancouver. Vancouver, Richmond and North Vancouver close at 5 p.m. Ten others run later.',
