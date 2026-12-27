@@ -1335,9 +1335,9 @@ NEWS = [
 
 {'slug': 'obounce-indoor-playground-park-royal-west-vancouver',
  'title': "O'Bounce kids play centre in West Vancouver: hours, prices and holiday rules",
- 'updated': '2026-12-23T07:40:00-07:00',
- 'updated_label': 'December 23, 2026',
- 'summary': "O'Bounce at Park Royal: hours, prices, the 2-hour holiday limit, and its robot dance shows on Dec. 26, 27 and 31 and Jan. 1 to 3, 2027.",
+ 'updated': '2026-12-26T12:30:00-07:00',
+ 'updated_label': 'December 26, 2026',
+ 'summary': "O'Bounce at Park Royal: $32.99 for a child and adult, the new pass prices from Dec. 21, hours, the 2-hour holiday limit and robot dance show times.",
  'date': '2026-12-03',
  'date_label': 'December 3, 2026',
  'read': '3 min read',
@@ -1347,8 +1347,9 @@ NEWS = [
  'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Park_Royal_Shopping_Centre_North_Wing_2025.JPG" rel="noopener">Canmenwalker</a>, <a '
            'href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, via Wikimedia Commons (Park Royal North, where O\'Bounce is)',
  'blocks': [('p',
-             "O'Bounce is a new kids' indoor play centre at Park Royal North, 755 Park Royal N in West Vancouver. It is open every day (10 a.m. to 7 p.m. Monday to Thursday, 10 a.m. to 9 p.m. Friday and Saturday, 11 a.m. to 7 p.m. Sunday, per Park Royal's listing on December 21). Prices are changing: O'Bounce says its opening prices, $32.99 before tax for one child and one adult, ended on December 20, and that prices go up from December 21, 2026. "
-             "It had not posted the new prices when we checked that morning, so confirm the cost before you go."),
+             "O'Bounce is a new kids' indoor play centre at Park Royal North, 755 Park Royal N in West Vancouver. It is open every day (10 a.m. to 7 p.m. Monday to Thursday, 10 a.m. to 9 p.m. Friday and Saturday, 11 a.m. to 7 p.m. Sunday, per O'Bounce's website on December 26). A visit costs $32.99 before tax for one child and one adult, with two hours of play. "
+             "The price change on December 21 was to its membership passes: the monthly pass went up to $159 and extra pairs on the annual pass to $350, while the $599 annual pass and $329 12-admission pass stayed the same, according to "
+             "<a href=\"https://www.obounce.com/events\" rel=\"noopener\">O'Bounce's tickets page</a>, checked December 26."),
             ('p',
              "Rainy season is here, and so is a new place to let little ones run. O'Bounce opened its doors with a soft opening on Tuesday, "
              'November 24, according to the <a href="https://www.instagram.com/obounceparkroyal/" rel="noopener">O\'Bounce Instagram account</a>. <a '
@@ -1362,12 +1363,24 @@ NEWS = [
              'birthdays'),
             ('ig', 'https://www.instagram.com/reel/Dgaj5GhMODp/', "O'Bounce Park Royal on Instagram"),
             ('h', "O'Bounce prices: what changed on December 21"),
-            ('p', "The list below shows the opening prices, which O'Bounce says ended on December 20, 2026. Its own price list says prices increase from December 21, so expect to pay more than this. "
-             'We will update this page when the new prices are posted. All prices are before tax, and the company says all sales are final.'),
-            ('p', '• <strong>General admission (1 child + 1 adult, per visit):</strong> $32.99<br>• <strong>Extra adult (18 and up):</strong> $7.99<br>• <strong>Extra play time, Friday to Sunday and holidays:</strong> $5 per 30 minutes<br>• <strong>Grip socks, a pair:</strong> $3<br>• <strong>Baby under 12 months, with a paid sibling:</strong> free<br>• <strong>Monthly pass (1 child + 1 adult):</strong> $139, plus $80 for each extra child and adult<br>• <strong>12-admission pass, valid 2 years:</strong> $329<br>• <strong>Annual pass (1 child + 1 adult):</strong> $599, plus $250 for each extra child and adult<br>• <strong>Birthday party, 8 kids + 8 adults:</strong> $560 (2 hours), $680 (3 hours), $830 (4 hours)'),
+            ('p', "These are the prices on <a href=\"https://www.obounce.com/events\" rel=\"noopener\">O'Bounce's tickets page</a> on December 26, 2026. It says new membership pass prices took effect on December 21. "
+             'Single visits did not change. All prices are before tax, and the company says all sales are final.'),
+            ('table', ['Ticket', 'To Dec. 20', 'Now'],
+             [['Visit, child + adult', '$32.99', '$32.99'],
+              ['Extra adult', '$7.99', '$7.99'],
+              ['Grip socks', '$3', '$3'],
+              ['Monthly pass', '$139', '<strong>$159</strong>'],
+              ['Monthly, extra pair', '$80', '<strong>$99</strong>'],
+              ['Annual pass', '$599', '$599'],
+              ['Annual, extra pair', '$250', '<strong>$350</strong>'],
+              ['12-visit pass', '$329', '$329']],
+             "Sources: O'Bounce price list on Instagram (December 21) and O'Bounce tickets page (December 26, 2026). Passes cover 1 child + 1 adult; an extra pair is one more child and adult. Prices before tax."),
+            ('p', "Babies under 12 months get in free with a sibling who has a paid ticket. The 12-admission pass is 12 visits for the price of 10. Monthly and annual passes include one visit a day, and members wait in the same line as everyone else. "
+             'Birthday parties are not priced on the tickets page; the opening price list had them from $560 for 8 kids and 8 adults, so ask O\'Bounce for the current price.'),
             ('p',
-             'Monday to Thursday, general admission is unlimited play. Friday to Sunday, and on the holidays O\'Bounce lists, it covers two hours. Kids need grip socks with rubber soles, and adults '
-             'need regular socks. The price list recommends the centre for children under 12 and says the treetop course only runs at set times, depending on capacity.'),
+             'The opening price list gave unlimited play Monday to Thursday. The tickets page now lists two hours of play on every day, Monday to Thursday included, and says more time may cost extra; '
+             "it doesn't say whether weekday unlimited play comes back after the holiday limit ends on January 3. Kids need grip socks with full rubber soles, and adults need regular socks. "
+             'O\'Bounce recommends it for children under 12, strollers stay outside the gate, outside food is not allowed, and the treetop course runs at set times for kids 120 to 160 cm tall.'),
             ('h', 'Hours and location'),
             ('p',
              '• <strong>Monday to Thursday:</strong> 10 a.m. to 7 p.m.<br>• <strong>Friday and Saturday:</strong> 10 a.m. to 9 p.m.<br>• <strong>Sunday:</strong> 11 a.m. to 7 p.m.<br>• '
@@ -1379,23 +1392,26 @@ NEWS = [
             ('p', "<strong>New, December 23:</strong> O'Bounce says its robot will dance live over the holidays, with shows at 12:30 p.m. and 3:30 p.m. on December 26, 27 and 31, and on January 1, 2 and 3, according to <a href=\"https://www.instagram.com/p/DhRJOjHzef5/\" rel=\"noopener\">its December 22 Instagram post</a>. It also posted on December 21 that kids can get a photo with Santa, without listing the dates, so check before you go if that is the plan."),
             ('h', 'Tips if you go with a toddler'),
             ('p',
-             '• After January 3, go Monday to Thursday if you can, when admission is unlimited play.<br>• Bring grip socks, or budget $3 a pair.<br>• Check the play rules on their Instagram before you leave.<br>• If you have a membership in mind, try one visit '
+             '• Plan for two hours: that is what a ticket covers on every day right now.<br>• Bring grip socks, or budget $3 a pair.<br>• Check the play rules on their Instagram before you leave.<br>• If you have a membership in mind, try one visit '
              "first to see how your little one likes it.<br>• Prices and rules for a new business can change, so check O'Bounce's Instagram before you go."),
             ('think',
              "Every B.C. mom knows the November to March struggle: it's raining, the playground is soaked, and your toddler has energy for three kids. New indoor spaces on the North Shore are good "
-             "news. Even at the opening price of $32.99 for one adult and one child it was a treat, not an every-week thing for most families, so the weekday unlimited play is the better deal. Have you been yet? Tell me what "
+             "news. At $32.99 for one adult and one child it is a treat, not an every-week thing for most families, so make the most of the two hours. Have you been yet? Tell me what "
              'your kids thought.'),
             ('faq',
              [("What are O'Bounce's hours?",
                "Park Royal lists O'Bounce as open 10 a.m. to 7 p.m. Monday to Thursday, 10 a.m. to 9 p.m. Friday and Saturday, and 11 a.m. to 7 p.m. Sunday. Hours may differ on holidays."),
               ("How much does O'Bounce cost?",
-               "The opening price was $32.99 before tax for one child and one adult, and it ended on December 20, 2026. O'Bounce says prices go up from December 21."),
+               "A visit is $32.99 before tax for one child and one adult, for two hours of play, and an extra adult is $7.99, according to O'Bounce's tickets page on December 26, 2026. From December 21 the monthly pass is $159, the annual pass $599 and the 12-admission pass $329."),
+              ("Did O'Bounce prices go up?",
+               "Only for some passes. On December 21, 2026 the monthly pass went from $139 to $159, and adding a child and adult went from $80 to $99 a month and from $250 to $350 a year. A single visit is still $32.99 before tax."),
               ("Do you need socks at O'Bounce?",
                'Yes. Kids need grip socks with rubber soles, sold there for $3 a pair, and adults need regular socks.'),
               ("Where is O'Bounce?", 'At Park Royal North, 755 Park Royal N, West Vancouver.'),
               ("What's on at O'Bounce over the holidays?",
                "O'Bounce says its robot dance shows run at 12:30 p.m. and 3:30 p.m. on December 26, 27 and 31, 2026 and January 1, 2 and 3, 2027. Play is limited to 2 hours per visit from December 18 to January 3.")])],
- 'sources': [("O'Bounce Park Royal on Instagram: price list and holiday 2-hour limit (Pricing and Holiday highlights, checked December 21, 2026)", 'https://www.instagram.com/obounceparkroyal/'),
+ 'sources': [("O'Bounce: Tickets and passes (prices from December 21, 2026; checked December 26, 2026)", 'https://www.obounce.com/events'),
+             ("O'Bounce Park Royal on Instagram: price list and holiday 2-hour limit (Pricing and Holiday highlights, checked December 21, 2026)", 'https://www.instagram.com/obounceparkroyal/'),
              ("O'Bounce Park Royal on Instagram, December 22, 2026: robot showtimes over the holidays", 'https://www.instagram.com/p/DhRJOjHzef5/'),
              ("Park Royal: O'bounce store listing", 'https://parkroyal.ca/stores/obounce/'),
              ('604 Now: Vancouver just got a brand-new colourful indoor playground', 'https://604now.com/obounce-park-royal-shopping-centre-west-vancouver/')]},
@@ -1744,9 +1760,9 @@ NEWS = [
               'https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/emergency-planning-resources/children.html')]},
 {'slug': 'pacific-blue-cross-cyber-incident-what-bc-families-should-do',
  'title': 'Pacific Blue Cross down: cyber incident update for B.C. families',
- 'summary': "Is Pacific Blue Cross still down? Dentists and pharmacies direct bill again and some member claims are being paid, but online access and other claims are still on hold.",
- 'updated': '2026-12-13T06:20:00-07:00',
- 'updated_label': 'December 13, 2026',
+ 'summary': "Is Pacific Blue Cross still down? Online access and online claims came back December 22, but some features are limited and physio billing has no date yet.",
+ 'updated': '2026-12-26T12:30:00-07:00',
+ 'updated_label': 'December 26, 2026',
  'date': '2026-11-30',
  'date_label': 'November 30, 2026',
  'read': '4 min read',
@@ -1756,40 +1772,42 @@ NEWS = [
  'credit': 'Photo via Unsplash (stock photo, not a Pacific Blue Cross location)',
  'blocks': [('p',
              "If your family's dental, prescription or physio coverage is through Pacific Blue Cross, you may have already noticed something is off. The Burnaby-based insurer, which <a "
-             'href="https://www.cbc.ca/news/canada/british-columbia/pacific-blue-cross-outage-9.7441242" rel="noopener">CBC News reports</a> serves about 1.7 million British Columbians, has had '
-             'parts of its systems offline since last week because of a cyber incident.'),
+             'href="https://www.cbc.ca/news/canada/british-columbia/pacific-blue-cross-outage-9.7441242" rel="noopener">CBC News reports</a> serves about 1.7 million British Columbians, had '
+             'parts of its systems offline from November 25 because of a cyber incident. Most services are back now; the latest is below.'),
             ('p',
              "For parents, this lands in the middle of a busy season: kids' dental cleanings, cold and flu prescriptions, and the year-end rush to use up benefits before December 31. Here is what "
              'the company has said so far, and what you can do in the meantime.'),
-            ('h', 'Is Pacific Blue Cross still down? (Update, December 13)'),
+            ('h', 'Is Pacific Blue Cross still down? (Update, December 26)'),
             ('p',
-             'Partly, and it has been since November 25. Dentists and pharmacies can direct bill again, and some member claims are now being paid, but online access and other claims are still on hold. '
-             'In its <a href="https://www.pac.bluecross.ca/service-updates/" rel="noopener">service updates page</a>, last updated December 13 at 2:35 p.m., Pacific Blue Cross says '
-             '<strong>direct billing resumed for dental offices on December 2</strong> and <strong>for pharmacies in B.C. and Yukon on December 3</strong>. Claims that need a manual review may still be delayed.'),
+             'Mostly not. <strong>Online access came back on December 22.</strong> In its <a href="https://www.pac.bluecross.ca/service-updates/" rel="noopener">service updates page</a>, last updated December 22 at 4:45 p.m., '
+             'Pacific Blue Cross says members can log in to their Member Profile again, and providers and plan administrators can use PROVIDERnet and ADMINnet. Its FAQ says you can submit claims online through '
+             'the website or the mobile app again, and check the status of a claim you sent before the outage. It also says some features may stay limited while it gets back to normal, and that some may be delayed.'),
             ('p',
-             '<strong>New this week: payments.</strong> The company says member claims processed up to and including November 24 have been paid, and that member claims sent in by dental offices up to December 1 '
+             'Earlier fixes still stand: <strong>direct billing resumed for dental offices on December 2</strong> and <strong>for pharmacies in B.C. and Yukon on December 3</strong>. Claims that need a manual review may still be delayed.'),
+            ('p',
+             '<strong>Payments:</strong> the company says member claims processed up to and including November 24 have been paid, and that member claims sent in by dental offices up to December 1 '
              'are being processed, with payments now going out. For providers, it says the normal payment schedule resumes December 11 for health and pharmacy providers and December 12 for dental providers.'),
             ('p',
-             '<strong>Still not back:</strong> online access is paused while the company runs more technical checks, and it says some features may stay limited when it returns. Members cannot check claim status '
-             'online yet. For other providers, such as physiotherapists and massage therapists, there is still no date. Keep holding on to those receipts until then.'),
+             '<strong>Still not back:</strong> direct billing for other providers, such as physiotherapists and massage therapists. The FAQ, checked December 26, still gives no date for them. '
+             'If you paid one of them up front, keep the receipt and send the claim yourself online, or by mail with the paper claim form. The company says cheques go out on normal mail times and direct deposits on your bank\'s normal timing.'),
             ('h', 'How long has Pacific Blue Cross been down, and how long will it be?'),
             ('p',
-             'The disruption began on Wednesday, November 25, so as of December 13 it has gone on for almost three weeks. There is no official end date yet: the December 13 update still does not give one. Pacific Blue Cross says restoring services is a complex process, and that it will share updates as more information becomes available. '
-             'Dental direct billing (December 2) and pharmacy direct billing (December 3) are the services it has said are back since the disruption began on November 25.'),
+             'The disruption began on Wednesday, November 25. Dental direct billing came back on December 2, pharmacy direct billing on December 3, and online access on December 22, almost four weeks after it started. '
+             'Pacific Blue Cross has not given a date for full normal service: its December 22 update says its team is working to fully resume normal services as quickly as possible.'),
             ('p', "Answers from the company's updated FAQ that matter most for families:"),
             ('p',
              '• <strong>Can I still go to my appointment?</strong> Yes. Your coverage has not changed. Your provider may ask you to pay up front, or hold the claim and submit it later. Keep the '
-             'receipt either way.<br>• <strong>Will I miss a claim deadline?</strong> If the outage stops you from claiming before a deadline, submit once services resume. The company says it will '
-             'pay claims that are otherwise eligible based on the date of service.<br>• <strong>When will I get paid back?</strong> Once normal services resume.<br>• <strong>Was personal information '
-             'taken?</strong> The company says it is still investigating with outside specialists.'),
+             'receipt either way.<br>• <strong>Can I claim online again?</strong> Yes, through your Member Profile on the website or the app, since December 22. Paper claim forms by mail also work.<br>• <strong>Will I miss a claim deadline?</strong> If the outage stops you from claiming before a deadline, submit once services resume. The company says it will '
+             'pay claims that are otherwise eligible based on the date of service.<br>• <strong>When will I get paid back?</strong> On the normal payment schedule, the company says: cheques by mail, direct deposits on your bank\'s usual timing.<br>• <strong>Was personal information '
+             'taken?</strong> The company says it is still investigating with outside specialists. Its FAQ, checked December 26, does not say yet.'),
             ('h', 'What happened'),
             ('p',
-             'According to CBC News, Pacific Blue Cross says it first became aware of a disruption early on Wednesday, November 25. Its website has been replaced by a notice. In that <a '
+             'According to CBC News, Pacific Blue Cross says it first became aware of a disruption early on Wednesday, November 25. For weeks its website was replaced by a notice. In that <a '
              'href="https://www.pac.bluecross.ca/" rel="noopener">notice</a>, as of November 28, the company said it had taken steps to contain the incident, was working with outside '
              'specialists to investigate how far it reached, and was working to restore services securely.'),
             ('p',
-             'Because direct billing is down, some clinics cannot bill the insurer for you at the counter. CBC spoke with a massage therapy clinic in Abbotsford that has stopped taking new clients '
-             'and is waiting to be reimbursed for regular ones, and with a member who is holding off on filling some prescriptions until coverage is back.'),
+             'While direct billing was down, some clinics could not bill the insurer for you at the counter. CBC spoke with a massage therapy clinic in Abbotsford that had stopped taking new clients '
+             'and was waiting to be reimbursed for regular ones, and with a member who was holding off on filling some prescriptions until coverage was back.'),
             ('h', 'Your coverage has not changed'),
             ('p', "This is the most important line in the company's notice for families. Pacific Blue Cross says member coverage has not changed. During the disruption, it is asking members to:"),
             ('p',
@@ -1814,7 +1832,7 @@ NEWS = [
              'I work in insurance, so I know how much people count on their coverage working when they need it. Paying out of pocket, even for a week, is hard on a family budget, especially in '
              "December. Keep your receipts safe, don't share your details with anyone who calls or texts you about this, and check the official notice for updates. Has the outage affected you or "
              'your clinic? Tell me in the comments.')],
- 'sources': [('Pacific Blue Cross: service updates on the cyber incident, last updated December 13, 2026', 'https://www.pac.bluecross.ca/service-updates/'),
+ 'sources': [('Pacific Blue Cross: service updates and member FAQ on the cyber incident, last updated December 22, 2026 (checked December 26)', 'https://www.pac.bluecross.ca/service-updates/'),
              ('Pacific Blue Cross: website notice and member FAQ about the cyber incident', 'https://www.pac.bluecross.ca/'),
              ('CBC News, November 29, 2026: Pacific Blue Cross outage leaves patients, health-care providers without services',
               'https://www.cbc.ca/news/canada/british-columbia/pacific-blue-cross-outage-9.7441242')]},
@@ -3356,6 +3374,78 @@ NEWS.append({'slug': 'norad-santa-tracker-2026-how-to-track-santa-with-kids',
                'Yes. NORAD Santa Tracker is free on Google Play and the App Store, linked from noradsanta.org.')]),
             ('ask', 'How does your family do Christmas Eve?', 'Tell me your favourite little tradition, and I\'ll share the best ones.')],
  'sources': [('NORAD Tracks Santa (official website)', 'https://www.noradsanta.org/')]})
+
+# Dec 26, 2026 (Content Bot): Health Canada advisory dated Dec 24 (RA-83180), sold directly to consumers in B.C.
+NEWS.append({'slug': 'rhinorinse-nasal-rinse-recall-bc-bacterial-contamination',
+ 'title': 'Recall: Rhinorinse nasal rinse sold in B.C., one lot with bacterial contamination',
+ 'summary': 'One lot of Rhinorinse, a nasal rinse for adults and kids 3 and up, is recalled for Burkholderia cepacia bacteria. It was sold to people in B.C. How to check yours.',
+ 'date': '2026-12-26',
+ 'date_label': 'December 26, 2026',
+ 'read': '3 min read',
+ 'published': '2026-12-26T12:30:00-07:00',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Nasendusche_IMG_3352.jpg?width=1600',
+ 'image_alt': 'A plastic nasal rinse bottle beside a glass of water and a teaspoon of salt on a bathroom sink',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Nasendusche_IMG_3352.jpg" rel="noopener">Rillke</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, via Wikimedia Commons (a different nasal rinse, not the recalled product)',
+ 'blocks': [('p',
+             'If anyone in your house uses a nasal rinse for a stuffy nose or sinus trouble this winter, check the bag. On December 24, '
+             '<a href="https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination" rel="noopener">Health Canada posted an advisory</a> that one lot of Rhinorinse, made by Rhinoclear Nasal Care Solutions Inc. in Calgary, '
+             'is being recalled because it is contaminated with a bacterium called <em>Burkholderia cepacia</em>. The product is meant for adults and children 3 and older, and it was sent '
+             'directly to customers in British Columbia, as well as Alberta, Saskatchewan, Manitoba and Ontario.'),
+            ('p',
+             'Health Canada says this bacterium generally poses a low medical risk to most healthy people. It names the groups at higher risk: people with cystic fibrosis, chronic lung disease '
+             'or a weakened immune system, including children, people who are pregnant and seniors. The advisory does not report any illnesses linked to this lot.'),
+            ('h', 'Which Rhinorinse is recalled'),
+            ('p', 'Only one lot is part of the recall. Check the lot number printed on the bag.'),
+            ('table',
+             ['Detail', 'Recalled product'],
+             [['Product', 'Rhinorinse (Rhinoclear)'],
+              ['Size', '1.5 L bag'],
+              ['NPN', '80081873'],
+              ['Lot', 'LAC000000573'],
+              ['Expiry', 'AU27'],
+              ['Bags sold', 'About 1,895'],
+              ['Recall number', 'RA-83180']],
+             'Source: Health Canada, December 24, 2026'),
+            ('p',
+             'Rhinorinse is a saline rinse used to ease congestion and dryness in the nose, and as a supportive treatment for sinus and allergy symptoms, according to Health Canada. '
+             'If yours has a different lot number, it is not part of this recall.'),
+            ('h', 'What to do if you have it'),
+            ('p',
+             '• <strong>Stop using it.</strong> Take the bag to your local pharmacy so they can dispose of it properly, as Health Canada asks.<br>'
+             '• <strong>Watch for symptoms.</strong> Health Canada says to get medical attention if you or your child used it and have symptoms that last or get worse, such as a fever, '
+             'or pain or pressure in the face.<br>'
+             '• <strong>Ask a professional if you are unsure.</strong> If you or your child used it and you have health concerns, Health Canada says to talk to a health care professional. '
+             'In B.C. you can also call <a href="https://www.healthlinkbc.ca/" rel="noopener">HealthLink BC at 8-1-1</a>, or find a clinic near you on our <a href="/doctors/">walk-in clinic finder</a>.<br>'
+             '• <strong>Questions about the recall:</strong> the company\'s email in the notice is solvetpharmacomplaints@avetlabs.com.<br>'
+             '• <strong>Report a side effect</strong> to Health Canada with its <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-reporting.html" rel="noopener">reporting form</a>.'),
+            ('h', 'Why Health Canada is warning about this bacterium'),
+            ('p',
+             'According to the advisory, the effects of <em>Burkholderia cepacia</em> range from no symptoms at all to serious infections, including lung infections, pneumonia and bloodstream '
+             'infections that can lead to sepsis, and in severe cases death. Health Canada adds that the bacteria is often resistant to common antibiotics. That is why it lists children and '
+             'pregnant people among those at higher risk, even though most healthy people are at low risk.'),
+            ('p',
+             'Health Canada says it is monitoring the company\'s recall and its fixes to stop this from happening again, and will tell the public if any new health risks are found. '
+             'Our <a href="/news/recalls/">recall tracker</a> lists every recall we have covered, including this week\'s '
+             '<a href="/news/panda-mart-toy-recalls-ding-da-sloth-beitawanze-maze-box-choking/">Panda Mart toy recalls</a>.'),
+            ('think',
+             'Saline rinses feel like the gentlest thing in the medicine cabinet, so they are easy to forget about when a recall comes out. This one was mailed straight to homes, which means '
+             'there is no store shelf to pull it from. If you bought a big bag of Rhinorinse online this fall, take one minute and check the lot number before the next rinse.'),
+            ('faq',
+             [('Which Rhinorinse lot is recalled?',
+               'Lot LAC000000573 of Rhinorinse by Rhinoclear Nasal Care Solutions Inc., 1.5 L bag, NPN 80081873, expiry AU27. Health Canada posted the advisory on December 24, 2026.'),
+              ('Why was Rhinorinse recalled?',
+               'Health Canada says the lot is contaminated with <em>Burkholderia cepacia</em>, a bacterium in the Burkholderia cepacia complex (Bcc).'),
+              ('Was the recalled Rhinorinse sold in B.C.?',
+               'Yes. Health Canada says it went directly to consumers in British Columbia, Alberta, Saskatchewan, Manitoba and Ontario, and to pharmacies and a sinus clinic in Alberta.'),
+              ('Can children use Rhinorinse?',
+               'Health Canada says the product is meant for adults and children 3 and older. For this recalled lot, it lists children among the people at higher risk of illness and says not to use it.'),
+              ('What should I do with the recalled nasal rinse?',
+               'Stop using it and return it to your local pharmacy for disposal. Get medical attention if you or your child used it and have a fever or face pain or pressure that lasts or gets worse.')]),
+            ('ask', 'Got a recall question?', 'Tell me the product and where you bought it, and I\'ll check whether it is part of a recall.')],
+ 'sources': [('Health Canada, December 24, 2026: Rhinorinse by Rhinoclear: One lot recalled due to bacterial contamination', 'https://recalls-rappels.canada.ca/en/alert-recall/rhinorinse-rhinoclear-one-lot-recalled-due-bacterial-contamination'),
+             ('Health Canada: Report a side effect to a health product', 'https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-reporting.html')]})
 
 # Dec 23, 2026 (Claude, website-designer channel): holiday outing stories point to the transit schedule (above "What I think" or the questions).
 _TRANSIT_LINK = ('p', '<strong>Getting there by transit?</strong> Our <a href="/news/translink-holiday-service-christmas-new-years-eve-2026/">TransLink holiday schedule</a> has the last SkyTrain and SeaBus for each '
