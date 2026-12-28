@@ -4149,3 +4149,59 @@ RECIPES += [{'slug': 'chana-masala-recipe-mild-toddlers-instant-pot-stovetop',
 # School posts from parents' searches (Claude, Dec 24, 2026): written in blog_schools.py, tables built from our own data.
 import blog_schools as _SCH
 POSTS.extend(_SCH.ITEMS)
+
+# Recipe, Dec 28, 2026 (Content Bot): Google Trends Canada, "sweet potato recipes indian" rising +130% (7 days).
+RECIPES += [{'slug': 'indian-sweet-potato-sabzi-recipe-toddlers-south-indian-palya',
+ 'title': 'Indian sweet potato sabzi for toddlers: soft South Indian sweet potato palya',
+ 'seo_title': 'Indian sweet potato recipe for toddlers: soft sweet potato sabzi',
+ 'cat': 'Toddler meals',
+ 'summary': 'A soft, coarsely mashed South Indian sweet potato sabzi with a mustard seed and curry leaf tadka, ghee and fresh coconut. The kids\' bowl comes out before the green chilli goes in.',
+ 'prep': 10,
+ 'cook': 30,
+ 'servings': 4,
+ 'date': '2026-12-28',
+ 'colour': '#C8892E',
+ 'source': 'researched',
+ 'cuisine': 'Indian',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Kereng_Bhaji(Spiced_Mashed_Sweet_Potato_Stir_Fry).jpg?width=1200',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Kereng_Bhaji(Spiced_Mashed_Sweet_Potato_Stir_Fry).jpg" rel="noopener">Sannidhishetty</a>, '
+           '<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons (kereng bhaji, the mashed Tulu version this recipe follows)',
+ 'ingredients': ['600 g sweet potatoes (about 3 medium)',
+                 '2 tbsp ghee',
+                 '1 tsp mustard seeds',
+                 '1 tsp urad dal',
+                 '½ tsp cumin seeds',
+                 '1 sprig curry leaves (about 10 leaves)',
+                 'Pinch of hing',
+                 '1 medium onion, finely chopped',
+                 '¼ tsp turmeric',
+                 '½ tsp salt (adjust for the grown-ups at the table)',
+                 '1 green chilli, finely chopped, for the grown-ups (optional)',
+                 '¼ cup grated coconut, fresh or frozen and thawed',
+                 '2 tbsp chopped coriander',
+                 '1 tsp lemon juice (optional)'],
+ 'steps': ['Cook the sweet potatoes whole or in big chunks until a knife slides through the centre, then peel them and mash coarsely with a fork.',
+           'Fry mustard seeds, urad dal, cumin, curry leaves and hing in ghee until the mustard pops and the dal turns pale gold.',
+           'Cook the onion until soft and translucent.',
+           'Stir in the turmeric, salt and mashed sweet potato and cook until heated through.',
+           "Spoon out the kids' portion and pick out the curry leaves.",
+           "Stir green chilli into the grown-ups' pan, then finish with coconut, coriander and lemon."],
+ 'story': ['This is a South Indian sweet potato stir-fry. In Karnataka it is genasina palya (genasu is Kannada for sweet potato), in Tulu it is kereng bhaji, and in Tamil Nadu '
+           'it is sakkaravalli kizhangu poriyal. The sweet potato is cooked soft, then tossed in a ghee tadka of mustard seeds, urad dal and curry leaves and finished with fresh '
+           'coconut. "Sweet potato recipes indian" was a rising search in Canada on Google Trends this week, up 130 per cent.',
+           'What we learned from the top versions: we compared five. <a href="https://organicmandya.com/blogs/recipes/genasina-palya" rel="noopener">Organic Mandya</a> cuts the '
+           'sweet potato into 1.5 cm cubes and cooks them covered with ¼ cup of water on low for 8 to 10 minutes, until a fork goes in but the cubes hold their shape. '
+           '<a href="https://udupi-recipes.com/2013/03/sweet-potato-recipe-sweet-potato-palya-genasina-oggarane.html" rel="noopener">Udupi Recipes</a> simmers the cubes with jaggery '
+           'and green chilli until almost mushy. <a href="https://smithakalluraya.com/sweet-potato-stir-fry-recipe-genasina-palya-shakarkand-sabji/" rel="noopener">Cook with Smile</a> '
+           '(Smitha Kalluraya) slices them thin, steams them in their own moisture for 3 to 5 minutes, then roasts them with chilli and coriander powder until golden in spots. '
+           '<a href="https://southindianfoods.in/sakkaravalli-kizhangu-poriyal-sweet-potato-stir-fry.html" rel="noopener">South Indian Foods</a> steams them first, then peels and cubes them. '
+           'And the Tulu cook who photographed the dish above <a href="https://commons.wikimedia.org/wiki/File:Kereng_Bhaji(Spiced_Mashed_Sweet_Potato_Stir_Fry).jpg" rel="noopener">describes '
+           'kereng bhaji</a> as boiled, peeled and coarsely mashed sweet potato with onion, turmeric and coconut. We went with that mashed style, because it is the softest for little ones.',
+           'Where cooks get stuck, going by the recipes\' own notes: cubes that turn mushy on the outside while the middle stays hard (uneven pieces, too much water or too much '
+           'stirring), and cut sweet potato turning dark before it hits the pan. Mashing the sweet potato sidesteps the first problem, and cooking it with the skin on, then peeling, '
+           'sidesteps the second. Organic Mandya says pale and orange sweet potatoes both work, so use whichever your store has, and judge it by the centre, not the clock.',
+           'For toddlers: the mash is soft and easy to pick up with a spoon or fingers. The kids\' bowl comes out before the green chilli goes in, and we pick the curry leaves out of it, '
+           'since they stay tough. <a href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">HealthLinkBC</a> suggests giving '
+           'children ages 1 to 3 the family\'s food with little or no added salt, so season the grown-ups\' portion at the table if you like. Serve it with rice and '
+           '<a href="/recipes/masoor-dal-recipe-red-lentil-dal-toddlers/">masoor dal</a>, or next to <a href="/recipes/south-indian-curd-rice-toddler-lunchbox/">curd rice</a>.',
+           'This is our own version, built from the methods above. It is a researched recipe, not a family one.']}]

@@ -1053,8 +1053,8 @@ EXTRAS.update({'eggless-plum-cake-no-rum-indian-christmas-cake-kids': {'name': '
              'Test the very centre with a skewer. Readers of several recipes found the middle needed longer than the edges.'],
     'faqs': [('Why is it called plum cake if there are no plums?',
               '"Plum" is an old English word for dried fruit such as raisins, so a plum cake was a fruit cake. This one does have prunes, which are dried plums.'),
-             ('Can toddlers eat plum cake?',
-              'Traditional plum cake has whole raisins, nuts and often rum. HealthLinkBC lists raisins and nuts as choking hazards for small children, so this version mashes the fruit, keeps nuts off '
+             ('Can children and toddlers eat plum cake?',
+              'This version has no rum and no eggs. Traditional plum cake has whole raisins, nuts and often rum. HealthLinkBC lists raisins and nuts as choking hazards for small children, so this version mashes the fruit, keeps nuts off '
               'the kids\' half and has no rum. Offer a small, soft piece and sit with them while they eat. It contains wheat and dairy, so check with your doctor if your child has allergies.'),
              ('Do I need to soak the fruit overnight?',
               'No. Simmering chopped fruit in orange juice for 8 to 10 minutes softens it the same day. If you have time, you can cook the fruit the night before and keep it in the fridge, then bring it '
@@ -1119,3 +1119,24 @@ EXTRAS.update({'chana-masala-recipe-mild-toddlers-instant-pot-stovetop': {'name'
               'Simmer it uncovered for 5 to 10 minutes more and mash a few chickpeas into the gravy. Cook with Manali gave the same fix to a reader whose version came out thin.'),
              ('Does chana masala freeze well?',
               'Yes. Cook with Manali freezes it for up to 2 months. Cool it, freeze it in portions, and thaw it in the fridge overnight before reheating with a splash of water.')]}})
+
+EXTRAS.update({'indian-sweet-potato-sabzi-recipe-toddlers-south-indian-palya': {'name': 'sweet potato sabzi',
+ 'about': 'Indian sweet potato sabzi, also called genasina palya or sakkaravalli kizhangu poriyal, is a dry South Indian side dish of soft-cooked sweet potato tossed in a '
+          'tadka of mustard seeds, urad dal and curry leaves, finished with grated coconut. This version mashes the sweet potato coarsely, the way kereng bhaji is made in Tulu homes.',
+ 'subs': [],
+ 'tips': ['Cook the sweet potatoes with the skin on and peel them afterwards. The skin slips off easily and the flesh stays bright.',
+          'Test the very centre of the biggest piece with a knife. Sweet potatoes vary a lot, so the time is only a guide.',
+          'Mash with a fork, not a blender. A few small soft lumps give the sabzi its texture.',
+          'Let the mustard seeds pop fully before anything else goes in, or they taste bitter and raw.',
+          'Use a wide pan, so the mash heats evenly and is easy to turn without sticking.'],
+ 'faqs': [('Can toddlers eat sweet potato sabzi?',
+           'Yes. This version is mashed soft, and the kids\' portion comes out before the green chilli goes in. Pick the curry leaves out of their bowl, '
+           'keep their salt low, and sit with them while they eat.'),
+          ('Which sweet potato should I use, orange or white?',
+           'Either. Organic Mandya notes that pale and orange sweet potatoes both work in a palya. Check the '
+           'centre with a knife, since cooking time changes from one kind to the next.'),
+          ('Can I make it with cubes instead of mash?',
+           'Yes. Cut 1.5 cm cubes, add them after the onion with ¼ cup water, cover and cook on low for 8 to 10 minutes until a fork goes in, as Organic Mandya does. '
+           'Then uncover for a minute or two to dry the pan before adding the coconut.'),
+          ('How long does it keep?',
+           'Up to 2 days in a covered container in the fridge. Warm it in a pan with a splash of water, since it firms up as it cools.')]}})
