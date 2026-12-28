@@ -3992,3 +3992,106 @@ NEWS.append({'slug': 'polar-bear-swim-2027-vancouver-english-bay-deep-cove-delta
              ('City of Delta: Polar Bear Swim 2027', 'https://www.delta.ca/community-culture/happening-delta/events-calendar/polar-bear-swim'),
              ('Destination Vancouver: polar bear swims in the Vancouver area (second check of times)', 'https://www.destinationvancouver.com/inspirations/events/vancouver-s-polar-bear-wim-everything-you-need-to-know'),
              ('Explore White Rock: Polar Bear Plunge', 'https://explorewhiterock.com/polar-bear-plunge/')]})
+
+NEWS.append({'slug': 'christmas-tree-recycling-2027-metro-vancouver-chipping-pickup-dates',
+ 'title': 'Where to recycle your Christmas tree in Metro Vancouver, January 2027',
+ 'summary': 'Tree chipping events start Jan. 2, 2027 in Port Coquitlam, Richmond and the North Shore. Vancouver picks up trees from Jan. 11 and Burnaby from Jan. 11 to 29.',
+ 'date': '2026-12-28',
+ 'date_label': 'December 28, 2026',
+ 'published': '2026-12-28T05:50:00-07:00',
+ 'topic': 'Things to do',
+ 'read': '5 min read',
+ 'ends': '2027-01-31',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_tree_recycling.jpg?width=1600',
+ 'image_alt': 'A pile of used Christmas trees at a drop-off site, two of them still in their wooden stands',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Christmas_tree_recycling.jpg" rel="noopener">Ruff tuff cream puff</a>, '
+           '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a>, via Wikimedia Commons '
+           '(a tree drop-off pile in San Diego, January 3, 2018)',
+ 'blocks': [('p',
+             'The first Christmas tree chipping events of 2027 are on <strong>Saturday and Sunday, January 2 and 3</strong>, in Port Coquitlam, Port Moody, Richmond, '
+             'New Westminster and on the North Shore. Vancouver\'s four chipping sites open the next weekend, <strong>January 9 and 10</strong>, and the city starts '
+             'curbside pickup on <strong>Monday, January 11</strong>, according to the <a href="https://vancouver.ca/home-property-development/christmas-tree-disposal.aspx" rel="noopener">City of Vancouver</a>.'),
+            ('p',
+             'Every option below is for real trees. Strip off the lights, tinsel, ornaments and the stand first. Vancouver and Burnaby don\'t take artificial trees or trees sprayed '
+             'with fake snow, and Coquitlam\'s chipping events turn away flocked trees. Most chipping events are by donation and the money goes to a local charity, '
+             'so bring some cash: one event says cash only.'),
+            ('p',
+             'We pulled the dates from each city\'s own page and from the 2027 chipping list kept by the '
+             '<a href="https://rcbc.ca/tree-chipping-events/" rel="noopener">Recycling Council of B.C.</a>, checked on December 28, 2026. Volunteer events can change with the '
+             'weather, so check the organizer\'s page before you load the car.'),
+            ('h', 'Vancouver'),
+            ('p',
+             '<strong>Chipping:</strong> Saturday and Sunday, January 9 and 10, 10 a.m. to 4 p.m., at the King George Secondary parking lot (1755 Barclay St.), the Kitsilano Beach '
+             'parking lot (Cornwall and Arbutus), the Kerrisdale Cyclone Taylor Arena north parking lot, and the Trout Lake south parking lot (BC Parkway, off East 19th Avenue). '
+             'Donations of cash and non-perishable food go to local charities.<br>'
+             '<strong>Curbside:</strong> homes with city green bin service can put the tree out by 7 a.m. on Monday, January 11, where the bins go. Lay it on its side, with no bags, '
+             'string or rope. Pickup carries on through January 31.<br>'
+             '<strong>Green bin:</strong> cut the tree into pieces under 50 cm long and under 10 cm across.<br>'
+             '<strong>Drop-off:</strong> free at the Vancouver South Transfer Station or the Vancouver Landfill until January 31.'),
+            ('p',
+             'The city also listed the chipping dates and sites in its <a href="https://vancouver.ca/news-calendar/holiday-fire-prevention-starts-at-home-dec-2026.aspx" rel="noopener">holiday '
+             'fire safety release</a>.'),
+            ('h', 'Burnaby'),
+            ('p',
+             '<strong>Curbside:</strong> January 11 to 29, 2027, according to the <a href="https://www.burnaby.ca/services-and-payments/recycling-and-garbage/recycle-it-right/holiday-waste-reduction" rel="noopener">City of Burnaby</a>. '
+             'Put the tree next to your green bin, as early in that window as you can, or chop it up and put it in the green bin with the lid closed.<br>'
+             '<strong>Drop-off:</strong> free at the Eco-Centre, 4855 Still Creek Dr., with proof that you live in Burnaby. The Recycling Council lists its hours as 8 a.m. to 3:45 p.m. daily.<br>'
+             '<strong>Chipping:</strong> none listed for Burnaby this year.'),
+            ('h', 'Coquitlam'),
+            ('p',
+             'The <a href="https://coquitlam.ca/1031/Tree-Chipping" rel="noopener">City of Coquitlam</a> lists three chipping events, all by donation:<br>'
+             '• <strong>Saturday, January 2</strong>, 9 a.m. to 3 p.m.: Scouts francophone de Maillardville, Canadian Tire parking lot, 1200 Seguin Dr. There is a bottle drive too, so bring your clean empties.<br>'
+             '• <strong>January 9 and 10</strong>, 9 a.m. to 3 p.m.: Kinsmen Club of Coquitlam, Town Centre Park, Lot A.<br>'
+             '• <strong>January 9 and 10</strong>, 10 a.m. to 4 p.m.: Friends of Mundy Park, Hillcrest parking lot, 641 Hillcrest St.<br>'
+             'The city asks people not to leave trees at these sites outside event hours.<br>'
+             '<strong>Green cart:</strong> cut the tree into 1-metre lengths, with branches under 10 cm across, and make sure the lid closes.<br>'
+             '<strong>Drop-off:</strong> free at the United Boulevard Recycling and Waste Centre, 995 United Blvd., with proof that you live in Coquitlam.'),
+            ('h', 'Port Coquitlam'),
+            ('p',
+             '<strong>Chipping:</strong> Saturday and Sunday, January 2 and 3, 9 a.m. to 4 p.m., at Fire Hall No. 1, 1725 Broadway St. The '
+             '<a href="https://www.portcoquitlam.ca/treechip" rel="noopener">City of Port Coquitlam</a> asks for a donation of at least $10 to the Port Coquitlam Firefighters Charitable Society.<br>'
+             '<strong>Bring the holiday leftovers too:</strong> the same event takes Christmas lights, small appliances, batteries, light bulbs, electronics, styrofoam, cardboard, '
+             'soft plastics like plastic bags, and glass bottles and jars.<br>'
+             '<strong>Green cart:</strong> pieces no more than 3 inches across and 40 inches long.'),
+            ('h', 'Port Moody'),
+            ('p',
+             '<strong>Chipping:</strong> January 2 and 3, 10 a.m. to 4 p.m., Inlet Centre Fire Hall, 150 Newport Dr. The Recycling Council lists a minimum donation of $5 to the BC Professional '
+             'Fire Fighters Burn Fund.'),
+            ('h', 'Richmond and New Westminster'),
+            ('p',
+             '<strong>Richmond:</strong> January 2 and 3, 9 a.m. to 4 p.m., Garry Point Park parking lot, 12011 7th Ave., run by the Richmond Fire Fighters Society. By donation, cash or card.<br>'
+             '<strong>New Westminster:</strong> January 2 and 3, 10 a.m. to 2 p.m., outside City Hall, 511 Royal Ave. (enter off 4th Street), run by the New Westminster Fire Charitable Society. By donation.'),
+            ('h', 'North Vancouver and West Vancouver'),
+            ('p',
+             'The North Shore has the most choice. All of these are by donation, according to the Recycling Council\'s list:<br>'
+             '• <strong>January 2, 3, 9 and 10</strong>: Scouts chip-up at the tree lot west of London Drugs, Park Royal North, 9 a.m. to 4:30 p.m., and at the Chevron in Edgemont Village, 9 a.m. to 5 p.m.<br>'
+             '• <strong>January 2 and 3</strong>, 10 a.m. to 4 p.m.: Scouts at Ray Perrault Park (Grand Boulevard and 13th Street) and St. Clement\'s Anglican Church, 3400 Institute Rd.; '
+             'Upper Lonsdale Preschool at the District Hall lot, 355 West Queens Rd.; and Rockridge Secondary, parking lot 3.<br>'
+             '• <strong>January 3</strong>, 8:30 a.m. to 4:30 p.m.: City of North Vancouver firefighters, at the RONA lot near Park and Tilford.<br>'
+             '• <strong>January 1 to 5</strong>, 10 a.m. to 4 p.m.: Ambleside Tiddlycove Lions Club, Ambleside Park at the foot of 13th Street.<br>'
+             'Several groups also pick trees up from your home for a minimum donation, usually $20 to $30, booked online ahead of time.'),
+            ('h', 'Surrey, Delta, Langley and Maple Ridge'),
+            ('p',
+             '• <strong>Surrey:</strong> the Surrey firefighters\' yearly chip at Guildford Town Centre had no 2027 date when we checked. Clayton Heights Secondary\'s dry grad runs a chip and bottle drive '
+             'on January 3, 10 a.m. to 3 p.m., at 7003 188 St. ($10 minimum, cash only).<br>'
+             '• <strong>Delta:</strong> January 9 and 10, 9 a.m. to 4 p.m., at the Sungod Arena lot (7815 112 St.), the South Delta Recreation Centre lot (1720 56 St.) and Memorial Park in Ladner (5010 47 Ave.).<br>'
+             '• <strong>Langley:</strong> January 2, 10 a.m. to 2 p.m., Town and Field lot, 20719 48 Ave. ($10 minimum); January 3, 9 a.m. to 4 p.m., 1st Willoughby Scouts at Willoughby Elementary, 20766 80 Ave.<br>'
+             '• <strong>Maple Ridge:</strong> January 2, 3, 9 and 10, 9 a.m. to 4 p.m., Ridge Meadows Search and Rescue base, 23598 Jim Robson Way, beside Planet Ice.'),
+            ('faq',
+             [('When does Vancouver pick up Christmas trees in 2027?',
+               'Homes with City of Vancouver green bin service can put their tree out by 7 a.m. on Monday, January 11, 2027. Pickup continues through January 31.'),
+              ('When is Christmas tree chipping in Coquitlam?',
+               'Saturday, January 2 at the Canadian Tire lot on Seguin Drive, then January 9 and 10 at Town Centre Park and Mundy Park. Port Coquitlam\'s firefighters chip on January 2 and 3 at 1725 Broadway St.'),
+              ('Can I recycle a flocked or artificial Christmas tree?',
+               'No. Vancouver and Burnaby take real trees only, with no fake snow, and Coquitlam\'s chipping events turn away flocked trees. Burnaby says artificial trees go in the garbage.'),
+              ('Do I have to pay to chip my Christmas tree?',
+               'Most chipping events ask for a donation to a local charity. Some set a minimum, such as $10 in Port Coquitlam and $5 in Port Moody. City curbside pickup and city drop-off sites are free for residents.'),
+              ('What do I need to take off my tree first?',
+               'All lights, tinsel, ornaments and the stand. Vancouver also asks for no bags, string or rope on trees left at the curb.')]),
+            ('ask', 'Is your city\'s event missing?', 'Tell me where you chip your tree, and I\'ll add it once I can check the date.')],
+ 'sources': [('City of Vancouver: Recycle your Christmas tree', 'https://vancouver.ca/home-property-development/christmas-tree-disposal.aspx'),
+             ('City of Vancouver: Holiday fire prevention starts at home (December 2026), second check of chipping sites', 'https://vancouver.ca/news-calendar/holiday-fire-prevention-starts-at-home-dec-2026.aspx'),
+             ('City of Burnaby: Holiday waste reduction', 'https://www.burnaby.ca/services-and-payments/recycling-and-garbage/recycle-it-right/holiday-waste-reduction'),
+             ('City of Coquitlam: Tree chipping', 'https://coquitlam.ca/1031/Tree-Chipping'),
+             ('City of Port Coquitlam: Christmas Tree Chip and More', 'https://www.portcoquitlam.ca/treechip'),
+             ('Recycling Council of B.C.: Tree chipping events', 'https://rcbc.ca/tree-chipping-events/')]})
