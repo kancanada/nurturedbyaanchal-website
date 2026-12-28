@@ -4,6 +4,95 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
+{'slug': 'bc-stat-holidays-2027-federal-dates-long-weekends',
+ 'title': '2027 stat holidays calendar: every B.C. and federal date',
+ 'summary': 'B.C. has 11 stat holidays in 2027. The federal list has 10. See every date in one calendar, marked B.C. or federal.',
+ 'date': '2026-12-28',
+ 'date_label': 'December 28, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-28T15:58:00-07:00',
+ 'topic': 'Work and leave',
+ 'image': '/images/news/2027-stat-holidays-calendar-bc-federal.jpg',
+ 'image_size': (1200, 1700),
+ 'image_alt': "2027 stat holidays calendar for B.C. and Canada: New Year's Day Jan 1, Family Day Feb 15 (B.C. only), Good Friday Mar 26, Victoria Day May 24, Canada Day Jul 1, B.C. Day Aug "
+              '2 (B.C. only), Labour Day Sep 6, Truth and Reconciliation Day Sep 30, Thanksgiving Oct 11, Remembrance Day Nov 11, Christmas Day Dec 25, Boxing Day Dec 26 (federal only)',
+ 'credit': '2027 stat holidays calendar for B.C. and federal workers, by Nurtured by Aanchal',
+ 'blocks': [('p',
+             '<strong>You get <a href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays" rel="noopener">11 stat '
+             'holidays</a> in 2027 if you work in B.C.</strong> If you work for a bank, an airline, a phone company or another federally regulated employer, you get <a '
+             'href="https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html" rel="noopener">10</a> instead.'),
+            ('p',
+             '<strong>Save it or print it:</strong> <a href="/images/news/2027-stat-holidays-calendar-bc-federal.jpg" download>download the holiday list (image)</a> or <a '
+             'href="/guides/2027-stat-holidays-calendar-bc-federal.pdf" download>print the full-year calendar (PDF)</a>.'),
+            ('h', 'All 2027 stat holidays, marked B.C. or federal'),
+            ('p',
+             "• <strong>Friday, January 1:</strong> New Year's Day (B.C. and federal)<br>• <strong>Monday, February 15:</strong> Family Day (B.C. only)<br>• <strong>Friday, March "
+             '26:</strong> Good Friday (B.C. and federal)<br>• <strong>Monday, May 24:</strong> Victoria Day (B.C. and federal)<br>• <strong>Thursday, July 1:</strong> Canada Day (B.C. and '
+             'federal)<br>• <strong>Monday, August 2:</strong> B.C. Day (B.C. only)<br>• <strong>Monday, September 6:</strong> Labour Day (B.C. and federal)<br>• <strong>Thursday, '
+             'September 30:</strong> National Day for Truth and Reconciliation (B.C. and federal)<br>• <strong>Monday, October 11:</strong> Thanksgiving (B.C. and federal)<br>• '
+             '<strong>Thursday, November 11:</strong> Remembrance Day (B.C. and federal)<br>• <strong>Saturday, December 25:</strong> Christmas Day (B.C. and federal)<br>• <strong>Sunday, '
+             'December 26:</strong> Boxing Day (federal only)'),
+            ('p',
+             'You follow one list, not both. <a href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays" '
+             'rel="noopener">Easter Monday and Boxing Day are not stats</a> in B.C. Neither is December 24 or 31. Some employers give them anyway.'),
+            ('h', '2027 calendar with stat holidays'),
+            ('p',
+             '<a href="/guides/2027-stat-holidays-calendar-bc-federal.pdf"><img src="/images/news/2027-calendar-stat-holidays-bc-canada-printable.jpg" width="2112" height="1632" '
+             'loading="lazy" style="width:100%;height:auto" alt="Printable 2027 calendar, January to December, with B.C. and federal stat holidays circled and named under each month"></a>'),
+            ('p', 'Tap the calendar to open the printable PDF. It fits one letter-size page.'),
+            ('h', 'The seven long weekends'),
+            ('p',
+             "• <strong>New Year's:</strong> January 1 to 3<br>• <strong>Family Day:</strong> February 13 to 15 (B.C. list only)<br>• <strong>Easter:</strong> March 26 to 28<br>• "
+             '<strong>Victoria Day:</strong> May 22 to 24<br>• <strong>B.C. Day:</strong> July 31 to August 2 (B.C. list only)<br>• <strong>Labour Day:</strong> September 4 to 6<br>• '
+             '<strong>Thanksgiving:</strong> October 9 to 11'),
+            ('p',
+             '<strong>Want more four-day weekends?</strong> Canada Day, the National Day for Truth and Reconciliation and Remembrance Day all fall on a Thursday in 2027. Take the Friday '
+             'off and you get four days for one vacation day: July 1 to 4, September 30 to October 3, and November 11 to 14.'),
+            ('h', 'Days your kids are off and you might not be'),
+            ('p',
+             "School districts close on some days that aren't stats. These come from the <a "
+             'href="https://media.vsb.bc.ca/media/Default/medialib/compact-vsb-calendar-2026-2027-final.20df0087560.pdf" rel="noopener">Vancouver</a>, <a '
+             'href="https://media.surreyschools.ca/media/Default/medialib/2026-2027-district-calendar.ed0b0a197210.pdf" rel="noopener">Surrey</a> and <a '
+             'href="https://media.sd43.bc.ca/media/Default/medialib/2026-27-school-calendar_approved.c957201389.pdf" rel="noopener">Coquitlam</a> calendars:<br>• <strong>Friday, February '
+             "12:</strong> no classes in Vancouver or Surrey, right before Family Day. Coquitlam's day off is February 26.<br>• <strong>March 15 to 29:</strong> schools are closed in all "
+             "three districts. They reopen Tuesday, March 30.<br>• <strong>Easter Monday, March 29:</strong> schools are closed, but it isn't a stat in B.C. or on the federal list, so you "
+             'may need child care.<br>• <strong>Friday, May 21:</strong> no classes in Vancouver or Surrey, right before Victoria Day.'),
+            ('p', "Other districts and individual schools can have different days, so check your own school's calendar."),
+            ('h', 'Christmas falls on a Saturday'),
+            ('p',
+             "<strong>B.C. rules:</strong> the stat stays on Saturday, December 25. If you qualify, you're owed <a "
+             'href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-5-section-45" rel="noopener">an '
+             "average day&#x27;s pay</a> even if you don't normally work Saturdays, but the law doesn't automatically give you the Monday off. Ask your employer what it plans to "
+             "do.<br><strong>Federal rules:</strong> if Christmas and Boxing Day fall on days you don't work, you get <a "
+             'href="https://laws-lois.justice.gc.ca/eng/acts/L-2/section-195.html" rel="noopener">a paid day off on the working day before or after</a>.'),
+            ('h', 'Who gets stat holiday pay in B.C.'),
+            ('p',
+             "You generally qualify if you've been employed for at least 30 calendar days and worked or earned wages on <a "
+             'href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-5-section-44" rel="noopener">at '
+             "least 15 of the 30 days</a> before the holiday. If you qualify and work on the stat, you're paid <a "
+             'href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-5-section-46" rel="noopener">time '
+             'and a half, plus an average day&#x27;s pay</a>. Managers and some other jobs are not covered, and union contracts can have their own rules.'),
+            ('faq',
+             [('How many stat holidays does B.C. have in 2027?',
+               "B.C. has 11: New Year's Day, Family Day, Good Friday, Victoria Day, Canada Day, B.C. Day, Labour Day, the National Day for Truth and Reconciliation, Thanksgiving, "
+               'Remembrance Day and Christmas Day.'),
+              ('When is Family Day 2027 in B.C.?', 'Monday, February 15, 2027. It is a B.C. statutory holiday but not a federal general holiday.'),
+              ('Is Easter Monday a stat holiday in B.C.?',
+               'No. Good Friday, March 26, 2027, is a stat. Easter Monday, March 29, is not, although Vancouver, Surrey and Coquitlam schools are closed that day.'),
+              ('Is Boxing Day a stat holiday in B.C.?', 'Not under B.C. rules. It is a paid general holiday for people who work for federally regulated employers.')])],
+ 'sources': [('Government of B.C.: Statutory holidays', 'https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays'),
+             ('Government of B.C.: Employment Standards Act guide, entitlement (section 44)',
+              'https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-5-section-44'),
+             ('Government of B.C.: Employment Standards Act guide, holiday pay (section 45)',
+              'https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-5-section-45'),
+             ('Government of B.C.: Employment Standards Act guide, working on a holiday (section 46)',
+              'https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-5-section-46'),
+             ('Government of Canada: General holidays for federally regulated employees',
+              'https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html'),
+             ('Canada Labour Code, section 195', 'https://laws-lois.justice.gc.ca/eng/acts/L-2/section-195.html'),
+             ('Vancouver School Board: 2026-2027 calendar', 'https://media.vsb.bc.ca/media/Default/medialib/compact-vsb-calendar-2026-2027-final.20df0087560.pdf'),
+             ('Surrey Schools: 2026-2027 district calendar', 'https://media.surreyschools.ca/media/Default/medialib/2026-2027-district-calendar.ed0b0a197210.pdf'),
+             ('School District 43 (Coquitlam): 2026-27 calendar', 'https://media.sd43.bc.ca/media/Default/medialib/2026-27-school-calendar_approved.c957201389.pdf')]},
 {'slug': 'free-rsv-shot-babies-bc-compared-other-provinces',
  'title': 'Free RSV shot for babies: how B.C. compares with other provinces',
  'summary': 'B.C. gives the free RSV antibody shot to higher-risk babies only. We checked the rules in every other province and territory for the 2026-27 season.',
