@@ -16,5 +16,5 @@ def _v():
 
 
 def strip():
-    return (f'<section class="wx" id="wx" aria-label="Weather" aria-live="polite" hidden></section>'
+    return (f'<span class="wx" id="wx" role="group" aria-label="Weather" hidden></span>'
             f'<script src="/assets/weather.js?v={_v()}" defer></script>')

@@ -4,7 +4,7 @@
 #   blocks [(kind, value, ...)] (same kinds as blog posts, plus ("think", html) for the "What I think" box),
 #   sources [(label, url)]
 NEWS = [
-{'slug': 'bc-stat-holidays-2027-federal-dates-long-weekends',
+{'slug': 'bc-stat-holidays-2027-federal-dates-long-weekends', 'thumb': '',
  'title': '2027 stat holidays calendar: every B.C. and federal date',
  'summary': 'B.C. has 11 stat holidays in 2027. The federal list has 10. See every date in one calendar, marked B.C. or federal.',
  'date': '2026-12-28',
@@ -93,7 +93,7 @@ NEWS = [
              ('Vancouver School Board: 2026-2027 calendar', 'https://media.vsb.bc.ca/media/Default/medialib/compact-vsb-calendar-2026-2027-final.20df0087560.pdf'),
              ('Surrey Schools: 2026-2027 district calendar', 'https://media.surreyschools.ca/media/Default/medialib/2026-2027-district-calendar.ed0b0a197210.pdf'),
              ('School District 43 (Coquitlam): 2026-27 calendar', 'https://media.sd43.bc.ca/media/Default/medialib/2026-27-school-calendar_approved.c957201389.pdf')]},
-{'slug': 'free-rsv-shot-babies-bc-compared-other-provinces',
+{'slug': 'free-rsv-shot-babies-bc-compared-other-provinces', 'thumb': '/images/hub/rsv-map.jpg',
  'title': 'Free RSV shot for babies: how B.C. compares with other provinces',
  'summary': 'B.C. gives the free RSV antibody shot to higher-risk babies only. We checked the rules in every other province and territory for the 2026-27 season.',
  'date': '2026-12-27',
@@ -238,7 +238,7 @@ NEWS = [
              ('Government of the Northwest Territories: infant RSV program', 'https://www.hss.gov.nt.ca/en/services/respiratory-syncytial-virus-rsv'),
              ('Nunavut Immunization Manual, November 2025: infant RSV program',
               'https://www.gov.nu.ca/sites/default/files/documents/2025-11/11_0_specialized_and_annual_immunization_protocols_Nov_2025.pdf')]},
-{'slug': 'sunday-urgent-care-hours-metro-vancouver',
+{'slug': 'sunday-urgent-care-hours-metro-vancouver', 'thumb': '',
  'title': 'Sick child on a Sunday evening? Where urgent care is still open',
  'summary': 'Sunday hours and phone numbers for all 19 public urgent care centres in Metro Vancouver. Vancouver, Richmond and North Vancouver close at 5 p.m. Ten others run later.',
  'date': '2026-12-27',
@@ -3213,7 +3213,7 @@ NEWS.extend(_SPEC.ITEMS)
 
 
 # Dec 22, 2026 (Claude, website-designer channel, at Anuj's request for same-day news): three holiday-week stories.
-NEWS.append({'slug': 'translink-holiday-service-christmas-new-years-eve-2026',
+NEWS.append({'slug': 'translink-holiday-service-christmas-new-years-eve-2026', 'thumb': '/images/news/holiday-train-illustration.jpg',
  'title': 'TransLink holiday schedule 2026: Christmas Day, Boxing Day and New Year\'s Eve last trains',
  'summary': 'SkyTrain, bus, SeaBus and West Coast Express hours for Dec. 24 to Jan. 1: the last train each night, free rides on New Year\'s Eve, and stations with no elevator.',
  'date': '2026-12-22',
@@ -3827,7 +3827,7 @@ NEWS.append({'slug': 'new-years-eve-2026-kids-metro-vancouver-noon-countdowns',
  'read': '4 min read',
  'published': '2026-12-27T11:40:00-07:00',
  'topic': 'Things to do',
- 'ends': '2027-01-01',
+ 'ends': '2026-12-31',
  'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Fireworks_vancouver.jpg?width=1600',
  'image_alt': 'Gold fireworks bursting over a lit-up bridge in Vancouver at dusk',
  'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Fireworks_vancouver.jpg" rel="noopener">Thom Quine</a>, <a '
@@ -3901,7 +3901,7 @@ NEWS.append({'slug': 'new-years-eve-2026-kids-metro-vancouver-noon-countdowns',
              ('Government of B.C.: B.C.\'s new time zone (Pacific time)', 'https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time')]})
 
 # Dec 27, 2026 (Content Bot, second batch): what changes on Jan. 1, 2027 for B.C. families. Every figure checked on the official page Dec 27.
-NEWS.append({'slug': 'what-changes-january-1-2027-bc-families-rent-cap-paycheques-tfsa',
+NEWS.append({'slug': 'what-changes-january-1-2027-bc-families-rent-cap-paycheques-tfsa', 'thumb': '',
  'title': 'What changes Jan. 1, 2027 for B.C. families: 2.2% rent cap, paycheques, $7,500 TFSA',
  'summary': 'From Jan. 1, 2027, B.C. rent increases are capped at 2.2%, CPP takes a little less from paycheques, EI a little more, B.C. tax brackets stop rising and TFSA room grows to $7,500.',
  'date': '2026-12-27',
@@ -4185,7 +4185,7 @@ NEWS.append({'slug': 'christmas-tree-recycling-2027-metro-vancouver-chipping-pic
              ('City of Port Coquitlam: Christmas Tree Chip and More', 'https://www.portcoquitlam.ca/treechip'),
              ('Recycling Council of B.C.: Tree chipping events', 'https://rcbc.ca/tree-chipping-events/')]})
 
-NEWS.append({'slug': 'gst-payment-january-5-2027-bc-families-amounts',
+NEWS.append({'slug': 'gst-payment-january-5-2027-bc-families-amounts', 'fact': ('$339.50', 'the most a B.C. couple with two kids can get'), 'deck': 'It lands Tuesday, Jan. 5, under a new name: the Canada Groceries and Essentials Benefit.', 'thumb': '',
  'title': 'GST payment Jan. 5, 2027: how much B.C. families get',
  'summary': 'The next GST payment, now called the Canada Groceries and Essentials Benefit, lands Tuesday, Jan. 5, 2027: up to $339.50 for a B.C. couple with two kids. A separate one-time top-up has no date yet.',
  'date': '2026-12-29',

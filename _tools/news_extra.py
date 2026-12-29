@@ -2,9 +2,8 @@
 Added by Claude on Dec 20, 2026. See CLAUDE-CHANGES.md. build.py calls build(globals()) after the news stories are set up.
 
 Files you can edit without touching code:
-  _tools/news_this_week.json  the "This week" lines on /news/ (refresh every Sunday)
   _tools/recalls.json         rows of the recall tracker on /news/recalls/ (add the day a recall is covered)
-  _tools/key_dates.json       dates on /news/key-dates/ (past dates drop off by themselves)
+  _tools/key_dates.json       dates on /news/key-dates/ (past dates drop off by themselves). Rows with "title" and "sub" also show on /news/
   _tools/news_checklist.md    the weekly update checklist
 Weekend page: /news/this-weekend-vancouver-kids/ always shows the newest guide_weekend_*.py guide. Keep making the weekly
 guide module and news.py entry as before; once its weekend is over, the dated story URL sends readers to the weekend page.
@@ -146,15 +145,6 @@ def live_items(B):
 
 
 # ---------- hub ----------
-def this_week(B):
-    d = _load("news_this_week.json", {"lines": []})
-    lis = "".join(f'<li><a href="{esc(l["href"])}">{esc(l["text"])}</a></li>' for l in d.get("lines", [])[:5])
-    if not lis:
-        return ""
-    return (f'<section class="nweek"><h2>This week</h2><ul>{lis}</ul>'
-            + (f'<p class="nsub">Updated {nice_date(d["updated"])}</p>' if d.get("updated") else "") + "</section>")
-
-
 def recall_rows():
     rows = _load("recalls.json", {"rows": []})["rows"]
     cut = TODAY - timedelta(days=365)
@@ -185,41 +175,29 @@ def _this_module():
 
 
 def hub_pages(B):
+    """/news/ (news_hub.page_one), then every live story it doesn't show on /news/page/2/ and on."""
     items = live_items(B)
-    pages = max(1, -(-len(items) // PER_PAGE))
-    rec = recall_rows()[:5]
-    kd = key_dates()[:3]
-    wk = newest_weekend(B)
-    picks = B.get("PICKS") or []
+    first, shown = _NH.page_one(B, _this_module(), items)
+    slugs = {n["slug"] for n in shown}
+    rest = [n for n in items if n["slug"] not in slugs]
+    pages = 1 + max(1, -(-len(rest) // PER_PAGE))
     for page in range(1, pages + 1):
-        chunk = items[(page - 1) * PER_PAGE: page * PER_PAGE]
-        g, gp = _NH.grid(B, chunk)
-        latest = f'<section class="nh-sec"><div class="nh-head"><h2 id="latest">Latest</h2></div>{g}{pager("/news/", page, pages)}</section>'
         if page == 1:
-            recs = "".join(f'<li><a href="{esc(r["link"])}"><span class="nr-p">{esc(r["product"])}</span><span class="nr-r">{esc(r["brand"])} · {esc(r["reason"])}</span>'
-                           f'<span class="nr-d">{nice_date(r["date"])}</span></a></li>' for r in rec)
-            kds = "".join(f'<li><span class="nk-d">{date_label(x)}</span> {esc(x["label"])}</li>' for x in kd)
-            wcard = (f'<a class="nweekend" href="/news/{WEEKEND_SLUG}/"><span class="topic-label">This weekend with kids</span>'
-                     f'<span class="nc-h">Things to do in Vancouver this weekend: {esc(weekend_label(wk))}</span></a>') if wk else ""
-            pk = "".join(f'<li class="nc"><a href="/news/{p["slug"]}/"><img src="{esc(p["products"][0]["image"])}" alt="" loading="lazy" width="96" height="96" style="object-fit:contain;background:#fff">'
-                         f'<span class="nc-txt"><span class="topic-label">Picks</span><span class="nc-h">{esc(p["title"])}</span></span></a></li>' for p in picks[:4])
-            top, week, latest1, soon, recalls, weekend, P = _NH.page_one(B, _this_module(), chunk, pager("/news/", page, pages))
-            # Header date = the newest story or update on the site (Dec 27, 2026). It used the "This week" box date, which is refreshed by hand.
-            upd = max(((n.get("updated") or n.get("published") or n.get("date") or "")[:10] for n in items), default=None) or _load("news_this_week.json", {}).get("updated")
-            body = (f'<div class="wrap nhub nh">{crumb_html()}<div class="nh-title"><div><h1>News for B.C. parents</h1>'
-                    f'<p class="nlead">What to check, what\'s due and what to do with the kids. Every source linked.</p></div>'
-                    + (f'<p class="nsub">Updated {nice_date(upd)}</p>' if upd else "") + f'</div>{_WX.strip()}{chips()}'
-                    + top + week + latest1 + soon + recalls + weekend
-                    + (f'<section class="npicks nh-sec"><h2>Picks</h2><p class="note">{esc(B["PICKS_DISCLOSURE"])}</p><ul class="nlist">{pk}</ul></section>' if pk else "")
-                    + _NH.credits(P) + "</div>" + _NH.SCRIPT)
-            title, desc, path = "News for B.C. parents", "Recalls to check, dates to know and things to do with kids in B.C., in plain words with every source linked.", "/news/"
+            chunk = shown
+            upd = max(((n.get("updated") or n.get("published") or n.get("date") or "")[:10] for n in items), default=None)
+            body = (_NH.HUB_CSS + f'<div class="wrap nhub nx"><div class="nx-title"><h1>News for B.C. parents</h1>'
+                    f'<div class="nx-line">{f"Updated {_NH.short_date(upd)}. " if upd else ""}{_WX.strip()}</div></div>{first}</div>' + _NH.SCRIPT)
+            title, desc, path, tail = "News for B.C. parents", "Recalls to check, dates to know and things to do with kids in B.C., in plain words with every source linked.", "/news/", ""
         else:
-            body = f'<div class="wrap nhub nh">{crumb_html()}<h1>News for B.C. parents: page {page}</h1>{chips()}{latest}</div>' + _NH.SCRIPT
-            title, desc, path = f"News for B.C. parents, page {page}", f"Older news stories for B.C. parents, page {page} of {pages}.", f"/news/page/{page}/"
+            chunk = rest[(page - 2) * PER_PAGE: (page - 1) * PER_PAGE]
+            g, _ = _NH.grid(B, chunk)
+            body = (f'<div class="wrap nhub nh">{crumb_html()}<h1>News for B.C. parents: page {page}</h1>{chips()}'
+                    f'<section class="nh-sec"><div class="nh-head"><h2 id="latest">Older stories</h2></div>{g}{pager("/news/", page, pages)}</section></div>' + _NH.SCRIPT)
+            title, desc, path, tail = f"News for B.C. parents, page {page}", f"Older news stories for B.C. parents, page {page} of {pages}.", f"/news/page/{page}/", B["NEWS_SIGNUP"]
         ld = crumb_ld(B["SITE"], [("Home", "/"), ("News", "/news/")]) + '<script type="application/ld+json">' + json.dumps(
             {"@context": "https://schema.org", "@type": "CollectionPage", "name": "News for B.C. parents", "url": B["SITE"] + path,
              "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{B["SITE"]}/news/{n["slug"]}/'} for i, n in enumerate(chunk, 1)]}}) + "</script>\n"
-        yield path, title, desc, ld, f"<section>{body}</section>" + B["NEWS_SIGNUP"]
+        yield path, title, desc, ld, f"<section>{body}</section>" + tail
 
 
 def topic_pages(B):

@@ -1,25 +1,18 @@
 """Picture-led /news/ hub (Claude, Dec 21, 2026, at Anuj's request). See CLAUDE-CHANGES.md.
 
-news_extra.hub_pages() calls page_one() for /news/ and grid() for /news/page/N/.
-What fills it, all from existing data:
-  top        the newest story (always), plus the 2 newest
-             Recalls / Health and safety stories
-  This week  news_this_week.json lines, shown with an icon by their first word (Check, Note, Book, Apply...)
-  Latest     the rest of the stories as photo cards; a photo already used higher on the page is never
-             repeated: the card uses CARD_PHOTOS below if it has one, else a coloured headline tile
-  Coming up  key_dates.json; next Canada Child Benefit date (picked in the reader's browser too)
-  Recalls    recalls.json rows whose story isn't already in the top
-  Weekend    the newest weekend guide (hidden once its weekend is over) and other Things to do stories
+news_extra.hub_pages() calls page_one() for /news/ and grid() for the older pages, /news/page/N/.
+/news/ was redesigned on Dec 29, 2026 (approved by Anuj): see page_one() below for what fills each part.
 Times show as "3h ago", "Yesterday", "4 days ago", then "Dec 9", worked out in the reader's browser
 from each story's publish time, so they stay right between builds. Without JavaScript the date shows.
 
 CARD_PHOTOS: a hub-only photo for a story whose own photo is a building or repeats another story's.
 Only freely licensed photos, with credit. Credits for the ones shown are listed at the bottom of /news/.
 """
-import html, json
+import html, json, os, re
 from datetime import date
 
 esc = lambda t: html.escape(t or "")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TOPIC_KEY = {"Recalls": "rec", "Money and benefits": "mon", "Schools and child care": "sch",
              "Things to do": "out", "Health and safety": "hea", "Work and leave": "wor"}
@@ -135,93 +128,179 @@ def grid(B, chunk, P=None):
     return f'<ul class="nh-grid">{"".join(card(P, n) for n in chunk)}</ul>', P
 
 
-def page_one(B, NX, items, pager_html):
-    P = Page(B)
+def hub_img(n):
+    """Our own small copy of a story photo (images/hub/<slug>.jpg, made by hub_thumbs.py), else the photo where it lives."""
+    if n.get("thumb"):
+        return n["thumb"]
+    p = f"/images/hub/{n['slug']}.jpg"
+    if os.path.exists(os.path.join(ROOT, p.lstrip("/"))):
+        return p
+    return (n.get("image") or "").replace("?width=1200", "?width=640").replace("?width=1600", "?width=640").replace("w=1200", "w=640")
+
+
+def credit_text(n):
+    c = re.sub(r"<[^>]+>", "", n.get("credit") or "")
+    c = re.sub(r"^(Photo|Illustration|Map|Chart|Calendar):\s*", "", c).split(", from ")[0]
+    return re.sub(r"\s*\(.*?\)\s*$", "", c.split(", via Wikimedia")[0]).strip().rstrip(".")
+
+
+def ends_attr(iso_):
+    return f' data-ends="{esc(iso_)}"' if iso_ else ""
+
+
+def page_one(B, NX, items):
+    """The /news/ page (Dec 29, 2026 redesign). Every story shows once. Returns (html, stories shown).
+
+    lead     newest story, or one pinned with "lead_on". Optional story fields: "fact": (big number, line under it) and "deck".
+    dates    key_dates.json rows that have a "title" (and "sub"); soonest five
+    recalls  the four newest rows of recalls.json, words only
+    latest   newest stories that are not recalls, outings or over. "thumb": "" hides a story's picture here
+    outings  the weekend guide while it's current, then Things to do stories, the ones ending soonest first
+    Anything with an end date also leaves by itself in the reader's browser."""
+    today = NX.TODAY
     by_slug = {n["slug"]: n for n in B["NEWS_ITEMS"]}
-    wk_data = NX._load("news_this_week.json", {"lines": []})
-    # The lead is always the newest story (Anuj, Dec 22, 2026: "Headlines are 3 days old"). A "lead" pin in
-    # news_this_week.json is no longer used for the hub.
-    # One exception (Dec 23, 2026, Anuj: "Get it on top"): a story can lead on named dates only, with
-    # "lead_on": ["YYYY-MM-DD", ...]. It drops back by itself on the first build after those dates.
-    lead = next((n for n in items if str(NX.TODAY) in n.get("lead_on", [])), items[0])
-    side = [n for n in items if n is not lead and B["news_topic"](n) in ("Recalls", "Health and safety") and n.get("image")][:2]
-    top_slugs = {lead["slug"]} | {n["slug"] for n in side}
+    over = lambda n: bool(n.get("ends")) and date.fromisoformat(n["ends"]) < today
+    lead = next((n for n in items if str(today) in n.get("lead_on", [])), None) or next((n for n in items if not over(n)), items[0])
+    shown, used = [lead], []
+    href = lambda n: f'/news/{n["slug"]}/'
+    label = lambda n: SHORT.get(B["news_topic"](n), B["news_topic"](n))
 
-    top = (f'<section class="nh-top" aria-label="Top stories">{card(P, lead, "xl", lazy=False)}'
-           f'<div class="nh-side">{"".join(card(P, n, "l") for n in side)}</div></section>')
+    # lead
+    kick = f'<span class="nx-k">{esc(label(lead))}, {when(B, lead)}</span>'
+    deck = esc(lead.get("deck") or lead["summary"])
+    if lead.get("fact"):
+        big, small = lead["fact"]
+        inner = (f'{kick}<span><span class="nx-fact">{esc(big)}</span><span class="nx-factline">{esc(small)}</span></span>'
+                 f'<span><span class="nx-lh">{esc(lead["title"])}</span><span class="nx-deck">{deck}</span></span>')
+        cls = "nx-lead"
+    else:
+        pic = ""
+        if lead.get("image") and lead.get("thumb") != "":
+            used.append(lead)
+            pic = f'<img src="{esc(hub_img(lead))}" alt="{esc(lead.get("image_alt", ""))}" fetchpriority="high">'
+        inner = f'{pic}<span class="nx-leadtxt">{kick}<span class="nx-lh">{esc(lead["title"])}</span><span class="nx-deck">{deck}</span></span>'
+        cls = "nx-lead nx-lead-pic"
+    lead_html = f'<a class="{cls}" href="{href(lead)}">{inner}</a>'
 
-    lines = wk_data.get("lines", [])[:5]
-    week = ""
-    if lines:
-        lis = "".join(f'<li><a href="{esc(l["href"])}"><span class="nh-ic">{icon(l["text"].split()[0])}</span><span>{esc(l["text"])}</span></a></li>' for l in lines)
-        upd = f'<span class="nsub">Updated {NX.nice_date(wk_data["updated"])}</span>' if wk_data.get("updated") else ""
-        week = f'<section class="nh-week" aria-labelledby="nh-week-h"><div class="nh-head"><h2 id="nh-week-h">This week</h2>{upd}</div><ul>{lis}</ul></section>'
+    # dates
+    # Each title once (only the next Canada Child Benefit day). Rows marked "local" (one city or district) only fill empty spots.
+    rows, have = [], set()
+    for x in NX.key_dates():
+        if x.get("title") and x["date"] >= str(today) and x["title"] not in have:
+            have.add(x["title"])
+            rows.append(x)
+    main = [x for x in rows if not x.get("local")]
+    kd = sorted(main[:5] + [x for x in rows if x.get("local")][:max(0, 5 - len(main))], key=lambda x: x["date"])
+    lis = "".join(
+        f'<li{ends_attr(x["date"])}><a href="{esc(x.get("link") or "/news/key-dates/")}"><span class="nx-cal"><small>{short_date(x["date"])[:3]}</small> {date.fromisoformat(x["date"]).day}</span>'
+        f'<span class="nx-dt"><b>{esc(x["title"])}</b><span>{esc(x.get("sub", ""))}</span></span></a></li>' for x in kd)
+    dates = (f'<section class="nx-dates" aria-labelledby="nx-d"><h2 id="nx-d">Dates to know</h2><ul>{lis}</ul><a class="nx-more" href="/news/key-dates/">All key dates</a></section>') if lis else ""
 
-    kd = NX.key_dates()[:3]
-    nxt = next((d for d in NX.CCB_2027 if date.fromisoformat(d) >= NX.TODAY), None)
-    dates = "".join(
-        f'<li><span class="nh-cal"><small>{short_date(x["date"])[:3].upper()}</small>{date.fromisoformat(x["date"]).day}</span>'
-        f'<span>{esc(x["label"])}</span></li>' for x in kd)
-    ccb = ""
-    if nxt:
-        d = date.fromisoformat(nxt)
-        ccb = (f'<a class="nh-ccb" href="/news/canada-child-benefit-payment-dates/" data-ccb=\'{json.dumps(NX.CCB_2027)}\'>'
-               f'<span class="nh-ccb-k">Next Canada Child Benefit</span><span class="nh-ccb-d"><b>{short_date(nxt)}</b> <span>{d.strftime("%A")}</span></span>'
-               f'<span class="nh-ccb-s">Every 2027 payment date, plus the B.C. Family Benefit</span></a>')
-    soon = (f'<section class="nh-soon" aria-label="Coming up">'
-            + (f'<div class="nh-dates"><h2>Coming up</h2><ul>{dates}</ul><a href="/news/key-dates/">All key dates</a></div>' if dates else "")
-            + ccb + "</section>") if (dates or ccb) else ""
-
-    seen, rec_cards = set(), []
+    # recalls
+    rec, seen = [], set()
     for r in NX.recall_rows():
-        slug = r["link"].strip("/").split("/")[-1].split("#")[0]
-        n = by_slug.get(slug)
-        if not n or slug in top_slugs or slug in seen:
+        slug = r["link"].strip("/").split("#")[0].strip("/").split("/")[-1]
+        if slug == lead["slug"] or slug in seen:
             continue
         seen.add(slug)
-        src, alt = P.photo(n, allow_alt=False)
-        media = f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy">' if src else '<span class="nh-tile nh-bg-rec"></span>'
-        rec_cards.append(f'<li><a class="nh-sq" href="{esc(r["link"])}"><span class="nh-img">{media}</span>'
-                         f'<span class="nh-meta">{esc(r["brand"])} · {short_date(r["date"])}</span><span class="nh-h">{esc(r["product"])}</span>'
-                         f'<span class="nh-why">{esc(r["reason"])}</span></a></li>')
-        if len(rec_cards) == 5:
+        if slug in by_slug:
+            shown.append(by_slug[slug])
+        rec.append(f'<li><a href="{esc(r["link"])}"><b>{esc(r["product"])}</b><span>{esc(r["brand"])}. {esc(r["reason"])}</span></a></li>')
+        if len(rec) == 4:
             break
-    recalls = (f'<section class="nh-sec" aria-labelledby="nh-rec-h"><div class="nh-head"><h2 id="nh-rec-h"><i class="nh-dot nh-d-rec"></i>Recalls to check</h2>'
-               f'<a href="/news/recalls/">See all recalls</a></div><ul class="nh-row">{"".join(rec_cards)}</ul></section>') if rec_cards else ""
+    recalls = (f'<section class="nx-rec" aria-labelledby="nx-r"><div class="nx-head"><h2 id="nx-r">Do you have any of these at home?</h2>'
+               f'<a href="/news/recalls/">All recalls</a></div><ul>{"".join(rec)}</ul></section>') if rec else ""
 
+    # things to do
+    outs = []
     wk = NX.newest_weekend(B)
-    outs, out_slugs = [], set()
-    if wk and not NX.is_redirected(wk):
-        src, alt = P.photo(wk, allow_alt=False)
-        end = NX.weekend_end(wk).isoformat()
-        media = f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy">' if src else '<span class="nh-tile nh-bg-out"></span>'
-        outs.append(f'<li data-wk-end="{end}"><a class="nh-tall" href="/news/{NX.WEEKEND_SLUG}/">{media}<span class="nh-shade"></span>'
-                    f'<span class="nh-cap"><span class="nh-when">{esc(NX.weekend_label(wk).rsplit(",", 1)[0])}</span><span class="nh-h">Things to do in Vancouver this weekend</span></span></a></li>')
-    for n in NX.live_items(B):
-        if len(outs) >= 5:
-            break
-        if B["news_topic"](n) != "Things to do" or NX._WK.match(n["slug"]) or n["slug"] in WEEKEND_SKIP or n.get("ends") and date.fromisoformat(n["ends"]) < NX.TODAY:
-            continue
-        src, alt = P.photo(n)
-        if not src:
-            continue
-        out_slugs.add(n["slug"])
-        outs.append(f'<li><a class="nh-tall" href="/news/{n["slug"]}/"><img src="{esc(src)}" alt="{esc(alt)}" loading="lazy"><span class="nh-shade"></span>'
-                    f'<span class="nh-cap"><span class="nh-when">{when(B, n)}</span><span class="nh-h">{esc(n["title"])}</span></span></a></li>')
-    weekend = (f'<section class="nh-sec" aria-labelledby="nh-wk-h"><div class="nh-head"><h2 id="nh-wk-h"><i class="nh-dot nh-d-out"></i>This weekend with kids '
-               f'<span class="nh-wkd" data-wkd></span></h2><a href="/news/{NX.WEEKEND_SLUG}/">Weekend guide</a></div><ul class="nh-row nh-row-tall">{"".join(outs)}</ul></section>') if outs else ""
+    if wk and wk is not lead and not NX.is_redirected(wk):
+        outs.append((wk, f"/news/{NX.WEEKEND_SLUG}/", f'Things to do in Vancouver this weekend, {NX.weekend_label(wk).rsplit(",", 1)[0]}', NX.weekend_end(wk).isoformat()))
+    cand = [n for n in items if n not in shown and B["news_topic"](n) == "Things to do" and not NX._WK.match(n["slug"])
+            and n["slug"] not in WEEKEND_SKIP and not over(n) and n.get("image")]
+    soonest = sorted([n for n in cand if n.get("ends")], key=lambda n: n["ends"])
+    outs += [(n, href(n), n["title"], n.get("ends")) for n in soonest + [n for n in cand if not n.get("ends")]]
+    outs = outs[:6]
+    shown += [o[0] for o in outs[:3]]
+    used += [o[0] for o in outs]
+    olis = "".join(f'<li{ends_attr(e)}><a href="{esc(u)}"><img src="{esc(hub_img(n))}" alt="{esc(n.get("image_alt", ""))}" loading="lazy" width="640" height="427"><b>{esc(t)}</b></a></li>' for n, u, t, e in outs)
+    things = (f'<section class="nx-out" aria-labelledby="nx-o"><h2 id="nx-o">Things to do with kids</h2><ul>{olis}</ul>'
+              f'<a class="nx-more" href="/news/things-to-do/">All things to do</a></section>') if outs else ""
 
-    shown = top_slugs | seen | out_slugs
-    rest = [n for n in items if n["slug"] not in shown]
-    latest = (f'<section class="nh-sec" aria-labelledby="latest"><div class="nh-head"><h2 id="latest">Latest</h2></div>'
-              f'<ul class="nh-grid">{"".join(card(P, n) for n in rest)}</ul>{pager_html}</section>')
-    return top, week, latest, soon, recalls, weekend, P
+    # latest
+    late = [n for n in items if n not in shown and n not in [o[0] for o in outs] and not over(n)
+            and B["news_topic"](n) != "Recalls" and not NX._WK.match(n["slug"])][:5]
+    shown += late
+    llis = ""
+    for n in late:
+        src = n["thumb"] if "thumb" in n else (hub_img(n) if n["slug"] not in CARD_PHOTOS else "")
+        if src:
+            used.append(n)
+        img = f'<img src="{esc(src)}" alt="{esc(n.get("image_alt", ""))}" loading="lazy" width="112" height="84">' if src else ""
+        llis += (f'<li><a href="{href(n)}"><span class="nx-st"><span class="nx-k">{esc(label(n))}, {when(B, n)}</span><b>{esc(n["title"])}</b></span>{img}</a></li>')
+    latest = (f'<section class="nx-late" aria-labelledby="latest"><h2 id="latest">Latest</h2>{NX.chips()}<ul>{llis}</ul>'
+              f'<a class="nx-older" href="/news/page/2/">Older stories</a></section>')
+
+    picks = (B.get("PICKS") or [])[:2]
+    pk = (f'<p class="nx-picks"><b>Product picks:</b> ' + ", ".join(f'<a href="/news/{p["slug"]}/">{esc(p["title"])}</a>' for p in picks)
+          + ". Has Amazon affiliate links.</p>") if picks else ""
+    cr = list(dict.fromkeys(c for c in (credit_text(n) for n in used) if c))
+    creds = f'<p class="nx-cred">Pictures: {esc("; ".join(cr))}. Resized.</p>' if cr else ""
+    mail = (f'mailto:{B["EMAIL"]}?subject=Subscribe%20to%20the%20Sunday%20brief&amp;body=Hi%20Aanchal%2C%20please%20add%20me%20to%20the%20Sunday%20brief.')
+    brief = (f'<section class="nx-brief" id="newsletter"><div><h2>The Sunday brief</h2><p>Recalls, dates and weekend plans. One email a week.</p></div>'
+             f'<div><a href="{mail}">Get the Sunday brief</a><p>This opens an email to me. Press send and you\'re on the list.</p></div></section>')
+    return (f'<div class="nx-top">{lead_html}{dates}</div>{recalls}<div class="nx-two">{latest}{things}</div>{pk}{brief}{creds}'), shown
 
 
-def credits(P):
-    if not P.credits:
-        return ""
-    return f'<p class="nh-credits">Card photos on this page that aren\'t from the story itself: {esc("; ".join(dict.fromkeys(P.credits)))}.</p>'
+HUB_CSS = """<style>
+.nx{--nxr:#8A2B1D;--pine:#1F4D3A;--line:#E3E5DC}
+.nx h1{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-.04em;font-weight:700;margin:0}
+.nx h2{font-size:1.38rem;line-height:1.15;letter-spacing:-.03em;font-weight:700;margin:0}
+.nx section{padding:0;margin:0}.nx ul{list-style:none;margin:0;padding:0}.nx li{margin:0}
+.nx a:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+.nx-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin:0 0 16px}
+.nx-line{font-size:.92rem;line-height:1.6;color:var(--muted);min-height:1.6em}
+.nx-line .wx{display:inline}.nx-line .wx[hidden]{display:none}.nx-line .wx.wx-busy{opacity:.55}
+.nx-line a{color:var(--muted)}.nx-line .wx-alert{display:inline;padding:0;margin:0;background:none;color:var(--nxr);font-weight:600}
+.nx-line select{font:inherit;font-weight:500;color:var(--ink);border:0;border-bottom:1.5px solid var(--slate);background:transparent;padding:2px 0;cursor:pointer;max-width:7.6em}
+.nx-top,.nx-two{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 40px}
+.nx-lead{box-sizing:border-box;background:var(--lime);border-radius:24px;padding:clamp(22px,3vw,40px);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.nx-lead>span,.nx-lead .nx-fact,.nx-lead .nx-factline,.nx-lh,.nx-deck{display:block}
+.nx-k{display:block;font-size:.86rem;font-weight:500;color:var(--olive-dark)}.nx-lead .nx-k{font-weight:600;color:var(--pine)}
+.nx-fact{font-size:clamp(3.9rem,9.4vw,8rem);line-height:.92;letter-spacing:-.06em;font-weight:700}
+.nx-factline{margin-top:10px;color:#3F3F3F}
+.nx-lh{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.13;letter-spacing:-.03em;font-weight:700}
+.nx-deck{margin-top:10px;line-height:1.45}.nx-lead:hover .nx-lh{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nx-lead-pic{padding:0;overflow:hidden;gap:0;justify-content:flex-start}.nx-lead-pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.nx-leadtxt{padding:clamp(20px,2.4vw,32px)}.nx-leadtxt .nx-lh{margin-top:6px}
+.nx-dates li a{display:flex;align-items:center;gap:16px;min-height:66px;box-sizing:border-box;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.nx-cal{flex:0 0 54px;font-size:1.75rem;line-height:1.05;font-weight:700;letter-spacing:-.04em}.nx-cal small{display:block;font-size:.8rem;font-weight:500;letter-spacing:0;color:var(--olive-dark)}
+.nx-dt{min-width:0;line-height:1.3}.nx-dt b,.nx-dt span{display:block}.nx-dt b{font-weight:600}.nx-dt span{font-size:.86rem;color:var(--muted);margin-top:2px}
+.nx li a:hover b{text-decoration:underline}
+.nx-more{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:.94rem;color:var(--pine)}
+.nx section.nx-rec{background:var(--nxr);color:#fff;border-radius:24px;padding:clamp(20px,2.4vw,32px);margin-top:28px}
+.nx-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}.nx-head a{flex:none;color:#fff;font-weight:600;font-size:.94rem;padding:10px 0}
+.nx-rec ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 28px}
+.nx-rec li a{display:block;height:100%;box-sizing:border-box;border-top:1px solid #B9675A;padding:12px 0;color:#fff;text-decoration:none;line-height:1.35}
+.nx-rec li b,.nx-rec li span{display:block}.nx-rec li b{font-weight:600}.nx-rec li span{font-size:.86rem;margin-top:4px;color:#FBE3DE}
+.nx-two{margin-top:40px}
+.nx .nchips{flex-wrap:wrap;overflow:visible;margin:12px 0 4px}.nx .nchips a{min-height:44px;box-sizing:border-box;font-weight:500;color:var(--ink)}
+.nx-late li a{display:flex;gap:18px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.nx-st{flex:1;min-width:0}.nx-st b{display:block;margin-top:3px;font-size:1.1rem;line-height:1.28;font-weight:600;letter-spacing:-.015em}
+.nx-late li img{flex:none;width:112px;height:84px;object-fit:cover;border-radius:12px}
+.nx-older{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;border:2px solid var(--pine);border-radius:14px;color:var(--pine);font-weight:600;text-decoration:none}.nx-older:hover{background:var(--pine);color:#fff}
+.nx-out li:nth-child(n+4){display:none}.nx-out ul{margin-top:14px}
+.nx-out li a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);padding:16px 0;border-bottom:1px solid var(--line)}
+.nx-out li b{font-weight:600;line-height:1.3}.nx-out li img{flex:none;width:96px;height:72px;object-fit:cover;border-radius:12px}
+.nx-out li:first-child a{display:block;padding-top:0}.nx-out li:first-child img{width:100%;height:auto;aspect-ratio:3/2;border-radius:18px;display:block}
+.nx-out li:first-child b{display:block;margin-top:12px;font-size:1.1rem}
+.nx-picks{margin:32px 0 0;font-size:.94rem}
+.nx section.nx-brief{background:var(--pine);color:#fff;border-radius:24px;padding:clamp(24px,3vw,40px);margin:36px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px}
+.nx-brief h2{font-size:clamp(1.5rem,2.6vw,2rem);color:#fff}.nx-brief p{margin:8px 0 0;color:var(--lime)}
+.nx-brief a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--lime);color:var(--ink);font-weight:600;text-decoration:none}.nx-brief a+p{font-size:.86rem}
+.nx-cred{font-size:.78rem;line-height:1.5;color:#5A5A5A;margin:20px 0 0}
+@media (min-width:860px){.nx-top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.nx-two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+</style>"""
 
 
 SCRIPT = """<script>
@@ -242,13 +321,6 @@ document.querySelectorAll('time[data-rel]').forEach(function(el){
     s=M[m-1]+' '+d+(y!==new Date(today).getUTCFullYear()?', '+y:'');}
   el.textContent=s;
 });
-document.querySelectorAll('[data-wk-end]').forEach(function(el){var e=el.getAttribute('data-wk-end').split('-');if(today>Date.UTC(+e[0],+e[1]-1,+e[2]))el.remove();});
-var w=document.querySelector('[data-wkd]');
-if(w){var dow=new Date(today).getUTCDay(),off=dow===0?-2:(dow===6?-1:5-dow),fri=new Date(today+off*864e5),sun=new Date(fri.getTime()+2*864e5);
-  w.textContent='\u00b7 '+M[fri.getUTCMonth()]+' '+fri.getUTCDate()+' to '+(sun.getUTCMonth()!==fri.getUTCMonth()?M[sun.getUTCMonth()]+' ':'')+sun.getUTCDate();}
-var c=document.querySelector('[data-ccb]');
-if(c){try{var L=JSON.parse(c.getAttribute('data-ccb')),n=null;for(var i=0;i<L.length;i++){var q=L[i].split('-');if(Date.UTC(+q[0],+q[1]-1,+q[2])>=today){n=q;break;}}
-  if(n){var nd=new Date(Date.UTC(+n[0],+n[1]-1,+n[2]));c.querySelector('.nh-ccb-d b').textContent=M[nd.getUTCMonth()]+' '+nd.getUTCDate();
-  c.querySelector('.nh-ccb-d span').textContent=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][nd.getUTCDay()];}else{c.remove();}}catch(e){}}
+document.querySelectorAll('[data-ends]').forEach(function(el){var e=el.getAttribute('data-ends').split('-');if(today>Date.UTC(+e[0],+e[1]-1,+e[2]))el.remove();});
 })();
 </script>"""

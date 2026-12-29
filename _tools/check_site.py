@@ -102,7 +102,7 @@ for fn, keys in (("recalls.json", ["date", "product", "brand", "reason", "catego
 MUST = {
     "/": [], "/schools/": ['id="srA"', 'id="shHits"', 'id="srMap"', 'id="all-cities"', 'school-words.js', 'schools.css'], "/schools/top-elementary-schools-bc/": ["Top 10 public elementary schools", "Questions parents ask"],
     "/schools/bc-elementary-school-rankings-full-list/": ["Alderson Elementary", "full list"], "/schools/compare/": ['id="cmpQ"'], "/schools/how-ratings-work/": [], "/schools/guides/kindergarten-registration-bc/": [],
-    "/schools/vancouver/": [], "/news/": ["Recalls to check", "This week"], "/news/recalls/": ['id="tracker"'],
+    "/schools/vancouver/": [], "/news/": ["Do you have any of these at home?", "Dates to know"], "/news/recalls/": ['id="tracker"'],
     "/news/key-dates/": [], "/news/this-weekend-vancouver-kids/": [], "/news/canada-child-benefit-payment-dates/": [],
     "/blog/": ["Start here", 'id="bQ"'], "/recipes/": ['class="r-filters"', 'id="rQ"'], "/recipes/meal-plan/": [],
     "/about/": [], "/contact/": [], "/privacy/": [], "/disclosure/": [], "/work-with-me/": [], "/brands/": [],

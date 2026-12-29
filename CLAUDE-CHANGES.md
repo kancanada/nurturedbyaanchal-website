@@ -672,3 +672,10 @@ evergreen posts, and approval of any `seo_title` before it is set.
 
 ## Dec 27, 2026: news page "Updated" date
 - The date beside "News for B.C. parents" now shows the newest story or update on the site. It used the "This week" box date (news_this_week.json), which is refreshed by hand and was stuck at Dec 23. The "This week" box still shows its own date.
+
+## Dec 29, 2026: new /news/ page (approved by Anuj)
+- One lead story, "Dates to know", a short recall list, Latest, Things to do and the Sunday brief. Each story shows once; stories whose `ends` date has passed leave by themselves. Older stories start on /news/page/2/.
+- "This week", "Coming up" and the photo rows are gone. The weather box is one line (`assets/weather.js`), with the city picker and any warning.
+- New optional story fields: `fact`, `deck`, `thumb`. New date fields: `title`, `sub`. See `_tools/news_checklist.md`.
+- Photos come from our own copies in `images/hub/` (`_tools/hub_thumbs.py`).
+- **Files:** `_tools/news_hub.py`, `news_extra.py`, `news_weather.py`, `hub_thumbs.py`, `news.py`, `key_dates.json`, `check_site.py`, `assets/weather.js`.
