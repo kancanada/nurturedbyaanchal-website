@@ -2,6 +2,14 @@
  "note": "Dates B.C. parents act on. Each needs a source, source_url and checked date. end = last day for a date range. Past dates drop off by themselves. Check these in the last week of each month.",
  "dates": [
   {
+   "date": "2027-01-05",
+   "label": "Canada Groceries and Essentials Benefit payment (formerly the GST/HST credit)",
+   "source": "Canada Revenue Agency payment dates",
+   "source_url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html",
+   "checked": "Dec 29, 2026",
+   "link": "/news/gst-payment-january-5-2027-bc-families-amounts/"
+  },
+  {
    "date": "2027-01-20",
    "label": "Canada Child Benefit payment, with the B.C. Family Benefit in the same deposit",
    "source": "Government of Canada benefits calendar",

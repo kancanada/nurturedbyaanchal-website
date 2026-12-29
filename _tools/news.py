@@ -4184,3 +4184,117 @@ NEWS.append({'slug': 'christmas-tree-recycling-2027-metro-vancouver-chipping-pic
              ('City of Coquitlam: Tree chipping', 'https://coquitlam.ca/1031/Tree-Chipping'),
              ('City of Port Coquitlam: Christmas Tree Chip and More', 'https://www.portcoquitlam.ca/treechip'),
              ('Recycling Council of B.C.: Tree chipping events', 'https://rcbc.ca/tree-chipping-events/')]})
+
+NEWS.append({'slug': 'gst-payment-january-5-2027-bc-families-amounts',
+ 'title': 'GST payment Jan. 5, 2027: how much B.C. families get',
+ 'summary': 'The next GST payment, now called the Canada Groceries and Essentials Benefit, lands Tuesday, Jan. 5, 2027: up to $339.50 for a B.C. couple with two kids. A separate one-time top-up has no date yet.',
+ 'date': '2026-12-29',
+ 'date_label': 'December 29, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-29T05:53:00-07:00',
+ 'topic': 'Money and benefits',
+ 'ends': '2027-01-20',
+ 'image': 'https://images.unsplash.com/photo-1601598851547-4302969d0614?w=1600&h=900&fit=crop&crop=entropy&q=80&auto=format',
+ 'image_alt': 'The handle of a blue shopping cart in a grocery store aisle, with shoppers blurred in the background',
+ 'credit': 'Photo via Unsplash',
+ 'answer': '<strong>The next GST payment is Tuesday, January 5, 2027.</strong> It now comes as the Canada Groceries and Essentials Benefit. The most a family can get on January 5 is '
+           '<strong>$169.75 for a single person, $222.50 for a couple and $58.50 more for each child</strong>, so up to <strong>$339.50 for a couple with two kids</strong>. '
+           'A separate one-time top-up is law but the CRA has not set its date.',
+ 'blocks': [('p',
+             'The next GST payment goes out on <strong>Tuesday, January 5, 2027</strong>, according to the '
+             '<a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html" rel="noopener">CRA payment calendar</a>. '
+             'On your bank statement it may now say Canada Groceries and Essentials Benefit: that is the GST/HST credit\'s new name since July 2026. '
+             'For a B.C. couple with two kids the January deposit is <strong>up to $339.50</strong>.'),
+            ('p',
+             'Why it matters right now: January is the month the holiday bills land, and this deposit comes 15 days before the '
+             '<a href="/news/canada-child-benefit-payment-dates-2027-bc/">Canada Child Benefit on January 20</a>. '
+             'Below is what each kind of family can expect, why many B.C. families get nothing in January, and what we know about the one-time top-up. '
+             'Every amount comes from the Canada Revenue Agency or the Department of Finance, checked on December 29, 2026.'),
+            ('h', 'How much is the January 5 payment?'),
+            ('p',
+             'The January payment is one quarter of your yearly amount for July 2026 to June 2027. That yearly amount is worked out from your family\'s 2025 tax return. '
+             'Here is the most each family can get, from the CRA\'s '
+             '<a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payments-chart.html" rel="noopener">2026-27 payments chart</a>, '
+             'with our division by four:'),
+            ('p',
+             '• <strong>Single, no kids:</strong> up to $169.75 on Jan. 5 ($679 a year)<br>'
+             '• <strong>Couple, no kids:</strong> up to $222.50 ($890 a year)<br>'
+             '• <strong>Couple or single parent, 1 child:</strong> up to $281.00 ($1,124 a year)<br>'
+             '• <strong>Couple or single parent, 2 kids:</strong> up to $339.50 ($1,358 a year)<br>'
+             '• <strong>Couple or single parent, 3 kids:</strong> up to $398.00 ($1,592 a year)'),
+            ('p',
+             'Single parents get the same as a couple because the CRA counts the first child at the full adult amount of $445. '
+             'A single person with no children gets the full $679 only once their 2025 net income passes about $23,000; below that the extra $234 single amount phases in.'),
+            ('h', 'Why many families get less, or nothing, on January 5'),
+            ('p',
+             'The benefit shrinks by 5 cents for every dollar of 2025 adjusted family net income above <strong>$46,432</strong>, according to the CRA\'s '
+             '<a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payment-amounts.html" rel="noopener">payment amounts table</a>. '
+             'Net income is the line on your return after deductions such as RRSP contributions and child care costs, not your gross salary.'),
+            ('p',
+             'A rule most people miss: if your quarterly amount works out to <strong>less than $50</strong>, the CRA paid the whole year in one lump sum in July 2026, '
+             'according to its <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html" rel="noopener">RC4210 guide</a>. '
+             'Those families get nothing on January 5. Here is how it works out for a couple with two kids, from the CRA chart:'),
+            ('p',
+             '• <strong>Under $46,432:</strong> $339.50 on Jan. 5 ($1,358.00 a year)<br>'
+             '• <strong>$55,000:</strong> $232.40 ($929.60 a year)<br>'
+             '• <strong>$60,000:</strong> $169.90 ($679.60 a year)<br>'
+             '• <strong>$70,000:</strong> nothing in January. The year\'s $179.60 works out to $44.90 a quarter, under $50, so it was all paid in July 2026<br>'
+             '• <strong>$75,000:</strong> nothing ($0 a year)'),
+            ('p', 'Incomes are 2025 adjusted family net income. Yearly amounts are from the CRA chart; the January amount is a quarter of the year.'),
+            ('p',
+             'By our math from the same rules, a couple with no children stops getting the benefit at about $64,200 of family net income, with one child at about $68,900, '
+             'with two at about $73,600 and with three at about $78,300.'),
+            ('h', 'No B.C. top-up in the deposit any more'),
+            ('p',
+             'Families in some provinces get a provincial credit in the same deposit. B.C. families used to get the B.C. climate action tax credit this way, but it ended with the carbon tax, and '
+             'the <a href="https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/climate-action" rel="noopener">B.C. government</a> says the last payment was in April 2025. '
+             'So in B.C. the January 5 deposit is the federal benefit only. If you compare notes with family in Ontario, that is why their deposit may be bigger.'),
+            ('h', 'The one-time top-up: law, but no date yet'),
+            ('p',
+             'Bill C-42 received royal assent on December 16, 2026, according to '
+             '<a href="https://www.parl.ca/legisinfo/en/bill/45-1/c-42" rel="noopener">Parliament\'s LEGISinfo</a>. It pays a one-time '
+             '<strong>2027 Canada Groceries and Essentials Benefit Supplement</strong> worth half of a household\'s 2026-27 benefit: '
+             'up to <strong>$339</strong> for a single person and up to <strong>$679</strong> for a couple with two children, according to the '
+             '<a href="https://www.canada.ca/en/department-finance/news/2026/12/legislation-passes-to-ease-grocery-costs-support-homeownership-and-encourage-homebuilding.html" rel="noopener">Department of Finance</a>.'),
+            ('p',
+             'Finance says it will be paid in early 2027. As of December 29, 2026, the CRA calendar lists January 5 only for the regular payment and shows no date for the top-up. '
+             'Some websites say the top-up comes on January 5; we couldn\'t find a CRA source for that, so don\'t count on it in your January budget until the CRA confirms it.'),
+            ('h', 'What to do before January 5'),
+            ('p',
+             '• <strong>Check My Account.</strong> Your CGEB notice from July 2026 shows your own January amount in '
+             '<a href="https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/account-individuals.html" rel="noopener">CRA My Account</a>.<br>'
+             '• <strong>Update your banking and address</strong> there too, so the deposit isn\'t held up.<br>'
+             '• <strong>New baby since July?</strong> Register your child for benefits (form RC66 or "Apply for child benefits" in My Account). The CRA uses the same registration for the Canada Child Benefit and this one.<br>'
+             '• <strong>Didn\'t file your 2025 return?</strong> You have to file to get the benefit, even with no income, according to the CRA.<br>'
+             '• <strong>Payment missing?</strong> The CRA asks you to wait 10 working days after January 5 before calling.'),
+            ('think',
+             'This isn\'t life-changing money, but a few hundred dollars in the first week of January can cover a big grocery shop after the holidays. '
+             'The part I would want every mom to know is the under-$50 rule: if nothing lands on the 5th, check My Account before assuming something went wrong.'),
+            ('faq',
+             [('When is the next GST payment?',
+               'Tuesday, January 5, 2027. After that, April 5, July 5 and October 5, 2027, according to the CRA payment calendar.'),
+              ('Is the GST credit the same as the Canada Groceries and Essentials Benefit?',
+               'Yes. The GST/HST credit was renamed the Canada Groceries and Essentials Benefit in July 2026, and the amounts went up by 25%. You don\'t need to apply again.'),
+              ('How much is the GST payment in January 2027?',
+               'Up to $169.75 for a single person, $222.50 for a couple and $58.50 for each child under 19, based on 2025 family net income. A couple with two children can get up to $339.50.'),
+              ('Is the one-time grocery top-up paid on January 5?',
+               'The CRA hasn\'t said. The Department of Finance says early 2027. As of December 29, 2026, the CRA payment calendar shows no date for the top-up.'),
+              ('Why didn\'t I get a GST payment in January?',
+               'Common reasons: your 2025 family net income was too high, your quarterly amount was under $50 so it was all paid in July 2026, or your 2025 return wasn\'t filed or assessed. Your CRA My Account shows which.'),
+              ('Do B.C. families get a provincial payment with it?',
+               'Not since April 2025, when the B.C. climate action tax credit made its last payment. The B.C. Family Benefit is paid with the Canada Child Benefit instead.')]),
+            ('p',
+             'More on money this month: <a href="/news/what-changes-january-1-2027-bc-families-rent-cap-paycheques-tfsa/">what changes on January 1, 2027 for B.C. families</a> and '
+             '<a href="/news/canada-child-benefit-payment-dates-2027-bc/">every 2027 Canada Child Benefit date</a>.'),
+            ('ask', 'Did your January payment look different?', 'Tell me if anything about the new grocery benefit confuses you, and I\'ll look into it for a follow-up.')],
+ 'sources': [('Canada Revenue Agency: Payment dates for CRA administered benefits and credits (modified December 18, 2026)', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html'),
+             ('Government of Canada: Benefits payment dates', 'https://www.canada.ca/en/services/benefits/calendar.html'),
+             ('Canada Revenue Agency: CGEB payments chart, July 2026 to June 2027 (2025 base year)', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payments-chart.html'),
+             ('Canada Revenue Agency: CGEB payment amounts', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payment-amounts.html'),
+             ('Canada Revenue Agency: How much you can get', 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much.html'),
+             ('Canada Revenue Agency: RC4210, Canada Groceries and Essentials Benefit, 2026-2027', 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html'),
+             ('Department of Finance Canada, December 16, 2026: Legislation passes to ease grocery costs', 'https://www.canada.ca/en/department-finance/news/2026/12/legislation-passes-to-ease-grocery-costs-support-homeownership-and-encourage-homebuilding.html'),
+             ('Department of Finance Canada, February 2026: Legislation passes to deliver new Canada Groceries and Essentials Benefit (25% increase from July 2026)', 'https://www.canada.ca/en/department-finance/news/2026/02/legislation-passes-to-deliver-new-canada-groceries-and-essentials-benefit.html'),
+             ('Budget 2026: Tax measures, supplementary information (2027 CGEB Supplement)', 'https://budget.canada.ca/2026/report-rapport/tm-mf-en.html'),
+             ('Parliament of Canada, LEGISinfo: Bill C-42, Grocery and Housing Affordability Act', 'https://www.parl.ca/legisinfo/en/bill/45-1/c-42'),
+             ('Government of B.C.: Climate action tax credit (ended, last payment April 2025)', 'https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/climate-action')]})
