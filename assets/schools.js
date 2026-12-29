@@ -230,10 +230,8 @@
     withLeaflet(function () {
       if (!map) {
         map = L.map('srMap', {scrollWheelZoom: false}).setView([49.2, -122.95], 10);
-        var good = 0, bad = 0;
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'})
-          .on('tileload', function () { good++; }).on('tileerror', function () { if (++bad > 3 && !good) noMap(); }).addTo(map);
-        layer = L.layerGroup().addTo(map);
+        NBA_BASE(map, noMap, cityNames);
+        layer = L.layerGroup().addTo(map); map.on('zoomend', spread);
       }
       map.invalidateSize(); layer.clearLayers(); var pts = [];
       if (!view) {
@@ -244,10 +242,9 @@
           L.marker(p, {title: c, icon: L.divIcon({className: 'sh-mk', iconSize: [0, 0], html: '<span class="sh-mkc">' + esc(c) + '</span>'})}).on('click', function () { go({city: c}); }).addTo(layer); pts.push(p);
         });
       } else {
-        var many = plotted.length > 45;
         plotted.slice().reverse().forEach(function (s) {
           if (s.lat == null) return; var here = view.school === s.slug;
-          L.marker([s.lat, s.lng], {title: s.n + ', ' + (SRW.few(s) ? 'not rated' : s.rt.toFixed(1)), zIndexOffset: here ? 1000 : Math.round(s.rt * 10), icon: L.divIcon({className: 'sh-mk', iconSize: [0, 0], html: '<span class="sh-mkr ' + tier(s) + (here ? ' here' : '') + (many ? ' sm' : '') + '">' + rate(s) + '</span>'})})
+          L.marker([s.lat, s.lng], {title: s.n + ', ' + (SRW.few(s) ? 'not rated' : s.rt.toFixed(1)), rank: here ? 1000 : SRW.few(s) ? -1 : s.rt, icon: L.divIcon({className: 'sh-mk', iconSize: [0, 0], html: '<span class="sh-mkr ' + tier(s) + (here ? ' here' : '') + '">' + rate(s) + '</span>'})})
             .on('click', function () { go({school: s.slug}); }).addTo(layer); pts.push([s.lat, s.lng]);
         });
         if (view.near) {
@@ -256,7 +253,19 @@
           pts = pts.slice(-10); pts.push([view.near.lat, view.near.lng]);
         }
       }
-      if (pts.length) map.fitBounds(pts, {padding: [44, 44], maxZoom: 15, animate: false});
+      if (pts.length) map.fitBounds(pts, {padding: [44, 44], maxZoom: 15, animate: false}); spread(); cityNames();
+    });
+  }
+
+  function cityNames() {   // the home view has a pin for each city, so the map's own city names would double up
+    var g = map.nbaGl; if (!g) return;
+    ['label_city', 'label_city_capital'].forEach(function (id) { if (g.getLayer(id)) g.setLayoutProperty(id, 'visibility', view ? 'visible' : 'none'); });
+  }
+  function spread() {   // pins that would cover each other shrink to dots; zooming in opens them up
+    var kept = [], ms = []; layer.eachLayer(function (m) { if (m.getElement && m.getElement() && m.getElement().querySelector('.sh-mkr')) ms.push(m); });
+    ms.sort(function (a, b) { return b.options.rank - a.options.rank; }).forEach(function (m) {
+      var p = map.latLngToLayerPoint(m.getLatLng()), hit = kept.some(function (k) { return Math.abs(k.x - p.x) < 43 && Math.abs(k.y - p.y) < 33; });
+      m.getElement().firstChild.classList.toggle('dot', hit); m.setZIndexOffset(hit ? 0 : 5000); if (!hit) kept.push(p);
     });
   }
 

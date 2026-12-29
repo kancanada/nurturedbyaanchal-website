@@ -169,6 +169,7 @@ def tool_html(city=""):
 </section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
 <script>window.DR_DATA="/data/doctors-finder.json?v={_mt('data', 'doctors-finder.json')}";</script>
+<script src="/assets/map-base.js?v={_mt('assets', 'map-base.js')}" defer></script>
 <script src="/assets/doctors.js?v={_mt('assets', 'doctors.js')}" defer></script>"""
 
 

@@ -95,7 +95,7 @@
     sc.onerror = function () { lfWait = null; $('ccMap').innerHTML = '<p class="sr-count">The map couldn\'t load. The list below still works.</p>'; };
     document.head.appendChild(sc);
   }
-  function tiles(m) { L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(m); }
+  function tiles(m) { NBA_BASE(m); }
   function loadMap() {
     if (map) { setTimeout(function () { map.invalidateSize(); if (D) plot(current()); }, 50); return; }
     withLeaflet(function () {

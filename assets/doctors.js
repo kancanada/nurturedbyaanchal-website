@@ -141,7 +141,7 @@
     withLeaflet(function () {
       var box = $('drMap'); box.innerHTML = '';
       map = L.map(box, {scrollWheelZoom: false}).setView([49.2, -122.95], 9);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+      NBA_BASE(map);
       layer = L.layerGroup().addTo(map);
       [100, 600, 1500].forEach(function (ms) { setTimeout(function () { map.invalidateSize(); }, ms); });
       if (D) plot(current());

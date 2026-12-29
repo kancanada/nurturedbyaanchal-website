@@ -75,11 +75,12 @@ def page(feature, schools, H):
 <p><small>Neighbourhood boundaries: City of Vancouver local areas, contains information licensed under the Open Government Licence – Vancouver. School results: B.C. Ministry of Education and Child Care FSA open data, Open Government Licence – British Columbia.</small></p>
 </div></section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
+<script src="/assets/map-base.js?v={H._mt('assets', 'map-base.js')}" defer></script>
 <script>(function(){{var b=document.getElementById('nbMapBtn'),box=document.getElementById('nbMap'),done=false,AREA={json.dumps(feature["geometry"])},PTS={json.dumps(pts)};
 b.onclick=function(){{box.hidden=!box.hidden;b.textContent=box.hidden?'Show the map':'Hide the map';if(done||box.hidden)return;done=true;
 var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=function(){{
-var m=L.map(box,{{scrollWheelZoom:false}});L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}}).addTo(m);setTimeout(function(){{m.invalidateSize()}},300);
-var a=L.geoJSON(AREA,{{style:{{color:'#2d2d1f',weight:2,fillColor:'#EEF5C2',fillOpacity:.2}}}});m.fitBounds(a.getBounds(),{{padding:[10,10]}});a.addTo(m);
+var m=L.map(box,{{scrollWheelZoom:false}});setTimeout(function(){{m.invalidateSize()}},300);
+var a=L.geoJSON(AREA,{{style:{{color:'#2d2d1f',weight:2,fillColor:'#EEF5C2',fillOpacity:.2}}}});m.fitBounds(a.getBounds(),{{padding:[10,10]}});NBA_BASE(m);a.addTo(m);
 PTS.forEach(function(p){{L.circleMarker([p[0],p[1]],{{radius:6,weight:1,color:'#fff',fillOpacity:.9,fillColor:p[3]>=8?'#4C6474':p[3]>=6?'#5F7A8B':p[3]>=4?'#9DAFBB':'#C9A227'}}).bindPopup('<a href="'+p[4]+'">'+p[2]+'</a><br>'+p[3]+' out of 10').addTo(m)}});}};document.head.appendChild(sc)}}}})();</script>
 """
     item = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Elementary schools in {name}, Vancouver",

@@ -161,6 +161,7 @@ def tool_html(city="", under=""):
 </section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
 <script>window.CC_DATA="/data/childcare-finder.json?v={_mt('data', 'childcare-finder.json')}";window.CC_ACCB="{ACCB_URL}";window.CC_TENFAQ="{TEN_FAQ_URL}";</script>
+<script src="/assets/map-base.js?v={_mt('assets', 'map-base.js')}" defer></script>
 <script src="/assets/childcare.js?v={_mt('assets', 'childcare.js')}" defer></script>"""
 
 

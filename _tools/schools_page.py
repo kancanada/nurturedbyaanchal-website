@@ -220,6 +220,7 @@ def hub_tool():
 </section>
 <script>window.SR_LOCATORS={html.escape(json.dumps(CATCH), quote=False)};window.SR_WORDS={json.dumps(RULES.WORDS_JS)};window.SR_DATA="/data/bc-schools-fsa.json?v={META['n']}{_mt('data', 'bc-schools-fsa.json')}";</script>
 <script src="/assets/school-words.js?v={_mt('assets', 'school-words.js')}" defer></script>
+<script src="/assets/map-base.js?v={_mt('assets', 'map-base.js')}" defer></script>
 <script src="/assets/schools.js?v={_mt('assets', 'schools.js')}" defer></script>"""
 
 

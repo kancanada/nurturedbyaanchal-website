@@ -647,6 +647,8 @@ write("/privacy/", head("Privacy policy", "What Nurtured by Aanchal collects whe
     <p>News articles and school ranking pages show ads from Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other sites. You can turn off personalised ads in <a href=\"https://www.google.com/settings/ads\">Google's Ads Settings</a>, and learn more at <a href=\"https://policies.google.com/technologies/ads\">how Google uses data from sites that use its services</a>.</p>
     <p>To get my Sunday newsletter, you email me and ask to join. I keep your email address only to send you the newsletter. To stop getting it, reply \"Unsubscribe\" to any issue and I'll take you off the list. I'll never sell or share your address.</p>
     <p>If you email me, I keep your message so I can reply.</p>
+    <h2>Address search and maps</h2>
+    <p>When you type an address in our school, daycare or doctor search, it goes to the B.C. government's address lookup to find a match. We don't save it. If you tap \"near me\", your location stays in your browser. Our maps load from OpenFreeMap, with OpenStreetMap as a backup.</p>
     <h2>Questions or removal</h2>
     <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> and I'll tell you what I hold about you or delete it.</p>
   </div></section>
