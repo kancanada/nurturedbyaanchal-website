@@ -33,8 +33,14 @@
     var t = ev.target;
     if (!t || !t.closest) return;
 
+    // schools hub: which kind of result was picked, never what was typed
+    var o = t.closest('#shHits li[data-i]');
+    if (o) return send('school_result_pick', o, o.querySelector('.sh-tile') ? 'school' : 'place', '');
+
     var a = t.closest('a[href]');
     if (a) {
+      if (a.dataset.city) return send('school_city_pick', a, a.dataset.city, '');
+      if (a.dataset.compare) return send('school_compare', a, '', '');
       var h = a.getAttribute('href') || '';
       if (/instagram\.com/i.test(h)) {
         var reel = /\/(reel|p)\//i.test(h);
@@ -56,7 +62,7 @@
 
     var b = t.closest('button');
     if (!b) return;
-    if (b.id === 'srNear') return send('school_near_me', b, '', '');
+    if (b.classList.contains('sh-near')) return send('school_near_me', b, '', '');
     if (b.id === 'srCmpGo') return send('school_compare', b, '', '');
     if (b.id === 'srMapBtn' || b.classList.contains('sr-mapload')) return send('school_map', b, txt(b), '');
     if (b.classList.contains('sr-chip') && b.dataset.f) return send('school_filter', b, b.dataset.f, '');

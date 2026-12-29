@@ -1,392 +1,314 @@
-/* B.C. school rankings tool. Data: /data/bc-schools-fsa.json (built by _tools/schools_data.py). */
+/* Schools hub (/schools/): one search box for school names, cities and home addresses, a list and a map.
+   Rebuilt December 29, 2026 at Anuj's request. Data: /data/bc-schools-fsa.json (built by _tools/schools_data.py).
+   Address suggestions come from the B.C. Address Geocoder. Nothing typed is saved or put in the page address. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var Q = $('srQ'), CITY = $('srCity'), SORT = $('srSort'), LIST = $('srList'), COUNT = $('srCount'), MORE = $('srMore');
-  if (!LIST) return;
-  var METRO = ['Vancouver','Burnaby','Surrey','Richmond','Coquitlam','North Vancouver','West Vancouver','New Westminster','Port Coquitlam','Port Moody','Delta','Langley','White Rock','Maple Ridge','Pitt Meadows'];
-  var TESTS = [['L4','Grade 4 literacy'],['N4','Grade 4 numeracy'],['L7','Grade 7 literacy'],['N7','Grade 7 numeracy']];
-  var want = false, D, S = [], byId = {}, shown = 25, me = null, addr = null, cmp = [], filt = {P:false, I:false, fi:false}, map = null, layer = null, open = null;
+  var ROOT = $('tool'), Q = $('srA'), HITS = $('shHits'), NEAR = $('shNear'), VIEW = $('shView'), HOME = $('shHome'), MSG = $('srAMsg'), CLR = $('shClear');
+  if (!ROOT || !Q || !window.SRW) return;
+  var W = window.SR_WORDS, LOC = window.SR_LOCATORS || {}, D = null, S = [], byId = {}, bySlug = {}, CITIES = [], LAST = 'nba-school-city';
+  var view = null, filt = 'all', shown = 25, opts = [], act = -1, map = null, layer = null, mapDead = false;
+  var wide = matchMedia('(min-width:900px)');
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function sg(v) { v = Math.round(v); return v > 0 ? '+' + v : String(v).replace('-', '−'); }
-  function km(a, b) { var R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r;
-    var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
-    return 2 * R * Math.asin(Math.sqrt(x)); }
-  var BCOL = {wa: '#3F5A3A', a: '#6E8B5E', av: '#9DAFBB', b: '#D8B25A', wb: '#B8862F', few: '#C8C8C0'};
-  function chip(s) { var k = SRW.key(s); return '<span class="sr-v v-' + k + '">' + esc(W.chip[k]) + '</span>'; }
-  var W = window.SR_WORDS;
-  function yl(y) { var m = String(y).match(/^(\d{4})\/\d{2}(\d{2})$/); return m ? m[1] + '-' + m[2] : y; }  // 2025/2026 -> 2025-26
+  function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function km(a, b) { var r = Math.PI / 180, x = (b.lng - a.lng) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.sqrt(x * x + y * y) * 6371; }
+  function kind(s) { return s.t === 'I' ? 'independent' : 'public'; }
+  function tier(s) { var k = SRW.key(s); return k === 'wa' || k === 'a' ? 'up' : k === 'av' ? 'mid' : k === 'few' ? 'few' : 'low'; }
+  function rate(s) { return SRW.few(s) ? '–' : s.rt.toFixed(1); }
+  function tile(s) { return '<span class="sh-tile ' + tier(s) + '"><span class="sr-vh">' + (SRW.few(s) ? 'Too few students to rate' : 'Rated ') + '</span>' + rate(s) + '</span>'; }
+  function ok(s) { return s.k12 || SRW.few(s) ? 0 : 1; }
 
-  function spark(tr) {
-    var ys = D.meta.years, pts = ys.map(function (y) { return tr[y]; });
-    var vals = pts.filter(function (v) { return v != null; });
-    if (vals.length < 2) return '';
-    var lo = Math.min.apply(null, vals.concat([0])), hi = Math.max.apply(null, vals.concat([0])), span = (hi - lo) || 1, W2 = 120, H = 34;
-    var xy = []; pts.forEach(function (v, i) { if (v != null) xy.push([i * (W2 / (ys.length - 1)), H - 3 - (v - lo) / span * (H - 6)]); });
-    var zero = H - 3 - (0 - lo) / span * (H - 6);
-    return '<svg class="sr-spark" viewBox="0 0 ' + W2 + ' ' + H + '" role="img" aria-label="Five-year trend against the B.C. average">' +
-      '<line x1="0" x2="' + W2 + '" y1="' + zero.toFixed(1) + '" y2="' + zero.toFixed(1) + '" class="sr-zero"/>' +
-      '<polyline points="' + xy.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' +
-      '<circle cx="' + xy[xy.length - 1][0].toFixed(1) + '" cy="' + xy[xy.length - 1][1].toFixed(1) + '" r="3"/></svg>';
+  // ---- data ----
+  var waiting = [], loading = false;
+  function load(fn) {
+    if (D) { if (fn) fn(); return; }
+    if (fn) waiting.push(fn);
+    if (loading) return; loading = true;
+    fetch(window.SR_DATA).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      D = d; S = d.schools; var n = {};
+      S.forEach(function (s) { byId[s.id] = s; bySlug[s.slug] = s; s._n = norm(s.n); s._a = norm(s.a + ' ' + s.c); s._c = norm(s.c); if (!s.ol) n[s.c] = (n[s.c] || 0) + 1; });
+      CITIES = Object.keys(n).map(function (c) { return {c: c, n: n[c], k: norm(c)}; }).sort(function (a, b) { return b.n - a.n; });
+      var w = waiting; waiting = []; w.forEach(function (f) { f(); });
+    }).catch(function () { loading = false; say('The school list couldn\'t load. Check your connection and try again.'); });
   }
+  function say(t) { MSG.textContent = t; MSG.hidden = !t; }
 
-  function detail(s) {
-    var p = D.meta.prov, x = SRW.subj(s, p), tr = SRW.trend(s, D.meta.years), few = SRW.few(s);
-    var rows = few ? '' : '<ul class="sr-plain">' +
-      '<li><b>Overall, last 3 school years:</b> ' + esc(SRW.label(s)) + '</li>' +
-      '<li><b>Reading, ' + yl(D.meta.last) + ':</b> ' + (x.r ? x.r[3].charAt(0).toUpperCase() + x.r[3].slice(1) : 'Not reported') + '</li>' +
-      '<li><b>Math, ' + yl(D.meta.last) + ':</b> ' + (x.m ? x.m[3].charAt(0).toUpperCase() + x.m[3].slice(1) : 'Not reported') + '</li>' +
-      '<li><b>Trend:</b> ' + (tr ? tr + ' (five years of results)' : 'Not enough years to show one') + '</li></ul>';
-    var facts = [s.t === 'I' ? 'Independent (tuition)' : 'Public'];
-    if (s.k12) facts.push('Includes secondary grades');
-    if (me && s.lat != null) facts.push(s._d.toFixed(1) + ' km away');
-    if (s.fi) facts.push('French immersion'); if (s.fr) facts.push('Francophone program');
-    facts.push(s.dn ? 'SD' + parseInt(s.dn, 10) + ' ' + esc(s.d) : esc(s.c));
-    var cells = [['L4', 'Grade 4 reading'], ['N4', 'Grade 4 math'], ['L7', 'Grade 7 reading'], ['N7', 'Grade 7 math']].map(function (t) {
-      var v = s.cl[t[0]]; return '<li>' + t[1] + ': ' + (v == null ? 'not reported' : SRW.testWords(v, p[t[0]]) + ' <small>(' + v + ', B.C. ' + p[t[0]] + ')</small>') + '</li>'; }).join('');
-    var part = s.p == null ? 'Not reported (small numbers are hidden)' : s.p + '% of ' + s.ex + ' expected students';
-    var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.n + ', ' + s.a + ', ' + s.c + ' BC');
-    return '<div class="sr-detail"><p class="sr-sent">' + esc(SRW.sentence(s, p, yl(D.meta.last))) + '</p>' + rows +
-      (SRW.low(s) ? '<p class="sr-caution">Only ' + s.p + '% of expected students wrote the tests, so treat these results with care.</p>' : '') +
-      (s.full ? '<p class="sr-warn">The VSB listed this school as full for 2026-27. Full schools for 2027-28 are named January 31, 2027.</p>' : '') +
-      '<p class="sr-facts">' + facts.join(' · ') + '</p>' +
-      '<p class="sr-links"><a class="btn" href="/schools/' + s.slug + '/">Open school page</a><a href="' + maps + '" target="_blank" rel="noopener">Map and directions</a>' +
-      '<label class="sr-cmpbox"><input type="checkbox" data-cmp="' + s.id + '"' + (cmp.indexOf(s.id) > -1 ? ' checked' : '') + '> Compare</label></p>' +
-      '<details class="sr-more-d"><summary>See test details</summary><ul class="sr-testw">' + cells + '</ul>' +
-      '<p class="sr-sub">What this shows: the FSA is a provincial reading and math test in Grades 4 and 7. It\'s a snapshot, not the whole school. Results are for ' + yl(D.meta.last) + '.</p>' +
-      '<p class="sr-trend">' + spark(s.tr) + '<span>Gap from the B.C. average by year: ' + D.meta.years.map(function (y) { return s.tr[y] == null ? '' : '<b>' + y + '</b> ' + sg(s.tr[y]); }).filter(Boolean).join(' · ') + '</span></p>' +
-      '<p class="sr-sub">Wrote the tests: ' + part + '. Rank: #' + s.r + ' of ' + D.meta.n.toLocaleString() + ' in B.C.' + (s.cr && s.cn > 1 ? ', #' + s.cr + ' of ' + s.cn + ' in ' + esc(s.c) : '') + '. <a href="/schools/how-ratings-work/">How ratings work</a></p></details></div>';
+  // ---- search as you type ----
+  function typo(a, b) {
+    var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { var n = [i]; for (j = 1; j <= b.length; j++) n[j] = Math.min(p[j] + 1, n[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = n; }
+    return p[b.length];
   }
-
-  function card(s) {
-    var flags = [];
-    if (s.fi) flags.push('<span class="sr-tag">French immersion</span>');
-    if (s.full) flags.push('<span class="sr-tag warn">Full 2026-27</span>');
-    if (s.ol) flags.push('<span class="sr-tag">Online school</span>');
-    if (s.k12) flags.push('<span class="sr-tag">Includes secondary grades</span>');
-    if (SRW.low(s)) flags.push('<span class="sr-tag">Fewer students wrote</span>');
-    var dist = me && s.lat != null ? ' · ' + s._d.toFixed(1) + ' km' : '';
-    return '<li class="sr-card' + (open === s.id ? ' is-open' : '') + '" id="school-' + s.id + '">' +
-      '<button type="button" class="sr-head" aria-expanded="' + (open === s.id) + '" data-id="' + s.id + '">' +
-      '<span class="sr-main"><span class="sr-name">' + esc(s.n) + '</span>' + chip(s) +
-      '<span class="sr-meta">' + (s.t === 'I' ? 'Independent' : 'Public') + ' · ' + (s.ol ? 'Online · ' : '') + esc(s.c) + dist + '</span>' +
-      (flags.length ? '<span class="sr-meta2">' + flags.join('') + '</span>' : '') + '</span>' +
-      '<span class="sr-chev" aria-hidden="true"></span></button>' + (open === s.id ? detail(s) : '') + '</li>';
-  }
-
-  function current() {
-    var q = Q.value.trim().toLowerCase(), c = CITY.value, byAddr = !!addr && !q;
-    var out = S.filter(function (s) {
-      if (q && s.n.toLowerCase().indexOf(q) < 0) return false;
-      if (byAddr && s.lat == null) return false;
-      if (!q && !byAddr) {
-        if (c === 'online') { if (!s.ol) return false; }
-        else if (c) { if (s.ol) return false; if (c === 'metro' && METRO.indexOf(s.c) < 0) return false; if (c !== 'metro' && s.c !== c) return false; }
-      }
-      if (filt.P !== filt.I) { if (filt.P && s.t !== 'P') return false; if (filt.I && s.t !== 'I') return false; }
-      if (filt.fi && !s.fi) return false;
-      return true;
+  function findSchools(n) {
+    var out = [], ws = n.split(' ');
+    S.forEach(function (s) {
+      var at = (' ' + s._n).indexOf(' ' + n), k = at === 0 ? 0 : at > 0 ? 1 : s._a.indexOf(n) === 0 ? 2 : -1;
+      if (k < 0 && ws.length > 1) { var hay = ' ' + s._n + ' ' + s._c; if (ws.every(function (w) { return hay.indexOf(' ' + w) > -1; })) k = 2; }
+      if (k >= 0) out.push([k, s]);
     });
-    var k = SORT.value;
-    out.sort(k === 'n' ? function (a, b) { return a.n.localeCompare(b.n); } :
-             k === 'imp' ? function (a, b) { return (b.imp == null ? -999 : b.imp) - (a.imp == null ? -999 : a.imp); } :
-             (k === 'near' || byAddr) && me ? function (a, b) { return a._d - b._d; } : function (a, b) { return ok(b) - ok(a) || b.s - a.s; });
-    return out;
+    return out.sort(function (a, b) { return a[0] - b[0] || a[1].n.localeCompare(b[1].n); }).map(function (x) { return x[1]; });
   }
-
-  function ok(s) { return s.ol || s.k12 || s.ex < 20 ? 0 : 1; }   // small samples, online and secondary campuses go after the ranked schools
-  function render() {
-    if (!D) { want = true; return; }
-    var list = current();
-    LIST.innerHTML = list.slice(0, shown).map(card).join('');
-    var byAddr = !!addr && !Q.value.trim();
-    var where = byAddr ? 'nearest to ' + esc(addr.label) : Q.value.trim() ? 'matching "' + esc(Q.value.trim()) + '"' + (list.length ? '' : '. To search by address, add a street number and press Enter') : CITY.value === 'online' ? 'that are online schools' : CITY.value === 'metro' ? 'in Metro Vancouver' : CITY.value ? 'in ' + esc(CITY.value) : 'in B.C.';
-    COUNT.innerHTML = '<b>' + list.length + '</b> ' + (list.length === 1 ? 'school ' : 'schools ') + where + (!byAddr && SORT.value === 'near' && me ? ', nearest first' : SORT.value === 's' ? ', best results first' : '');
-    MORE.hidden = list.length <= shown;
-    if (map) plot(list);
-    sync();
+  function closeNames(n) {
+    var out = [], max = n.length > 6 ? 2 : 1;
+    S.forEach(function (s) { var d = Math.min.apply(null, s._n.split(' ').map(function (w) { return typo(n, w.slice(0, Math.max(n.length, 4))); })); if (d <= max) out.push([d, s]); });
+    return out.sort(function (a, b) { return a[0] - b[0] || a[1].n.localeCompare(b[1].n); }).map(function (x) { return x[1]; });
   }
+  function mark(t, q) { var i = t.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); }
 
-  function sync() {
-    try {
-      var u = new URL(location.href), p = u.searchParams;
-      CITY.value ? p.set('city', CITY.value) : p.delete('city');
-      Q.value.trim() ? p.set('q', Q.value.trim()) : p.delete('q');
-      SORT.value !== 's' && SORT.value !== 'near' ? p.set('sort', SORT.value) : p.delete('sort');
-      history.replaceState(null, '', u.pathname + (p.toString() ? '?' + p : '') + u.hash);
-    } catch (e) {}
+  var PIN = '<svg class="sh-pin" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.500a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  var geoTimer, geoSeq = 0, places = [], placesFor = '', geoBusy = false;
+  function geo(q, max, cb) {
+    fetch('https://geocoder.api.gov.bc.ca/addresses.json?autoComplete=true&minScore=50&maxResults=' + max + '&addressString=' + encodeURIComponent(q))
+      .then(function (r) { return r.json(); }).then(function (g) {
+        var num = (q.match(/^\s*(?:\d+\s*-\s*)?(\d+)/) || [])[1], seen = {};
+        cb((g.features || []).filter(function (f) {
+          var p = f.properties, a = p.fullAddress;
+          if (!f.geometry || seen[a]) return false; seen[a] = 1;
+          if (/^(PROVINCE|LOCALITY)$/.test(p.matchPrecision)) return false;
+          if (/^UNIT\b/i.test(a) && !/unit|#/i.test(q)) return false;
+          return num ? String(p.civicNumber) === num || new RegExp('\\b' + num + '\\b').test(a) : p.score >= 60;
+        }).map(function (f) { return {label: f.properties.fullAddress.replace(/, BC$/, ''), city: f.properties.localityName || '', lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0]}; }));
+      }).catch(function () { cb(null); });
   }
-
-  try { cmp = (JSON.parse(localStorage.getItem('nba-cmp') || '[]') || []).slice(0, 3); } catch (e) { cmp = []; }
-  function cmpBar() {
-    try { localStorage.setItem('nba-cmp', JSON.stringify(cmp)); } catch (e) {}
-    var b = $('srCmp'); b.hidden = cmp.length === 0;
-    $('srCmpN').textContent = cmp.length + ' of 3 schools picked';
+  function draw() {
+    var q = Q.value.trim(), n = norm(q), h = '';
+    CLR.hidden = !Q.value; opts = []; act = -1; Q.removeAttribute('aria-activedescendant');
+    ROOT.classList.toggle('is-typing', !!n);
+    Q.setAttribute('aria-expanded', !!n);
+    if (!n) { HITS.innerHTML = ''; HITS.hidden = NEAR.hidden = true; return; }
+    if (!D) { HITS.hidden = false; HITS.innerHTML = '<li class="sh-none" role="presentation">Loading schools...</li>'; load(draw); return; }
+    var addrLike = /^\d+[\s-]+\S/.test(q), list = findSchools(n);
+    var towns = n.length < 2 ? [] : CITIES.filter(function (c) { return c.k.indexOf(n) === 0; }).slice(0, 2);
+    var pl = placesFor === q ? places : [];
+    if (!list.length && !towns.length && !pl.length && n.length > 3 && !/\d/.test(n)) list = closeNames(n);
+    var rows = list.slice(0, 8).map(function (s) { return {t: 's', s: s}; }), tr = towns.map(function (c) { return {t: 'c', c: c}; });
+    opts = pl.map(function (p) { return {t: 'p', p: p}; }).concat(n.length > 3 || !rows.length ? tr.concat(rows) : rows.concat(tr));
+    h = opts.map(function (o, i) {
+      var a = o.t === 's' ? [mark(o.s.n, q), esc((o.s.ol ? 'Online school' : o.s.a + ', ' + o.s.c)), tile(o.s)] :
+              o.t === 'c' ? [mark(o.c.c, q), o.c.n === 1 ? '1 school' : 'All ' + o.c.n + ' schools', PIN] : [mark(o.p.label, q), 'Show schools near this address', PIN];
+      return '<li role="option" id="shO' + i + '" data-i="' + i + '" aria-selected="false"><span class="sh-rt"><b>' + a[0] + '</b><small>' + a[1] + '</small></span>' + a[2] + '</li>';
+    }).join('');
+    if (!opts.length) h = '<li class="sh-none" role="presentation">' + (geoBusy ? 'Looking up that address...' : addrLike ? 'No match. Try adding the city, like "123 Main St, Burnaby".' : 'No match. For an address, start with the street number.') + '</li>';
+    HITS.innerHTML = h; HITS.hidden = false;
+    var one = list.length === 1 && list[0].lat != null && !pl.length ? list[0] : null;
+    NEAR.hidden = !one;
+    NEAR.innerHTML = one ? '<h2>Near ' + esc(one.n) + '</h2><ul class="sh-list">' + around(one, one.id).slice(0, 5).map(row).join('') + '</ul>' : '';
   }
-  function compare() { location.href = '/schools/compare/?ids=' + cmp.join(','); }
-
-  function plot(list) {
-    layer.clearLayers();
-    var pts = [];
-    list.filter(function (s) { return s.lat != null; }).slice(0, 400).forEach(function (s) {
-      var m = L.circleMarker([s.lat, s.lng], {radius: 6, weight: 1, color: '#fff', fillOpacity: .9, fillColor: BCOL[SRW.key(s)]});
-      m.bindPopup('<b>' + esc(s.n) + '</b><br>' + esc(SRW.label(s)) + '<br><a href="#school-' + s.id + '" data-open="' + s.id + '">See details</a>');
-      m.addTo(layer); pts.push([s.lat, s.lng]);
-    });
-    if (me) { L.circleMarker([me.lat, me.lng], {radius: 7, color: '#141414', fillColor: '#EEF5C2', fillOpacity: 1}).addTo(layer); pts.push([me.lat, me.lng]); }
-    if (catchF && addr) {
-      var g = L.geoJSON(catchF, {style: {color: '#2d2d1f', weight: 2, fillColor: '#EEF5C2', fillOpacity: .25}}).addTo(layer);
-      map.fitBounds(g.getBounds().extend([me.lat, me.lng]), {padding: [20, 20], maxZoom: 15}); return;
+  function onType() {
+    say(''); clearTimeout(geoTimer); geoSeq++; geoBusy = false;
+    var q = Q.value.trim(), n = norm(q);
+    var want = /^\d+[\s-]+\S{2}/.test(q) || (n.length > 5 && D && !findSchools(n).length && !CITIES.some(function (c) { return c.k.indexOf(n) === 0; }));
+    if (want) {
+      geoBusy = true; var id = geoSeq;
+      geoTimer = setTimeout(function () { geo(q, 6, function (r) { if (id !== geoSeq) return; geoBusy = false; places = (r || []).slice(0, 5); placesFor = q; draw(); if (r === null && !opts.length) say('Address search isn\'t working right now. Try a school name or city.'); }); }, 200);
     }
-    if (pts.length) map.fitBounds(pts, {padding: [20, 20], maxZoom: 14});
+    draw();
   }
-  function toggleMap() {
-    var wrap = $('srMapWrap'), btn = $('srMapBtn'), on = wrap.hidden;
-    wrap.hidden = !on; btn.textContent = on ? 'Hide map' : 'Show map'; btn.setAttribute('aria-expanded', on);
-    if (on) { if (map) setTimeout(function () { map.invalidateSize(); }, 50); else loadMap(); }
+  function move(d) {
+    if (!opts.length) return; var old = $('shO' + act); if (old) old.setAttribute('aria-selected', 'false');
+    act = (act + d + opts.length) % opts.length; var el = $('shO' + act); el.setAttribute('aria-selected', 'true'); el.scrollIntoView({block: 'nearest'}); Q.setAttribute('aria-activedescendant', 'shO' + act);
   }
-  // map tiles from openstreetmap.org; re-measure the box once it has settled, so phones don't show a grey map
-  function tiles(m) {
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(m);
-    [100, 600, 1500].forEach(function (ms) { setTimeout(function () { m.invalidateSize(); }, ms); });
+  function pick(o) {
+    if (o.t === 's') go({school: o.s.slug}); else if (o.t === 'c') go({city: o.c.c}); else go({near: o.p});
   }
-  var lfWait = null;
+  function submit() {
+    var q = Q.value.trim(); if (!q) { Q.focus(); return; }
+    load(function () {
+      if (opts.length && !geoBusy) { pick(opts[Math.max(act, 0)]); return; }
+      if (act > -1) { pick(opts[act]); return; }
+      geoSeq++; clearTimeout(geoTimer);
+      geo(q, 3, function (r) {
+        geoBusy = false; if (r && r.length) { go({near: r[0]}); return; }
+        places = []; placesFor = q; draw(); if (opts.length) pick(opts[0]);
+      });
+    });
+  }
+
+  // ---- lists ----
+  function row(s) {
+    var bits = [s._d != null ? s._d.toFixed(1) + ' km' : null, s.ol ? 'online' : null, kind(s), s.fi ? 'French immersion' : null, s.k12 ? 'includes secondary grades' : null, SRW.few(s) ? 'too few students to rate' : null, s.full ? 'full for 2026-27' : null].filter(Boolean).join(', ');
+    return '<li><a href="/schools/' + s.slug + '/" data-school="' + s.slug + '"><span class="sh-rt"><b>' + esc(s.n) + '</b><small>' + bits.charAt(0).toUpperCase() + bits.slice(1) + '</small></span>' + tile(s) + '</a></li>';
+  }
+  function around(pt, skip) {
+    S.forEach(function (s) { s._d = s.lat == null ? null : km(pt, s); });
+    return S.filter(function (s) { return s.lat != null && !s.ol && s.id !== skip; }).sort(function (a, b) { return a._d - b._d; });
+  }
+  function passes(s) { return filt === 'all' || (filt === 'fi' ? s.fi : s.t === filt); }
+  function byBest(a, b) { return ok(b) - ok(a) || b.s - a.s; }
+  function chips() {
+    return '<div class="sh-chips" role="group" aria-label="Filter schools">' + [['all', 'All'], ['P', 'Public'], ['I', 'Independent'], ['fi', 'French immersion']].map(function (f) {
+      return '<button type="button" class="sr-chip" data-f="' + f[0] + '" aria-pressed="' + (filt === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div>';
+  }
+  function listHtml(list) {
+    var l = list.filter(passes);
+    return (l.length ? '<ul class="sh-list">' + l.slice(0, shown).map(row).join('') + '</ul>' : '<p class="sh-note">No schools match this filter.</p>') +
+      (l.length > shown ? '<button type="button" class="sh-more" data-more>Show more schools</button>' : '');
+  }
+
+  // ---- views: home, a city, a school, an address ----
+  var plotted = [];
+  function render() {
+    var h = '', list, v = view; ROOT.classList.toggle('has-view', !!v); HOME.hidden = !!v; VIEW.hidden = !v;
+    if (!v) { VIEW.innerHTML = ''; plotted = []; plot(); return; }
+    var back = '<button type="button" class="sh-back" data-home>All cities</button>';
+    if (v.city) {
+      S.forEach(function (s) { s._d = null; });
+      list = S.filter(function (s) { return s.c === v.city && !s.ol; }).sort(byBest);
+      var cs = [].filter.call(document.querySelectorAll('.sh-az a'), function (a) { return a.textContent === v.city; })[0], url = cs ? cs.getAttribute('href') : null;
+      h = back + '<h2 class="sh-h" tabindex="-1">Best rated in ' + esc(v.city) + '</h2>' + chips() + listHtml(list) + (url ? '<p class="sh-note"><a href="' + url + '">More about schools in ' + esc(v.city) + '</a></p>' : '');
+      plotted = list.filter(passes).slice(0, 150);
+    } else if (v.school) {
+      var s = bySlug[v.school], near = s.lat == null || s.ol ? [] : around(s, s.id); s._d = null;
+      h = back + '<h2 class="sh-h big" tabindex="-1">' + esc(s.n) + '</h2><p class="sh-addr">' + esc(s.ol ? 'Online school' : s.a + ', ' + s.c) + '<br>' + (s.t === 'I' ? 'Independent school' : 'Public school') + (s.fi ? ', French immersion' : '') + (s.full ? ', full for 2026-27' : '') + '</p>' +
+        '<div class="sh-score"><span class="sh-num">' + rate(s) + '</span><span><b>' + esc(SRW.few(s) ? 'Not rated' : W.chip[SRW.key(s)]) + '</b>' + (SRW.few(s) ? 'Too few students wrote the tests to rate this school fairly' : 'out of 10, on B.C. reading and math tests') + '</span></div>' +
+        (SRW.low(s) && !SRW.few(s) ? '<p class="sh-note">Only ' + s.p + '% of students wrote the tests, so treat this rating with care.</p>' : '') +
+        '<div class="sh-two"><a class="sh-btn" href="/schools/' + s.slug + '/">Full details</a><a class="sh-btn line" href="/schools/compare/?ids=' + s.id + '" data-compare="' + s.id + '">Compare</a></div>' +
+        (near.length ? '<h3 class="sh-h3">Schools nearby</h3><ul class="sh-list">' + near.slice(0, 8).map(row).join('') + '</ul>' : '');
+      plotted = s.lat == null ? [] : [s].concat(near.slice(0, 8));
+    } else {
+      list = around(v.near, '');
+      h = back + '<h2 class="sh-h" tabindex="-1">Schools near ' + esc(v.near.label || 'you') + '</h2><div id="shCatch">' + (v.catchHtml || '') + '</div>' + chips() + listHtml(list);
+      plotted = list.filter(passes).slice(0, Math.min(shown, 60));
+      if (!v.catchHtml) catchment(v);
+    }
+    VIEW.innerHTML = h + '<button type="button" class="sh-mapbtn" id="srMapBtn" aria-expanded="' + ROOT.classList.contains('show-map') + '">' + (ROOT.classList.contains('show-map') ? 'Hide map' : 'Map') + '</button>';
+    plot();
+  }
+  function clean(v) { return v.city ? '?city=' + encodeURIComponent(v.city).replace(/%20/g, '+') : v.school ? '?school=' + v.school : ''; }
+  function go(v, how) {
+    view = v; filt = 'all'; shown = 25; if (!wide.matches) ROOT.classList.remove('show-map'); clearTimeout(geoTimer); geoSeq++; geoBusy = false; Q.value = ''; draw(); say('');
+    if (v && v.city) try { localStorage.setItem(LAST, v.city); } catch (e) {}
+    if (how !== 'pop') try { history[how === 'first' ? 'replaceState' : 'pushState']({sh: v}, '', location.pathname + (v ? clean(v) : '')); } catch (e) {}
+    render();
+    if (how) return;
+    Q.blur(); var h = v ? VIEW.querySelector('.sh-h') : null; if (h) h.focus({preventScroll: true});
+    var y = ROOT.getBoundingClientRect().top; if (y < 0 || !wide.matches) ROOT.scrollIntoView({block: 'start'});
+  }
+  addEventListener('popstate', function (e) { var v = e.state && e.state.sh; load(function () { go(valid(v) ? v : null, 'pop'); }); });
+  function valid(v) { return v && (v.near || (v.school && bySlug[v.school]) || (v.city && CITIES.some(function (c) { return c.c === v.city; }))); }
+
+  // ---- catchment school (Vancouver and Surrey publish boundary files) ----
+  function inRing(p, r) { var x = p[0], y = p[1], c = false; for (var i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
+  function inPoly(p, g) { var ps = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []; return ps.some(function (a) { return inRing(p, a[0]) && !a.slice(1).some(function (h) { return inRing(p, h); }); }); }
+  var CF = {
+    '36': {file: '/data/catchments/surrey-elementary.geojson', who: 'Surrey Schools', src: 'Boundaries: contains information licensed under the Open Government Licence – City of Surrey.'},
+    '39': {file: '/data/catchments/vancouver-elementary.geojson', who: 'the Vancouver School Board', src: 'Boundaries: Vancouver School Board, 2026.'}
+  };
+  function catchment(v) {
+    var near = around(v.near, '').filter(function (s) { return s.t === 'P'; })[0];
+    var dn = /^surrey$/i.test(v.near.city) ? '36' : /^vancouver$/i.test(v.near.city) ? '39' : near && near.dn ? String(parseInt(near.dn, 10)) : '';
+    var cf = CF[dn], url = LOC[dn] || '/schools/guides/catchment-and-cross-boundary/';
+    function put(h) { v.catchHtml = h; if (view === v && $('shCatch')) $('shCatch').innerHTML = h; }
+    var plain = '<p class="sh-note">The closest school isn\'t always your catchment school. <a href="' + esc(url) + '">Check your catchment</a></p>';
+    if (!cf) { put(plain); return; }
+    fetch(cf.file).then(function (r) { return r.json(); }).then(function (g) {
+      var hit = g.features.filter(function (f) { return inPoly([v.near.lng, v.near.lat], f.geometry); })[0];
+      if (!hit) { put(plain); return; }
+      var s = hit.properties.id && byId[hit.properties.id], nm = String(hit.properties.SCHOOL_NAME || '');
+      if (s) s._d = km(v.near, s);
+      v.shape = hit;
+      put('<div class="sh-catch"><h3>Your catchment school</h3>' + (s ? '<ul class="sh-list">' + row(s) + '</ul>' : '<p><b>' + esc(nm === nm.toUpperCase() ? nm.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) : nm) + '</b></p>') +
+        '<p>Boundaries change, and living here doesn\'t guarantee a spot. <a href="' + esc(url) + '">Confirm with ' + cf.who + '</a></p><p class="sh-src">' + cf.src + '</p></div>');
+      if (view === v) plot();
+    }).catch(function () { put(plain); });
+  }
+
+  // ---- map: beside the list on wide screens, behind a button on phones; hides itself if it can't load ----
+  function noMap() { mapDead = true; ROOT.classList.add('no-map'); ROOT.classList.remove('show-map'); }
+  var lf = null;
   function withLeaflet(fn) {
     if (window.L && L.map) { fn(); return; }
-    if (lfWait) { lfWait.push(fn); return; }
-    lfWait = [fn];
-    var sc = document.createElement('script');
-    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
-    sc.onload = function () { var w = lfWait; lfWait = null; w.forEach(function (f) { f(); }); };
-    sc.onerror = function () { lfWait = null; var b = $('srMap'); if (b) b.innerHTML = '<p class="sr-count">The map couldn\'t load. The list below still works.</p>'; };
-    document.head.appendChild(sc);
+    if (lf) { lf.push(fn); return; } lf = [fn];
+    var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(c);
+    var j = document.createElement('script'); j.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    j.onload = function () { var w = lf; lf = null; w.forEach(function (f) { f(); }); }; j.onerror = noMap; document.head.appendChild(j);
   }
-  var mapLoading = false;
-  function loadMap() {
-    var box = $('srMap'), wrap = $('srMapWrap');
-    if (wrap.hidden) { toggleMap(); return; }
-    if (map || mapLoading) return; mapLoading = true; load();
+  function mapOn() { return !mapDead && (wide.matches || ROOT.classList.contains('show-map')); }
+  function plot() {
+    if (!mapOn()) return;
+    if (!D) { load(plot); return; }
     withLeaflet(function () {
-      var ph = box.querySelector('.sr-mapload'); if (ph) ph.remove();
-      map = L.map(box, {scrollWheelZoom: false}).setView([49.2, -122.95], 9);  // start on Metro Vancouver so tiles show before the school list arrives
-      tiles(map);
-      layer = L.layerGroup().addTo(map); if (D) plot(current());
-    });
-  }
-
-  function openSchool(id) {
-    var s = byId[id]; if (!s) return;
-    if (ALL.hidden) showAll(false);
-    open = id;
-    var list = current(), i = list.indexOf(s);
-    if (i < 0) { Q.value = s.n; CITY.value = ''; list = current(); i = list.indexOf(s); }
-    if (i >= shown) shown = i + 1;
-    render();
-    var el = $('school-' + id); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
-  }
-
-  LIST.addEventListener('click', function (e) {
-    var h = e.target.closest('.sr-head');
-    if (h) { open = open === h.dataset.id ? null : h.dataset.id; render(); return; }
-  });
-  document.addEventListener('change', function (e) {
-    var id = e.target.getAttribute && e.target.getAttribute('data-cmp'); if (!id) return;
-    var i = cmp.indexOf(id);
-    if (e.target.checked && i < 0) { if (cmp.length >= 3) { e.target.checked = false; alertMax(); return; } cmp.push(id); }
-    if (!e.target.checked && i > -1) cmp.splice(i, 1);
-    cmpBar();
-  });
-  function alertMax() { $('srCmpN').textContent = 'You can compare up to 3 schools'; }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-open]');
-    if (a) { e.preventDefault(); if (map) map.closePopup(); openSchool(a.getAttribute('data-open')); }
-  });
-  $('srCmpGo').onclick = compare;
-  $('srCmpX').onclick = function () { cmp = []; cmpBar(); render(); };
-  cmpBar();
-  $('srMapBtn').onclick = toggleMap;
-  $('srMap').addEventListener('click', function (e) { if (e.target.closest('.sr-mapload')) loadMap(); });
-  MORE.onclick = function () { shown += 25; render(); };
-  function looksLikeAddress(v) { return /\d/.test(v) && v.length >= 6; }
-  // ---- "See all schools and filters": the map, filters and full list stay folded until a parent asks ----
-  var ALL = $('srAll'), ALLBTN = $('srAllBtn');
-  function showAll(scroll) {
-    if (!ALL.hidden) { if (scroll) ALL.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-    ALL.hidden = false; ALLBTN.setAttribute('aria-expanded', 'true'); ALLBTN.textContent = 'Hide the full list';
-    load(); render(); loadMap();
-    if (scroll) setTimeout(function () { ALL.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60);
-  }
-  ALLBTN.onclick = function () {
-    if (ALL.hidden) showAll(false);
-    else { ALL.hidden = true; ALLBTN.setAttribute('aria-expanded', 'false'); ALLBTN.textContent = 'See all schools and filters'; }
-  };
-  var byName = $('srByName'); if (byName) byName.onclick = function (e) { e.preventDefault(); showAll(true); setTimeout(function () { Q.focus(); }, 300); };
-
-  // ---- catchment (Vancouver and Surrey boundary files) and the answer panel ----
-  var catchF = null, picks = [], CATCH_DATA = {}, LOCATORS = window.SR_LOCATORS || {}, REG = window.SR_REG || {};
-  function inRing(pt, ring) { var x = pt[0], y = pt[1], ins = false;
-    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) { var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
-      if (((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins; } return ins; }
-  function inPoly(pt, geom) { var polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
-    return polys.some(function (p) { return inRing(pt, p[0]) && !p.slice(1).some(function (h) { return inRing(pt, h); }); }); }
-  var CATCH_FILES = {
-    '36': {file: '/data/catchments/surrey-elementary.geojson', who: 'Surrey Schools',
-           src: 'Catchment boundaries: contains information licensed under the Open Government Licence – City of Surrey.'},
-    '39': {file: '/data/catchments/vancouver-elementary.geojson', who: 'the Vancouver School Board',
-           src: 'Catchment boundaries: Vancouver School Board, 2026 elementary catchment boundary files.'}
-  };
-  function nice(n) { return n === n.toUpperCase() ? n.replace(/\b\w+/g, function (w) { return w.charAt(0) + w.slice(1).toLowerCase(); }) : n; }
-  var wide = false;
-  var RANK = {wa: 5, a: 4, av: 3, b: 2, wb: 1, few: 0};
-  function better(a, b) { return RANK[SRW.key(b)] - RANK[SRW.key(a)] || b.s - a.s || a._d - b._d; }
-  function goodNear(type, skip, max) {
-    var pool = S.filter(function (s) { return s.lat != null && s.t === type && !s.ol && !s.k12 && !SRW.few(s) && s.id !== skip && RANK[SRW.key(s)] >= 3; });
-    var within = function (k) { return pool.filter(function (s) { return s._d <= k; }); };
-    var l = within(3); wide = false; if (l.length < 3) { l = within(5); wide = true; }
-    return l.sort(better).slice(0, max);
-  }
-  function row(s) {
-    return '<li><a href="/schools/' + s.slug + '/">' + esc(s.n) + '</a>' + chip(s) +
-      '<span class="sr-why">' + s._d.toFixed(1) + ' km' + (SRW.trend(s, D.meta.years) ? ' · ' + SRW.trend(s, D.meta.years) : '') + ' · Last tests: ' + esc(SRW.reason(s, D.meta.prov).replace(/^(\w)/, function (c) { return c.toLowerCase(); })) + (s.fi ? ' · French immersion' : '') + '</span></li>';
-  }
-  function head(s, badge) {
-    if (!s) return '';
-    return '<div class="sr-mine"><p class="sr-badge">' + badge + '</p><p class="sr-catch-name"><a href="/schools/' + s.slug + '/">' + esc(s.n) + '</a></p>' + chip(s) +
-      '<p class="sr-facts"><b>Last 3 school years:</b> ' + esc(SRW.label(s)) + (SRW.trend(s, D.meta.years) ? ' · ' + SRW.trend(s, D.meta.years) : '') + '</p>' +
-      '<p class="sr-sent">' + esc(SRW.sentence(s, D.meta.prov, yl(D.meta.last))) + '</p>' +
-      '<p class="sr-facts">' + s._d.toFixed(1) + ' km from your address' + (s.fi ? ' · French immersion' : '') + (s.full ? ' · <span class="sr-tag warn">Full for 2026-27</span>' : '') + '</p>' +
-      (SRW.low(s) ? '<p class="sr-caution">Only ' + s.p + '% of expected students wrote the tests, so treat these results with care.</p>' : '') + '</div>';
-  }
-  function answer(o) {
-    // o: {dn, catchS, catchName, inside, who, loc, src, near}
-    var dn = o.dn, reg = REG[dn], h = '<h2 class="sr-ans-h">Schools for ' + esc(addr ? addr.label : 'your location') + '</h2><div class="sr-ans-grid"><div>';
-    if (o.catchS || o.catchName) {
-      h += o.catchS ? head(o.catchS, 'Your catchment school') :
-        '<div class="sr-mine"><p class="sr-badge">Your catchment school</p><p class="sr-catch-name">' + esc(o.catchName) + '</p><p class="sr-sub">No provincial test results in our data yet.</p></div>';
-      h += '<p class="sr-catch-warn">Catchments change and living here doesn\'t guarantee a spot.' + (o.loc ? ' <a href="' + o.loc + '" rel="noopener" target="_blank">Confirm with ' + o.who + '</a>.' : '') + '</p>';
-    } else if (o.near) {
-      h += head(o.near, 'Closest public school');
-      h += '<p class="sr-catch-warn">' + (o.inside === false ? 'This address isn\'t inside a catchment on our map. ' : 'We don\'t have ' + esc(o.near.d) + '\'s catchment map yet. Your catchment school is usually, but not always, the closest. ') +
-        (o.loc ? '<a href="' + o.loc + '" rel="noopener" target="_blank">Check with ' + esc(o.near.d) + ' School District</a>.' : 'Check with your school district.') + '</p>';
-    }
-    var skip = o.catchS ? o.catchS.id : o.near ? o.near.id : '';
-    picks = goodNear('P', skip, 5);
-    h += '<h3>Good public schools near you</h3>' + (picks.length && wide ? '<p class="sr-sub">Fewer than 3 within 3 km, so these are within 5 km.</p>' : '');
-    h += picks.length ? '<ol class="sr-picks">' + picks.map(row).join('') + '</ol>' :
-      '<p class="sr-sub">No public school within 5 km scores at or above the B.C. average. <button type="button" class="sr-link" data-all>See every school near you</button></p>';
-    var ind = goodNear('I', '', 3);
-    if (ind.length) h += '<h3 class="sr-ind-h">Independent schools nearby <small>(tuition)</small></h3><ol class="sr-picks sr-ind">' + ind.map(row).join('') + '</ol>';
-    // can my child get in?
-    var cs = o.catchS;
-    h += '<div class="sr-getin"><h3>Can my child get in?</h3><ul>' +
-      (o.catchS || o.catchName ? '<li>Children who live in the catchment get first priority for kindergarten at their catchment school.</li>' : '<li>Children get first priority for kindergarten at their catchment school.</li>') +
-      '<li>For any other public school you\'d apply as a cross-boundary student. Spaces depend on room. <a href="/schools/guides/catchment-and-cross-boundary/">How catchments and cross-boundary requests work</a></li>' +
-      (reg ? '<li>' + reg + '</li>' : '<li><a href="/schools/guides/kindergarten-registration-bc/">Kindergarten registration dates by district</a></li>') +
-      ((cs && cs.fi) || picks.some(function (s) { return s.fi; }) ? '<li>French immersion usually has its own application, and some districts use a lottery. <a href="/schools/guides/french-immersion-bc/">French immersion in B.C.</a></li>' : '') +
-      '</ul></div>';
-    h += '<p class="sr-ans-go"><button type="button" class="btn" data-all>See all schools on a map</button></p>' + (o.src ? '<p class="sr-catch-src">' + o.src + '</p>' : '') + '</div>';
-    h += '<div class="sr-mini" id="srMini" aria-hidden="true"></div></div>';
-    showCatch(h); mini();
-    $('srCatch').scrollIntoView({behavior: 'smooth', block: 'start'});
-  }
-  function showCatch(html) { var b = $('srCatch'); b.innerHTML = html; b.hidden = !html; }
-  // small map beside the answer on wide screens: home, catchment outline and the picks
-  var miniMap = null;
-  function mini() {
-    var box = $('srMini'); if (!box || !matchMedia('(min-width:900px)').matches) return;
-    withLeaflet(function () {
-      if (miniMap) { miniMap.remove(); miniMap = null; }
-      miniMap = L.map(box, {scrollWheelZoom: false, zoomControl: false}); tiles(miniMap);
-      var pts = [[me.lat, me.lng]];
-      L.circleMarker([me.lat, me.lng], {radius: 7, color: '#141414', fillColor: '#EEF5C2', fillOpacity: 1}).addTo(miniMap);
-      picks.forEach(function (s) { L.circleMarker([s.lat, s.lng], {radius: 6, weight: 1, color: '#fff', fillOpacity: .9, fillColor: BCOL[SRW.key(s)]}).bindTooltip(s.n).addTo(miniMap); pts.push([s.lat, s.lng]); });
-      if (catchF) { var g = L.geoJSON(catchF, {style: {color: '#2d2d1f', weight: 2, fillColor: '#EEF5C2', fillOpacity: .25}}).addTo(miniMap); var b = g.getBounds(); pts.push(b.getNorthEast()); pts.push(b.getSouthWest()); }
-      miniMap.fitBounds(pts, {padding: [20, 20], maxZoom: 15});
-    });
-  }
-  function findSchools(locality) {
-    catchF = null;
-    var near = S.filter(function (s) { return s.lat != null && s.t === 'P' && !s.ol && !s.k12; }).sort(function (a, b) { return a._d - b._d; })[0];
-    var dn = /^surrey$/i.test(locality) ? '36' : /^vancouver$/i.test(locality) ? '39' : (near && near.dn ? String(parseInt(near.dn, 10)) : '');
-    var cf = CATCH_FILES[dn], loc = LOCATORS[dn];
-    if (cf) {
-      var go = function (g) {
-        var hit = g.features.filter(function (f) { return inPoly([me.lng, me.lat], f.geometry); })[0];
-        if (!hit) { answer({dn: dn, near: near, inside: false, loc: loc, who: cf.who}); return; }
-        catchF = hit; var p = hit.properties, s = p.id && byId[p.id];
-        answer({dn: dn, catchS: s || null, catchName: s ? '' : nice(p.SCHOOL_NAME), loc: loc, who: cf.who, src: cf.src});
-        if (map) plot(current());
-      };
-      if (CATCH_DATA[dn]) go(CATCH_DATA[dn]);
-      else fetch(cf.file).then(function (r) { return r.json(); }).then(function (g) { CATCH_DATA[dn] = g; go(g); })
-        .catch(function () { answer({dn: dn, near: near, loc: loc}); });
-      return;
-    }
-    answer({dn: dn, near: near, loc: loc});
-  }
-  function setMe(lat, lng) {
-    me = {lat: lat, lng: lng};
-    S.forEach(function (s) { s._d = s.lat == null ? 9999 : km(me, s); });
-    SORT.querySelector('[value=near]').disabled = false; SORT.value = 'near'; CITY.value = ''; shown = 25;
-  }
-  var A = $('srA'), AMSG = $('srAMsg');
-  function say(t) { AMSG.textContent = t; AMSG.hidden = !t; }
-  function whenData(fn) { if (D) fn(); else { load(); var n = 0, iv = setInterval(function () { if (D || ++n > 100) { clearInterval(iv); if (D) fn(); } }, 100); } }
-  function geocode(v) {
-    say('Finding that address...');
-    fetch('https://geocoder.api.gov.bc.ca/addresses.json?maxResults=1&minScore=50&addressString=' + encodeURIComponent(v))
-      .then(function (r) { return r.json(); }).then(function (g) {
-        var f = g.features && g.features[0];
-        if (!f || !f.geometry || f.properties.score < 50 || f.properties.matchPrecision === 'PROVINCE') { say('We couldn\'t find that address in B.C. Try adding the city, for example "123 Main St, Burnaby".'); return; }
-        whenData(function () {
-          say(''); addr = {q: v, label: f.properties.fullAddress.replace(/, BC$/, '')}; Q.value = '';
-          setMe(f.geometry.coordinates[1], f.geometry.coordinates[0]);
-          findSchools(f.properties.localityName || '');
-          if (!ALL.hidden) render();
+      if (!map) {
+        map = L.map('srMap', {scrollWheelZoom: false}).setView([49.2, -122.95], 10);
+        var good = 0, bad = 0;
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'})
+          .on('tileload', function () { good++; }).on('tileerror', function () { if (++bad > 3 && !good) noMap(); }).addTo(map);
+        layer = L.layerGroup().addTo(map);
+      }
+      map.invalidateSize(); layer.clearLayers(); var pts = [];
+      if (!view) {
+        HOME.querySelectorAll('a[data-city]').forEach(function (a) {
+          var c = a.dataset.city; if (c === 'Victoria' || c === 'Kelowna') return;
+          var l = S.filter(function (s) { return s.c === c && s.lat != null && !s.ol; }); if (!l.length) return;
+          var p = [0, 1].map(function (k) { var v = l.map(function (s) { return k ? s.lng : s.lat; }).sort(function (x, y) { return x - y; }); return v[v.length >> 1]; });
+          L.marker(p, {title: c, icon: L.divIcon({className: 'sh-mk', iconSize: [0, 0], html: '<span class="sh-mkc">' + esc(c) + '</span>'})}).on('click', function () { go({city: c}); }).addTo(layer); pts.push(p);
         });
-      }).catch(function () { say('Address search isn\'t working right now. Try "Use my location", or search a school by name.'); });
+      } else {
+        var many = plotted.length > 45;
+        plotted.slice().reverse().forEach(function (s) {
+          if (s.lat == null) return; var here = view.school === s.slug;
+          L.marker([s.lat, s.lng], {title: s.n + ', ' + (SRW.few(s) ? 'not rated' : s.rt.toFixed(1)), zIndexOffset: here ? 1000 : Math.round(s.rt * 10), icon: L.divIcon({className: 'sh-mk', iconSize: [0, 0], html: '<span class="sh-mkr ' + tier(s) + (here ? ' here' : '') + (many ? ' sm' : '') + '">' + rate(s) + '</span>'})})
+            .on('click', function () { go({school: s.slug}); }).addTo(layer); pts.push([s.lat, s.lng]);
+        });
+        if (view.near) {
+          if (view.shape) L.geoJSON(view.shape, {interactive: false, style: {color: '#1F4D3A', weight: 2, fillColor: '#DCE8A4', fillOpacity: .3}}).addTo(layer);
+          L.circleMarker([view.near.lat, view.near.lng], {radius: 9, weight: 3, color: '#141414', fillColor: '#fff', fillOpacity: 1}).bindTooltip(view.near.label ? 'This address' : 'You are here').addTo(layer);
+          pts = pts.slice(-10); pts.push([view.near.lat, view.near.lng]);
+        }
+      }
+      if (pts.length) map.fitBounds(pts, {padding: [44, 44], maxZoom: 15, animate: false});
+    });
   }
-  $('srAForm').addEventListener('submit', function (e) {
-    e.preventDefault(); var v = A.value.trim();
-    if (!v) { say('Type your home address, for example "2550 W 10th Ave, Vancouver".'); return; }
-    if (!/\d/.test(v)) { say('Add your street number, for example "2550 W 10th Ave, Vancouver". To find a school by name, use "Search a school by name".'); return; }
-    A.blur(); geocode(v);
-  });
-  A.addEventListener('focus', load, {once: true});
-  $('srForm').addEventListener('submit', function (e) { e.preventDefault(); render(); Q.blur(); });
-  var t; Q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { shown = 25; render(); }, 150); });
-  CITY.onchange = SORT.onchange = function () { shown = 25; render(); };
-  document.querySelectorAll('.sr-chip[data-f]').forEach(function (b) {
-    b.onclick = function () { var f = b.dataset.f; filt[f] = !filt[f]; b.setAttribute('aria-pressed', filt[f]); shown = 25; render(); };
-  });
-  $('srNear').onclick = function () {
-    var b = this; if (!navigator.geolocation) { say('Your browser can\'t share your location. Type your address instead.'); return; }
-    b.textContent = 'Finding you...';
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      whenData(function () { b.textContent = 'Use my location'; addr = null; setMe(pos.coords.latitude, pos.coords.longitude); findSchools(''); if (!ALL.hidden) render(); });
-    }, function () { b.textContent = 'Use my location'; say('Location is blocked in your browser. Type your address instead.'); }, {timeout: 10000, maximumAge: 600000});
-  };
-  $('srCatch').addEventListener('click', function (e) { if (e.target.closest('[data-all]')) { showAll(true); render(); if (map) plot(current()); } });
 
-  // the first 25 schools are already in the page; the full list loads on first use (or at once for links with ?city=, ?q= or #school-)
-  var loading = false;
-  function load() {
-    if (loading) return; loading = true;
-    fetch(window.SR_DATA).then(function (r) { return r.json(); }).then(function (d) {
-    D = d; S = d.schools; S.forEach(function (s) { byId[s.id] = s; });
-    if (map && layer) plot(current());
-    var p = null;
-    try { p = new URLSearchParams(location.search);
-      if (p.get('city') != null) CITY.value = p.get('city');
-      if (p.get('q')) Q.value = p.get('q');
-      if (p.get('sort')) SORT.value = p.get('sort'); } catch (e) {}
-    var h = location.hash.match(/^#school-(\w+)/);
-    var linked = p && (p.get('city') != null || p.get('q'));
-    if (h && byId[h[1]]) { showAll(false); openSchool(h[1]); }
-    else if (linked) { showAll(true); if (p.get('map') === '0') toggleMap(); }
-    else if (want) render();
-  }).catch(function () { loading = false; say('The school list couldn\'t load. Please refresh the page.'); });
+  // ---- events ----
+  Q.addEventListener('focus', function () { load(); }, {once: true});
+  Q.addEventListener('input', onType);
+  Q.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); } else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Escape' && Q.value) { e.preventDefault(); Q.value = ''; onType(); }
+  });
+  $('srAForm').addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+  CLR.onclick = function () { Q.value = ''; onType(); Q.focus(); };
+  HITS.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  HITS.addEventListener('click', function (e) { var l = e.target.closest('[data-i]'); if (l) pick(opts[+l.dataset.i]); });
+  ROOT.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; var t = e.target, a;
+    if ((a = t.closest('a[data-school]'))) { e.preventDefault(); load(function () { go({school: a.dataset.school}); }); }
+    else if ((a = t.closest('a[data-city]'))) { e.preventDefault(); load(function () { go({city: a.dataset.city}); }); }
+    else if (t.closest('[data-home]')) { try { localStorage.removeItem(LAST); } catch (x) {} go(null); }
+    else if ((a = t.closest('.sr-chip[data-f]'))) { filt = a.dataset.f; shown = 25; render(); var f = VIEW.querySelector('.sr-chip[data-f="' + filt + '"]'); if (f) f.focus({preventScroll: true}); }
+    else if (t.closest('[data-more]')) { shown += 25; render(); }
+    else if ((a = t.closest('[data-compare]'))) {   // add to the shared compare list (up to 3) and open it
+      var ids = []; try { ids = JSON.parse(localStorage.getItem('nba-cmp') || '[]') || []; } catch (x) {}
+      var id = a.dataset.compare; ids = ids.filter(function (i) { return i !== id; }).slice(-2).concat(id); a.href = '/schools/compare/?ids=' + ids.join(',');
+    }
+    else if (t.closest('#srMapBtn')) {
+      var on = ROOT.classList.toggle('show-map'), b = $('srMapBtn'); b.textContent = on ? 'Hide map' : 'Map'; b.setAttribute('aria-expanded', on);
+      if (on) { plot(); $('srMap').scrollIntoView({block: 'nearest'}); }
+    }
+  });
+  document.addEventListener('click', function (e) { if (Q.value && wide.matches && !e.target.closest('#srAForm,#shHits')) { Q.value = ''; onType(); } });
+  document.querySelectorAll('.sh-near').forEach(function (nb) { nb.onclick = nearMe; });
+  function nearMe() {
+    var b = this, l = b.querySelector('span') || b, old = l.textContent; if (!navigator.geolocation) { say('Your browser can\'t share your location. Type your address instead.'); return; }
+    l.textContent = 'Finding you...';
+    navigator.geolocation.getCurrentPosition(function (p) { l.textContent = old; load(function () { go({near: {label: '', city: '', lat: p.coords.latitude, lng: p.coords.longitude}}); }); },
+      function () { l.textContent = old; say('Your browser blocked your location. Type your address instead.'); }, {timeout: 10000, maximumAge: 600000});
   }
-  ['pointerdown', 'focusin', 'keydown', 'touchstart'].forEach(function (e) { $('tool').addEventListener(e, load, {passive: true, capture: true}); });
-  if (/[?&](city|q)=/.test(location.search) || /^#school-/.test(location.hash)) load();
+  if (wide.addEventListener) wide.addEventListener('change', plot);
+
+  // ---- first view: a shared link, else the city this person picked last time, else home ----
+  var p = new URLSearchParams(location.search), h = location.hash.match(/^#school-(\w+)/), last = null;
+  try { last = localStorage.getItem(LAST); } catch (e) {}
+  var st = history.state && history.state.sh;
+  function boot() {
+    if (st || p.get('city') || p.get('school') || h || (last && !location.hash && !p.get('q'))) load(function () {
+      var c = p.get('city'), v = st || (h && byId[h[1]] ? {school: byId[h[1]].slug} : p.get('school') ? {school: p.get('school')} : {city: c || last});
+      if (valid(v)) go(v, st ? 'pop' : 'first'); else plot();
+    });
+    else if (p.get('q')) { Q.value = p.get('q'); onType(); plot(); }
+    else if (wide.matches) (window.requestIdleCallback || setTimeout)(plot);
+    else (window.requestIdleCallback || setTimeout)(function () { load(); });
+  }
+  boot();
 })();

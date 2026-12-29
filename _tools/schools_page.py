@@ -182,71 +182,43 @@ def page(n):
 """
 
 
-def pre_cards(n=25):
-    """Same markup as card() in assets/schools.js, so the list is there before the script runs (no layout shift)."""
-    out = []
-    for s in sorted(SCHOOLS, key=lambda x: (not RULES.top_ok(x), -x["s"]))[:n]:
-        k = RULES.verdict(s)
-        fl = []
-        if s["fi"]: fl.append('<span class="sr-tag">French immersion</span>')
-        if s["full"]: fl.append('<span class="sr-tag warn">Full 2026-27</span>')
-        if s["ol"]: fl.append('<span class="sr-tag">Online school</span>')
-        if s["k12"]: fl.append('<span class="sr-tag">Includes secondary grades</span>')
-        if s["p"] is not None and s["p"] < RULES.LOW_TURNOUT: fl.append('<span class="sr-tag">Fewer students wrote</span>')
-        out.append(f'<li class="sr-card" id="school-{s["id"]}"><button type="button" class="sr-head" aria-expanded="false" data-id="{s["id"]}">'
-                   f'<span class="sr-main"><span class="sr-name">{html.escape(s["n"])}</span><span class="sr-v v-{k}">{RULES.CHIP[k]}</span>'
-                   f'<span class="sr-meta">{"Independent" if s["t"] == "I" else "Public"} · {"Online · " if s["ol"] else ""}{html.escape(s["c"])}</span>'
-                   f'{("<span class=sr-meta2>" + "".join(fl) + "</span>") if fl else ""}</span>'
-                   f'<span class="sr-chev" aria-hidden="true"></span></button></li>')
-    return "".join(out)
-
-
 def _mt(*parts):
     return f"{os.path.getmtime(os.path.join(ROOT, *parts)):.0f}"
 
 
-def tool_html(under_search=""):
-    """The schools hub tool: address first; the map, filters and full list fold behind "See all schools and filters"."""
-    m = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in METRO if c in BYCITY)
-    rest = "".join(f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in sorted(CITY_PAGES) if c not in METRO)
-    cities = (f'<option value="">All of B.C.</option><option value="metro">All Metro Vancouver</option><optgroup label="Metro Vancouver">{m}</optgroup>'
-              f'<optgroup label="All cities A to Z">{rest}</optgroup><option value="online">Online schools</option>')
-    reg = {str(k): " ".join(v[1]) for k, v in REG.items()}
-    legend = "".join(f'<span><i class="v-{k}"></i>{RULES.CHIP[k]}</span>' for k in ("wa", "a", "av", "b", "wb", "few"))
-    return f"""<section class="sr-tool" id="tool" aria-label="Find a good elementary school near home">
-  <form class="sr-addr" id="srAForm" role="search"><label for="srA" class="sr-lab">Your home address</label>
-    <div class="sr-addr-row"><input id="srA" type="search" placeholder="e.g. 2550 W 10th Ave, Vancouver" autocomplete="street-address" enterkeyhint="search"><button type="submit" class="btn">Find my schools</button></div></form>
-  <p class="sr-amsg" id="srAMsg" aria-live="polite" hidden></p>
-  <p class="sr-alinks"><button type="button" class="sr-link" id="srNear">Use my location</button><a href="#srAll" id="srByName">Search a school by name</a></p>
-  <p class="sr-anote">We'll show your catchment school (Vancouver and Surrey), good schools near you, and how to get in.</p>{under_search}
-  <div class="sr-answer" id="srCatch" aria-live="polite" hidden></div>
-  <button type="button" class="sr-allbtn" id="srAllBtn" aria-expanded="false" aria-controls="srAll">See all schools and filters</button>
-  <div id="srAll" hidden>
-  <div class="sr-controls">
-    <form class="sr-search" id="srForm" role="search"><label for="srQ" class="sr-lab">School name</label><input id="srQ" type="search" placeholder="e.g. Sperling" autocomplete="off" enterkeyhint="search"></form>
-    <div class="sr-row">
-      <label><span class="sr-vh">City</span><select id="srCity">{cities}</select></label>
-      <label><span class="sr-vh">Sort</span><select id="srSort"><option value="s">Best results first</option><option value="near" disabled>Nearest to you</option><option value="n">A to Z</option></select></label>
-    </div>
-    <div class="sr-chips" role="group" aria-label="Filters">
-      <button type="button" class="sr-chip" data-f="P" aria-pressed="false">Public</button>
-      <button type="button" class="sr-chip" data-f="I" aria-pressed="false">Independent</button>
-      <button type="button" class="sr-chip" data-f="fi" aria-pressed="false">French immersion</button>
-      <button type="button" class="sr-chip" id="srMapBtn" aria-expanded="true">Hide map</button>
-    </div>
+def hub_tool():
+    """The schools hub (rebuilt Dec 29, 2026 for Anuj): one search box, cities, a list and a map. Script: assets/schools.js, styles: assets/schools.css."""
+    n = lambda c: len([x for x in BYCITY[c] if not x["ol"]])
+    cities = "".join(f'<li><a href="/schools/{CSLUG[c]}/" data-city="{html.escape(c)}">{html.escape(c)} <span>{n(c)}</span></a></li>' for c in POPULAR if c in CSLUG)
+    az = "".join(f'<li><a id="shCity-{slug(c)}" href="/schools/{CSLUG[c]}/">{html.escape(c)}</a></li>' for c in sorted(CITY_PAGES))
+    return f"""<section class="sh" id="tool" aria-label="Find a school">
+<div class="sh-top"><div class="wrap">
+  <h1>Find your<br>school</h1>
+  <div class="sh-find">
+    <form id="srAForm" role="search"><div class="sh-box">
+      <input id="srA" type="text" role="combobox" aria-label="School name or your address" aria-expanded="false" aria-controls="shHits" aria-autocomplete="list" placeholder="School name or your address" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" class="sh-clear" id="shClear" aria-label="Clear" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="sh-near wide" data-near>Near me</button></div></form>
+    <button type="button" class="sh-near" id="srNear"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Schools near me</span></button>
+    <p class="sh-msg" id="srAMsg" role="status" hidden></p>
+    <ul class="sh-hits" id="shHits" role="listbox" aria-label="Matches" hidden></ul>
+  </div></div></div>
+<div class="sh-nearby" id="shNear" hidden></div>
+<div class="wrap sh-body">
+  <div>
+    <div id="shHome"><h2 id="cities">Browse by city</h2>
+      <ul class="sh-cities">{cities}</ul>
+      <ul class="sh-links"><li><a href="{TOP_URL}">Top rated schools</a></li><li><a href="/schools/compare/">Compare schools</a></li><li><a href="/schools/kindergarten-registration/">Kindergarten 2027 dates</a></li><li><a href="{METHOD}">How ratings work</a></li></ul></div>
+    <div id="shView" hidden></div>
   </div>
-  <div id="srMapWrap"><div id="srMap" class="sr-map"><button type="button" class="sr-mapload" onclick="this.textContent='Loading map...'">Loading the map...</button></div>
-  <p class="sr-legend" aria-label="Map key">{legend}<span><i class="me"></i>Your address</span></p></div>
-  <p class="sr-count" id="srCount" aria-live="polite"><b>{META["n"]:,}</b> schools in B.C.</p>
-  <ol class="sr-list" id="srList">{pre_cards()}</ol>
-  <button type="button" class="btn sr-more" id="srMore">Show more schools</button>
-  </div>
-  <noscript><p>Turn on JavaScript to search and compare schools. Every city is listed below.</p></noscript>
-  <div class="sr-cmp" id="srCmp" hidden><span id="srCmpN"></span><button type="button" class="btn" id="srCmpGo">Compare side by side</button><button type="button" class="sr-x" id="srCmpX" aria-label="Clear comparison">Clear</button></div>
+  <div class="sh-map"><div id="srMap" role="region" aria-label="Map of schools"></div></div>
+</div>
+<div class="wrap sh-foot">
+  <details class="hub-az"><summary><h2 id="all-cities">All {len(CITY_PAGES)} cities</h2></summary><ul class="sh-az">{az}</ul></details>
+  <p>{META["n"]:,} B.C. elementary schools, rated on the province's Grade 4 and 7 reading and math tests, {_yl(META['rankyears'][0])} to {_yl(META['last'])}. Contains information licensed under the Open Government Licence – British Columbia. <a href="/schools/guides/">Guides for parents</a> · <a href="/schools/online/">Online schools</a></p>
+</div>
 </section>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
-<script>window.SR_LOCATORS={html.escape(json.dumps(CATCH), quote=False)};window.SR_WORDS={json.dumps(RULES.WORDS_JS)};window.SR_REG={json.dumps(reg).replace("</", "<\\/")};</script>
-<script>window.SR_DATA="/data/bc-schools-fsa.json?v={META['n']}{_mt('data', 'bc-schools-fsa.json')}";</script>
+<script>window.SR_LOCATORS={html.escape(json.dumps(CATCH), quote=False)};window.SR_WORDS={json.dumps(RULES.WORDS_JS)};window.SR_DATA="/data/bc-schools-fsa.json?v={META['n']}{_mt('data', 'bc-schools-fsa.json')}";</script>
 <script src="/assets/school-words.js?v={_mt('assets', 'school-words.js')}" defer></script>
 <script src="/assets/schools.js?v={_mt('assets', 'schools.js')}" defer></script>"""
 
@@ -1108,9 +1080,9 @@ HUB_FAQ = [   # Claude Dec 20: plain answers from this site's own method and gui
     ("What is the FSA?",
      "The Foundation Skills Assessment is the province's reading and math test. Grade 4 and Grade 7 students in B.C. public and provincially funded independent schools write it every fall."),
     ("How do I find my catchment school?",
-     "Type your home address in the search box above. Where we have the district's official catchment map, we show your catchment school. Always confirm it with the school district before you register. Our <a href=\"/schools/guides/catchment-and-cross-boundary/\">catchment guide</a> explains catchments and cross-boundary requests."),
+     "Type your home address into our <a href=\"/schools/\">school search</a>. Where we have the district's official catchment map, we show your catchment school. Always confirm it with the school district before you register. Our <a href=\"/schools/guides/catchment-and-cross-boundary/\">catchment guide</a> explains catchments and cross-boundary requests."),
     ("Are independent schools rated the same way?",
-     "Yes. Provincially funded independent schools write the same FSA, so they're rated on the same scale as public schools. Use the Public and Independent buttons to see one type at a time."),
+     "Yes. Provincially funded independent schools write the same FSA, so they're rated on the same scale as public schools. In the school search, use the Public and Independent buttons to see one type at a time."),
     ("Why do some schools have a small sample note?",
      "Fewer than 20 students wrote the tests there, so results can swing a lot from year to year. Those schools keep their rank but are kept out of the top lists."),
     ("When is kindergarten registration for September 2027?",
@@ -1137,7 +1109,21 @@ def hub_lists():
             f'<a href="/news/most-improved-elementary-schools-bc-fsa/">More on the most improved schools</a>.</p><ol class="hub-list">{climb}</ol>'), pub, ind
 
 
+TOP_URL = "/schools/top-elementary-schools-bc/"
+
+
 def index_page():
+    extra = f'<link rel="stylesheet" href="/assets/schools.css?v={_mt("assets", "schools.css")}">\n'
+    cr = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "School rankings", "item": "https://nurturedbyaanchal.com/schools/"}]}
+    item = {"@context": "https://schema.org", "@type": "ItemList", "name": "B.C. elementary school rankings by city",
+            "itemListElement": [{"@type": "ListItem", "position": i, "url": f"https://nurturedbyaanchal.com/schools/{CSLUG[c]}/", "name": c} for i, c in enumerate(TOP_CITIES, 1)]}
+    extra += "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (cr, item))
+    return (f"B.C. elementary school rankings {NEXT} by city",
+            md(f"Search {META['n']:,} B.C. elementary schools by name or your home address. See ratings from three years of FSA results, your catchment school and a map."), extra, hub_tool())
+
+
+def top_page():
+    """The lists and questions that used to sit under the hub's search box (moved Dec 29, 2026)."""
     def best_pub(c):
         lst = [x for x in BYCITY[c] if x["t"] == "P" and RULES.top_ok(x)]
         return min(lst, key=lambda x: x["r"]) if lst else None
@@ -1146,51 +1132,31 @@ def index_page():
         top = f'<br><span class="sr-sub">Top public: {html.escape(bp["n"])} ({bp["rt"]:.1f})</span>' if bp else ""
         return f'<li><a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a> <span class="sr-sub">{len(BYCITY[c])} schools</span>{top}</li>'
     cards = "".join(city_li(c) for c in TOP_CITIES)
-    letters = {}
-    for c in sorted(CITY_PAGES):
-        letters.setdefault(c[0].upper(), []).append(c)
-    az = "".join(f'<h3 class="sp-az-h">{L}</h3><p class="sp-az">' + " · ".join(f'<a href="/schools/{CSLUG[c]}/">{html.escape(c)}</a>' for c in cs) + "</p>" for L, cs in letters.items())
-    pop = " ".join(f'<a class="sr-chip" href="/schools/{CSLUG[c]}/">{html.escape(c)}</a>' for c in POPULAR if c in CSLUG)
-    tasks = (f'<ul class="hub-tasks">'
-             f'<li><a href="/schools/compare/"><strong>Compare schools</strong><span>Up to 3, side by side</span></a></li>'
-             f'<li><a href="/schools/kindergarten-registration/"><strong>Kindergarten 2027</strong><span>Registration dates in every district</span></a></li>'
-             f'<li><a href="{METHOD}"><strong>How ratings work</strong><span>The math, with an example</span></a></li></ul>')
     lists, pub, ind = hub_lists()
+    cr_html, cr_ld = crumbs([("School rankings", "/schools/"), ("Top rated schools", "")])
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in HUB_FAQ)
     body = f"""<section class="sp-sec"><div class="wrap sp hub">
-<p class="sp-crumbs">B.C. elementary school rankings {NEXT}</p>
-<h1>Find a good elementary school near home</h1>
-<p class="hub-trust">{META["n"]:,} B.C. schools · FSA results {_yl(META['rankyears'][0])} to {_yl(META['last'])} · Updated {DATE_LABEL} · <a href="{METHOD}">How ratings work</a></p>
-{tool_html(f'<p class="hub-pop"><span>Or browse a city:</span> {pop}</p>')}
-<p class="sp-sub">{WORDS_NOTE}</p>
-{tasks}
+{cr_html}
+<h1>Top elementary schools in B.C., {NEXT}</h1>
+<p class="sp-sub">{BASIS}. {RATING_NOTE}</p>
+<p><a class="btn" href="/schools/">Search any school</a></p>
 {lists}
-<h2 id="cities">Rankings by city</h2><ul class="sp-citylist">{cards}</ul>
+<h2 id="cities">Top public school in each city</h2><ul class="sp-citylist">{cards}</ul>
 <p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · {area_links()}<a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>
-<h2 id="guides">Guides for parents</h2>
-<ul class="sp-facts"><li><a href="/schools/kindergarten-registration/">Kindergarten registration in every B.C. district</a></li><li><a href="/schools/guides/french-immersion-bc/">French immersion in B.C.</a></li><li><a href="/schools/guides/catchment-and-cross-boundary/">Catchments and cross-boundary requests</a></li><li><a href="/schools/guides/how-to-tour-a-school/">How to tour a school</a></li><li><a href="/schools/guides/public-vs-independent-school-costs/">Public vs independent school costs</a></li><li><a href="{METHOD}">How our ratings work</a></li></ul>
-{remind_html("your city")}
 <h2 id="faq">Questions parents ask</h2>
 <div class="faqs">{faq}</div>
-<details class="hub-az"><summary><h2 id="all-cities">All {len(CITY_PAGES)} cities A to Z</h2></summary>
-{az}
-</details>
-<h2>Online schools</h2>
-<p>Online and distributed-learning schools take students from across B.C., so they aren't ranked within a city. <a href="/schools/online/">See all {len(ONLINE_LIST)} online schools</a>.</p>
-<p><small>How the rating works: each school's average score on the province's Grade 4 and 7 reading and math tests (FSA), compared with the B.C. average over three school years. <a href="{METHOD}">More on the method</a>. Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia.</small></p>
+{remind_html("your city")}
+<p><small>Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. <a href="{METHOD}">How the ratings work</a>.</small></p>
 </div></section>
 """
-    cr = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "School rankings", "item": "https://nurturedbyaanchal.com/schools/"}]}
-    item = {"@context": "https://schema.org", "@type": "ItemList", "name": "B.C. elementary school rankings by city",
-            "itemListElement": [{"@type": "ListItem", "position": i, "url": f"https://nurturedbyaanchal.com/schools/{CSLUG[c]}/", "name": c} for i, c in enumerate(TOP_CITIES, 1)]}
     tops = [{"@context": "https://schema.org", "@type": "ItemList", "name": nm, "itemListElement": [
         {"@type": "ListItem", "position": i, "url": "https://nurturedbyaanchal.com" + surl(x), "name": x["n"]} for i, x in enumerate(lst, 1)]}
         for nm, lst in (("Top public elementary schools in B.C. by FSA results", pub), ("Top independent elementary schools in B.C. by FSA results", ind))]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in HUB_FAQ]}
-    extra = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in [cr, item] + tops + [faq_ld])
-    return (f"B.C. elementary school rankings {NEXT} by city",
-            md(f"Find your catchment school and compare {META['n']:,} B.C. elementary schools by FSA results over three years: ratings by city, top public and independent schools, and a map."), extra, body)
+    extra = cr_ld + "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in tops + [faq_ld])
+    return (f"Top elementary schools in B.C. {NEXT}: public and independent",
+            md(f"The 10 top rated public and 10 top rated independent elementary schools in B.C. for {NEXT}, the most improved schools, and the top public school in each city."), extra, body)
 
 
 def online_page():
@@ -1251,8 +1217,8 @@ def build_all(write, head, header, footer, tail):
     for c in CITY_PAGES:
         SCHOOL_MOD[f"/schools/{CSLUG[c]}/"] = max(SCHOOL_MOD[surl(s)] for s in SCHOOLS if s["c"] == c)
     SCHOOL_MOD["/schools/online/"] = max(SCHOOL_MOD[surl(s)] for s in ONLINE_LIST)
-    SCHOOL_MOD["/schools/"] = max(SCHOOL_MOD.values())
-    for path, (t, d, x, b) in [("/schools/", index_page()), ("/schools/online/", online_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
+    SCHOOL_MOD["/schools/"] = SCHOOL_MOD[TOP_URL] = max(SCHOOL_MOD.values())
+    for path, (t, d, x, b) in [("/schools/", index_page()), (TOP_URL, top_page()), ("/schools/online/", online_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
         write(path, head(t, d, path, x) + header("/schools/") + b + tail + footer())
         paths.append(path)
     import schools_neighbourhoods as NB, sys as _s2
