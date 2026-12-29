@@ -193,7 +193,7 @@ def hub_tool():
     az = "".join(f'<li><a id="shCity-{slug(c)}" href="/schools/{CSLUG[c]}/">{html.escape(c)}</a></li>' for c in sorted(CITY_PAGES))
     return f"""<section class="sh" id="tool" aria-label="Find a school">
 <div class="sh-top"><div class="wrap">
-  <h1>Find your<br>school</h1>
+  <h1>Find your<br>school <span>B.C. elementary school rankings {NEXT}</span></h1>
   <div class="sh-find">
     <form id="srAForm" role="search"><div class="sh-box">
       <input id="srA" type="text" role="combobox" aria-label="School name or your address" aria-expanded="false" aria-controls="shHits" aria-autocomplete="list" placeholder="School name or your address" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -208,6 +208,7 @@ def hub_tool():
   <div>
     <div id="shHome"><h2 id="cities">Browse by city</h2>
       <ul class="sh-cities">{cities}</ul>
+      <a class="sh-allrow" href="{FULL_URL}" data-all>All {META["n"]:,} B.C. schools, ranked <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
       <ul class="sh-links"><li><a href="{TOP_URL}">Top rated schools</a></li><li><a href="/schools/compare/">Compare schools</a></li><li><a href="/schools/kindergarten-registration/">Kindergarten 2027 dates</a></li><li><a href="{METHOD}">How ratings work</a></li></ul></div>
     <div id="shView" hidden></div>
   </div>
@@ -1060,6 +1061,7 @@ def city_page(c):
 {ex_faq}
 {nb_links(c)}
 <h2>Other cities</h2><p class="sp-cities">{others} · <a href="/schools/#all-cities">All cities A to Z</a></p>
+<p class="sp-cities"><a href="{TOP_URL}">Top rated schools in B.C.</a> · <a href="{FULL_URL}">Full B.C. ranking</a></p>
 <p><small>Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. Not affiliated with the Fraser Institute.</small></p>
 </div></section>
 """
@@ -1111,6 +1113,8 @@ def hub_lists():
 
 
 TOP_URL = "/schools/top-elementary-schools-bc/"
+FULL_URL = "/schools/bc-elementary-school-rankings-full-list/"
+HUB_MOD = "2026-12-29"   # last real change to the hub, the top list and the full list; bump when they change
 
 
 def index_page():
@@ -1141,6 +1145,7 @@ def top_page():
 <h1>Top elementary schools in B.C., {NEXT}</h1>
 <p class="sp-sub">{BASIS}. {RATING_NOTE}</p>
 <p><a class="btn" href="/schools/">Search any school</a></p>
+<p><a href="{FULL_URL}">See all {META["n"]:,} B.C. schools ranked</a></p>
 {lists}
 <h2 id="cities">Top public school in each city</h2><ul class="sp-citylist">{cards}</ul>
 <p class="sp-cities"><strong>More from our data:</strong> <a href="/news/best-school-districts-bc-2026-ranked-fsa/">Best school districts in B.C.</a> · {area_links()}<a href="/news/most-improved-elementary-schools-bc-fsa/">Most improved schools</a> · <a href="/news/kindergarten-registration-2027-bc-dates-by-school-district/">Kindergarten registration 2027 dates</a></p>
@@ -1158,6 +1163,33 @@ def top_page():
     extra = cr_ld + "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in tops + [faq_ld])
     return (f"Top elementary schools in B.C. {NEXT}: public and independent",
             md(f"The 10 top rated public and 10 top rated independent elementary schools in B.C. for {NEXT}, the most improved schools, and the top public school in each city."), extra, body)
+
+
+def full_page():
+    """Every school in one plain list, so search engines and people without JavaScript get the full ranking too."""
+    lst = sorted(SCHOOLS, key=lambda x: (bool(x["k12"] or x["ol"] or x["ex"] < RULES.SMALL), -x["s"]))
+    cr_html, cr_ld = crumbs([("School rankings", "/schools/"), ("Full ranking", "")])
+    rows = "".join(f'<li><a href="{surl(s)}"><span class="sh-rt"><b>{html.escape(s["n"])}</b><small>{html.escape(s["c"])}, #{s["r"]:,} in B.C., '
+                   f'{"independent" if s["t"] == "I" else "public"}{", online" if s["ol"] else ""}{", includes secondary grades" if s["k12"] else ""}</small></span>'
+                   f'<span class="sh-tile {TIER[RULES.verdict(s)]}">{"–" if s["ex"] < RULES.SMALL else format(s["rt"], ".1f")}</span></a></li>' for s in lst)
+    body = f"""<section class="sp-sec sh-full"><div class="wrap sp">
+{cr_html}
+<h1>B.C. elementary school rankings {NEXT}: full list</h1>
+<p class="sp-sub">All {META["n"]:,} B.C. elementary schools, best rated first. {BASIS}. {RATING_NOTE}</p>
+<p><a class="btn" href="/schools/">Search by school or address</a></p>
+<p class="sp-sub">Online schools, schools with secondary grades and schools where few students were tested come last, so some rank numbers are skipped.</p>
+<ul class="sh-list">{rows}</ul>
+<p><small>Source: B.C. Ministry of Education and Child Care FSA open data. Contains information licensed under the Open Government Licence – British Columbia. <a href="{METHOD}">How the ratings work</a>.</small></p>
+</div></section>
+"""
+    item = {"@context": "https://schema.org", "@type": "ItemList", "name": f"B.C. elementary school rankings {NEXT}", "numberOfItems": len(lst),
+            "itemListElement": [{"@type": "ListItem", "position": i, "url": "https://nurturedbyaanchal.com" + surl(s), "name": s["n"]} for i, s in enumerate(lst[:100], 1)]}
+    return (f"B.C. elementary school rankings {NEXT}: full list of schools",
+            md(f"The full {NEXT} ranking of all {META['n']:,} B.C. elementary schools, public and independent, with each school's rating out of 10, city and rank in B.C."),
+            f'<link rel="stylesheet" href="/assets/schools.css?v={_mt("assets", "schools.css")}">\n' + cr_ld + f'<script type="application/ld+json">{json.dumps(item)}</script>\n', body)
+
+
+TIER = {"wa": "up", "a": "up", "av": "mid", "b": "low", "wb": "low", "few": "few"}
 
 
 def online_page():
@@ -1218,8 +1250,8 @@ def build_all(write, head, header, footer, tail):
     for c in CITY_PAGES:
         SCHOOL_MOD[f"/schools/{CSLUG[c]}/"] = max(SCHOOL_MOD[surl(s)] for s in SCHOOLS if s["c"] == c)
     SCHOOL_MOD["/schools/online/"] = max(SCHOOL_MOD[surl(s)] for s in ONLINE_LIST)
-    SCHOOL_MOD["/schools/"] = SCHOOL_MOD[TOP_URL] = max(SCHOOL_MOD.values())
-    for path, (t, d, x, b) in [("/schools/", index_page()), (TOP_URL, top_page()), ("/schools/online/", online_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
+    SCHOOL_MOD["/schools/"] = SCHOOL_MOD[TOP_URL] = SCHOOL_MOD[FULL_URL] = max(HUB_MOD, max(SCHOOL_MOD.values()))
+    for path, (t, d, x, b) in [("/schools/", index_page()), (TOP_URL, top_page()), (FULL_URL, full_page()), ("/schools/online/", online_page())] + [(f"/schools/{CSLUG[c]}/", city_page(c)) for c in CITY_PAGES] + [(surl(s), school_page(s)) for s in SCHOOLS]:
         write(path, head(t, d, path, x) + header("/schools/") + b + tail + footer())
         paths.append(path)
     import schools_neighbourhoods as NB, sys as _s2

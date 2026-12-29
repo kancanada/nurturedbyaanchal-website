@@ -1313,6 +1313,9 @@ News stories sum up official announcements and recalls in plain words, with ever
 - [About Aanchal]({SITE}/about/): who she is, her story and background
 - [Work with me]({SITE}/work-with-me/): brand partnerships: UGC videos, Reels, posts and newsletter mentions
 - [Recipes]({SITE}/recipes/): all recipes
+- [B.C. school rankings]({SITE}/schools/): search 1,238 B.C. elementary schools by name or address, with ratings and a map
+- [Full B.C. school ranking]({SITE}/schools/bc-elementary-school-rankings-full-list/): every school in one list
+- [Top schools in B.C.]({SITE}/schools/top-elementary-schools-bc/): top 10 public and independent schools
 - [News]({SITE}/news/): news for moms in Canada
 - [Brands I love]({SITE}/brands/): brands her family uses and brands she has worked with
 - [Contact]({SITE}/contact/): {EMAIL}

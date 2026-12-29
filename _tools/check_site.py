@@ -101,7 +101,7 @@ for fn, keys in (("recalls.json", ["date", "product", "brand", "reason", "catego
 # ---------- 2. pages and features that must stay ----------
 MUST = {
     "/": [], "/schools/": ['id="srA"', 'id="shHits"', 'id="srMap"', 'id="all-cities"', 'school-words.js', 'schools.css'], "/schools/top-elementary-schools-bc/": ["Top 10 public elementary schools", "Questions parents ask"],
-    "/schools/compare/": ['id="cmpQ"'], "/schools/how-ratings-work/": [], "/schools/guides/kindergarten-registration-bc/": [],
+    "/schools/bc-elementary-school-rankings-full-list/": ["Alderson Elementary", "full list"], "/schools/compare/": ['id="cmpQ"'], "/schools/how-ratings-work/": [], "/schools/guides/kindergarten-registration-bc/": [],
     "/schools/vancouver/": [], "/news/": ["Recalls to check", "This week"], "/news/recalls/": ['id="tracker"'],
     "/news/key-dates/": [], "/news/this-weekend-vancouver-kids/": [], "/news/canada-child-benefit-payment-dates/": [],
     "/blog/": ["Start here", 'id="bQ"'], "/recipes/": ['class="r-filters"', 'id="rQ"'], "/recipes/meal-plan/": [],

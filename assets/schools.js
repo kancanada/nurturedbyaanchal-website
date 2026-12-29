@@ -6,7 +6,7 @@
   var ROOT = $('tool'), Q = $('srA'), HITS = $('shHits'), NEAR = $('shNear'), VIEW = $('shView'), HOME = $('shHome'), MSG = $('srAMsg'), CLR = $('shClear');
   if (!ROOT || !Q || !window.SRW) return;
   var W = window.SR_WORDS, LOC = window.SR_LOCATORS || {}, D = null, S = [], byId = {}, bySlug = {}, CITIES = [], LAST = 'nba-school-city';
-  var view = null, filt = 'all', shown = 25, opts = [], act = -1, map = null, layer = null, mapDead = false;
+  var view = null, filt = 'all', opts = [], act = -1, map = null, layer = null, mapDead = false;
   var wide = matchMedia('(min-width:900px)');
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -16,7 +16,7 @@
   function tier(s) { var k = SRW.key(s); return k === 'wa' || k === 'a' ? 'up' : k === 'av' ? 'mid' : k === 'few' ? 'few' : 'low'; }
   function rate(s) { return SRW.few(s) ? '–' : s.rt.toFixed(1); }
   function tile(s) { return '<span class="sh-tile ' + tier(s) + '"><span class="sr-vh">' + (SRW.few(s) ? 'Too few students to rate' : 'Rated ') + '</span>' + rate(s) + '</span>'; }
-  function ok(s) { return s.k12 || SRW.few(s) ? 0 : 1; }
+  function ok(s) { return s.k12 || s.ol || SRW.few(s) ? 0 : 1; }
 
   // ---- data ----
   var waiting = [], loading = false;
@@ -126,7 +126,7 @@
 
   // ---- lists ----
   function row(s) {
-    var bits = [s._d != null ? s._d.toFixed(1) + ' km' : null, s.ol ? 'online' : null, kind(s), s.fi ? 'French immersion' : null, s.k12 ? 'includes secondary grades' : null, SRW.few(s) ? 'too few students to rate' : null, s.full ? 'full for 2026-27' : null].filter(Boolean).join(', ');
+    var all = view && view.all, bits = [all ? s.c : null, all ? '#' + s.r.toLocaleString() + ' in B.C.' : null, s._d != null ? s._d.toFixed(1) + ' km' : null, s.ol ? 'online' : null, kind(s), s.fi ? 'French immersion' : null, s.k12 ? 'includes secondary grades' : null, SRW.few(s) ? 'too few students to rate' : null, s.full ? 'full for 2026-27' : null].filter(Boolean).join(', ');
     return '<li><a href="/schools/' + s.slug + '/" data-school="' + s.slug + '"><span class="sh-rt"><b>' + esc(s.n) + '</b><small>' + bits.charAt(0).toUpperCase() + bits.slice(1) + '</small></span>' + tile(s) + '</a></li>';
   }
   function around(pt, skip) {
@@ -139,10 +139,20 @@
     return '<div class="sh-chips" role="group" aria-label="Filter schools">' + [['all', 'All'], ['P', 'Public'], ['I', 'Independent'], ['fi', 'French immersion']].map(function (f) {
       return '<button type="button" class="sr-chip" data-f="' + f[0] + '" aria-pressed="' + (filt === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div>';
   }
-  function listHtml(list) {
-    var l = list.filter(passes);
-    return (l.length ? '<ul class="sh-list">' + l.slice(0, shown).map(row).join('') + '</ul>' : '<p class="sh-note">No schools match this filter.</p>') +
-      (l.length > shown ? '<button type="button" class="sh-more" data-more>Show more schools</button>' : '');
+  // lists load themselves: a city shows every school at once, longer lists add 50 more as you near the end
+  var queue = [], watcher = null;
+  function listHtml(list, step) {
+    var l = list.filter(passes); queue = l.slice(step || l.length);
+    return l.length ? '<ul class="sh-list" id="shList">' + l.slice(0, step || l.length).map(row).join('') + '</ul>' + (queue.length ? '<button type="button" class="sh-more" id="shMore" data-more>Show more schools</button>' : '') : '<p class="sh-note">No schools match this filter.</p>';
+  }
+  function more() {
+    var ul = $('shList'), b = $('shMore'); if (!ul || !queue.length) return;
+    ul.insertAdjacentHTML('beforeend', queue.splice(0, 50).map(row).join(''));
+    if (!queue.length && b) b.remove(); else watch();
+  }
+  function watch() {
+    if (watcher) watcher.disconnect(); var b = $('shMore'); if (!b || !window.IntersectionObserver) return;
+    watcher = new IntersectionObserver(function (e) { if (e[0].isIntersecting) more(); }, {rootMargin: '1200px'}); watcher.observe(b);
   }
 
   // ---- views: home, a city, a school, an address ----
@@ -151,7 +161,12 @@
     var h = '', list, v = view; ROOT.classList.toggle('has-view', !!v); HOME.hidden = !!v; VIEW.hidden = !v;
     if (!v) { VIEW.innerHTML = ''; plotted = []; plot(); return; }
     var back = '<button type="button" class="sh-back" data-home>All cities</button>';
-    if (v.city) {
+    if (v.all) {
+      S.forEach(function (s) { s._d = null; });
+      list = S.slice().sort(byBest);
+      h = back + '<h2 class="sh-h" tabindex="-1">All ' + S.length.toLocaleString() + ' B.C. schools, best rated first</h2>' + '<p class="sh-note">Online schools, schools with secondary grades and schools where few students were tested come last, so some rank numbers are skipped.</p>' + chips() + listHtml(list, 50);
+      plotted = list.filter(passes).slice(0, 150);
+    } else if (v.city) {
       S.forEach(function (s) { s._d = null; });
       list = S.filter(function (s) { return s.c === v.city && !s.ol; }).sort(byBest);
       var cs = [].filter.call(document.querySelectorAll('.sh-az a'), function (a) { return a.textContent === v.city; })[0], url = cs ? cs.getAttribute('href') : null;
@@ -167,16 +182,22 @@
       plotted = s.lat == null ? [] : [s].concat(near.slice(0, 8));
     } else {
       list = around(v.near, '');
-      h = back + '<h2 class="sh-h" tabindex="-1">Schools near ' + esc(v.near.label || 'you') + '</h2><div id="shCatch">' + (v.catchHtml || '') + '</div>' + chips() + listHtml(list);
-      plotted = list.filter(passes).slice(0, Math.min(shown, 60));
+      h = back + '<h2 class="sh-h" tabindex="-1">Schools near ' + esc(v.near.label || 'you') + '</h2><div id="shCatch">' + (v.catchHtml || '') + '</div>' + chips() + listHtml(list, 50);
+      plotted = list.filter(passes).slice(0, 25);
       if (!v.catchHtml) catchment(v);
     }
     VIEW.innerHTML = h + '<button type="button" class="sh-mapbtn" id="srMapBtn" aria-expanded="' + ROOT.classList.contains('show-map') + '">' + (ROOT.classList.contains('show-map') ? 'Hide map' : 'Map') + '</button>';
-    plot();
+    watch(); plot();
   }
-  function clean(v) { return v.city ? '?city=' + encodeURIComponent(v.city).replace(/%20/g, '+') : v.school ? '?school=' + v.school : ''; }
+  function clean(v) { return v.all ? '?list=all' : v.city ? '?city=' + encodeURIComponent(v.city).replace(/%20/g, '+') : v.school ? '?school=' + v.school : ''; }
+  // remember how far down the list someone was, so Back returns them to the same school
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  function keep() { try { var ul = $('shList'); history.replaceState({sh: view, y: Math.round(scrollY), n: ul ? ul.children.length : 0}, ''); } catch (e) {} }
+  function restore(st) { if (!st || !st.y) return; var ul = $('shList'), n = 0; while (ul && queue.length && ul.children.length < st.n && n++ < 40) more(); scrollTo({top: st.y, behavior: 'instant'}); }
+  addEventListener('pagehide', keep);
   function go(v, how) {
-    view = v; filt = 'all'; shown = 25; if (!wide.matches) ROOT.classList.remove('show-map'); clearTimeout(geoTimer); geoSeq++; geoBusy = false; Q.value = ''; draw(); say('');
+    if (!how) keep();
+    view = v; filt = 'all'; if (!wide.matches) ROOT.classList.remove('show-map'); clearTimeout(geoTimer); geoSeq++; geoBusy = false; Q.value = ''; draw(); say('');
     if (v && v.city) try { localStorage.setItem(LAST, v.city); } catch (e) {}
     if (how !== 'pop') try { history[how === 'first' ? 'replaceState' : 'pushState']({sh: v}, '', location.pathname + (v ? clean(v) : '')); } catch (e) {}
     render();
@@ -184,8 +205,8 @@
     Q.blur(); var h = v ? VIEW.querySelector('.sh-h') : null; if (h) h.focus({preventScroll: true});
     var y = ROOT.getBoundingClientRect().top; if (y < 0 || !wide.matches) ROOT.scrollIntoView({block: 'start'});
   }
-  addEventListener('popstate', function (e) { var v = e.state && e.state.sh; load(function () { go(valid(v) ? v : null, 'pop'); }); });
-  function valid(v) { return v && (v.near || (v.school && bySlug[v.school]) || (v.city && CITIES.some(function (c) { return c.c === v.city; }))); }
+  addEventListener('popstate', function (e) { var v = e.state && e.state.sh; load(function () { go(valid(v) ? v : null, 'pop'); if (e.state && e.state.y) restore(e.state); else scrollTo({top: 0, behavior: 'instant'}); }); });
+  function valid(v) { return v && (v.all || v.near || (v.school && bySlug[v.school]) || (v.city && CITIES.some(function (c) { return c.c === v.city; }))); }
 
   // ---- catchment school (Vancouver and Surrey publish boundary files) ----
   function inRing(p, r) { var x = p[0], y = p[1], c = false; for (var i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
@@ -285,8 +306,9 @@
     if ((a = t.closest('a[data-school]'))) { e.preventDefault(); load(function () { go({school: a.dataset.school}); }); }
     else if ((a = t.closest('a[data-city]'))) { e.preventDefault(); load(function () { go({city: a.dataset.city}); }); }
     else if (t.closest('[data-home]')) { try { localStorage.removeItem(LAST); } catch (x) {} go(null); }
-    else if ((a = t.closest('.sr-chip[data-f]'))) { filt = a.dataset.f; shown = 25; render(); var f = VIEW.querySelector('.sr-chip[data-f="' + filt + '"]'); if (f) f.focus({preventScroll: true}); }
-    else if (t.closest('[data-more]')) { shown += 25; render(); }
+    else if ((a = t.closest('.sr-chip[data-f]'))) { filt = a.dataset.f; render(); var f = VIEW.querySelector('.sr-chip[data-f="' + filt + '"]'); if (f) f.focus({preventScroll: true}); }
+    else if (t.closest('[data-more]')) more();
+    else if (t.closest('[data-all]')) { e.preventDefault(); load(function () { go({all: true}); }); }
     else if ((a = t.closest('[data-compare]'))) {   // add to the shared compare list (up to 3) and open it
       var ids = []; try { ids = JSON.parse(localStorage.getItem('nba-cmp') || '[]') || []; } catch (x) {}
       var id = a.dataset.compare; ids = ids.filter(function (i) { return i !== id; }).slice(-2).concat(id); a.href = '/schools/compare/?ids=' + ids.join(',');
@@ -309,11 +331,11 @@
   // ---- first view: a shared link, else the city this person picked last time, else home ----
   var p = new URLSearchParams(location.search), h = location.hash.match(/^#school-(\w+)/), last = null;
   try { last = localStorage.getItem(LAST); } catch (e) {}
-  var st = history.state && history.state.sh;
+  var hs = history.state, st = hs && hs.sh;
   function boot() {
-    if (st || p.get('city') || p.get('school') || h || (last && !location.hash && !p.get('q'))) load(function () {
-      var c = p.get('city'), v = st || (h && byId[h[1]] ? {school: byId[h[1]].slug} : p.get('school') ? {school: p.get('school')} : {city: c || last});
-      if (valid(v)) go(v, st ? 'pop' : 'first'); else plot();
+    if (st || p.get('list') === 'all' || p.get('city') || p.get('school') || h || (last && !location.hash && !p.get('q'))) load(function () {
+      var c = p.get('city'), v = st || (h && byId[h[1]] ? {school: byId[h[1]].slug} : p.get('school') ? {school: p.get('school')} : p.get('list') === 'all' ? {all: true} : {city: c || last});
+      if (valid(v)) { go(v, st ? 'pop' : 'first'); if (st) restore(hs); } else plot();
     });
     else if (p.get('q')) { Q.value = p.get('q'); onType(); plot(); }
     else if (wide.matches) (window.requestIdleCallback || setTimeout)(plot);

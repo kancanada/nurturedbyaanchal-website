@@ -1,10 +1,12 @@
 /* Schools hub (/schools/), December 29, 2026 */
+.sh-full{--pine:#1F4D3A;--hair:#E3E5DC}.sh-full .sh-list{line-height:1.4;max-width:760px}.sh-full .sh-list li{margin:0}
 .sh{padding:0!important;border:0;--pine:#1F4D3A;--hair:#E3E5DC;line-height:1.4;scroll-margin-top:72px}
 .sh [hidden]{display:none!important}
 .sh button,.sh input{font-family:inherit}
 .sh-top{background:var(--lime);padding:40px 0}
 .sh-top .wrap{display:flex;align-items:flex-end;gap:24px 48px}
 .sh-top h1{font-size:3.75rem;line-height:.98;letter-spacing:-.045em;font-weight:700;margin:0;flex:none}
+.sh-top h1 span{display:block;font-size:1rem;line-height:1.3;letter-spacing:0;font-weight:500;margin-top:14px}
 .sh-find{flex:1;min-width:0;position:relative}
 .sh-box{display:flex;align-items:center;height:68px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:0 8px 0 22px}
 .sh-box:focus-within{outline:3px solid var(--slate);outline-offset:2px}
@@ -34,6 +36,7 @@
 .sh-cities{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .sh-cities a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:54px;border-bottom:1px solid var(--hair);text-decoration:none;font-weight:500}
 .sh-cities a:hover{color:var(--pine)}.sh-cities span{color:#5A5A5A;font-size:.88rem;font-weight:400}
+.sh-allrow{display:flex;justify-content:space-between;align-items:center;min-height:56px;margin-top:20px;padding:0 18px;border-radius:14px;background:var(--pine);color:#fff;font-weight:600;text-decoration:none}.sh-allrow:hover{background:#173B2D}
 .sh-links{display:flex;flex-wrap:wrap;column-gap:24px;margin:14px 0 0;padding:0;list-style:none}
 .sh-links a,.sh-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.98rem;color:var(--pine);text-decoration:underline;text-underline-offset:3px}
 .sh-back,.sh-more,.sh-mapbtn{border:0;background:none;padding:0;cursor:pointer}
