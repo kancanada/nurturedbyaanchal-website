@@ -29,7 +29,7 @@
 #srMap{height:min(640px,calc(100vh - 130px));min-height:420px;border-radius:20px;background:#DFE6EA;z-index:0;font-family:inherit}
 .sh h2{font-size:1.6rem;line-height:1.15;letter-spacing:-.03em;font-weight:700;margin:0}
 .sh-h:focus{outline:0}
-.sh h2.big{font-size:2.1rem;line-height:1.08}
+.sh h2.sh-big{font-size:2.1rem;line-height:1.08}
 .sh-list{list-style:none;margin:4px 0 0;padding:0}
 .sh-cities{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .sh-cities a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:54px;border-bottom:1px solid var(--hair);text-decoration:none;font-weight:500}

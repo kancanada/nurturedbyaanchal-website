@@ -159,7 +159,7 @@
       plotted = list.filter(passes).slice(0, 150);
     } else if (v.school) {
       var s = bySlug[v.school], near = s.lat == null || s.ol ? [] : around(s, s.id); s._d = null;
-      h = back + '<h2 class="sh-h big" tabindex="-1">' + esc(s.n) + '</h2><p class="sh-addr">' + esc(s.ol ? 'Online school' : s.a + ', ' + s.c) + '<br>' + (s.t === 'I' ? 'Independent school' : 'Public school') + (s.fi ? ', French immersion' : '') + (s.full ? ', full for 2026-27' : '') + '</p>' +
+      h = back + '<h2 class="sh-h sh-big" tabindex="-1">' + esc(s.n) + '</h2><p class="sh-addr">' + esc(s.ol ? 'Online school' : s.a + ', ' + s.c) + '<br>' + (s.t === 'I' ? 'Independent school' : 'Public school') + (s.fi ? ', French immersion' : '') + (s.full ? ', full for 2026-27' : '') + '</p>' +
         '<div class="sh-score"><span class="sh-num">' + rate(s) + '</span><span><b>' + esc(SRW.few(s) ? 'Not rated' : W.chip[SRW.key(s)]) + '</b>' + (SRW.few(s) ? 'Too few students wrote the tests to rate this school fairly' : 'out of 10, on B.C. reading and math tests') + '</span></div>' +
         (SRW.low(s) && !SRW.few(s) ? '<p class="sh-note">Only ' + s.p + '% of students wrote the tests, so treat this rating with care.</p>' : '') +
         '<div class="sh-two"><a class="sh-btn" href="/schools/' + s.slug + '/">Full details</a><a class="sh-btn line" href="/schools/compare/?ids=' + s.id + '" data-compare="' + s.id + '">Compare</a></div>' +
