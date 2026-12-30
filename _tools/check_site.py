@@ -57,6 +57,10 @@ for kind, items, fields in (("blog post", POSTS, ["slug", "title", "summary", "d
         if PLACEHOLDER.search(json.dumps(it.get("blocks", "")) + json.dumps(it.get("story", "")) + it.get("title", "") + it.get("summary", "")):
             bad(f"{kind} {s}: leftover placeholder text ([NEEDS ...], TODO)")
 
+import pwa as PWA
+for x in PWA.problems(NEWS):
+    bad(x)
+
 for n in NEWS:
     if not n.get("blocks") and not n.get("layout"):
         bad(f"news story {n['slug']}: missing 'blocks'")

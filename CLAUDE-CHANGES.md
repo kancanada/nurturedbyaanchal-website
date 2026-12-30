@@ -22,6 +22,17 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-30: The site as an installable app, with alerts (branch `app-install`, NOT live)
+
+Anuj: "Installable like a PWA with notifications and everything."
+
+- **Switch:** `STAGE` in `_tools/pwa.py`: `off`, `test` (a hidden, unlinked `/app/` page) or `live` (every page offers it, footer link, privacy text). It is on `test`.
+- **Ordinary readers:** nothing changes in `test`. The service worker (`/sw.js`) runs only inside the installed app or after someone turns alerts on.
+- **Fresh news first:** the app always asks for the live page. A saved copy shows only with no signal, a very slow one or a site error, and says when it was saved. Coming back to the app after 15 minutes checks for newer stories.
+- **Start page:** `START` in `pwa.py`. If the news page becomes the home page, change it there. Never change `APP_ID`.
+- **Alerts:** `_supabase/push/` (function, private list, tests, set-up steps) and `_tools/notify_guide.md` for writers. Not switched on: needs a free Supabase project. Until then the button shows a sample alert on that phone only.
+- **Also changed:** `build.py` (three small hooks), `track.js` (loads the app's bar inside the installed app only), `apply_held.py` (knows the new generated files), `check_site.py` (checks `notify` text).
+
 ## 2026-12-26: School posts from parents' searches (Anuj: "Publish both", Dec 26)
 
 Anuj: "There are some good ones like best BC school districts and areas to live in with best schools. I think we should do some blogs on

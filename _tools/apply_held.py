@@ -16,7 +16,7 @@ LEDGER = os.path.join(ROOT, "_tools", "published_patches.txt")
 CONTENT = re.compile(r"^_tools/(content|news|recipe_extras|recipe_methods|photos|picks|newsletter)\.py$"
                      r"|^_tools/(key_dates|recalls|news_this_week|focal)\.json$"
                      r"|^_tools/guide_(?!template)[a-z0-9_]+\.py$")
-GENERATED = re.compile(r"(^|/)(sitemap\.xml|news-sitemap\.xml|llms\.txt)$|\.html$|^images/pins/|^data/blog-search\.json$")
+GENERATED = re.compile(r"(^|/)(sitemap\.xml|news-sitemap\.xml|llms\.txt)$|\.html$|^images/pins/|^data/(blog-search|app|notify)\.json$|^sw\.js$|^app\.webmanifest$|^assets/app/app\.js$")
 
 
 SEEDED_THROUGH = "2026-12-19"   # every held-work patch dated on or before this day was already live on Dec 20, 2026

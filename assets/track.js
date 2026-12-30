@@ -2,6 +2,15 @@
    Pushes one Tag Manager event per click: {event: 'cta_click', cta_name, cta_location, cta_detail, link_url}.
    Never sends anything a reader typed (no addresses, no search words) and no personal data.
    Tag Manager (GTM-WCXZNB4X) passes these on to Google Analytics as the "cta_click" event. */
+/* Inside the installed app only: load the app's bottom bar and saved pages (Dec 30, 2026, see _tools/pwa.py).
+   In a normal browser this does nothing. */
+(function () {
+  if (!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) && navigator.standalone !== true) return;
+  if (document.querySelector('script[src^="/assets/app/app.js"]')) return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/app/app.css'; document.head.appendChild(l);
+  var s = document.createElement('script'); s.src = '/assets/app/app.js'; document.head.appendChild(s);
+})();
+
 (function () {
   var dl = window.dataLayer = window.dataLayer || [];
 

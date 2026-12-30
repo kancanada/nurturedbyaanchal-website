@@ -100,6 +100,8 @@ def photo(key, alt):
 CSSV = hashlib.md5(open("assets/site.css","rb").read()).hexdigest()[:8]
 TRKV = hashlib.md5(open("assets/track.js","rb").read()).hexdigest()[:8]
 
+import pwa as _PWA   # the installable app (Claude, Dec 30, 2026): off, test or live is set in pwa.py
+
 def clean_desc(d, n=155):
     """Meta description that ends as a complete sentence (or clause) under about n characters, never with '...'."""
     d = " ".join(re.sub(r"<[^>]+>", "", d).split())
@@ -143,7 +145,7 @@ def head(title, desc, path, extra=""):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+{_PWA.head_extra()}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={CSSV}">
@@ -237,7 +239,7 @@ def footer(scripts=""):
       <p><a href="/recipes/">Recipes</a></p>
       <p><a href="/blog/">Blog</a></p>
       <p><a href="/newsletter/">Newsletter</a></p>
-    </div>
+{_PWA.footer_link()}    </div>
     <div>
       <h4>About</h4>
       <p><a href="/about/">About Aanchal</a></p>
@@ -649,7 +651,7 @@ write("/privacy/", head("Privacy policy", "What Nurtured by Aanchal collects whe
     <p>If you email me, I keep your message so I can reply.</p>
     <h2>Address search and maps</h2>
     <p>When you type an address in our school, daycare or doctor search, it goes to the B.C. government's address lookup to find a match. We don't save it. If you tap \"near me\", your location stays in your browser. Our maps load from OpenFreeMap, with OpenStreetMap as a backup.</p>
-    <h2>Questions or removal</h2>
+{_PWA.privacy_html()}    <h2>Questions or removal</h2>
     <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> and I'll tell you what I hold about you or delete it.</p>
   </div></section>
 """ + footer())
@@ -1262,6 +1264,7 @@ DOCTOR_PATHS = _DR.build_all(write, head, header, footer)
 
 # ================= SITEMAP =================
 paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
+paths += ["/app/"] if _PWA.STAGE == "live" else []
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
 paths += CHILDCARE_PATHS + DOCTOR_PATHS
@@ -1340,4 +1343,7 @@ News stories sum up official announcements and recalls in plain words, with ever
 open("llms.txt", "w").write(llms)
 with open("robots.txt", "w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/news-sitemap.xml\n")
+# ================= THE INSTALLABLE APP (Claude, Dec 30, 2026: see pwa.py and CLAUDE-CHANGES.md) =================
+_PWA.build(write, head, header, footer, [n for n in NEWS_ITEMS if n["slug"] not in _NX.REDIRECTED], iso, news_topic)
+
 print("built", len(paths), "pages;", len(recent), "stories in news sitemap")
