@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "note": "3 to 5 lines, each starting with a verb (Check, Book, Note, Apply). Refresh every Sunday. href = a story or page on this site. The story shown biggest at the top of /news/ is always the newest story (Dec 22, 2026).",
  "lines": [
+  {
+   "text": "Check any Cadbury Favourites treat box for Dairy Milk Oreo mini bars if your child has a nut allergy: they may contain pistachio not on the label.",
+   "href": "/news/cadbury-dairy-milk-oreo-treat-size-recall-canada-pistachio/"
+  },
   {
    "text": "Check your Jan. 5 GST payment, now the Canada Groceries and Essentials Benefit: up to $339.50 for a couple with two kids. The one-time top-up has no date yet.",
    "href": "/news/gst-payment-january-5-2027-bc-families-amounts/"
@@ -17,10 +21,6 @@
   {
    "text": "Check any rent increase notice against B.C.'s new 2.2% limit, which starts Jan. 1, 2027, along with new CPP, EI and TFSA numbers.",
    "href": "/news/what-changes-january-1-2027-bc-families-rent-cap-paycheques-tfsa/"
-  },
-  {
-   "text": "Note the free Polar Bear Swim at English Bay on Jan. 1, 2027, with the dip at 2:30 p.m. Kids must swim with an adult.",
-   "href": "/news/polar-bear-swim-2027-vancouver-english-bay-deep-cove-delta-kids/"
   }
  ]
 }

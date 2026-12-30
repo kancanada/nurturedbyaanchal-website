@@ -1,7 +1,15 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-30",
  "note": "One row per recall covered in our stories. Add a row the day a recall story is published. link = our story, with #anchor when the story covers several recalls (anchor = the h2 heading, lower case, words joined by -).",
  "rows": [
+  {
+   "date": "2026-12-29",
+   "product": "Dairy Milk Oreo treat-size bars, also in Favourites boxes (14 to 120 count)",
+   "brand": "Cadbury",
+   "reason": "May contain pistachio not on the label",
+   "category": "Food",
+   "link": "/news/cadbury-dairy-milk-oreo-treat-size-recall-canada-pistachio/"
+  },
   {
    "date": "2026-12-24",
    "product": "Baby Toys Xylophone (item X2914005)",
