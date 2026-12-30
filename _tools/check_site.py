@@ -117,6 +117,23 @@ for path, marks in MUST.items():
     for m in marks:
         if m not in t:
             bad(f"page {path}: lost '{m}'")
+# The top story on /news/ must have gone out today or yesterday, Vancouver time (Anuj, Dec 30, 2026: "Dont show stale content on top").
+# No story at the top is fine: after a quiet spell the build leaves it out and Dates to know comes first. See pick_lead() in news_hub.py.
+from datetime import datetime, timedelta, timezone
+_today = datetime.now(timezone(timedelta(hours=-7))).date()
+_hub = page("/news/") or ""
+_lead = re.search(r'<a class="nx-lead[^>]*href="([^"]*)".*?</a>', _hub, re.S)
+if _lead:
+    _t = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})', _lead.group(0))
+    if not _t or _t.group(1) not in (str(_today), str(_today - timedelta(days=1))):
+        bad(f"/news/ leads with an old story: {_lead.group(1)} ({_t.group(1) if _t else 'no date'}). It must be from today or yesterday. Run build.py again; never change a story's date to fix this")
+    if "data-lead-guard" not in _hub:
+        bad("/news/ lost the script that takes an old top story down between builds (LEAD_GUARD in news_hub.py)")
+for n in NEWS:
+    if "lead_on" in n:
+        bad(f"news story {n['slug']}: 'lead_on' is retired. Nothing can be pinned to the top of /news/")
+    if n.get("published") and str(n["published"])[:10] != str(n.get("date")):
+        bad(f"news story {n['slug']}: 'published' and 'date' are different days. Keep the day it first went out")
 for f in ("CLAUDE-CHANGES.md", "SITE-RULES.md", "CNAME", "404.html", "robots.txt", "ads.txt", "data/blog-search.json", "data/bc-schools-fsa.json"):
     if not os.path.isfile(os.path.join(ROOT, f)):
         bad(f"file {f} is missing")

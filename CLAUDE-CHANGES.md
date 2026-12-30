@@ -22,6 +22,23 @@ Newest entries go at the top.
 
 ---
 
+## 2026-12-30: No old story at the top of the news page
+
+Anuj: "It cannot be stale news on top... if you want it on top, do another follow up story. Dont show stale content on top. Msn or yahoo
+will never do that." Then: "the today's headlines should show up here."
+
+- **Why it happened:** the Dec 22 TransLink story had a `lead_on` pin for Dec 30 and 31. `lead_on` is gone; the site check fails if it comes back.
+- **The top story (`pick_lead` in `_tools/news_hub.py`):** must have been published today, else yesterday, Vancouver time. Within the day:
+  a story marked `"top_story": True`, else the newest one with a `fact` that isn't an outing, else the newest.
+- **Quiet days:** the page is a plain file, so a small script (`LEAD_GUARD`) checks the date in the reader's browser. Once the top story is
+  older than yesterday it moves down into Latest and Dates to know takes the top. A build on such a day does the same.
+- **Today's headlines:** Latest now lists everything published today, newest first (recalls, outings and today's recipes too), before anything
+  older. On phones Latest comes straight after the top story, then Dates to know, the recall band and Things to do; the topic buttons sit
+  under the headlines. The wide-screen order is unchanged.
+- **Site check:** fails on a top story older than yesterday, on `lead_on`, and when `published` and `date` are different days.
+- **Also:** two Christmas-headline stories are off the Things to do row, and the home page's TransLink link moved from first to last in Start here.
+  The TransLink page itself is unchanged.
+
 ## 2026-12-26: School posts from parents' searches (Anuj: "Publish both", Dec 26)
 
 Anuj: "There are some good ones like best BC school districts and areas to live in with best schools. I think we should do some blogs on

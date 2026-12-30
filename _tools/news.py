@@ -3228,7 +3228,6 @@ NEWS.append({'slug': 'translink-holiday-service-christmas-new-years-eve-2026', '
  'updated_label': 'December 23, 2026, 8:33 p.m.',
  'topic': 'Things to do',
  'ends': '2027-01-01',
- 'lead_on': ['2026-12-23', '2026-12-24', '2026-12-25', '2026-12-30', '2026-12-31'],
  'image': '/images/news/translink-holiday-schedule-2026.jpg',
  'image_size': (1600, 900),
  'image_alt': 'Illustration of a train crossing a snowy Vancouver scene with the words: TransLink holiday schedule 2026, Christmas Eve to New Year\'s Day, free from 5 p.m. New Year\'s Eve to 5 a.m.',

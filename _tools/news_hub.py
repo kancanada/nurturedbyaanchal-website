@@ -9,7 +9,7 @@ CARD_PHOTOS: a hub-only photo for a story whose own photo is a building or repea
 Only freely licensed photos, with credit. Credits for the ones shown are listed at the bottom of /news/.
 """
 import html, json, os, re
-from datetime import date
+from datetime import date, timedelta
 
 esc = lambda t: html.escape(t or "")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,7 +54,9 @@ CARD_PHOTOS = {
         "Shixart1985, CC BY 2.0, via Wikimedia Commons"),
 }
 # Stories filed under Things to do that aren't outings (kept off the weekend row)
-WEEKEND_SKIP = {"washington-permanent-standard-time-bill-bc-hour-ahead"}
+WEEKEND_SKIP = {"washington-permanent-standard-time-bill-bc-hour-ahead",
+                # Christmas headlines: old news once Christmas is over, though the hours inside run to Jan 3
+                "pools-rinks-open-christmas-new-years-metro-vancouver-2026", "library-holiday-hours-metro-vancouver-christmas-2026"}
 
 ICONS = {  # 24px stroke icons, by the first word of a This week line
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -148,27 +150,67 @@ def ends_attr(iso_):
     return f' data-ends="{esc(iso_)}"' if iso_ else ""
 
 
+def pick_lead(B, items, today, over):
+    """The top story: from today, else from yesterday (Vancouver), else none. Nothing can be pinned.
+    Anuj, Dec 30, 2026: "Dont show stale content on top. Msn or yahoo will never do that".
+    Within the day: the story marked "top_story": True, else the newest one with a "fact" that isn't an outing, else the newest."""
+    for day in (today, today - timedelta(days=1)):
+        fresh = [n for n in items if B["iso"](n)[:10] == str(day) and not over(n)]
+        if fresh:
+            return (next((n for n in fresh if n.get("top_story")), None)
+                    or next((n for n in fresh if n.get("fact") and B["news_topic"](n) != "Things to do"), None) or fresh[0])
+    return None
+
+
+# /news/ is a plain file, so on a quiet day nobody rebuilds it. This runs in the reader's browser, before the page is drawn:
+# once the top story is older than yesterday (or its own end date has passed), it moves down into Latest and Dates to know goes on top.
+LEAD_GUARD = """<script data-lead-guard>
+(function(){var s=document.currentScript,r=s.closest('.nx-flow'),a=r.querySelector('.nx-lead'),t=a.querySelector('time').getAttribute('datetime');
+function day(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
+var now=day(new Date()),e=a.getAttribute('data-until');
+if((Date.parse(now)-Date.parse(day(new Date(t))))/864e5>1||(e&&now>e))r.classList.add('nx-old');})();
+</script>"""
+
+
 def page_one(B, NX, items):
     """The /news/ page (Dec 29, 2026 redesign). Every story shows once. Returns (html, stories shown).
 
-    lead     newest story, or one pinned with "lead_on". Optional story fields: "fact": (big number, line under it) and "deck".
+    lead     pick_lead(): a story from today or yesterday, or no lead at all. Optional story fields: "fact": (big number, line under it) and "deck".
     dates    key_dates.json rows that have a "title" (and "sub"); soonest five
     recalls  the four newest rows of recalls.json, words only
-    latest   newest stories that are not recalls, outings or over. "thumb": "" hides a story's picture here
+    latest   everything else published today, newest first (recalls, outings and today's recipes too), then the newest older stories
+             that are not recalls, outings or over, to at least five rows. "thumb": "" hides a story's picture here.
+             On a phone this list comes straight after the lead (Anuj, Dec 30: "today's headlines should show up here")
     outings  the weekend guide while it's current, then Things to do stories, the ones ending soonest first
     Anything with an end date also leaves by itself in the reader's browser."""
     today = NX.TODAY
     by_slug = {n["slug"]: n for n in B["NEWS_ITEMS"]}
     over = lambda n: bool(n.get("ends")) and date.fromisoformat(n["ends"]) < today
-    lead = next((n for n in items if str(today) in n.get("lead_on", [])), None) or next((n for n in items if not over(n)), items[0])
-    shown, used = [lead], []
+    lead = pick_lead(B, items, today, over)
+    shown, used = [lead] if lead else [], []
     href = lambda n: f'/news/{n["slug"]}/'
     label = lambda n: SHORT.get(B["news_topic"](n), B["news_topic"](n))
 
+    todays = [n for n in items if B["iso"](n)[:10] == str(today) and n is not lead and not over(n) and not NX._WK.match(n["slug"])]
+    recipes = [r for r in (B.get("RECIPES") or []) if B["iso"](r)[:10] == str(today)]
+
+    def late_li(n, cls=""):
+        if n in recipes:
+            return (f'<li><a href="/recipes/{n["slug"]}/"><span class="nx-st"><span class="nx-k">Recipe, {when(B, n)}</span><b>{esc(n["title"])}</b></span>'
+                    f'<img src="{esc(hub_img(n))}" alt="" loading="lazy" width="112" height="84"></a></li>')
+        src = n["thumb"] if "thumb" in n else (hub_img(n) if n["slug"] not in CARD_PHOTOS else "")
+        if src and n not in used:
+            used.append(n)
+        img = f'<img src="{esc(src)}" alt="{esc(n.get("image_alt", ""))}" loading="lazy" width="112" height="84">' if src else ""
+        return (f'<li{cls}{ends_attr(n.get("ends"))}><a href="{href(n)}"><span class="nx-st"><span class="nx-k">{esc(label(n))}, {when(B, n)}</span><b>{esc(n["title"])}</b></span>{img}</a></li>')
+
     # lead
-    kick = f'<span class="nx-k">{esc(label(lead))}, {when(B, lead)}</span>'
-    deck = esc(lead.get("deck") or lead["summary"])
-    if lead.get("fact"):
+    if lead:
+        kick = f'<span class="nx-k">{esc(label(lead))}, {when(B, lead)}</span>'
+        deck = esc(lead.get("deck") or lead["summary"])
+    if not lead:
+        pass
+    elif lead.get("fact"):
         big, small = lead["fact"]
         inner = (f'{kick}<span><span class="nx-fact">{esc(big)}</span><span class="nx-factline">{esc(small)}</span></span>'
                  f'<span><span class="nx-lh">{esc(lead["title"])}</span><span class="nx-deck">{deck}</span></span>')
@@ -180,7 +222,8 @@ def page_one(B, NX, items):
             pic = f'<img src="{esc(hub_img(lead))}" alt="{esc(lead.get("image_alt", ""))}" fetchpriority="high">'
         inner = f'{pic}<span class="nx-leadtxt">{kick}<span class="nx-lh">{esc(lead["title"])}</span><span class="nx-deck">{deck}</span></span>'
         cls = "nx-lead nx-lead-pic"
-    lead_html = f'<a class="{cls}" href="{href(lead)}">{inner}</a>'
+    until = f' data-until="{esc(lead["ends"])}"' if lead and lead.get("ends") else ""
+    lead_html = f'<a class="{cls}" href="{href(lead)}"{until}>{inner}</a>{LEAD_GUARD}' if lead else ""
 
     # dates
     # Each title once (only the next Canada Child Benefit day). Rows marked "local" (one city or district) only fill empty spots.
@@ -200,10 +243,10 @@ def page_one(B, NX, items):
     rec, seen = [], set()
     for r in NX.recall_rows():
         slug = r["link"].strip("/").split("#")[0].strip("/").split("/")[-1]
-        if slug == lead["slug"] or slug in seen:
+        if (lead and slug == lead["slug"]) or slug in seen:
             continue
         seen.add(slug)
-        if slug in by_slug:
+        if slug in by_slug and by_slug[slug] not in shown:
             shown.append(by_slug[slug])
         rec.append(f'<li><a href="{esc(r["link"])}"><b>{esc(r["product"])}</b><span>{esc(r["brand"])}. {esc(r["reason"])}</span></a></li>')
         if len(rec) == 4:
@@ -216,7 +259,7 @@ def page_one(B, NX, items):
     wk = NX.newest_weekend(B)
     if wk and wk is not lead and not NX.is_redirected(wk):
         outs.append((wk, f"/news/{NX.WEEKEND_SLUG}/", f'Things to do in Vancouver this weekend, {NX.weekend_label(wk).rsplit(",", 1)[0]}', NX.weekend_end(wk).isoformat()))
-    cand = [n for n in items if n not in shown and B["news_topic"](n) == "Things to do" and not NX._WK.match(n["slug"])
+    cand = [n for n in items if n not in shown and n not in todays and B["news_topic"](n) == "Things to do" and not NX._WK.match(n["slug"])
             and n["slug"] not in WEEKEND_SKIP and not over(n) and n.get("image")]
     soonest = sorted([n for n in cand if n.get("ends")], key=lambda n: n["ends"])
     outs += [(n, href(n), n["title"], n.get("ends")) for n in soonest + [n for n in cand if not n.get("ends")]]
@@ -228,16 +271,13 @@ def page_one(B, NX, items):
               f'<a class="nx-more" href="/news/things-to-do/">All things to do</a></section>') if outs else ""
 
     # latest
-    late = [n for n in items if n not in shown and n not in [o[0] for o in outs] and not over(n)
-            and B["news_topic"](n) != "Recalls" and not NX._WK.match(n["slug"])][:5]
-    shown += late
-    llis = ""
-    for n in late:
-        src = n["thumb"] if "thumb" in n else (hub_img(n) if n["slug"] not in CARD_PHOTOS else "")
-        if src:
-            used.append(n)
-        img = f'<img src="{esc(src)}" alt="{esc(n.get("image_alt", ""))}" loading="lazy" width="112" height="84">' if src else ""
-        llis += (f'<li><a href="{href(n)}"><span class="nx-st"><span class="nx-k">{esc(label(n))}, {when(B, n)}</span><b>{esc(n["title"])}</b></span>{img}</a></li>')
+    older = [n for n in items if n not in shown and n not in todays and n not in [o[0] for o in outs] and not over(n)
+            and B["news_topic"](n) != "Recalls" and not NX._WK.match(n["slug"])]
+    late = sorted(todays + recipes, key=B["iso"], reverse=True)[:12]
+    late += older[:max(0, 5 - len(late))]
+    shown += [n for n in late if n not in recipes and n not in shown]
+    # the lead's place in Latest, hidden until LEAD_GUARD takes it off the top
+    llis = (late_li(lead, ' class="nx-was"') if lead else "") + "".join(late_li(n) for n in late)
     latest = (f'<section class="nx-late" aria-labelledby="latest"><h2 id="latest">Latest</h2>{NX.chips()}<ul>{llis}</ul>'
               f'<a class="nx-older" href="/news/page/2/">Older stories</a></section>')
 
@@ -249,7 +289,7 @@ def page_one(B, NX, items):
     mail = (f'mailto:{B["EMAIL"]}?subject=Subscribe%20to%20the%20Sunday%20brief&amp;body=Hi%20Aanchal%2C%20please%20add%20me%20to%20the%20Sunday%20brief.')
     brief = (f'<section class="nx-brief" id="newsletter"><div><h2>The Sunday brief</h2><p>Recalls, dates and weekend plans. One email a week.</p></div>'
              f'<div><a href="{mail}">Get the Sunday brief</a><p>This opens an email to me. Press send and you\'re on the list.</p></div></section>')
-    return (f'<div class="nx-top">{lead_html}{dates}</div>{recalls}<div class="nx-two">{latest}{things}</div>{pk}{brief}{creds}'), shown
+    return (f'<div class="nx-flow{"" if lead else " nx-old"}"><div class="nx-top">{lead_html}{dates}</div>{recalls}<div class="nx-two">{latest}{things}</div></div>{pk}{brief}{creds}'), shown
 
 
 HUB_CSS = """<style>
@@ -278,6 +318,8 @@ HUB_CSS = """<style>
 .nx-dt{min-width:0;line-height:1.3}.nx-dt b,.nx-dt span{display:block}.nx-dt b{font-weight:600}.nx-dt span{font-size:.86rem;color:var(--muted);margin-top:2px}
 .nx li a:hover b{text-decoration:underline}
 .nx-more{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:.94rem;color:var(--pine)}
+.nx-was,.nx-old .nx-lead{display:none}.nx-old .nx-was{display:list-item}
+.nx-old .nx-dates{background:var(--lime);border-radius:24px;padding:clamp(20px,2.4vw,32px)}
 .nx section.nx-rec{background:var(--nxr);color:#fff;border-radius:24px;padding:clamp(20px,2.4vw,32px);margin-top:28px}
 .nx-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}.nx-head a{flex:none;color:#fff;font-weight:600;font-size:.94rem;padding:10px 0}
 .nx-rec ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 28px}
@@ -299,7 +341,10 @@ HUB_CSS = """<style>
 .nx-brief h2{font-size:clamp(1.5rem,2.6vw,2rem);color:#fff}.nx-brief p{margin:8px 0 0;color:var(--lime)}
 .nx-brief a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--lime);color:var(--ink);font-weight:600;text-decoration:none}.nx-brief a+p{font-size:.86rem}
 .nx-cred{font-size:.78rem;line-height:1.5;color:#5A5A5A;margin:20px 0 0}
-@media (min-width:860px){.nx-top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.nx-two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+@media (max-width:859px){.nx-flow{display:flex;flex-direction:column;gap:32px}.nx-top,.nx-two{display:contents}.nx section.nx-rec{margin:0}
+.nx-lead,.nx-late{order:-1}.nx-old .nx-late{order:0}.nx-late{display:flex;flex-direction:column}.nx-late .nchips{order:1;margin:20px 0 0}.nx-older{order:2}}
+@media (min-width:860px){.nx-top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.nx-two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.nx-old .nx-top{grid-template-columns:minmax(0,1fr)}.nx-old .nx-dates ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px}}
 </style>"""
 
 

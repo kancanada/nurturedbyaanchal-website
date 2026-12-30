@@ -55,12 +55,12 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
 <nav class="start-here" aria-label="Start here">
   <div class="wrap"><p class="start-h">Start here</p>
     <ul>
-      {_holiday_li()}
       <li><a href="/schools/"><strong>B.C. school rankings</strong><span>Your catchment school and good schools near you</span></a></li>
       <li><a href="/childcare/"><strong>Child care finder</strong><span>Daycares and $10 a Day centres near you</span></a></li>
       <li><a href="/news/recalls/"><strong>Recalls</strong><span>Baby, kids' and food recalls in Canada</span></a></li>
       <li><a href="/news/key-dates/"><strong>Key dates</strong><span>Benefit payments and registration deadlines</span></a></li>
       <li><a href="/recipes/"><strong>Recipes</strong><span>Quick Indian dinners and toddler meals</span></a></li>
+      {_holiday_li()}
     </ul>
   </div>
 </nav>

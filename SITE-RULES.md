@@ -57,6 +57,10 @@ The schools finder describes schools in words (well above, above, about, below, 
 A recall story also gets a row in `recalls.json` (under `"rows"`: `date`, `product`, `brand`, `reason`, `category`, `link` to the story).
 A dated deadline (benefit payment, school registration) also gets a row in `key_dates.json` (under `"dates"`: `date`, `label`, `source`, `source_url`).
 
+**The top of /news/**: the top story must have gone out today or yesterday, Vancouver time (Anuj, Dec 30, 2026: "Dont show stale content on top").
+Nothing can be pinned there. To bring an older subject back to the top, write a new follow-up story. Never change an old story's `date` or `published`.
+Mark the day's strongest story `"top_story": True` if it isn't the newest one with a `fact`.
+
 **This week** on the news page: `news_this_week.json`. Set `"updated"` to today and keep 3 to 5 `"lines"` (`text`, `href` to a page on the site).
 
 **Recipes** (`RECIPES` in `content.py`): set `"cat"` to one of these five:
