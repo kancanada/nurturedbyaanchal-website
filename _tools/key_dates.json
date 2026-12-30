@@ -448,6 +448,88 @@
    "source_url": "https://www2.gov.bc.ca/gov/content/housing-tenancy/residential-tenancies/rent-rtb/rent-increases",
    "checked": "Dec 27, 2026",
    "link": "/news/what-changes-january-1-2027-bc-families-rent-cap-paycheques-tfsa/"
+  },
+  {
+   "date": "2027-01-04",
+   "label": "New Westminster programs of choice applications: French immersion and Montessori (9 a.m. Jan 4 to 4 p.m. Feb 5)",
+   "title": "New West choice programs open",
+   "sub": "French immersion, Montessori",
+   "source": "New Westminster Schools",
+   "source_url": "https://newwestschools.ca/our-schools/registration/",
+   "checked": "Dec 29, 2026",
+   "link": "/news/french-immersion-montessori-registration-2027-dates-by-district/",
+   "local": true,
+   "end": "2027-02-05"
+  },
+  {
+   "date": "2027-01-05",
+   "label": "Vancouver choice program applications, kindergarten and Grade 6 French immersion",
+   "title": "Vancouver choice programs open",
+   "sub": "Kindergarten and Grade 6, to February 2",
+   "source": "Vancouver School Board",
+   "source_url": "https://www.vsb.bc.ca/kindergarten-district-choice-programs",
+   "checked": "Dec 29, 2026",
+   "link": "/news/french-immersion-montessori-registration-2027-dates-by-district/",
+   "local": true,
+   "end": "2027-02-02"
+  },
+  {
+   "date": "2027-01-08",
+   "label": "Chilliwack early French immersion lottery applications close at noon",
+   "title": "Chilliwack French immersion",
+   "sub": "Kindergarten deadline is noon",
+   "source": "Chilliwack School District",
+   "source_url": "https://sd33.bc.ca/french-immersion",
+   "checked": "Dec 29, 2026",
+   "link": "/news/french-immersion-montessori-registration-2027-dates-by-district/",
+   "local": true
+  },
+  {
+   "date": "2027-01-11",
+   "label": "Delta early French immersion applications close at 8 a.m.",
+   "title": "Delta French immersion",
+   "sub": "Kindergarten deadline is 8 a.m.",
+   "source": "Delta School District",
+   "source_url": "https://www.deltasd.bc.ca/programs/french-immersion/",
+   "checked": "Dec 29, 2026",
+   "link": "/news/french-immersion-montessori-registration-2027-dates-by-district/",
+   "local": true
+  },
+  {
+   "date": "2027-01-11",
+   "label": "Mission kindergarten French immersion sign-up, first come, first served (6 a.m. Jan 11 to 6 p.m. Jan 15)",
+   "title": "Mission French immersion opens",
+   "sub": "6 a.m., first come, first served",
+   "source": "Mission Public Schools",
+   "source_url": "https://www.mpsd.ca/kindergarten-registration",
+   "checked": "Dec 29, 2026",
+   "link": "/news/french-immersion-montessori-registration-2027-dates-by-district/",
+   "local": true,
+   "end": "2027-01-15"
+  },
+  {
+   "date": "2027-01-25",
+   "label": "Abbotsford French immersion lottery, kindergarten and Grade 6 (8:30 a.m. Jan 25 to 4 p.m. Jan 29)",
+   "title": "Abbotsford French immersion",
+   "sub": "Lottery open to January 29",
+   "source": "Abbotsford School District",
+   "source_url": "https://www.abbyschools.ca/programs/french-immersion",
+   "checked": "Dec 29, 2026",
+   "link": "/news/french-immersion-montessori-registration-2027-dates-by-district/",
+   "local": true,
+   "end": "2027-01-29"
+  },
+  {
+   "date": "2027-02-01",
+   "label": "Surrey choice program applications: French immersion, Montessori, fine arts, outdoor learning, traditional",
+   "title": "Surrey choice programs open",
+   "sub": "Apply before 4 p.m. on February 19",
+   "source": "Surrey Schools",
+   "source_url": "https://www.surreyschools.ca/kindergarten-choice-lottery",
+   "checked": "Dec 29, 2026",
+   "link": "/news/french-immersion-montessori-registration-2027-dates-by-district/",
+   "local": true,
+   "end": "2027-02-19"
   }
  ]
 }

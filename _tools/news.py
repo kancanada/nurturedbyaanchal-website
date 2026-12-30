@@ -4512,3 +4512,143 @@ NEWS.append({'slug': 'whats-open-new-years-day-2027-metro-vancouver-malls-pools'
              ('Vancouver Public Library: Hours and locations', 'https://www.vpl.ca/hours-locations'),
              ('Vancouver Maritime Museum: Hours', 'https://vanmaritime.com/visit/hours-and-tickets/'),
              ('TransLink: Holiday service', 'https://www.translink.ca/schedules-and-maps/service-changes')]})
+
+
+NEWS.append({'slug': 'french-immersion-montessori-registration-2027-dates-by-district',
+ 'fact': ('Jan. 8', 'the first deadline ahead: Chilliwack early French immersion, at noon'),
+ 'deck': 'Kindergarten and Grade 6 sign-up dates for 10 districts, from Vancouver to Chilliwack.',
+ 'title': 'French immersion and Montessori 2027: sign-up dates by district',
+ 'summary': 'French immersion sign-up for September 2027 closes January 8 in Chilliwack, January 11 in Delta and January 13 in Coquitlam. Dates by district.',
+ 'date': '2026-12-29',
+ 'date_label': 'December 29, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-29T19:21:00-07:00',
+ 'topic': 'Schools and child care',
+ 'ends': '2027-02-19',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Secord-elem.jpg?width=1600',
+ 'image_alt': 'The front steps of Laura Secord Elementary in Vancouver, painted with children\'s art, below a red-brick school building',
+ 'credit': 'Laura Secord Elementary in Vancouver, one of three schools with late French immersion there, in 2006. Photo: <a href="https://commons.wikimedia.org/wiki/File:Secord-elem.jpg" rel="noopener">Arnold C</a>, free to use with credit, via Wikimedia Commons',
+ 'answer': 'The next deadlines for September 2027 are <strong>January 8 at noon</strong> in Chilliwack, <strong>January 11 at 8 a.m.</strong> in Delta and <strong>January 13 at 4 p.m.</strong> in Coquitlam. Vancouver takes applications from <strong>January 5 to February 2</strong>, and Surrey from <strong>February 1 to 19</strong>.',
+ 'blocks': [
+  ('p', 'Want French immersion, Montessori or Mandarin for September 2027? Five districts close sign-up by January 15, and <a href="https://www.sd43.bc.ca/programs-and-services" rel="noopener">Coquitlam\'s window</a> is only seven days long.'),
+  ('p', 'Many of these programs fill by a draw, so an application that arrives late can cost your child a spot. And it isn\'t only for kindergarten. In most districts late French immersion starts in Grade 6, so parents of Grade 5 kids need these dates too.'),
+  ('p', 'We checked each district\'s website on December 29, 2026.'),
+  ('h', 'Do this first'),
+  ('p', 'Vancouver, Surrey, Burnaby, Richmond, New Westminster and Chilliwack all want your child registered before you apply for a program, usually at your neighbourhood school. Our <a href="/news/kindergarten-registration-2027-metro-vancouver-dates-by-district/">kindergarten registration dates</a> cover that step.'),
+  ('h', 'Dates by district, earliest deadline first'),
+  ('p', '• <strong><a href="https://sd33.bc.ca/french-immersion" rel="noopener">Chilliwack</a>:</strong> kindergarten French immersion closes Friday, January 8 at noon. Grade 6 closes February 12 at noon<br>'
+        '• <strong><a href="https://www.deltasd.bc.ca/programs/french-immersion/" rel="noopener">Delta</a>:</strong> kindergarten French immersion closes Monday, January 11 at 8 a.m., and that is morning, not evening. Grade 6 closes February 12 at 4 p.m. Both are open now<br>'
+        '• <strong><a href="https://www.sd43.bc.ca/programs-and-services" rel="noopener">Coquitlam</a>:</strong> January 7 at 9 a.m. to January 13 at 4 p.m. Kindergarten French immersion, Mandarin bilingual and Montessori, plus Grade 6 French immersion and Montessori<br>'
+        '• <strong>Richmond:</strong> <a href="https://sd38.bc.ca/programs/elementary-programs/french-immersion/" rel="noopener">French immersion</a> and <a href="https://sd38.bc.ca/programs/elementary-programs/montessori/" rel="noopener">Montessori</a> close January 15. Open now. Results come by email February 9, and you have until February 12 to accept<br>'
+        '• <strong><a href="https://www.mpsd.ca/kindergarten-registration" rel="noopener">Mission</a>:</strong> kindergarten French immersion opens Monday, January 11 at 6 a.m. and closes January 15 at 6 p.m. It is first come, first served, so be online when it opens. <a href="https://www.mpsd.ca/frenchimmersion/register" rel="noopener">Late French immersion</a> starts in Grade 7 there, with sign-up from January 25 at 6 a.m.<br>'
+        '• <strong><a href="https://www.sd42.ca/kindergarten-registration/" rel="noopener">Maple Ridge and Pitt Meadows</a>:</strong> January 13 at noon to January 18 for kindergarten choice programs. Siblings go first, January 5 to 9<br>'
+        '• <strong><a href="https://www.abbyschools.ca/programs/french-immersion" rel="noopener">Abbotsford</a>:</strong> January 25 at 8:30 a.m. to January 29 at 4 p.m. for kindergarten and Grade 6 French immersion<br>'
+        '• <strong>Vancouver:</strong> January 5 to February 2 for <a href="https://www.vsb.bc.ca/kindergarten-district-choice-programs" rel="noopener">kindergarten programs</a>, including French immersion, Mandarin, Montessori, fine arts and Indigenous focus. The same dates apply to <a href="https://www.vsb.bc.ca/late-french-immersion-gr-6-7" rel="noopener">Grade 6 French immersion</a><br>'
+        '• <strong><a href="https://newwestschools.ca/our-schools/registration/" rel="noopener">New Westminster</a>:</strong> January 4 at 9 a.m. to February 5 at 4 p.m. for early and late French immersion, Montessori and Home Learners. Register at your regular school by January 29<br>'
+        '• <strong><a href="https://www.surreyschools.ca/kindergarten-choice-lottery" rel="noopener">Surrey</a>:</strong> February 1 at 9 a.m. to February 19 for kindergarten and <a href="https://www.surreyschools.ca/late-french-immersion-6-12" rel="noopener">Grade 6</a> French immersion, Montessori, fine arts, outdoor learning and traditional schools. Apply before 4 p.m. on the last day. One Surrey page says it closes at 4 p.m. and another says 11:59 p.m.'),
+  ('h', 'Dates still missing, or already closed'),
+  ('p', '• <strong><a href="https://burnabyschools.ca/french-immersion/" rel="noopener">Burnaby</a>:</strong> applications are taken in February, with no exact closing date posted. Applying on the first day gives you no advantage there: every February application gets equal priority<br>'
+        '• <strong><a href="https://www.sd44.ca/programs--services/french-immersion/late-french-immersion/" rel="noopener">North Vancouver</a>:</strong> 2027 dates for Grade 6 French immersion weren\'t posted. A parent information night is set for January 21. The kindergarten lottery period ended December 15, and <a href="https://www.sd44.ca/registration/kindergarten-registration/" rel="noopener">later applications</a> are first come, first served<br>'
+        '• <strong><a href="https://westvancouverschools.ca/admissions/admissions-timelines/" rel="noopener">West Vancouver</a>:</strong> the kindergarten French immersion lottery closed November 30<br>'
+        '• <strong><a href="https://www.sd35.bc.ca/choice-program-registration" rel="noopener">Langley</a>:</strong> closed for September 2027, except Montessori at Uplands and U-Connect, which stay open until they are full'),
+  ('p', 'Maple Ridge\'s page also still shows last year\'s date for Grade 6 French immersion.'),
+  ('h', 'Info nights in January'),
+  ('p', '• <strong>January 5 to 13, <a href="https://www.vsb.bc.ca/information-sessions" rel="noopener">Vancouver</a>:</strong> online at 6 p.m., with no sign-up. Mandarin January 5, fine arts January 6, late French immersion January 7, early French immersion January 12, Montessori January 13<br>'
+        '• <strong>January 6 and 7, Delta:</strong> early French immersion at 6:30 p.m., at South Delta Secondary, then Burnsview Secondary<br>'
+        '• <strong>January 7, <a href="https://www.mpsd.ca/frenchimmersion/register" rel="noopener">Mission</a>:</strong> early French immersion at 6 p.m., online. Sign up for the session first. Mission asks parents to attend one before they register<br>'
+        '• <strong>January 11, Abbotsford:</strong> early French immersion at 6:30 p.m., Margaret Stenersen Elementary<br>'
+        '• <strong>January 11 to 18, <a href="https://www.surreyschools.ca/program-information-meetings" rel="noopener">Surrey</a>:</strong> online. Early French immersion January 11 at 7 p.m., late French immersion January 14 at 7 p.m., Montessori January 18 at 7 p.m.<br>'
+        '• <strong>January 26, Chilliwack:</strong> late French immersion at 6 p.m., on Zoom'),
+  ('h', 'What to do this week'),
+  ('p', 'Put your district\'s closing date and time in your phone. If your child isn\'t registered yet, do that as soon as your district opens, because it can hold up the application. (New Westminster\'s registration office reopens January 4. Surrey starts registering January 11.) After you apply, look for the confirmation email. Delta says that without one, you haven\'t applied.'),
+  ('p', 'Not sure French is right for your child? Start with our <a href="/schools/guides/french-immersion-bc/">guide to French immersion in B.C.</a>'),
+  ('faq', [
+    ('When does French immersion registration open in Vancouver for 2027?', 'January 5, 2027. Applications close February 2. The dates are the same for kindergarten and for Grade 6 late French immersion.'),
+    ('When can I apply for French immersion in Surrey for September 2027?', 'From February 1 at 9 a.m. to February 19, 2027. Apply before 4 p.m. that day, because two Surrey pages give different closing times.'),
+    ('Is it first come, first served?', 'Usually not. Vancouver, Surrey, Abbotsford and Burnaby use a draw, so applying on day one doesn\'t help. Mission is different: its kindergarten French immersion spots are first come, first served, from January 11 at 6 a.m. Applying late can cost you: Richmond adds late applications to the end of the waitlist.'),
+    ('Can my child start French immersion after kindergarten?', 'Yes. Late French immersion usually starts in Grade 6, so you apply while your child is in Grade 5. In Mission it starts in Grade 7.')]),
+ ],
+ 'sources': [('Chilliwack School District: French immersion', 'https://sd33.bc.ca/french-immersion'),
+  ('Delta School District: French immersion', 'https://www.deltasd.bc.ca/programs/french-immersion/'),
+  ('Coquitlam School District: Programs and services', 'https://www.sd43.bc.ca/programs-and-services'),
+  ('Richmond School District: French immersion', 'https://sd38.bc.ca/programs/elementary-programs/french-immersion/'),
+  ('Richmond School District: Montessori', 'https://sd38.bc.ca/programs/elementary-programs/montessori/'),
+  ('Maple Ridge-Pitt Meadows School District: Kindergarten registration', 'https://www.sd42.ca/kindergarten-registration/'),
+  ('Abbotsford School District: French immersion', 'https://www.abbyschools.ca/programs/french-immersion'),
+  ('Vancouver School Board: Kindergarten district choice programs', 'https://www.vsb.bc.ca/kindergarten-district-choice-programs'),
+  ('Vancouver School Board: Late French immersion', 'https://www.vsb.bc.ca/late-french-immersion-gr-6-7'),
+  ('Vancouver School Board: Information sessions', 'https://www.vsb.bc.ca/information-sessions'),
+  ('New Westminster Schools: Registration', 'https://newwestschools.ca/our-schools/registration/'),
+  ('Surrey Schools: Kindergarten choice lottery', 'https://www.surreyschools.ca/kindergarten-choice-lottery'),
+  ('Surrey Schools: Program information meetings', 'https://www.surreyschools.ca/program-information-meetings'),
+  ('Burnaby Schools: French immersion', 'https://burnabyschools.ca/french-immersion/'),
+  ('North Vancouver School District: Late French immersion', 'https://www.sd44.ca/programs--services/french-immersion/late-french-immersion/'),
+  ('West Vancouver Schools: Admissions timelines', 'https://westvancouverschools.ca/admissions/admissions-timelines/'),
+  ('Langley School District: Choice program registration', 'https://www.sd35.bc.ca/choice-program-registration'),
+  ('North Vancouver School District: Kindergarten registration', 'https://www.sd44.ca/registration/kindergarten-registration/'),
+  ('Mission Public Schools: Kindergarten registration', 'https://www.mpsd.ca/kindergarten-registration'),
+  ('Mission Public Schools: French immersion registration', 'https://www.mpsd.ca/frenchimmersion/register')]})
+
+NEWS.append({'slug': 'public-swim-prices-2027-metro-vancouver-by-city',
+ 'fact': ('$0', 'what Delta residents 18 and under pay for a public swim'),
+ 'deck': 'New Westminster and Maple Ridge go up on January 1. Here is what one drop-in swim costs.',
+ 'title': 'Public swim prices for 2027 in Metro Vancouver, city by city',
+ 'summary': 'New Westminster and Maple Ridge raise pool prices January 1, 2027. Delta kids 18 and under swim free. See child, adult and family swim prices in 11 places.',
+ 'date': '2026-12-29',
+ 'date_label': 'December 29, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-29T19:20:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2027-03-31',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Burnaby_eileen_dailly_pool_hall.jpg?width=1600',
+ 'image_alt': 'The lobby and admissions desk at the Eileen Dailly pool in Burnaby',
+ 'credit': 'The admissions desk at Eileen Dailly pool in Burnaby, 2012. Photo: <a href="https://commons.wikimedia.org/wiki/File:Burnaby_eileen_dailly_pool_hall.jpg" rel="noopener">Wakasui</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener">CC0</a>, via Wikimedia Commons',
+ 'answer': 'Pool prices go up on January 1, 2027 in <strong>New Westminster</strong> (kids 4 to 12 pay <strong>$3.95</strong>, up from $3.85) and <strong>Maple Ridge</strong> (kids 5 to 12 pay <strong>$3.36</strong>, up from $3.27). <strong>Delta residents 18 and under swim free.</strong> Surrey\'s prices are frozen. Vancouver has approved an increase but is trying to avoid it.',
+ 'blocks': [
+  ('p', 'Two Metro Vancouver cities raise their pool prices on January 1, 2027. Surrey has frozen its prices. Vancouver has approved higher ones, but city council could still pay to hold them.'),
+  ('p', 'If you swim as a family, ask for the family rate at the desk. It can cut the bill a lot. In Maple Ridge, two adults and two kids aged 5 to 12 would pay $20.06 on single tickets. The family price is $12.45, plus tax.'),
+  ('p', 'These are prices for one drop-in visit, from each city\'s website on December 29, 2026.'),
+  ('h', 'Going up on January 1'),
+  ('p', '• <strong><a href="https://www.newwestcity.ca/parks-recreation/activities-registration/fees-passes" rel="noopener">New Westminster</a>:</strong> ages 3 and under free, 4 to 12 $3.95, 13 to 18 $5.25, adults $7.95 (up from $7.70). An adult who comes with a child pays the family member rate of $3.95, in person only<br>'
+        '• <strong><a href="https://www.mapleridge.ca/art-parks-rec/recreation-facilities/rates-memberships" rel="noopener">Maple Ridge</a>:</strong> 5 to 12 $3.36, 13 to 19 $4.53, adults $6.67 (up from $6.48). A parent with a child 4 or under pays $6.67 for both. Family $12.45, up from $12.09. Plus tax. The 20-visit pass is going away'),
+  ('h', 'Vancouver: check at the desk'),
+  ('p', 'Vancouver pools <a href="https://vancouver.ca/parks-recreation-culture/hillcrest-aquatic-centre.aspx" rel="noopener">list these prices</a> now, before tax: 4 and under free, 5 to 12 $3.97, 13 to 18 $5.55, adults $7.93. The family rate is $7.94 for two people, then $3.97 for each extra person.'),
+  ('p', 'That could change. On December 14 the park board <a href="https://vancouver.ca/news-calendar/park-board-approves-operating-and-capital-budgets-dec-2026.aspx" rel="noopener">approved new fees</a>, about 5% higher, and <a href="https://parkboardmeetings.vancouver.ca/2026/20261214/REPORT-2027FeesCharges-ParksRecreation-20261214.pdf" rel="noopener">its price list</a> is dated January 1, 2027: $4.16 for kids, $5.82 for youth and $8.32 for adults, before tax. The list also ends the family rate. A new $8.32 ticket would cover one adult and one child or youth together.'),
+  ('p', 'Commissioners also asked city council for $700,000 to keep 2027 prices at 2026 levels. Council is set to <a href="https://thetyee.ca/News/2026/12/17/Vancouver-Council-Delays-Decision-Tax-Hike/" rel="noopener">vote on the budget January 12</a>. Until then, ask at the desk which price applies.'),
+  ('h', 'Prices in the other cities'),
+  ('p', '• <strong><a href="https://www.delta.ca/admission" rel="noopener">Delta</a>:</strong> residents 18 and under free with a YAK Pass, so bring proof of address the first time. Resident adults $7.25. Visitors pay $5.60 for ages 2 to 9, $7.15 for 10 to 18 and $8.75 for adults. Plus tax<br>'
+        '• <strong><a href="https://www.surrey.ca/parks-recreation/activities-registration/admissions-passes" rel="noopener">Surrey</a>:</strong> 2 to 18 $4, adults $8. The city says fees are frozen for four years at September 2026 rates<br>'
+        '• <strong><a href="https://www.burnaby.ca/recreation-and-arts/activities-and-registration/daily-activities?activity_tid=651" rel="noopener">Burnaby</a>:</strong> 4 and under free, 5 to 14 $3.70, 15 to 25 $5.55, adults $7.40. Family swims are $3.70 a person. Plus tax<br>'
+        '• <strong><a href="https://minorucentre.ca/fees-schedule/" rel="noopener">Richmond</a> (Minoru Centre):</strong> 2 to 12 $4.95, 13 to 18 $6.55, adults $8.15. Family rate $4.95 a person<br>'
+        '• <strong><a href="https://www.coquitlam.ca/318/ONE-PASS" rel="noopener">Coquitlam</a>:</strong> 12 and under $3.43, 13 to 18 $5.10, adults $6.81. Plus tax. Good until March 31, 2027<br>'
+        '• <strong><a href="https://www.tol.ca/parks-recreation/admission-fees" rel="noopener">Township of Langley</a>:</strong> 3 and under free, 4 to 12 $3.70, 13 to 18 $4.70, adults $7.50. Family $15 for up to five people in one household, with two adults at most. Tax included<br>'
+        '• <strong><a href="https://www.nvrc.ca/programs-memberships/register-program/fees" rel="noopener">North Vancouver</a>:</strong> under 3 free, 3 to 12 $3.82, 13 to 18 $4.84, adults $7.80. Family $4.02 a person, $7.80 minimum. Plus tax<br>'
+        '• <strong><a href="https://westvancouver.ca/parks-recreation/recreation-programs-services/admissions-passes" rel="noopener">West Vancouver</a>:</strong> under 3 free, 3 to 12 $4.60, 13 to 18 $5.85, adults $8.35. Family $4.65 a person, for two people or more'),
+  ('p', 'The Surrey, Richmond, New Westminster and West Vancouver pages don\'t say whether tax is extra. Port Coquitlam\'s page wouldn\'t open for us, so it isn\'t here.'),
+  ('h', 'Ways to pay less'),
+  ('p', '• <strong>Grade 5 and 6 kids in New Westminster:</strong> residents get free visits. It\'s unlimited in Grade 5 until June 29, 2027, and 10 visits in Grade 6<br>'
+        '• <strong>Surrey kids 2 to 12:</strong> a one-year pass is $179.75, about $15 a month, for unlimited swimming and skating<br>'
+        '• <strong>Burnaby families:</strong> 10 family swim visits cost $33.25, or about $3.33 each<br>'
+        '• <strong>Coming with grandparents:</strong> most of these cities list a lower price for seniors. The starting age is different in each one'),
+  ('p', 'Before you go, check the swim schedule, because lessons and lane swims can take over the pool. Until January 3, use our <a href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">holiday pool and rink hours</a>. Would skating suit you better? It\'s <a href="/news/surrey-civic-plaza-free-outdoor-skating-2026/">free at Surrey Civic Plaza</a> until February 15.'),
+  ('faq', [
+    ('How much is a public swim in Vancouver?', 'The posted price is $3.97 for ages 5 to 12, $5.55 for ages 13 to 18 and $7.93 for adults, before tax. Kids 4 and under are free. The park board has approved 2027 prices about 5% higher, and council votes January 12 on money to hold them.'),
+    ('Do kids swim free in Delta?', 'Yes, if they are Delta residents 18 or under with a YAK Pass. Bring proof of residency to get one.'),
+    ('How much is swimming in Surrey in 2027?', '$4 for ages 2 to 18 and $8 for adults 19 to 59. The city says prices are frozen for four years at September 2026 rates.'),
+    ('How much is a family swim in New Westminster?', 'From January 1, 2027, $3.95 each for the kids aged 4 to 12 and the adults who come with them. Ages 3 and under are free.')]),
+ ],
+ 'sources': [('City of New Westminster: Fees and passes', 'https://www.newwestcity.ca/parks-recreation/activities-registration/fees-passes'),
+  ('City of Maple Ridge: Rates and memberships', 'https://www.mapleridge.ca/art-parks-rec/recreation-facilities/rates-memberships'),
+  ('City of Vancouver: Hillcrest Aquatic Centre', 'https://vancouver.ca/parks-recreation-culture/hillcrest-aquatic-centre.aspx'),
+  ('Vancouver Park Board: 2027 fees and charges report (PDF)', 'https://parkboardmeetings.vancouver.ca/2026/20261214/REPORT-2027FeesCharges-ParksRecreation-20261214.pdf'),
+  ('City of Vancouver: Park Board approves budgets, December 2026', 'https://vancouver.ca/news-calendar/park-board-approves-operating-and-capital-budgets-dec-2026.aspx'),
+  ('Vancouver Park Board: 2027 fees decision (PDF)', 'https://parkboardmeetings.vancouver.ca/2026/20261214/DECISION-2027FeesCharges-ParksRecreation-20261214.pdf'),
+  ('The Tyee: Vancouver council delays its budget vote', 'https://thetyee.ca/News/2026/12/17/Vancouver-Council-Delays-Decision-Tax-Hike/'),
+  ('City of Delta: Admission', 'https://www.delta.ca/admission'),
+  ('City of Surrey: Admissions and passes', 'https://www.surrey.ca/parks-recreation/activities-registration/admissions-passes'),
+  ('City of Burnaby: Daily activities', 'https://www.burnaby.ca/recreation-and-arts/activities-and-registration/daily-activities?activity_tid=651'),
+  ('Minoru Centre: Fees schedule', 'https://minorucentre.ca/fees-schedule/'),
+  ('City of Coquitlam: ONE PASS', 'https://www.coquitlam.ca/318/ONE-PASS'),
+  ('Township of Langley: Admission fees', 'https://www.tol.ca/parks-recreation/admission-fees'),
+  ('North Vancouver Recreation and Culture: Fees', 'https://www.nvrc.ca/programs-memberships/register-program/fees'),
+  ('District of West Vancouver: Admissions and passes', 'https://westvancouver.ca/parks-recreation/recreation-programs-services/admissions-passes')]})
