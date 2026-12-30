@@ -1140,3 +1140,22 @@ EXTRAS.update({'indian-sweet-potato-sabzi-recipe-toddlers-south-indian-palya': {
            'Then uncover for a minute or two to dry the pan before adding the coconut.'),
           ('How long does it keep?',
            'Up to 2 days in a covered container in the fridge. Warm it in a pan with a splash of water, since it firms up as it cools.')]}})
+
+EXTRAS.update({'leftover-turkey-curry-indian-style-mild-toddlers': {'name': 'turkey curry',
+  'about': 'Indian-style turkey curry turns cooked leftover turkey into a weeknight dinner: a smooth masala of onion, ginger, garlic and fresh tomato is cooked down in ghee, the turkey is added at the end just to heat through, and yogurt makes the sauce creamy.',
+  'subs': [],
+  'tips': ['Cook the onion paste until it dries out and turns golden. Pale, wet paste is what makes a curry taste raw.',
+           'Add the turkey last and keep it at a gentle simmer. It is already cooked, so a long boil only makes it stringy.',
+           'Mix a spoonful of the hot sauce into the yogurt before it goes into the pan, and keep the heat low after that, so it stays smooth.',
+           'Dark meat stays juicier in the sauce than breast meat, but a mix of both works well.',
+           'Use a wide pan, so the masala cooks down evenly and the turkey sits in one layer.'],
+  'faqs': [('Can toddlers eat turkey curry?',
+            "Yes. There is no chilli in the base, and the kids' bowl comes out before the green chilli goes in. Shred their turkey into small pieces, pick out the bay leaf and cardamom, keep their salt low, and sit with them while they eat."),
+           ('How long is leftover turkey good for?',
+            'Health Canada says to refrigerate leftovers within 2 hours and use refrigerated leftovers within two to four days, or freeze them. If your turkey has been in the fridge longer than that, use turkey from the freezer instead.'),
+           ('Why did my yogurt split?',
+            'The sauce was too hot. Bring the yogurt to room temperature, mix a little hot sauce into it first, turn the heat to its lowest, and warm the curry through without letting it boil.'),
+           ('Can I use cream instead of yogurt?',
+            'Yes. Kitchen Sanctuary finishes its turkey curry with cream, which gives a richer, butter chicken style sauce. Stir in ½ cup whipping cream in place of the yogurt and simmer for 2 minutes. Cream will not split the way yogurt can.'),
+           ('Can I make it with chicken?',
+            "Yes. KQED's Bay Area Bites recipe notes the same amount of cooked, chopped chicken works in place of turkey. Follow the steps exactly as written.")]}})
