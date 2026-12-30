@@ -4687,3 +4687,149 @@ NEWS.append({'slug': 'cadbury-dairy-milk-oreo-treat-size-recall-canada-pistachio
  ('Canadian Food Inspection Agency, July 2026: Cadbury brand Dairy Milk Oreo Candy (bar) recalled due to undeclared pistachio', 'https://recalls-rappels.canada.ca/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-bar-recalled-due-undeclared-pistachio'),
  ('CTV News, July 24, 2026: Dairy Milk Oreo bars recalled due to undeclared ingredient', 'https://www.ctvnews.ca/health/article/dairy-milk-oreo-bars-recalled-due-to-undeclared-ingredient/'),
 ]})
+
+NEWS.append({'slug': 'bc-daycare-fee-increase-limits-april-2027',
+ 'title': 'B.C. sets how much daycares can raise fees in April: up to $59 a month',
+ 'summary': "New B.C. rules let daycares add up to $59 a month from April 1, 2027, without special approval. The government's biggest fee discount stays at $900.",
+ 'date': '2026-12-30',
+ 'date_label': 'December 30, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-30T11:41:00-07:00',
+ 'topic': 'Schools and child care',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Empty_classroom_at_CommuniKids.jpg?width=1600',
+ 'image_size': (1600, 1057),
+ 'image_alt': 'An empty preschool room with small yellow and blue chairs, a round table and a box of wooden blocks on a spotted rug',
+ 'credit': 'A preschool room, pictured in 2015. This is a file photo, not taken for this story. Photo: <a href="https://commons.wikimedia.org/wiki/File:Empty_classroom_at_CommuniKids.jpg" rel="noopener">Mariquitas CK</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'fact': ('$59', 'the most a Metro Vancouver centre can add to a baby\'s monthly fee on April 1 without special approval'),
+ 'deck': "The government's discount on fees is not growing with them. At a typical Metro Vancouver price, that leaves parents to pay the whole increase.",
+ 'blocks': [
+  ('p', "B.C. daycares will be allowed to raise their fees again on April 1, by as much as $59 a month for a baby in a Metro Vancouver centre, without special approval."),
+  ('p', 'The limits are in <a href="https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_27_28.pdf" rel="noopener">rules the Ministry of Education and Child Care released this month</a>. They cover centres and home daycares in the province\'s fee reduction program, the discount that comes off a family\'s bill each month. An established daycare that meets the program\'s other rules and stays within its limit gets automatic approval within a few business days.'),
+  ('p', "The discount is not going up with the fees. The most it can take off is $900 a month, for a child under three in a centre, and that is what the province announced <a href=\"https://news.gov.bc.ca/releases/2022ECC0092-001840\" rel=\"noopener\">in December 2022</a>. Once a full-time fee for that child passes $1,100 a month, parents pay every dollar of an increase."),
+  ('h', 'What it does to a monthly bill'),
+  ('p', "The ministry <a href=\"https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_27_28.pdf\" rel=\"noopener\">lists the median fee for each region</a>, the point where half of fees are higher and half are lower. For a baby under 18 months in a Metro Vancouver centre, it is $1,960 a month."),
+  ('p', "Take off the $900 and a parent pays $1,060. Add the full $59 and the bill is $1,119. Over a year, that is $708 more."),
+  ('p', "The ministry calls this a 3% limit, but that is 3% of the full median fee. Measured against what the parent in this example pays, it is about 5.6%."),
+  ('p', "Older children have <a href=\"https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_27_28.pdf\" rel=\"noopener\">lower limits</a>. In a Metro Vancouver centre, a fee can rise by up to $56 a month for a child from 18 months to three years, and $40 from age three until kindergarten. For before- and after-school care, it is $17."),
+  ('p', "Not every daycare will ask for the full amount. For the current year, the ministry says, most were approved with no increase or one inside the limit."),
+  ('h', 'The limit where you live'),
+  ('p', "These are <a href=\"https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_27_28.pdf\" rel=\"noopener\">the most a centre can add each month</a>: first for babies under 18 months, then for toddlers up to three, then for children from three to kindergarten."),
+  ('p', "• <strong>Metro Vancouver, Sunshine Coast and Sea to Sky:</strong> $59, $56, $40<br>"
+        "• <strong>Fraser Valley:</strong> $50, $49, $33. This includes Langley, Maple Ridge, Pitt Meadows, Abbotsford, Mission and Chilliwack<br>"
+        "• <strong>Vancouver Island:</strong> $52, $49, $33<br>"
+        "• <strong>Thompson-Okanagan:</strong> $45, $44, $31<br>"
+        "• <strong>Kootenay-Boundary:</strong> $45, $42, $32<br>"
+        "• <strong>Northern B.C.:</strong> $41, $38, $30"),
+  ('p', "Home daycares have <a href=\"https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_27_28.pdf\" rel=\"noopener\">lower limits</a>. In Metro Vancouver they are $39, $39 and $33."),
+  ('h', 'A long way from $10 a day'),
+  ('p', "Fees were already climbing. <a href=\"https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_26_27.pdf\" rel=\"noopener\">A year ago</a>, the same table put the median for a Metro Vancouver baby at $1,848. It is now $112 higher, and the discount hasn't moved. That doesn't mean any one centre raised its price by $112. The daycares behind the number can change from year to year."),
+  ('p', "When the $900 discount was announced in 2022, the NDP government of the day said it was working with Ottawa <a href=\"https://news.gov.bc.ca/releases/2022ECC0092-001840\" rel=\"noopener\">“toward a provincewide average of $10-a-day child care by March 2026”</a> for children as old as five."),
+  ('p', "March 2026 has passed. That $1,060 a month, spread over the 20 days the ministry uses for a month of care, is $53 a day."),
+  ('p', "One region's median for babies is not the provincewide average, and some families do have $10-a-day spaces. But in February, the NDP government <a href=\"https://globalnews.ca/news/11673463/10-a-day-daycare-program-paused/\" rel=\"noopener\">paused the program's growth for three years</a>."),
+  ('p', "The next decisions belong to the BC Conservative government that took office in November. The <a href=\"https://www2.gov.bc.ca/assets/gov/government/ministries-organizations/premier-cabinet-mlas/minister-letter/mandate_letter_lynne_block.pdf\" rel=\"noopener\">letter of instruction</a> to Education and Child Care Minister Lynne Block asks for fewer regulations, 24-hour care and an equal place for independent daycares as $10-a-day spaces expand, with new spaces going first to the families who need them most. We found nothing in it about the discount or the fee limits. Here is <a href=\"/news/bc-child-care-mandate-letter-10-a-day-plan-2026/\">what else is in that letter</a>."),
+  ('p', "The ministry's rules say the limits exist “to help keep child care affordable for families.” A daycare can ask for a bigger increase, but only after using its other funding, and not for ordinary ups and downs in costs such as rent, fuel or food. The ministry says only a small number applied for one or got one."),
+  ('h', 'What to ask your daycare now'),
+  ('p', "Daycares have to apply again for every year that starts April 1, and they need the ministry's approval before they raise a fee. They also have to tell parents in writing what was approved, including any increase."),
+  ('p', "So ask three things: whether your daycare has applied for the new year, what increase it asked for, and when you will get that in writing. You don't apply for the discount yourself, and <a href=\"https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children/childcarebc-programs/child-care-fee-reduction-initiative-provider-opt-in-status/information-for-families\" rel=\"noopener\">your income doesn't affect it</a>. If something doesn't add up, the ministry's child care line is 1-888-338-6622, option 2."),
+  ('p', "If your household <a href=\"https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children/childcarebc-programs/child-care-fee-reduction-initiative-provider-opt-in-status/information-for-families\" rel=\"noopener\">earns up to $111,000</a>, you may also qualify for the <a href=\"https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children/childcarebc-programs/child-care-benefit\" rel=\"noopener\">Affordable Child Care Benefit</a>. You have to apply for that one yourself, and renew it every year."),
+  ('p', "In December 2022, the most the province would take off a baby's daycare bill was $900 a month. When the new fee year starts on April 1, it will still be $900."),
+  ('p', "<strong>How we did this:</strong> This story is based on public records, read on December 30, 2026. We did not ask the government for comment. The fees and limits come from the ministry's 2027-28 and 2026-27 rules for daycares. The bill is our own sum: a full-time space at the median fee, less the largest discount, plus the full increase. Your daycare's fee, and so your bill, will be different. Seen a mistake? <a href=\"/contact/\">Tell us</a> and we'll fix it."),
+ ],
+ 'sources': [
+  ('Ministry of Education and Child Care, December 2026: fee reduction funding guidelines, 2027-28 (PDF)', 'https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_27_28.pdf'),
+  ('Ministry of Education and Child Care, December 2025: fee reduction funding guidelines, 2026-27 (PDF)', 'https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_26_27.pdf'),
+  ('Government of B.C.: fee reductions, information for families', 'https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children/childcarebc-programs/child-care-fee-reduction-initiative-provider-opt-in-status/information-for-families'),
+  ('Government of B.C.: Affordable Child Care Benefit', 'https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children/childcarebc-programs/child-care-benefit'),
+  ('Government of B.C., December 2, 2022: child care fee reductions', 'https://news.gov.bc.ca/releases/2022ECC0092-001840'),
+  ('Global News, February 18, 2026: $10-a-day daycare program paused', 'https://globalnews.ca/news/11673463/10-a-day-daycare-program-paused/'),
+  ('Mandate letter to the education and child care minister, November 24, 2026 (PDF)', 'https://www2.gov.bc.ca/assets/gov/government/ministries-organizations/premier-cabinet-mlas/minister-letter/mandate_letter_lynne_block.pdf'),
+ ]})
+
+NEWS.append({'slug': 'toonie-skate-public-skating-prices-metro-vancouver-2027',
+ 'title': 'Where kids can skate for $2 in Metro Vancouver, plus prices by city',
+ 'summary': 'Seven Metro Vancouver cities have $2 skates open to kids this winter. See the days, times and rental costs, plus regular prices in 13 communities.',
+ 'date': '2026-12-30',
+ 'date_label': 'December 30, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-30T11:40:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2027-03-14',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Ice_Skates_(6625045137).jpg?width=1600',
+ 'image_size': (1600, 1067),
+ 'image_alt': 'The legs of a skater in white figure skates gliding across scratched ice',
+ 'credit': 'A skater in the Toronto area, 2011. Photo: <a href="https://commons.wikimedia.org/wiki/File:Ice_Skates_(6625045137).jpg" rel="noopener">Benson Kua</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>, via Wikimedia Commons',
+ 'fact': ('$2', 'for a toonie skate in Burnaby or Coquitlam, with rental skates included'),
+ 'deck': 'We found seven cities with $2 skates open to kids, mostly on weekdays. In two of them, the $2 covers rental skates as well.',
+ 'answer': "<strong>Burnaby</strong> (every weekday, at three rinks) and <strong>Coquitlam</strong> (Mondays, Tuesdays and Fridays) charge <strong>$2 with skates included</strong>. <strong>Port Coquitlam</strong> (weekdays at noon), <strong>New Westminster</strong> (Thursdays), <strong>West Vancouver</strong> (Wednesdays and Fridays) and <strong>Port Moody</strong> (Fridays) charge $2, and skate rental is extra. <strong>Maple Ridge</strong> has three $2 days this winter.",
+ 'blocks': [
+  ('p', "A family of four can skate for about $8 this winter, rental skates included, if you pick the right hour in Burnaby or Coquitlam."),
+  ('p', "On a regular visit, renting skates for a child can cost as much as getting in. So a $2 session that includes them saves a family more than the ticket price suggests. These times and prices are from each city's own pages on December 30, 2026. Check the schedule before you leave home, because sessions can change, above all on holidays."),
+  ('h', 'Where kids can skate for $2'),
+  ('p', "<strong>With skates included:</strong>"),
+  ('p', "• <strong><a href=\"https://www.burnaby.ca/recreation-and-arts/activities-and-registration/daily-activities?activity_tid=656\" rel=\"noopener\">Burnaby</a>, Kensington Complex:</strong> Mondays and Thursdays 11:45 am to 1:15 pm, January 4 to March 12. All ages<br>"
+        "• <strong>Burnaby, Rosemary Brown Recreation Centre:</strong> Tuesdays and Thursdays 11:45 am to 1 pm, January 4 to March 10. All ages. There are toonie skates just for ages 8 to 17 (Thursdays 3:15 to 4:45 pm) and ages 13 to 17 (Saturdays 7:30 to 8:45 pm)<br>"
+        "• <strong>Burnaby, Bill Copeland Sports Centre:</strong> Wednesdays noon to 1:15 pm and Fridays 1:30 to 3:15 pm, January 4 to March 12. No session on Friday, February 12. All ages<br>"
+        "• <strong><a href=\"https://cityofcoquitlam.perfectmind.com/23902/Clients/BookMe4BookingPages/Classes?calendarId=b7685f76-3d81-4fac-b270-60659b414ff6&widgetId=15f6af07-39c5-473e-b053-96653f77a406&embed=False\" rel=\"noopener\">Coquitlam</a>, Poirier Sport and Leisure Complex:</strong> Mondays 8:15 to 9:15 pm, Tuesdays 11:15 am to 12:30 pm and Fridays 12:30 to 1:30 pm. The city had posted dates up to January 13 when we looked<br>"
+        "• <strong>Coquitlam with kids 6 and under, same rink:</strong> Mondays 12:15 to 1:15 pm and Fridays 11:15 am to 12:15 pm, plus Sundays January 3 at 9:30 am and January 10 at 9:15 am"),
+  ('p', "<strong>With skate rental extra:</strong>"),
+  ('p', "• <strong><a href=\"https://www.portcoquitlam.ca/media/file/2027-winter-public-skate-schedule-jan-4-feb-23-finalpdf\" rel=\"noopener\">Port Coquitlam</a>, community centre:</strong> Monday to Friday, noon to 1 pm, January 4 to February 23, but not on holidays. Skates $3.57, helmets $2.42. You can book online two days ahead<br>"
+        "• <strong><a href=\"https://online.flippingbook.com/view/32031594/7/\" rel=\"noopener\">New Westminster</a>, Moody Park Arena:</strong> Thursdays from January 7 to March 11: parent and tot 10 to 11 am, everyone 11:15 am to 12:45 pm and 7 to 8:30 pm. The city calls these Try-it! skates. <a href=\"https://www.newwestcity.ca/parks-and-recreation/facilities/moody-park-arena\" rel=\"noopener\">Skates $3.25, helmets free</a><br>"
+        "• <strong><a href=\"https://westvancouver.ca/parks-recreation/recreation-programs-services/daily-activities-calendar?activities=119\" rel=\"noopener\">West Vancouver</a>, Ice Arena:</strong> Wednesdays 6:15 to 7:45 pm, and Fridays 2:45 to 3:45 pm from January 8. All ages. Skates $3.35<br>"
+        "• <strong><a href=\"https://cityofportmoody.perfectmind.com/Contacts/BookMe4BookingPages/Classes?calendarId=da287199-756a-422e-8fbc-b2e5063b77f8&widgetId=15f6af07-39c5-473e-b053-96653f77a406&embed=False\" rel=\"noopener\">Port Moody</a>, Recreation Complex:</strong> Fridays, with the next one on January 8 from 1 to 3 pm. Skates $3.95. Book online if you can, because spots are limited. Booking opens 25 hours ahead<br>"
+        "• <strong><a href=\"https://www.mapleridge.ca/art-parks-rec/programs-registration/skating\" rel=\"noopener\">Maple Ridge</a>, Planet Ice:</strong> noon to 1 pm on Tuesday, January 26, Friday, February 12 and Monday, February 15 (Family Day). Skates $4, helmets $2.75"),
+  ('p', "In Richmond, the toonie skates at Minoru Arenas are <a href=\"https://www.richmond.ca/__shared/assets/Minoru_Arenas_Public_Skate_and_Drop-In_Schedule_Winter_202783168.pdf\" rel=\"noopener\">listed for adults only</a>."),
+  ('h', 'Regular prices, city by city'),
+  ('p', "Family rates are per person unless we say otherwise. “Plus tax” means the city says tax is extra."),
+  ('p', "• <strong><a href=\"https://vancouver.ca/parks-recreation-culture/hillcrest-rink.aspx\" rel=\"noopener\">Vancouver</a>:</strong> 4 and under free, 5 to 12 $3.97, 13 to 18 $5.55, adults $7.93. Family $7.94 for two people, then $3.97 each. Skates $4, helmets free. Plus tax. Sessions marked “low cost” are half price<br>"
+        "• <strong><a href=\"https://www.surrey.ca/sites/default/files/media/documents/WINTER-2027-Arena-Drop-in-schedule.pdf\" rel=\"noopener\">Surrey</a>:</strong> 2 to 18 $4, adults $8. Family $4 each, with at least one adult and one child. Skates $3.75, helmets $2<br>"
+        "• <strong><a href=\"https://www.burnaby.ca/recreation-and-arts/activities-and-registration/daily-activities?activity_tid=656\" rel=\"noopener\">Burnaby</a>:</strong> 4 and under free, 5 to 14 $3.70, 15 to 25 $5.55, adults $7.40. Skates $3.70. Family skates and parent and tot skates are $3.70 each with skates included. Plus tax<br>"
+        "• <strong><a href=\"https://www.richmond.ca/__shared/assets/Minoru_Arenas_Public_Skate_and_Drop-In_Schedule_Winter_202783168.pdf\" rel=\"noopener\">Richmond</a>:</strong> 3 to 12 $3.95, 13 to 18 $4.40, adults $6.25. Family $3.95 each. Skates $3.60, helmets free<br>"
+        "• <strong><a href=\"https://www.coquitlam.ca/318/ONE-PASS\" rel=\"noopener\">Coquitlam</a>:</strong> 12 and under $3.43, 13 to 18 $5.10, adults $6.81. Skates $3.43, free under 3. Helmets free for 12 and under. Plus tax<br>"
+        "• <strong><a href=\"https://www.portcoquitlam.ca/recreation-parks/passes-admissions\" rel=\"noopener\">Port Coquitlam</a>:</strong> 4 and under free, 5 to 12 $3.49, 13 to 24 $5.24, adults $6.98. Family $13.97 in total. Skates $3.57, helmets $2.42. Admission includes tax<br>"
+        "• <strong><a href=\"https://www.portmoody.ca/parks-recreation-and-environment/recreation/fitness-programs-and-weight-room/admission-rates/\" rel=\"noopener\">Port Moody</a>:</strong> 18 and under $2.35, adults $6.50. Family $3.95 each. Skates $3.95, helmets $2.60. Its booking page shows $2.40 and $6.65 from January 2<br>"
+        "• <strong><a href=\"https://www.mapleridge.ca/art-parks-rec/recreation-facilities/rates-memberships\" rel=\"noopener\">Maple Ridge</a>, after January 1:</strong> 5 to 12 $3.36, 13 to 19 $4.53, adults $6.67. A parent with a child 4 or under pays $6.67 for both. Family $12.45 in total. Skates $4, helmets $2.75. Plus tax<br>"
+        "• <strong><a href=\"https://www.tol.ca/parks-recreation/admission-fees\" rel=\"noopener\">Township of Langley</a>:</strong> 3 and under free, 4 to 12 $3.70, 13 to 18 $4.70, adults $7.50. Family $15 in total, for up to five people with two adults at most. Skates $3.50, helmets $1.25. Tax included<br>"
+        "• <strong><a href=\"https://www.newwestcity.ca/parks-recreation/activities-registration/fees-passes\" rel=\"noopener\">New Westminster</a>, from January 1:</strong> 3 and under free, 4 to 12 $3.95, 13 to 18 $5.25, adults $7.95. An adult who comes with a child pays $3.95. Skates $3.25 at Moody Park, helmets free<br>"
+        "• <strong><a href=\"https://www.nvrc.ca/programs-memberships/register-program/fees\" rel=\"noopener\">North Vancouver</a>:</strong> under 3 free, 3 to 12 $3.82, 13 to 18 $4.84, adults $7.80. Family $4.02 each, $7.80 minimum. Skates $3.49 with a helmet. Plus tax<br>"
+        "• <strong><a href=\"https://westvancouver.ca/parks-recreation/recreation-programs-services/admissions-passes\" rel=\"noopener\">West Vancouver</a>:</strong> 3 to 12 $3.75, 13 to 18 $4.40, adults $6.25. Family $3.75 each. Skates $3.35<br>"
+        "• <strong><a href=\"https://www.delta.ca/admission\" rel=\"noopener\">Delta</a>:</strong> residents 18 and under free, resident adults $7.25, skates $4. Visitors pay $5.60 for ages 2 to 9, $7.15 for 10 to 18 and $8.75 for adults, skates $5.50. Plus tax"),
+  ('p', "Vancouver's prices could change. The park board <a href=\"https://vancouver.ca/news-calendar/park-board-approves-operating-and-capital-budgets-dec-2026.aspx\" rel=\"noopener\">approved modest fee increases for 2027</a>, but it also asked city council for money to keep recreation admissions where they are. Council <a href=\"https://thetyee.ca/News/2026/12/17/Vancouver-Council-Delays-Decision-Tax-Hike/\" rel=\"noopener\">votes on its budget January 12</a>. North Vancouver's page still shows 2026 prices."),
+  ('h', 'Before you go'),
+  ('p', "• <strong>Bring a helmet:</strong> Burnaby and Surrey require one for ages 12 and under, Coquitlam and Port Coquitlam for under 12, and Port Moody for 10 and under. Port Moody takes CSA-approved hockey, ski and snowboard helmets<br>"
+        "• <strong>Plan to skate too:</strong> in Burnaby, children 7 and under need someone 16 or older on skates with them, and one adult can take three kids at most<br>"
+        "• <strong>Grade 5 and 6 kids:</strong> New Westminster residents get free visits, with no limit in Grade 5 and 10 visits in Grade 6<br>"
+        "• <strong>Family Day, February 15:</strong> Burnaby has a family skate from 10 am to 12:15 pm, Richmond has one at Minoru from noon to 3 pm, and New Westminster has a $2 skate from 11:30 am to 1 pm"),
+  ('p', "Skating is also <a href=\"/news/surrey-civic-plaza-free-outdoor-skating-2026/\">free at Surrey Civic Plaza</a> until February 15, and <a href=\"/news/robson-square-ice-rink-free-skating-2026/\">free at Robson Square</a> in downtown Vancouver until February 28 if you bring your own skates. If you're going out before January 3, use our <a href=\"/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/\">holiday pool and rink hours</a>. Rather swim? Here are <a href=\"/news/public-swim-prices-2027-metro-vancouver-by-city/\">2027 pool prices by city</a>."),
+  ('faq', [
+    ('Where can kids skate for $2 in Metro Vancouver?', 'At rinks in Burnaby, Coquitlam, Port Coquitlam, New Westminster, West Vancouver and Port Moody every week, and in Maple Ridge on January 26, February 12 and February 15.'),
+    ('Does a toonie skate include skate rental?', 'In Burnaby and Coquitlam, yes. In the other cities rental is extra: $3.25 in New Westminster, $3.35 in West Vancouver, $3.57 in Port Coquitlam, $3.95 in Port Moody and $4 in Maple Ridge.'),
+    ('How much is public skating in Vancouver?', 'The posted price is $3.97 for ages 5 to 12, $5.55 for ages 13 to 18 and $7.93 for adults, before tax. Kids 4 and under are free. Skate rental is $4 and helmets are free.'),
+    ('How much is public skating in Surrey?', '$4 for ages 2 to 18 and $8 for adults. A family pays $4 each, with at least one adult and one child. Skate rental is $3.75 and helmet rental is $2.'),
+  ]),
+ ],
+ 'sources': [
+  ('City of Burnaby: Skating schedule and fees', 'https://www.burnaby.ca/recreation-and-arts/activities-and-registration/daily-activities?activity_tid=656'),
+  ('City of Coquitlam: Drop-in skating schedule', 'https://cityofcoquitlam.perfectmind.com/23902/Clients/BookMe4BookingPages/Classes?calendarId=b7685f76-3d81-4fac-b270-60659b414ff6&widgetId=15f6af07-39c5-473e-b053-96653f77a406&embed=False'),
+  ('City of Coquitlam: ONE PASS fees and arena rentals', 'https://www.coquitlam.ca/318/ONE-PASS'),
+  ('District of West Vancouver: Admissions and passes', 'https://westvancouver.ca/parks-recreation/recreation-programs-services/admissions-passes'),
+  ('District of West Vancouver: Public skate calendar', 'https://westvancouver.ca/parks-recreation/recreation-programs-services/daily-activities-calendar?activities=119'),
+  ('City of Port Coquitlam: Drop-in skating schedule, winter 2027 (PDF)', 'https://www.portcoquitlam.ca/media/file/2027-winter-public-skate-schedule-jan-4-feb-23-finalpdf'),
+  ('City of New Westminster: Winter 2027 guide, skating drop-in schedule', 'https://online.flippingbook.com/view/32031594/7/'),
+  ('City of New Westminster: Moody Park Arena', 'https://www.newwestcity.ca/parks-and-recreation/facilities/moody-park-arena'),
+  ('City of Maple Ridge: Skating', 'https://www.mapleridge.ca/art-parks-rec/programs-registration/skating'),
+  ('City of Port Moody: Drop-in ice sports schedule', 'https://cityofportmoody.perfectmind.com/Contacts/BookMe4BookingPages/Classes?calendarId=da287199-756a-422e-8fbc-b2e5063b77f8&widgetId=15f6af07-39c5-473e-b053-96653f77a406&embed=False'),
+  ('City of Port Moody: Admission rates', 'https://www.portmoody.ca/parks-recreation-and-environment/recreation/fitness-programs-and-weight-room/admission-rates/'),
+  ('City of Port Moody: Skate shop and rentals', 'https://www.portmoody.ca/parks-recreation-and-environment/recreation/ice-sports/skate-shop-and-rentals/'),
+  ('Township of Langley: Admission fees', 'https://www.tol.ca/parks-recreation/admission-fees'),
+  ('City of Maple Ridge: Rates and memberships', 'https://www.mapleridge.ca/art-parks-rec/recreation-facilities/rates-memberships'),
+  ('The Tyee, December 17, 2026: Vancouver council delays its budget vote', 'https://thetyee.ca/News/2026/12/17/Vancouver-Council-Delays-Decision-Tax-Hike/'),
+  ('City of Port Moody: Public skating', 'https://www.portmoody.ca/parks-recreation-and-environment/recreation/ice-sports/public-skating/'),
+  ('City of Richmond: Minoru Arenas schedule, winter 2027 (PDF)', 'https://www.richmond.ca/__shared/assets/Minoru_Arenas_Public_Skate_and_Drop-In_Schedule_Winter_202783168.pdf'),
+  ('City of Vancouver: Hillcrest Rink', 'https://vancouver.ca/parks-recreation-culture/hillcrest-rink.aspx'),
+  ('City of Vancouver: Park Board approves budgets, December 2026', 'https://vancouver.ca/news-calendar/park-board-approves-operating-and-capital-budgets-dec-2026.aspx'),
+  ('City of Surrey: Arena drop-in schedule, winter 2027 (PDF)', 'https://www.surrey.ca/sites/default/files/media/documents/WINTER-2027-Arena-Drop-in-schedule.pdf'),
+  ('City of Port Coquitlam: Passes and admissions', 'https://www.portcoquitlam.ca/recreation-parks/passes-admissions'),
+  ('City of New Westminster: Fees and passes', 'https://www.newwestcity.ca/parks-recreation/activities-registration/fees-passes'),
+  ('North Vancouver Recreation and Culture: Fees', 'https://www.nvrc.ca/programs-memberships/register-program/fees'),
+  ('City of Delta: Fees and admissions', 'https://www.delta.ca/admission'),
+ ]})

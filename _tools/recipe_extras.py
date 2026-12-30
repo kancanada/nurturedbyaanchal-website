@@ -1159,3 +1159,22 @@ EXTRAS.update({'leftover-turkey-curry-indian-style-mild-toddlers': {'name': 'tur
             'Yes. Kitchen Sanctuary finishes its turkey curry with cream, which gives a richer, butter chicken style sauce. Stir in ½ cup whipping cream in place of the yogurt and simmer for 2 minutes. Cream will not split the way yogurt can.'),
            ('Can I make it with chicken?',
             "Yes. KQED's Bay Area Bites recipe notes the same amount of cooked, chopped chicken works in place of turkey. Follow the steps exactly as written.")]}})
+
+EXTRAS.update({'punjabi-kadhi-pakora-recipe-mild-toddlers': {'name': 'kadhi pakora',
+  'about': 'Kadhi pakora is a Punjabi curry of yogurt and besan (chickpea flour), simmered until creamy and served with soft onion fritters in the sauce. With plain rice it is called kadhi chawal.',
+  'subs': [],
+  'tips': ['Use whole-milk yogurt. Low-fat yogurt is more likely to split.',
+           'Sieve the besan and whisk it into the yogurt before any water goes in. Lumps are hard to fix later.',
+           'Use a big pot. Kadhi froths up as it comes to a boil and can spill over a small one.',
+           'Keep the pakora batter thick. A runny batter soaks up ghee and falls apart in the sauce.',
+           'Kadhi thickens as it sits. Loosen it with a splash of hot water before you serve or reheat it.'],
+  'faqs': [('Can toddlers eat kadhi pakora?',
+            "Yes, if they already eat yogurt and chickpeas. There is no chilli in the kadhi or the pakoras. Soak their pakoras until soft right through, tear them into small pieces, mash them into rice, and sit with them while they eat."),
+           ('Why did my kadhi split?',
+            "Usually because of lumps of besan, too little besan or low-fat yogurt, says Dassana's Veg Recipes. High heat can do it too. Whisk the mix smooth, keep the heat at medium and stir until it boils."),
+           ('Why does my kadhi taste raw?',
+            "The besan needs more time. Add a splash of hot water and keep simmering, stirring every few minutes, until the raw flour taste is gone. Ours takes about 30 minutes."),
+           ('Can I make kadhi without frying pakoras?',
+            "Yes. Leave them out and serve plain kadhi with rice. Or bake them: Dassana's Veg Recipes adds 1 to 2 tablespoons of fat to the batter, for which you can use melted ghee, and bakes them at 180°C until crisp and golden."),
+           ('Can I make it ahead or freeze it?',
+            "Make it ahead, but don't freeze it, because yogurt sauces can change texture once thawed. Keep the kadhi and pakoras in separate containers in the fridge and use them within 1 to 2 days. Reheat the kadhi gently, stirring, and add the pakoras as it warms.")]}})

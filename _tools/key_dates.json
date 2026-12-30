@@ -530,6 +530,24 @@
    "link": "/news/french-immersion-montessori-registration-2027-dates-by-district/",
    "local": true,
    "end": "2027-02-19"
+  },
+  {
+   "date": "2027-04-01",
+   "label": "New daycare fee year starts in B.C. Approved fee increases can take effect",
+   "title": "New daycare fee year",
+   "sub": "Approved increases can start",
+   "source": "Ministry of Education and Child Care",
+   "source_url": "https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_27_28.pdf",
+   "checked": "Dec 30, 2026",
+   "link": "/news/bc-daycare-fee-increase-limits-april-2027/"
+  },
+  {
+   "date": "2027-01-04",
+   "label": "Winter $2 skates start in Burnaby and Port Coquitlam",
+   "source": "City of Burnaby skating schedule",
+   "source_url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/daily-activities?activity_tid=656",
+   "checked": "Dec 30, 2026",
+   "link": "/news/toonie-skate-public-skating-prices-metro-vancouver-2027/"
   }
  ]
 }
