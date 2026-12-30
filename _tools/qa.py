@@ -72,7 +72,8 @@ CHECK_JS = """() => {
     // Inside a box that scrolls sideways on purpose (swipe rows, wide tables in a scroller): not a problem.
     let sc = false; for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if (ox === 'auto' || ox === 'scroll') { sc = true; break; } }
     if (sc) continue;
-    const p = el.parentElement; if (!p) continue;
+    // display:contents draws no box of its own, so measure against the first ancestor that does (Dec 30, 2026, /news/ on phones).
+    let p = el.parentElement; while (p && getComputedStyle(p).display === 'contents') p = p.parentElement; if (!p) continue;
     const pr = p.getBoundingClientRect(), ps = getComputedStyle(p);
     if (ps.overflowX !== 'visible') continue;
     const limit = Math.min(pr.right - parseFloat(ps.paddingRight || 0), vw);

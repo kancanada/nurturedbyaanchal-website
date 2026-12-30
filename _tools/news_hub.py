@@ -141,7 +141,7 @@ def hub_img(n):
 
 
 def credit_text(n):
-    c = re.sub(r"<[^>]+>", "", n.get("credit") or "")
+    c = html.unescape(re.sub(r"<[^>]+>", "", n.get("credit") or ""))
     c = re.sub(r"^(Photo|Illustration|Map|Chart|Calendar):\s*", "", c).split(", from ")[0]
     return re.sub(r"\s*\(.*?\)\s*$", "", c.split(", via Wikimedia")[0]).strip().rstrip(".")
 
@@ -196,6 +196,7 @@ def page_one(B, NX, items):
 
     def late_li(n, cls=""):
         if n in recipes:
+            used.append(n)
             return (f'<li><a href="/recipes/{n["slug"]}/"><span class="nx-st"><span class="nx-k">Recipe, {when(B, n)}</span><b>{esc(n["title"])}</b></span>'
                     f'<img src="{esc(hub_img(n))}" alt="" loading="lazy" width="112" height="84"></a></li>')
         src = n["thumb"] if "thumb" in n else (hub_img(n) if n["slug"] not in CARD_PHOTOS else "")
