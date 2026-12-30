@@ -79,7 +79,9 @@ NEWS = [
               ('When is Family Day 2027 in B.C.?', 'Monday, February 15, 2027. It is a B.C. statutory holiday but not a federal general holiday.'),
               ('Is Easter Monday a stat holiday in B.C.?',
                'No. Good Friday, March 26, 2027, is a stat. Easter Monday, March 29, is not, although Vancouver, Surrey and Coquitlam schools are closed that day.'),
-              ('Is Boxing Day a stat holiday in B.C.?', 'Not under B.C. rules. It is a paid general holiday for people who work for federally regulated employers.')])],
+              ('Is Boxing Day a stat holiday in B.C.?', 'Not under B.C. rules. It is a paid general holiday for people who work for federally regulated employers.')]),
+            ('p',
+             'School days off are different from stats: see <a href="/news/back-to-school-january-2027-pro-d-days-spring-break-by-district/">Pro-D days and spring break 2027 by school district</a>.')],
  'sources': [('Government of B.C.: Statutory holidays', 'https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays'),
              ('Government of B.C.: Employment Standards Act guide, entitlement (section 44)',
               'https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esa-part-5-section-44'),
@@ -3193,6 +3195,8 @@ NEWS.append({'slug': 'pools-rinks-open-christmas-new-years-metro-vancouver-2026'
                'Yes, in all five cities, mostly with shorter hours. In Surrey, five indoor pools open from noon to 4 p.m. on December 26, including South Surrey Indoor Pool.'),
               ('When does school start again after winter break?',
                'Monday, January 4, 2027, in Vancouver, Surrey and most Metro Vancouver school districts.')]),
+            ('p',
+             'Malls, the aquarium and what\'s closed: see <a href="/news/whats-open-new-years-day-2027-metro-vancouver-malls-pools/">what\'s open on New Year\'s Day 2027</a>.'),
             ('ask', 'Where do you take the kids when it rains?', 'Tell me your go-to pool or rink for the holidays, and what makes it easy with a toddler.')],
  'sources': [('City of Vancouver: Holiday hours for City Hall and recreation facilities', 'https://vancouver.ca/parks-recreation-culture/holiday-hours-for-recreation-facilities.aspx'),
              ('City of Surrey: Holiday hours at recreation facilities', 'https://www.surrey.ca/parks-recreation/recreation-facilities/holiday-hours-recreation-facilities'),
@@ -4298,3 +4302,213 @@ NEWS.append({'slug': 'gst-payment-january-5-2027-bc-families-amounts', 'fact': (
              ('Budget 2026: Tax measures, supplementary information (2027 CGEB Supplement)', 'https://budget.canada.ca/2026/report-rapport/tm-mf-en.html'),
              ('Parliament of Canada, LEGISinfo: Bill C-42, Grocery and Housing Affordability Act', 'https://www.parl.ca/legisinfo/en/bill/45-1/c-42'),
              ('Government of B.C.: Climate action tax credit (ended, last payment April 2025)', 'https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/climate-action')]})
+
+
+NEWS.append({'slug': 'back-to-school-january-2027-pro-d-days-spring-break-by-district',
+ 'title': 'Back to school is Jan. 4, 2027, but Jan. 5 in Langley and Mission',
+ 'summary': 'Most Metro Vancouver and Fraser Valley students go back Monday, Jan. 4, 2027. Langley and Mission return Jan. 5. Pro-D days and spring break by district.',
+ 'date': '2026-12-29',
+ 'date_label': 'December 29, 2026',
+ 'read': '5 min read',
+ 'published': '2026-12-29T19:03:00-07:00',
+ 'topic': 'Schools and child care',
+ 'ends': '2027-06-30',
+ 'fact': ('Jan. 4', 'back to school in 12 of 14 districts from Vancouver to Chilliwack'),
+ 'deck': 'Langley and Mission students get one more day at home and go back Tuesday, Jan. 5.',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/First_Student_Canada_2528.jpg?width=1600',
+ 'image_alt': 'A yellow school bus with its door open, parked on gravel in front of tall trees in British Columbia',
+ 'credit': 'A school bus in B.C., July 2012. Photo: <a href="https://commons.wikimedia.org/wiki/File:First_Student_Canada_2528.jpg">Crispin Semmens</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, via Wikimedia Commons',
+ 'answer': '<strong>Most public schools reopen Monday, January 4, 2027.</strong> Langley and Mission reopen a day later, on <strong>Tuesday, January 5</strong>. '
+           'Spring break starts March 15 in most districts, and with Easter right after it, most kids are off until Tuesday, March 30.',
+ 'blocks': [('p',
+             'If your child goes to a public school in Metro Vancouver or the Fraser Valley, the first day back is <strong>Monday, January 4, 2027</strong>, unless you are in Langley or Mission. '
+             'The <a href="https://media.sd35.bc.ca/media/Default/medialib/school-calendar-elementary-2026-2027-approved-2026apr28.c387a321331.pdf" rel="noopener">Langley</a> and '
+             '<a href="https://media.mpsd.ca/media/Default/medialib/2026-2027-school-district-calendar-final.10137f11097.pdf" rel="noopener">Mission</a> calendars both say schools reopen <strong>Tuesday, January 5</strong>.'),
+            ('p',
+             'That one day matters if you have to book child care or time off work, and at least one list online has Langley going back on January 4. '
+             'We read the calendars of 14 school districts, from West Vancouver to Chilliwack, on December 29, 2026. Here are the days your kids are off from now to June.'),
+            ('h', 'The dates most districts share'),
+            ('p',
+             '• <strong>Friday, Feb. 12:</strong> no school in 11 of the 14 districts. With Family Day on Monday, Feb. 15, that is a four-day weekend. Langley, Delta and Coquitlam have school that Friday<br>'
+             '• <strong>March 15 to 29:</strong> spring break, then Good Friday (March 26) and Easter Monday (March 29). Counting weekends, that is 17 days in a row<br>'
+             '• <strong>Tuesday, March 30:</strong> back to school, except in Delta, which reopens Wednesday, March 31<br>'
+             '• <strong>Monday, May 24:</strong> Victoria Day'),
+            ('p',
+             'In three districts, kids are off a day before spring break too, on Friday, March 12: '
+             '<a href="https://newwestschools.ca/about-new-west-schools/district-calendar" rel="noopener">New Westminster</a>, '
+             '<a href="https://sd38.bc.ca/wp-content/uploads/2026/05/School-Calendar-Years-at-a-Glance-2026-2028.pdf" rel="noopener">Richmond</a> and '
+             '<a href="https://media.mpsd.ca/media/Default/medialib/2026-2027-school-district-calendar-final.10137f11097.pdf" rel="noopener">Mission</a>.'),
+            ('h', 'Vancouver, Burnaby, Richmond and the North Shore'),
+            ('p',
+             'Each name links to the calendar we used. "No classes" means a Pro-D or other non-instructional day.'),
+            ('p',
+             '• <strong><a href="https://media.vsb.bc.ca/media/Default/medialib/compact-vsb-calendar-2026-2027-final.20df0087560.pdf" rel="noopener">Vancouver</a>:</strong> back Jan. 4. No classes Feb. 12, April 19 and May 21. Last day June 29<br>'
+             '• <strong><a href="https://burnabyschools.ca/wp-content/uploads/2026/04/School-Calendar-26-27-to-28-29-1.pdf" rel="noopener">Burnaby</a>:</strong> back Jan. 4. No classes Feb. 12, April 26 and May 31. Last day June 29<br>'
+             '• <strong><a href="https://sd38.bc.ca/wp-content/uploads/2026/06/School-Calendar-Collated-Pro-D-Days-2026-2027.pdf" rel="noopener">Richmond</a>:</strong> back Jan. 4. No classes Feb. 12, March 12 and May 21, plus Jan. 25 or April 23, depending on the school. Last day June 29<br>'
+             '• <strong><a href="https://newwestschools.ca/about-new-west-schools/district-calendar" rel="noopener">New Westminster</a>:</strong> back Jan. 4. No classes Feb. 12, March 12, April 26 and May 21. Last day June 29<br>'
+             '• <strong><a href="https://braemar.sd44.ca/media/nvsd-global/documents/Final-2026-27-School-Calendar.pdf" rel="noopener">North Vancouver</a>:</strong> back Jan. 4. No classes Feb. 12 and April 26, plus days each school picks. Last day June 29<br>'
+             '• <strong><a href="https://westvancouverschools.ca/wp-content/uploads/2026/06/2026-2027-School-Calendar.pdf" rel="noopener">West Vancouver</a>:</strong> back Jan. 4. No classes Jan. 29, Feb. 12, April 16 and May 21. Last day June 29'),
+            ('h', 'Surrey, Delta, Langley and the Tri-Cities'),
+            ('p',
+             '• <strong><a href="https://media.surreyschools.ca/media/Default/medialib/2026-2027-district-calendar.ed0b0a197210.pdf" rel="noopener">Surrey</a>:</strong> back Jan. 4. No classes Feb. 12, May 7 and May 21. Last day June 24<br>'
+             '• <strong><a href="https://he.deltasd.bc.ca/wp-content/uploads/sites/18/2026/06/HEATH-CALENDAR-26-27-.pdf" rel="noopener">Delta</a>:</strong> back Jan. 4. No classes Jan. 22, Feb. 19 and May 21. Back from spring break March 31. Last day June 29<br>'
+             '• <strong><a href="https://media.sd35.bc.ca/media/Default/medialib/school-calendar-elementary-2026-2027-approved-2026apr28.c387a321331.pdf" rel="noopener">Langley</a>:</strong> back <strong>Jan. 5</strong>. No classes Feb. 8, April 12 and May 21. Last day June 29<br>'
+             '• <strong><a href="https://media.sd43.bc.ca/media/Default/medialib/2026-27-school-calendar_approved.c957201389.pdf" rel="noopener">Coquitlam, Port Coquitlam and Port Moody</a>:</strong> back Jan. 4. No classes Feb. 26 and April 23, plus two days in the year that each school picks (<a href="https://www.sd43.bc.ca/pro-d-calendar" rel="noopener">list by school</a>). Last day June 29'),
+            ('h', 'Maple Ridge and the Fraser Valley'),
+            ('p',
+             '• <strong><a href="https://www.sd42.ca/assets/media/2026-27-District-School-Calendar.pdf" rel="noopener">Maple Ridge and Pitt Meadows</a>:</strong> back Jan. 4. No classes Jan. 26, Feb. 12 and May 14. Last day June 24<br>'
+             '• <strong><a href="https://media.mpsd.ca/media/Default/medialib/2026-2027-school-district-calendar-final.10137f11097.pdf" rel="noopener">Mission</a>:</strong> back <strong>Jan. 5</strong>. No classes Feb. 12, March 12 and May 21, and a half day off April 9. Grades 7 to 12 are also off Jan. 29. Last day June 29<br>'
+             '• <strong><a href="https://abbyarts.abbyschools.ca/sites/default/files/documents/2024-04/2026-2027%20Local%20School%20Calendar_Chronological.pdf" rel="noopener">Abbotsford</a>:</strong> back Jan. 4. No classes Feb. 12, April 23 and May 21. Last day June 29<br>'
+             '• <strong><a href="https://www.sd33.bc.ca/sites/sd33.bc.ca/files/2024-04/2026-2027%20Local%20School%20Calendar%20Linear.pdf" rel="noopener">Chilliwack</a>:</strong> back Jan. 4. No classes Jan. 22, Feb. 12, April 30, May 14 and May 21. Last day June 24'),
+            ('h', 'Three schools on a different calendar'),
+            ('p',
+             'These have longer winter and spring breaks and a shorter summer. All three are back on January 4, like the rest of their districts.'),
+            ('p',
+             '• <strong><a href="https://www.sd42.ca/assets/media/2026-27-Kanaka-Creek-Elementary-School-Calendar.pdf" rel="noopener">Kanaka Creek Elementary, Maple Ridge</a>:</strong> last day before spring break is March 25, back April 26. Last day July 23<br>'
+             '• <strong><a href="https://sd38.bc.ca/wp-content/uploads/2026/05/School-Calendar-Years-at-a-Glance-2026-2028.pdf" rel="noopener">Garden City Elementary, Richmond</a>:</strong> spring break March 12 to April 2. Last day July 14<br>'
+             '• <strong><a href="https://sd38.bc.ca/wp-content/uploads/2026/05/School-Calendar-Years-at-a-Glance-2026-2028.pdf" rel="noopener">Spul\'u\'kwuks Elementary, Richmond</a>:</strong> spring break April 5 to 30. Last day July 28'),
+            ('h', 'Camp sign-ups to watch'),
+            ('p',
+             'We found no spring break camp sign-up dates for Vancouver or Surrey yet. Two other cities have dates out:'),
+            ('p',
+             '• <strong>New Westminster, spring break programs:</strong> residents Thursday, Jan. 28 at 10 a.m., everyone else Feb. 4 at 10 a.m., according to the <a href="https://www.newwestcity.ca/registration" rel="noopener">city</a><br>'
+             '• <strong>Coquitlam, spring Pro-D day camps:</strong> residents Feb. 16, everyone else Feb. 18, according to the <a href="https://coquitlam.ca/294" rel="noopener">city</a>'),
+            ('h', 'Before you book anything'),
+            ('p',
+             'Check your own school\'s calendar. Early dismissals and some Pro-D days are set school by school, and high schools add exam days. '
+             'For Burnaby, the district PDF does not name its Pro-D dates, so ours come from <a href="https://lyndhurst.burnabyschools.ca/lyndhurst-important-dates-and-bell-schedule/" rel="noopener">Lyndhurst Elementary\'s page</a>. '
+             'For Delta and Abbotsford we used a calendar posted by one of the district\'s schools. Independent schools set their own dates.'),
+            ('faq',
+             [('When do B.C. students go back to school in January 2027?',
+               'Monday, January 4, 2027 in most Metro Vancouver and Fraser Valley districts. Langley and Mission go back Tuesday, January 5.'),
+              ('When is spring break 2027 in Metro Vancouver?',
+               'March 15 to 29 in most districts, including Good Friday and Easter Monday. New Westminster, Richmond and Mission students are also off Friday, March 12.'),
+              ('When do kids go back after spring break 2027?',
+               'Tuesday, March 30 in most districts. Delta schools reopen Wednesday, March 31.'),
+              ('Is there school on Friday, February 12, 2027?',
+               'Not in 11 of the 14 districts we checked. Langley, Delta and Coquitlam have regular classes that day.')]),
+            ('p',
+             'More for your calendar: <a href="/news/bc-stat-holidays-2027-federal-dates-long-weekends/">every 2027 stat holiday in B.C.</a>, '
+             '<a href="/schools/kindergarten-registration/">kindergarten registration dates by district</a> and '
+             '<a href="/news/whats-open-new-years-day-2027-metro-vancouver-malls-pools/">what\'s open on New Year\'s Day</a>.')],
+ 'sources': [('Vancouver School Board: 2026-2027 calendar', 'https://media.vsb.bc.ca/media/Default/medialib/compact-vsb-calendar-2026-2027-final.20df0087560.pdf'),
+             ('Burnaby School District: 3-year calendar 2026-2029', 'https://burnabyschools.ca/wp-content/uploads/2026/04/School-Calendar-26-27-to-28-29-1.pdf'),
+             ('Lyndhurst Elementary, Burnaby: Important dates', 'https://lyndhurst.burnabyschools.ca/lyndhurst-important-dates-and-bell-schedule/'),
+             ('Richmond School District: Years at a glance 2026-2028', 'https://sd38.bc.ca/wp-content/uploads/2026/05/School-Calendar-Years-at-a-Glance-2026-2028.pdf'),
+             ('Richmond School District: Collated Pro-D days 2026/27', 'https://sd38.bc.ca/wp-content/uploads/2026/06/School-Calendar-Collated-Pro-D-Days-2026-2027.pdf'),
+             ('New Westminster Schools: District calendar', 'https://newwestschools.ca/about-new-west-schools/district-calendar'),
+             ('North Vancouver School District: Final 2026-27 calendar', 'https://braemar.sd44.ca/media/nvsd-global/documents/Final-2026-27-School-Calendar.pdf'),
+             ('West Vancouver Schools: 2026-2027 calendar', 'https://westvancouverschools.ca/wp-content/uploads/2026/06/2026-2027-School-Calendar.pdf'),
+             ('Surrey Schools: 2026-2027 district calendar', 'https://media.surreyschools.ca/media/Default/medialib/2026-2027-district-calendar.ed0b0a197210.pdf'),
+             ('Surrey Schools: Parent planning calendar', 'https://media.surreyschools.ca/media/Default/medialib/26-27-parent-planning-calendar.9aade9204315.pdf'),
+             ('Heath Elementary, Delta: 2026-27 calendar', 'https://he.deltasd.bc.ca/wp-content/uploads/sites/18/2026/06/HEATH-CALENDAR-26-27-.pdf'),
+             ('Langley School District: Elementary calendar 2026-2027', 'https://media.sd35.bc.ca/media/Default/medialib/school-calendar-elementary-2026-2027-approved-2026apr28.c387a321331.pdf'),
+             ('Coquitlam School District: 2026-27 approved calendar', 'https://media.sd43.bc.ca/media/Default/medialib/2026-27-school-calendar_approved.c957201389.pdf'),
+             ('Coquitlam School District: Pro-D days by school', 'https://www.sd43.bc.ca/pro-d-calendar'),
+             ('Maple Ridge-Pitt Meadows School District: 2026-27 calendar', 'https://www.sd42.ca/assets/media/2026-27-District-School-Calendar.pdf'),
+             ('Maple Ridge-Pitt Meadows School District: Kanaka Creek Elementary calendar', 'https://www.sd42.ca/assets/media/2026-27-Kanaka-Creek-Elementary-School-Calendar.pdf'),
+             ('Mission Public Schools: 2026-2027 calendar', 'https://media.mpsd.ca/media/Default/medialib/2026-2027-school-district-calendar-final.10137f11097.pdf'),
+             ('Abbotsford School District: 2026-2027 calendar', 'https://abbyarts.abbyschools.ca/sites/default/files/documents/2024-04/2026-2027%20Local%20School%20Calendar_Chronological.pdf'),
+             ('Chilliwack School District: 2026-2027 calendar', 'https://www.sd33.bc.ca/sites/sd33.bc.ca/files/2024-04/2026-2027%20Local%20School%20Calendar%20Linear.pdf'),
+             ('City of New Westminster: Registration', 'https://www.newwestcity.ca/registration'),
+             ('City of Coquitlam: Recreation registration', 'https://coquitlam.ca/294')]})
+
+NEWS.append({'slug': 'whats-open-new-years-day-2027-metro-vancouver-malls-pools',
+ 'title': "What's open New Year's Day 2027 in Metro Vancouver: malls, pools, rinks",
+ 'summary': "Big malls open Friday, Jan. 1, 2027, on shorter hours. So do the aquarium and many pools and rinks. Costco and most libraries are closed. Hours by city.",
+ 'date': '2026-12-29',
+ 'date_label': 'December 29, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-29T19:02:00-07:00',
+ 'topic': 'Things to do',
+ 'ends': '2027-01-01',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Festival_of_Lights_(01)_(15403941754).jpg?width=1600',
+ 'image_alt': 'Three tall cones of pink lights reflected in a dark pond, with a gazebo and trees lit in green and orange behind them',
+ 'credit': 'Festival of Lights at VanDusen Botanical Garden, December 2014. Photo: <a href="https://commons.wikimedia.org/wiki/File:Festival_of_Lights_(01)_(15403941754).jpg">Mike from Vancouver</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, via Wikimedia Commons',
+ 'answer': "<strong>Most big malls are open Friday, January 1, 2027,</strong> usually from 10 or 11 a.m. to between 5 and 7 p.m. The Vancouver Aquarium is open 10 a.m. to 4 p.m. "
+           "Many pools and some rinks are open too. <strong>Costco, city halls and most public libraries are closed.</strong>",
+ 'blocks': [('p',
+             'Kids up early on <strong>Friday, January 1</strong>? Four Burnaby recreation centres and Richmond\'s Minoru Centre open at <strong>7 a.m.</strong> '
+             'Most malls wait until 10 or 11 a.m. These hours come from each place\'s own page, read on December 29, 2026.'),
+            ('h', 'With kids: attractions and lights'),
+            ('p',
+             '• <strong>Vancouver Aquarium:</strong> 10 a.m. to 4 p.m. Last entry is 90 minutes before closing, so 2:30 p.m. (<a href="https://www.vanaqua.org/visit/calendar/" rel="noopener">hours</a>)<br>'
+             '• <strong>Festive Village, Burnaby Village Museum:</strong> 2 to 9 p.m., free to get in. Carousel rides are $2.86 plus tax. It ends January 3 (<a href="https://www.burnaby.ca/recreation-and-arts/events/festive-village" rel="noopener">City of Burnaby</a>)<br>'
+             '• <strong>VanDusen Festival of Lights, Vancouver:</strong> 4 to 10 p.m., last entry 9 p.m. Adults $29, ages 5 to 12 $12, before tax and fees. Ages 4 and under are free but need a ticket (<a href="https://vancouver.ca/parks-recreation-culture/festival-of-lights.aspx" rel="noopener">City of Vancouver</a>)<br>'
+             '• <strong>Richmond Nature House:</strong> 9 a.m. to 5 p.m. (<a href="https://richmond.ca/parks-recreation/registration/notice.htm" rel="noopener">City of Richmond</a>)<br>'
+             '• <strong>Free outdoor skating, Surrey Civic Plaza:</strong> 1 to 4 p.m. The tent opens at noon. Skate rentals are $5 (<a href="https://www.surrey.ca/news-events/events/new-year-skating-civic-plaza" rel="noopener">City of Surrey</a>)'),
+            ('p',
+             'Heading to the beach instead? Here are the <a href="/news/polar-bear-swim-2027-vancouver-english-bay-deep-cove-delta-kids/">Polar Bear Swim times</a>.'),
+            ('h', "Mall hours on New Year's Day"),
+            ('p',
+             '• <strong><a href="https://www.metropolisatmetrotown.com/visit/" rel="noopener">Metropolis at Metrotown</a>, Burnaby:</strong> 11 a.m. to 7 p.m.<br>'
+             '• <strong><a href="https://parkroyal.ca/holiday-hours/" rel="noopener">Park Royal</a>, West Vancouver:</strong> 10 a.m. to 5 p.m.<br>'
+             '• <strong><a href="https://www.guildfordtowncentre.com/visit/" rel="noopener">Guildford Town Centre</a>, Surrey:</strong> 11 a.m. to 7 p.m. on its holiday list, but the same page shows 10 a.m. to 5 p.m. in its weekly hours. Call 604-585-1565 before you go early or late<br>'
+             '• <strong><a href="https://coquitlamcentre.com/hours/" rel="noopener">Coquitlam Centre</a>:</strong> 11 a.m. to 6 p.m.<br>'
+             '• <strong><a href="https://shopwillowbrook.com/visit/" rel="noopener">Willowbrook</a>, Langley:</strong> 11 a.m. to 6 p.m.'),
+            ('p',
+             'Stores inside can set their own hours. In Burnaby, <a href="https://theamazingbrentwood.com/centre-info/centre-hours" rel="noopener">The Amazing Brentwood</a> lists 11 a.m. to 7 p.m. for this Friday and '
+             '<a href="https://thecityoflougheed.com/centre-info/centre-hours" rel="noopener">The City of Lougheed</a> lists 11 a.m. to 6 p.m., but neither page says those are holiday hours.'),
+            ('h', 'Pools and community centres by city'),
+            ('p',
+             '• <strong>Burnaby:</strong> <a href="https://www.burnaby.ca/recreation-and-arts/recreation-facilities/edmonds-community-centre" rel="noopener">Edmonds</a>, '
+             '<a href="https://www.burnaby.ca/recreation-and-arts/recreation-facilities/bonsor-recreation-complex" rel="noopener">Bonsor</a>, '
+             '<a href="https://www.burnaby.ca/recreation-and-arts/recreation-facilities/eileen-dailly-leisure-pool-and-fitness-centre" rel="noopener">Eileen Dailly</a> and '
+             '<a href="https://www.burnaby.ca/recreation-and-arts/recreation-facilities/rosemary-brown-recreation-centre" rel="noopener">Rosemary Brown</a> (ice rinks, no pool), 7 a.m. to 9 p.m.<br>'
+             '• <strong><a href="https://richmond.ca/parks-recreation/registration/notice.htm" rel="noopener">Richmond</a>:</strong> Minoru Centre pool 7 a.m. to 9 p.m. Watermania 10 a.m. to 9 p.m. Cambie, City Centre, South Arm and West Richmond community centres 8 a.m. to 8 p.m. Thompson 7 a.m. to 7 p.m.<br>'
+             '• <strong><a href="https://vancouver.ca/parks-recreation-culture/holiday-hours-for-recreation-facilities.aspx" rel="noopener">Vancouver</a> pools:</strong> Kerrisdale 9 a.m. to 4 p.m. Hillcrest 10 a.m. to 2 p.m. Renfrew 11 a.m. to 3 p.m. Britannia 1 to 5 p.m. Killarney 1 to 9 p.m. Templeton and Lord Byng are closed<br>'
+             '• <strong><a href="https://surrey.ca/parks-recreation/recreation-facilities/holiday-hours-recreation-facilities" rel="noopener">Surrey</a> pools:</strong> Guildford, Newton, Grandview Heights, South Surrey Indoor Pool and Surrey Sport and Leisure, all noon to 4 p.m.<br>'
+             '• <strong><a href="https://www.coquitlam.ca/1224/City-Facility-Holiday-Hours" rel="noopener">Coquitlam</a>:</strong> City Centre Aquatic Complex 10:30 a.m. to 10:30 p.m., after a women-only swim from 8 to 10 a.m. Poirier Sport and Leisure 8 a.m. to 8 p.m.'),
+            ('p',
+             'Those are building hours. Check the swim schedule before you pack the bag. '
+             'Our <a href="/news/pools-rinks-open-christmas-new-years-metro-vancouver-2026/">holiday pools and rinks guide</a> has prices and hours up to January 3.'),
+            ('h', 'Indoor rinks'),
+            ('p',
+             '• <strong><a href="https://richmond.ca/parks-recreation/registration/notice.htm" rel="noopener">Richmond</a>:</strong> Minoru Arenas 10 a.m. to 6 p.m. Richmond Ice Centre 8 a.m. to 10 p.m.<br>'
+             '• <strong><a href="https://surrey.ca/parks-recreation/recreation-facilities/holiday-hours-recreation-facilities" rel="noopener">Surrey</a>:</strong> Cloverdale Arena 11 a.m. to 5 p.m. South Surrey Arena 10:30 a.m. to 3 p.m. Newton and North Surrey arenas are closed'),
+            ('p',
+             'Arena hours can include private bookings, so look up the public skate time first.'),
+            ('h', "What's closed"),
+            ('p',
+             '• <strong>Libraries:</strong> Burnaby, Surrey, Richmond and Coquitlam libraries are closed, as listed in our <a href="/news/library-holiday-hours-metro-vancouver-christmas-2026/">library hours guide</a>. Vancouver\'s are too, except the Carnegie Branch, open 9:30 a.m. to 6 p.m. (<a href="https://www.vpl.ca/hours-locations" rel="noopener">VPL</a>)<br>'
+             '• <strong>Costco:</strong> closed, according to its <a href="https://www.costco.ca/mobile/warehouse-locations/abbotsford-bc-163.html" rel="noopener">Abbotsford</a> and <a href="https://www.costco.com/warehouse-locations/burnaby-bc-51.html" rel="noopener">Burnaby</a> warehouse pages<br>'
+             '• <strong>Vancouver Maritime Museum:</strong> closed (<a href="https://vanmaritime.com/visit/hours-and-tickets/" rel="noopener">hours</a>)<br>'
+             '• <strong>City halls:</strong> Vancouver, Richmond and Coquitlam are closed. Coquitlam\'s reopens January 4 at 8 a.m.<br>'
+             '• <strong>West Coast Express:</strong> no trains. Buses, SkyTrain and SeaBus run on a Sunday/holiday schedule, according to <a href="https://www.translink.ca/schedules-and-maps/service-changes" rel="noopener">TransLink</a>. '
+             'See the <a href="/news/translink-holiday-service-christmas-new-years-eve-2026/">last trains that night</a>'),
+            ('h', "Check these before you go"),
+            ('p',
+             '• <strong>Science World:</strong> its <a href="https://tickets.scienceworld.ca/DateSelection.aspx?item=1&amp;v=All" rel="noopener">ticket page</a> lists January 1, but we couldn\'t open its hours page. Same-day tickets are sold only in person<br>'
+             '• <strong>Oakridge Park, Tsawwassen Mills, CF Pacific Centre and CF Richmond Centre:</strong> we couldn\'t open their hours pages on December 29, so check before you drive<br>'
+             '• <strong>Grocery stores and pharmacies:</strong> hours differ from store to store, so call yours<br>'
+             '• <strong>Sick child?</strong> Holiday hours at clinics can differ. Start with our <a href="/news/sunday-urgent-care-hours-metro-vancouver/">urgent care guide</a> and call ahead'),
+            ('faq',
+             [("Are malls open on New Year's Day 2027 in Metro Vancouver?",
+               'Yes, on shorter hours. Metrotown is open 11 a.m. to 7 p.m., Coquitlam Centre and Willowbrook 11 a.m. to 6 p.m., and Park Royal 10 a.m. to 5 p.m.'),
+              ("Is the Vancouver Aquarium open on New Year's Day?",
+               'Yes, from 10 a.m. to 4 p.m. on January 1, 2027. Last entry is 90 minutes before closing.'),
+              ("Is Costco open on New Year's Day in B.C.?",
+               "No. Costco lists New Year's Day as closed."),
+              ("Which pools are open on New Year's Day in Surrey?",
+               'Guildford, Newton, Grandview Heights, South Surrey Indoor Pool and Surrey Sport and Leisure are open noon to 4 p.m.')]),
+            ('p',
+             'Next up: <a href="/news/back-to-school-january-2027-pro-d-days-spring-break-by-district/">when your kids go back to school, by district</a>.')],
+ 'sources': [('Vancouver Aquarium: Calendar and hours', 'https://www.vanaqua.org/visit/calendar/'),
+             ('City of Burnaby: Festive Village', 'https://www.burnaby.ca/recreation-and-arts/events/festive-village'),
+             ('City of Vancouver: VanDusen Festival of Lights', 'https://vancouver.ca/parks-recreation-culture/festival-of-lights.aspx'),
+             ('City of Vancouver: Winter holiday hours', 'https://vancouver.ca/parks-recreation-culture/holiday-hours-for-recreation-facilities.aspx'),
+             ('City of Surrey: Holiday hours at recreation facilities', 'https://surrey.ca/parks-recreation/recreation-facilities/holiday-hours-recreation-facilities'),
+             ('City of Surrey: New Year skating at Civic Plaza', 'https://www.surrey.ca/news-events/events/new-year-skating-civic-plaza'),
+             ('City of Richmond: Holiday hours', 'https://richmond.ca/parks-recreation/registration/notice.htm'),
+             ('City of Coquitlam: City facility holiday hours', 'https://www.coquitlam.ca/1224/City-Facility-Holiday-Hours'),
+             ('City of Burnaby: Edmonds Community Centre', 'https://www.burnaby.ca/recreation-and-arts/recreation-facilities/edmonds-community-centre'),
+             ('Metropolis at Metrotown: Hours', 'https://www.metropolisatmetrotown.com/visit/'),
+             ('Park Royal: Holiday hours', 'https://parkroyal.ca/holiday-hours/'),
+             ('Guildford Town Centre: Hours', 'https://www.guildfordtowncentre.com/visit/'),
+             ('Coquitlam Centre: Hours', 'https://coquitlamcentre.com/hours/'),
+             ('Willowbrook Shopping Centre: Hours', 'https://shopwillowbrook.com/visit/'),
+             ('Costco: Abbotsford warehouse', 'https://www.costco.ca/mobile/warehouse-locations/abbotsford-bc-163.html'),
+             ('Costco: Burnaby warehouse', 'https://www.costco.com/warehouse-locations/burnaby-bc-51.html'),
+             ('Vancouver Public Library: Hours and locations', 'https://www.vpl.ca/hours-locations'),
+             ('Vancouver Maritime Museum: Hours', 'https://vanmaritime.com/visit/hours-and-tickets/'),
+             ('TransLink: Holiday service', 'https://www.translink.ca/schedules-and-maps/service-changes')]})
