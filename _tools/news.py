@@ -3283,7 +3283,7 @@ NEWS.append({'slug': 'translink-holiday-service-christmas-new-years-eve-2026', '
               ['SeaBus from Lonsdale Quay', '11:00 p.m.', '1:00 a.m.', '1:00 a.m.']],
              'Last departures toward downtown by day. Source: TransLink SkyTrain and SeaBus schedules'),
             ('p',
-             'For New Year\'s Eve, TransLink has only published one return time: the last train from Lafarge Lake-Douglas to VCC-Clark, at 1:59 a.m. (1:58 in the release). The times for the other days come from '
+             'For New Year\'s Eve, <a href="https://buzzer.translink.ca/2026/12/how-to-ride-transit-free-on-new-years-eve" rel="noopener">TransLink\'s Buzzer blog</a> lists the last trains back: King George 1:39 a.m., Production Way 1:28 a.m., Lafarge Lake-Douglas to VCC-Clark 1:59 a.m., YVR-Airport 1:54 a.m. and Richmond-Brighouse 1:46 a.m. The times for the other days come from '
              'TransLink\'s regular <a href="https://www.translink.ca/schedules-and-maps/skytrain" rel="noopener">SkyTrain</a> and <a href="https://www.translink.ca/schedules-and-maps/seabus" rel="noopener">SeaBus</a> '
              'timetables for that type of day. TransLink calls its SkyTrain times estimates, so leave a train or two of cushion.'),
             ('h', 'Christmas Eve: Thursday, December 24'),
@@ -3835,7 +3835,11 @@ NEWS.append({'slug': 'new-years-eve-2026-kids-metro-vancouver-noon-countdowns',
  'image_alt': 'Gold fireworks bursting over a lit-up bridge in Vancouver at dusk',
  'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Fireworks_vancouver.jpg" rel="noopener">Thom Quine</a>, <a '
            'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (summer fireworks in Vancouver, 2005, not a New Year\'s Eve show)',
+ 'updated': '2026-12-31T11:24:00-07:00',
+ 'updated_label': 'December 31, 2026, 11:24 a.m.',
  'blocks': [('p',
+             '<strong>Update, December 31:</strong> Grouse Mountain now says its <a href="https://www.grousemountain.com/events/new-year-s-eve-at-grouse-mountain" rel="noopener">mountain admission and lift tickets for tonight are sold out</a>. Surrey\'s Family Disco <a href="https://purchase.surrey.ca/EventAvailability?EventId=28601" rel="noopener">shows as sold out online</a>, where sales were due to end December 28, with tickets at the door only if there is room. Here is <a href="/news/new-years-eve-tonight-grouse-sold-out-free-transit-last-skytrain-2026/">what is still free tonight</a>.'),
+            ('p',
              'Your toddler doesn\'t have to stay up until midnight to ring in 2027. On Thursday, December 31, there are at least <strong>13 early countdowns for kids</strong> across Metro Vancouver: '
              'noon parties at 10 Vancouver Public Library branches, a Noon Year\'s Eve Party in Burnaby, a noon ball drop at the Museum of North Vancouver, and an evening family disco in Surrey. '
              'Grouse Mountain also lists <strong>fireworks at 7 p.m.</strong>, five hours before its midnight show. We checked every one on the organizer\'s own page on December 27.'),
@@ -5052,3 +5056,122 @@ NEWS.append({'slug': 'things-to-do-in-vancouver-this-weekend-january-1-3-2027',
   ('Recycling Council of B.C.: tree chipping events', 'https://rcbc.ca/tree-chipping-events/'),
   ('TransLink: holiday service', 'https://www.translink.ca/holidayservice'),
  ]})
+
+# Dec 31, 2026 (newsroom): New Year's Eve follow-up, every fact read on its own page that morning. Links to the TransLink holiday page.
+NEWS.append({'slug': 'new-years-eve-tonight-grouse-sold-out-free-transit-last-skytrain-2026',
+ 'title': "Grouse Mountain is sold out for New Year's Eve. What's still free tonight",
+ 'summary': "Transit is free from 5 p.m. on Dec. 31, 2026, and Coquitlam's lights stay on until midnight. Last SkyTrains, free family outings and closed "
+            'streets.',
+ 'date': '2026-12-31',
+ 'date_label': 'December 31, 2026',
+ 'published': '2026-12-31T11:24:00-07:00',
+ 'read': '4 min read',
+ 'topic': 'Things to do',
+ 'ends': '2027-01-01',
+ 'top_story': True,
+ 'fact': ('5 p.m.', 'when buses, SkyTrain and SeaBus turn free tonight across Metro Vancouver, until 5 a.m.'),
+ 'deck': 'Online tickets for two family parties are gone. The rides, the lights and the rink are still on.',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/A_look_downtown_(759827996).jpg?width=1600',
+ 'image_size': (1600, 1067),
+ 'image_alt': 'A SeaBus with its windows lit crosses Burrard Inlet at dusk, with Canada Place and downtown Vancouver behind it',
+ 'credit': 'A SeaBus passes Canada Place at dusk, pictured in July 2007. Photo: <a '
+           'href="https://commons.wikimedia.org/wiki/File:A_look_downtown_(759827996).jpg" rel="noopener">Kenny Louie</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons',
+ 'answer': "<strong>Grouse Mountain has no New Year's Eve tickets left, and Surrey's family disco is sold out online.</strong> Buses, SkyTrain and SeaBus are "
+           "free from 5 p.m. tonight, and the free lights around Coquitlam's Lafarge Lake stay on until midnight.",
+ 'blocks': [('p',
+             "If your family's plan for tonight was the 7 p.m. fireworks on Grouse Mountain and you don't have tickets yet, you need a new plan. <a "
+             'href="https://www.grousemountain.com/events/new-year-s-eve-at-grouse-mountain" rel="noopener">Grouse says mountain admission and lift tickets '
+             'for December 31 are sold out</a>.'),
+            ('p',
+             "The City of Surrey's New Year's Eve Family Disco, with its early countdown for kids, <a "
+             'href="https://purchase.surrey.ca/EventAvailability?EventId=28601" rel="noopener">also shows as sold out online</a>, where sales were due to end on December 28. The '
+             'ticket page says tickets will be sold at the door only if there is room, by debit or credit card.'),
+            ('p', 'But buses and trains cost nothing after 5 p.m., and neither do several family outings. We checked each one on its own page this morning.'),
+            ('h', 'What is still free tonight'),
+            ('p',
+             '• <strong>Lights at Lafarge, Coquitlam:</strong> a 1.6-kilometre lit path around the lake, on from 4 p.m. and <a '
+             'href="https://www.coquitlam.ca/784/Lights-at-Lafarge" rel="noopener">open until midnight on New Year\'s Eve</a>, an hour later than usual. The '
+             'path is mostly paved and fine for strollers, near Lafarge Lake-Douglas SkyTrain station.<br>• <strong>Festive Village, Burnaby Village '
+             'Museum:</strong> <a href="https://www.burnabyvillagemuseum.ca/EN/main/what-s-on/festive-village.html" rel="noopener">free entry, 2 to 9 '
+             'p.m.</a>, with the last people let in at 8:30. Carousel rides are $2.86 plus tax. Staff may limit entry when it gets full.<br>• <strong>Robson '
+             'Square rink, downtown Vancouver:</strong> <a href="https://www.robsonsquare.com/" rel="noopener">open until 9 p.m.</a> Skating is <a '
+             'href="https://news.gov.bc.ca/releases/2026CITZ0011-001154" rel="noopener">free if you bring skates</a>, and rentals with a helmet are $5. Kids '
+             '12 and under must wear a helmet.<br>• <strong>Whistler Village:</strong> a parade at 7:30 p.m. and <a '
+             'href="https://www.whistler.ca/parks-recreation-culture/festivals-and-events/new-years-eve-in-whistler/" rel="noopener">fireworks at 9 p.m.</a> '
+             'There is no midnight show.'),
+            ('p',
+             "VanDusen's Festival of Lights in Vancouver is open too, 4 to 10 p.m., but it isn't free. <a "
+             'href="https://vancouver.ca/parks-recreation-culture/festival-of-lights.aspx" rel="noopener">Adults are $29 and children 5 to 12 are $12</a>, '
+             'plus tax and fees, and you have to book an entry time online.'),
+            ('h', 'Your ride is free from 5 p.m.'),
+            ('p',
+             'TransLink and ICBC are covering <a href="https://buzzer.translink.ca/2026/12/how-to-ride-transit-free-on-new-years-eve" rel="noopener">buses, '
+             "SkyTrain and SeaBus from 5 p.m. tonight to 5 a.m. tomorrow</a>. Don't tap: the gates stay open. If you tapped in before 5, tap out as usual. The "
+             '5:30 and 6:20 p.m. West Coast Express trains from Waterfront are free too.'),
+            ('p',
+             'SkyTrain and SeaBus don\'t run all night. These are <a href="https://buzzer.translink.ca/2026/12/how-to-ride-transit-free-on-new-years-eve" '
+             'rel="noopener">the last trips TransLink lists</a>, all after midnight:'),
+            ('p',
+             '• <strong>Waterfront to King George:</strong> 2:16 a.m.<br>• <strong>Waterfront to Lougheed:</strong> 2:12 a.m.<br>• <strong>Waterfront to '
+             'Production Way:</strong> 1:52 a.m.<br>• <strong>Waterfront to Richmond-Brighouse:</strong> 2:15 a.m.<br>• <strong>Waterfront to '
+             'YVR-Airport:</strong> 2:08 a.m.<br>• <strong>VCC-Clark to Lafarge Lake-Douglas:</strong> 2:24 a.m.<br>• <strong>SeaBus from Waterfront:</strong> '
+             '2:22 a.m.'),
+            ('p',
+             '<strong>Heading toward downtown, the last trains leave earlier:</strong><br>• <strong>From King George:</strong> 1:39 a.m.<br>• <strong>From '
+             'Production Way:</strong> 1:28 a.m.<br>• <strong>From Richmond-Brighouse:</strong> 1:46 a.m.<br>• <strong>From YVR-Airport:</strong> 1:54 a.m.<br>• <strong>From Lafarge Lake-Douglas to '
+             'VCC-Clark:</strong> 1:59 a.m.'),
+            ('p',
+             'Taking a stroller? Some stations have no elevator right now. Our <a '
+             'href="/news/translink-holiday-service-christmas-new-years-eve-2026/#with-a-stroller-stations-with-no-elevator-right-now">TransLink holiday '
+             'page</a> lists the ones that were out on December 23. Check TransLink\'s alerts or the Transit app before you leave.'),
+            ('h', 'Outside Metro Vancouver'),
+            ('p',
+             'BC Transit has <a href="https://www.bctransit.com/new-years-eve-service-on-bc-transit-across-the-province-2026-12-24/" rel="noopener">free New '
+             "Year's Eve service in 13 areas</a>. Start times differ:"),
+            ('p',
+             '• <strong>Abbotsford and Mission:</strong> <a href="https://www.bctransit.com/wp-content/uploads/2026/12/14601-2_CFV_NYE_TT-poster_logo-v3b.pdf" '
+             'rel="noopener">after 6 p.m.</a>, with service until 3 a.m.<br>• <strong>Whistler:</strong> all day<br>• <strong>Squamish:</strong> after 8 '
+             'p.m.<br>• <strong>Victoria:</strong> after 6 p.m.<br>• <strong>Nanaimo and Kamloops:</strong> from 6 p.m.<br>• <strong>Prince George:</strong> '
+             'from 7 p.m.<br>• <strong>Penticton:</strong> a free shuttle from 7 p.m.'),
+            ('p',
+             "Kitimat, Port Alberni, Prince Rupert, Revelstoke and Smithers have free rides too. Kelowna and Chilliwack are not on BC Transit's list, so check "
+             'your local schedule there.'),
+            ('h', 'Streets to avoid'),
+            ('p',
+             "Parking near English Bay is already limited for tomorrow's Polar Bear Swim. <a "
+             'href="https://vancouver.ca/parks-recreation-culture/polar-bear-swim.aspx" rel="noopener">The City of Vancouver\'s restrictions</a> began at 7 '
+             'a.m. today and last until 11 p.m. on January 1, on parts of Burnaby, Bidwell, Davie and Denman streets.'),
+            ('p',
+             'The streets themselves close tomorrow, from 11 a.m. to 5 p.m.: Beach Avenue and Pacific Street from Morton Avenue to Jervis Street, and the '
+             'blocks of Denman, Bidwell and Burnaby nearest the beach. We found no city notice of street closures for tonight, but police can close a road at '
+             'any time.'),
+            ('p',
+             'Tomorrow, regular fares return at 5 a.m. and transit moves to a holiday schedule. Here is <a '
+             'href="/news/whats-open-new-years-day-2027-metro-vancouver-malls-pools/">what\'s open on New Year\'s Day</a> and <a '
+             'href="/news/polar-bear-swim-2027-vancouver-english-bay-deep-cove-delta-kids/">how to do the Polar Bear Swim with kids</a>.'),
+            ('faq',
+             [("Are there still tickets for Grouse Mountain on New Year's Eve 2026?",
+               'No. Grouse Mountain says mountain admission and ski and ride lift tickets are sold out for December 31, 2026. It tells people who already have '
+               'tickets or passes to arrive early, because there is a capacity limit and getting in is not guaranteed.'),
+              ("Is SkyTrain free on New Year's Eve 2026?",
+               'Yes. Buses, SkyTrain and SeaBus are free from 5 p.m. on December 31, 2026, to 5 a.m. on January 1, 2027. SkyTrain and SeaBus stop a little '
+               'after 2 a.m., and NightBus carries on after that.'),
+              ("What time is the last SkyTrain on New Year's Eve?",
+               'From Waterfront, the last train to King George leaves at 2:16 a.m., to Richmond-Brighouse at 2:15 a.m. and to Lougheed at 2:12 a.m.'),
+              ('Where can families see fireworks tonight?',
+               "Whistler has a free show at 9 p.m. Grouse Mountain's shows are at 7 p.m. and midnight, for people who already have a ticket or pass.")])],
+ 'sources': [("Grouse Mountain: New Year's Eve at The Peak", 'https://www.grousemountain.com/events/new-year-s-eve-at-grouse-mountain'),
+             ('City of Surrey ticket page: NYE Family Disco', 'https://purchase.surrey.ca/EventAvailability?EventId=28601'),
+             ('City of Coquitlam: Lights at Lafarge', 'https://www.coquitlam.ca/784/Lights-at-Lafarge'),
+             ('Burnaby Village Museum: Festive Village', 'https://www.burnabyvillagemuseum.ca/EN/main/what-s-on/festive-village.html'),
+             ('Robson Square Ice Rink: hours and rentals', 'https://www.robsonsquare.com/'),
+             ('Government of B.C., November 30, 2026: Robson Square ice rink opens for the season', 'https://news.gov.bc.ca/releases/2026CITZ0011-001154'),
+             ('City of Vancouver: VanDusen Festival of Lights', 'https://vancouver.ca/parks-recreation-culture/festival-of-lights.aspx'),
+             ("Resort Municipality of Whistler: New Year's Eve in Whistler",
+              'https://www.whistler.ca/parks-recreation-culture/festivals-and-events/new-years-eve-in-whistler/'),
+             ("TransLink's Buzzer blog: how to ride transit free on New Year's Eve",
+              'https://buzzer.translink.ca/2026/12/how-to-ride-transit-free-on-new-years-eve'),
+             ("BC Transit, December 24, 2026: New Year's Eve service across the province",
+              'https://www.bctransit.com/new-years-eve-service-on-bc-transit-across-the-province-2026-12-24/'),
+             ('City of Vancouver: Polar Bear Swim, parking and road closures', 'https://vancouver.ca/parks-recreation-culture/polar-bear-swim.aspx')]})
