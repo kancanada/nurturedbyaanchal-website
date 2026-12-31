@@ -5067,7 +5067,7 @@ NEWS.append({'slug': 'new-years-eve-tonight-grouse-sold-out-free-transit-last-sk
  'published': '2026-12-31T11:24:00-07:00',
  'read': '4 min read',
  'topic': 'Things to do',
- 'ends': '2027-01-01',
+ 'ends': '2026-12-31',
  'top_story': True,
  'fact': ('5 p.m.', 'when buses, SkyTrain and SeaBus turn free tonight across Metro Vancouver, until 5 a.m.'),
  'deck': 'Online tickets for two family parties are gone. The rides, the lights and the rink are still on.',
@@ -5175,3 +5175,129 @@ NEWS.append({'slug': 'new-years-eve-tonight-grouse-sold-out-free-transit-last-sk
              ("BC Transit, December 24, 2026: New Year's Eve service across the province",
               'https://www.bctransit.com/new-years-eve-service-on-bc-transit-across-the-province-2026-12-24/'),
              ('City of Vancouver: Polar Bear Swim, parking and road closures', 'https://vancouver.ca/parks-recreation-culture/polar-bear-swim.aspx')]})
+
+
+NEWS.append({'slug': 'bc-letter-grades-coming-back-grades-4-to-9-when',
+ 'title': "B.C. is bringing back letter grades, but hasn't told parents when",
+ 'summary': "Letter grades are coming back for Grades 4 to 9 in B.C., with no date yet. What your child's report card uses until then, and what parents said "
+            'in 2021.',
+ 'date': '2026-12-31',
+ 'date_label': 'December 31, 2026',
+ 'read': '4 min read',
+ 'published': '2026-12-31T11:32:00-07:00',
+ 'topic': 'Schools and child care',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Today%27s_a_work_day.jpg?width=1600',
+ 'image_size': (1600, 1200),
+ 'image_alt': 'An empty school classroom with rows of wooden tables, plastic chairs and purple baskets of crayons, facing a whiteboard',
+ 'credit': 'A school classroom, pictured in 2018. This is a file photo, not taken for this story. Photo: <a '
+           'href="https://commons.wikimedia.org/wiki/File:Today%27s_a_work_day.jpg" rel="noopener">Mercedes Steph</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'fact': ('60%', "of parents who answered the ministry's 2021 survey had low satisfaction with the scale that replaced letter grades"),
+ 'deck': 'The new government has ordered the change for Grades 4 to 9. The last one brought in the current system after its own survey found low satisfaction '
+         'among most parents who answered.',
+ 'blocks': [('p', "Letter grades are coming back to B.C. report cards for Grades 4 to 9, but the government hasn't said when."),
+            ('p',
+             'The order is one line in <a '
+             'href="https://www2.gov.bc.ca/assets/gov/government/ministries-organizations/premier-cabinet-mlas/minister-letter/mandate_letter_lynne_block.pdf" '
+             'rel="noopener">a letter from Premier Lorne Doerkson</a> to Education and Child Care Minister Lynne Block, dated November 24: “Restore letter '
+             "grades for Grades 4–9 and supervised provincial examinations.” The letter gives no start date. It doesn't mention kindergarten to Grade 3. (We "
+             'went through <a href="/news/bc-child-care-mandate-letter-10-a-day-plan-2026/">what it says about child care</a> earlier.)'),
+            ('p',
+             'So for now, nothing has changed on paper. <a '
+             'href="https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/legislation-policy/public-schools/student-reporting" '
+             'rel="noopener">The province’s reporting policy</a> still tells schools to describe how children in kindergarten to Grade 9 are doing with four '
+             'words: emerging, developing, proficient and extending. Letters and percentages start in Grade 10.'),
+            ('p',
+             'A switch in the middle of this school year looks unlikely. The Vancouver Sun <a '
+             'href="https://ca.news.yahoo.com/b-c-conservative-education-plan-130053244.html" rel="noopener">reported in November</a> that letter grades '
+             "likely wouldn't return until at least September 2027, to line up with a new school year and leave time to consult."),
+            ('h', 'What parents said the first time'),
+            ('p',
+             'The four-word scale was tested in some districts from 2016. Before making it the rule everywhere, the NDP government of the day <a '
+             'href="https://engage.gov.bc.ca/govtogetherbc/engagement/reporting-on-student-learning-in-the-classroom/" rel="noopener">asked the public about '
+             'it</a> in the fall of 2021. Parents, teachers, students and anyone else interested could fill in the survey online. About 4,500 people did, most of them teachers.'),
+            ('p',
+             'Of those, 1,212 parents and caregivers rated the plan to require the scale up to Grade 9. <a '
+             'href="https://engage.gov.bc.ca/app/uploads/sites/121/2021/12/K-12-Student-Reporting-What-We-Heard-Report.pdf" rel="noopener">In the published '
+             'results</a>, 60% were “not at all” or only “slightly” satisfied. Another 23% were very or extremely satisfied, and the rest were neutral.'),
+            ('p',
+             'Teachers were less negative, but <a '
+             'href="https://engage.gov.bc.ca/app/uploads/sites/121/2021/12/K-12-Student-Reporting-What-We-Heard-Report.pdf" rel="noopener">52% of them</a> '
+             'landed in the same low group. Only 101 students rated it, and 83% of them were in the low group. '
+             'School administrators were the exception: 60% were very or extremely satisfied.'),
+            ('p',
+             "This was an open survey, not a poll, so it can't tell us what all B.C. parents thought. It does show what the ministry had in hand when it "
+             'decided.'),
+            ('p',
+             'The ministry <a href="https://engage.gov.bc.ca/govtogetherbc/engagement/reporting-on-student-learning-in-the-classroom/" '
+             'rel="noopener">postponed the policy</a> after reading the feedback and said it would be refined. The scale stayed. In June 2023, the NDP '
+             'government <a href="https://news.gov.bc.ca/releases/2023ECC0051-000985" rel="noopener">announced</a> that every district would use it that '
+             'fall.'),
+            ('h', 'The case for each side'),
+            ('p',
+             'Some parents liked the new report cards. “The emerging to extending scale, supplemented with teachers’ comments, provides a bigger picture than '
+             'a simple letter would,” Gagan Atwal, the mother of a Grade 8 student in Surrey, said in <a '
+             'href="https://news.gov.bc.ca/releases/2023ECC0051-000985" rel="noopener">the 2023 announcement</a>.'),
+            ('p',
+             'Others found it hard to read. Anne Whitmore, president of the Surrey district parents advisory council, <a '
+             'href="https://ca.news.yahoo.com/b-c-conservative-education-plan-130053244.html" rel="noopener">told the Sun</a> in November that the scale is '
+             "“really inconsistent from year to year in how it's being interpreted” and that “proficient” is “a very wide band.”"),
+            ('p',
+             'The week the BC Conservatives took office in November, a spokesperson for the party <a '
+             'href="https://ca.news.yahoo.com/b-c-conservative-education-plan-130053244.html" rel="noopener">told the paper</a> that letter grades “are an '
+             'important tool that help parents better understand how their children are progressing in the classroom.”'),
+            ('p',
+             'Some teachers say the letters miss the real problem. “A letter grade doesn’t provide additional support to a struggling reader,” Amrit Sanghe of '
+             'the Surrey Teachers’ Association <a href="https://globalnews.ca/news/12172534/bc-education-mandate-gaps-teaching-professionals-say/" '
+             'rel="noopener">said on November 30</a>. In a statement, Block said that, as a former teacher, she is committed to dealing with concerns about '
+             'crowded schools and support staff.'),
+            ('p',
+             'Letters may not mean losing the comments. Jason Ellis, an education professor at the University of British Columbia, <a '
+             'href="https://ca.news.yahoo.com/b-c-conservative-education-plan-130053244.html" rel="noopener">told the Sun</a> that people who favour '
+             'letters say a letter can carry the same information, and that it will usually come with written comments now, “so you get both.”'),
+            ('h', 'How to read the next report card'),
+            ('p',
+             'The ministry’s <a '
+             'href="https://www2.gov.bc.ca/assets/gov/education/administration/kindergarten-to-grade-12/english-communicating-student-learning-information-for-parents-and-caregivers-package.pdf" '
+             'rel="noopener">booklet for parents</a> explains the four words. Emerging means your child is beginning to understand something, and may need '
+             'more support. Developing means they understand some things and still have others to work on. The booklet says neither one means your child is '
+             'unsuccessful.'),
+            ('p',
+             'Proficient is the goal for every student. It means your child fully understands what they were supposed to learn. Extending means they can use '
+             "it in new and different ways, and the ministry says it isn't the goal for all students in every subject. So a report card full of “proficient” "
+             'means your child is where the ministry wants them to be.'),
+            ('p',
+             'Families should get five updates a year, and at least three of them in writing. If a word on one puzzles you, ask the teacher what your child '
+             'can do now and what comes next.'),
+            ('p',
+             'If you\'d rather ask in person, here is <a href="/news/back-to-school-january-2027-pro-d-days-spring-break-by-district/">when each district goes '
+             'back in January</a>.'),
+            ('h', 'What we still don’t know'),
+            ('p',
+             "The government hasn't said what each letter will stand for, whether percentages will come with them, or whether the four words will disappear "
+             "from Grades 4 to 9 or sit beside the letters. We found no answer in the premier's letter, <a href=\"https://news.gov.bc.ca/releases/2026ECC0026-001177\" rel=\"noopener\">the minister's December 10 letter to school boards</a>, the reporting policy or the ministry's news releases "
+             'up to today.'),
+            ('p',
+             "Until there is one, the ministry's booklet for parents still has a chapter called <a "
+             'href="https://www2.gov.bc.ca/assets/gov/education/administration/kindergarten-to-grade-12/english-communicating-student-learning-information-for-parents-and-caregivers-package.pdf" '
+             'rel="noopener">“Why is my child not getting letter grades?”</a>'),
+            ('p',
+             "<em>How we did this: we read the premier's letter to the minister, the reporting policy, the 2021 survey report and the 2023 announcement, all public records, "
+             'on December 31, 2026. We did not ask the government for comment. The interviews were done by the news outlets we link to. Seen a mistake? <a '
+             'href="/contact/">Tell us</a>.</em>')],
+ 'sources': [('Government of B.C., November 24, 2026: letter to the Minister of Education and Child Care (PDF)',
+              'https://www2.gov.bc.ca/assets/gov/government/ministries-organizations/premier-cabinet-mlas/minister-letter/mandate_letter_lynne_block.pdf'),
+             ('Government of B.C.: K-12 Student Reporting Policy',
+              'https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/legislation-policy/public-schools/student-reporting'),
+             ('Government of B.C.: Reporting on Student Learning in the Classroom, 2021 survey page',
+              'https://engage.gov.bc.ca/govtogetherbc/engagement/reporting-on-student-learning-in-the-classroom/'),
+             ('Government of B.C., December 2021: What We Heard Report, K-12 Student Progress Reporting (PDF)',
+              'https://engage.gov.bc.ca/app/uploads/sites/121/2021/12/K-12-Student-Reporting-What-We-Heard-Report.pdf'),
+             ('Government of B.C., June 23, 2023: Progress reporting reaches remaining school districts', 'https://news.gov.bc.ca/releases/2023ECC0051-000985'),
+             ('Government of B.C.: Communicating Student Learning, information for parents and caregivers (PDF)',
+              'https://www2.gov.bc.ca/assets/gov/education/administration/kindergarten-to-grade-12/english-communicating-student-learning-information-for-parents-and-caregivers-package.pdf'),
+             ("Government of B.C., December 10, 2026: minister's statement and letter to school boards", 'https://news.gov.bc.ca/releases/2026ECC0026-001177'),
+             ('Vancouver Sun via Yahoo News, November 19, 2026: B.C. Conservative education plan faces mixed review',
+              'https://ca.news.yahoo.com/b-c-conservative-education-plan-130053244.html'),
+             ('Global News, November 30, 2026: There are gaps in B.C.’s new education mandate, teaching professionals say',
+              'https://globalnews.ca/news/12172534/bc-education-mandate-gaps-teaching-professionals-say/')]})
