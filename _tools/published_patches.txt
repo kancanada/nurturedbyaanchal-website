@@ -47,3 +47,5 @@ Content Bot - Held work 2026-12-30-recipe.patch
 Newsroom 2026-12-30-pm
 Newsroom 2026-12-30-celebrity
 Content Bot - Held work 2026-12-31.patch
+Newsroom 2026-12-31-weekend
+Content Bot - Held work 2026-12-31-weekend.patch

@@ -4477,7 +4477,7 @@ NEWS.append({'slug': 'whats-open-new-years-day-2027-metro-vancouver-malls-pools'
              'See the <a href="/news/translink-holiday-service-christmas-new-years-eve-2026/">last trains that night</a>'),
             ('h', "Check these before you go"),
             ('p',
-             '• <strong>Science World:</strong> its <a href="https://tickets.scienceworld.ca/DateSelection.aspx?item=1&amp;v=All" rel="noopener">ticket page</a> lists January 1, but we couldn\'t open its hours page. Same-day tickets are sold only in person<br>'
+             '• <strong>Science World:</strong> its <a href="https://tickets.scienceworld.ca/DateSelection.aspx?item=1&amp;v=All" rel="noopener">ticket page</a> lists January 1, and its <a href="https://www.scienceworld.ca/visit-us/hours/" rel="noopener">hours page</a> says noon to 5 p.m. Same-day tickets are sold only in person<br>'
              '• <strong>Oakridge Park, Tsawwassen Mills, CF Pacific Centre and CF Richmond Centre:</strong> we couldn\'t open their hours pages on December 29, so check before you drive<br>'
              '• <strong>Grocery stores and pharmacies:</strong> hours differ from store to store, so call yours<br>'
              '• <strong>Sick child?</strong> Holiday hours at clinics can differ. Start with our <a href="/news/sunday-urgent-care-hours-metro-vancouver/">urgent care guide</a> and call ahead'),
@@ -5019,3 +5019,36 @@ NEWS.append({'slug': 'miniso-hamster-plush-toy-recall-canada-choking',
  ('Health Canada: Consumer product incident report form', 'https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident.html'),
  ('B.C. Drug and Poison Information Centre', 'https://dpic.org/'),
 ]})
+
+NEWS.append({'slug': 'things-to-do-in-vancouver-this-weekend-january-1-3-2027',
+ 'title': 'Things to do in Vancouver this weekend: VanDusen lights end Sunday',
+ 'summary': 'Polar Bear Swims on Jan. 1, the last nights of VanDusen and Burnaby\'s Festive Village, free skating and Science World robots, with hours and prices.',
+ 'date': '2026-12-31',
+ 'date_label': 'December 31, 2026',
+ 'published': '2026-12-31T11:08:00-07:00',
+ 'read': '5 min read',
+ 'topic': 'Things to do',
+ 'ends': '2027-01-03',
+ 'layout': 'guide', 'guide': 'guide_weekend_20270101',
+ 'blocks': [('faq', [("What is open on New Year's Day in Vancouver for families?", 'The Polar Bear Swim at English Bay (11:30 a.m. to 4 p.m.), Burnaby Village Museum\'s Festive Village (2 to 9 p.m.), VanDusen Festival of Lights (4 to 10 p.m.), Science World (noon to 5 p.m.) and the skating rinks at Robson Square (9 a.m. to 9 p.m.) and Surrey Civic Plaza (1 to 4 p.m.) are all open on January 1. Our <a href="/news/whats-open-new-years-day-2027-metro-vancouver-malls-pools/">New Year\'s Day hours list</a> has pools, malls and what is closed.'), ('When does VanDusen Festival of Lights end?', 'Sunday, January 3, 2027, according to the <a href="https://vancouver.ca/parks-recreation-culture/festival-of-lights.aspx" rel="noopener">City of Vancouver</a>. It is open 4 to 10 p.m., with last entry at 9 p.m.'), ('What free things can I do in Vancouver this weekend with kids?', 'Watching or joining the Polar Bear Swim, Festive Village at Burnaby Village Museum, Lights at Lafarge, and skating at Robson Square (with your own skates) and Surrey Civic Plaza are all free. Kids First at The Polygon Gallery is by donation.'), ('Can kids do the Polar Bear Swim in Vancouver?', 'Yes. The City of Vancouver says children must be with an adult, and it gives no minimum age. Our <a href="/news/polar-bear-swim-2027-vancouver-english-bay-deep-cove-delta-kids/">Polar Bear Swim story</a> has the safety rules.'), ('Where can I take a toddler if it rains this weekend?', 'Science World is indoors, and under-3s are free. For running-around time, <a href="/news/obounce-indoor-playground-park-royal-west-vancouver/">O\'Bounce at Park Royal</a> and <a href="/blog/hana-baby-adventure-world-new-westminster-screen-free-play/">Hana Baby Adventure World</a> in New Westminster are indoor play spaces; check their holiday hours first.')])],
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Festival_of_Lights_(16076424882).jpg?width=1600',
+ 'image_alt': 'White light globes on a lawn in front of beds of coloured lights at VanDusen Botanical Garden at night',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Festival_of_Lights_(16076424882).jpg" rel="noopener">Mike from Vancouver</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener license">CC BY-SA 2.0</a>, via Wikimedia Commons',
+ 'sources': [
+  ('Polar Bear Swim (our story, from the City of Vancouver and Deep Cove Kayak)', 'https://nurturedbyaanchal.com/news/polar-bear-swim-2027-vancouver-english-bay-deep-cove-delta-kids/'),
+  ('Skating at Surrey Civic Plaza', 'https://www.surrey.ca/plazaskating'),
+  ('Robson Square ice rink', 'https://www.robsonsquare.com/'),
+  ('Government of B.C., November 30, 2026: Robson Square ice rink notice', 'https://news.gov.bc.ca/releases/2026CITZ0011-001154'),
+  ('VanDusen Festival of Lights', 'https://vancouver.ca/parks-recreation-culture/festival-of-lights.aspx'),
+  ('Festive Village, Burnaby Village Museum', 'https://www.burnabyvillagemuseum.ca/EN/main/what-s-on/festive-village.html'),
+  ('Canyon Lights, Capilano Suspension Bridge', 'https://www.capbridge.com/explore/canyon-lights/'),
+  ('Capilano Suspension Bridge Park: know before you go', 'https://www.capbridge.com/faq/'),
+  ('Lights at Lafarge', 'https://www.coquitlam.ca/lights'),
+  ('The Robot Zoo, Science World', 'https://www.scienceworld.ca/exhibition/robot-zoo/'),
+  ('Science World: hours', 'https://www.scienceworld.ca/visit-us/hours/'),
+  ('Science World: plan your visit and prices', 'https://www.scienceworld.ca/your-visit/'),
+  ('Kids First, The Polygon Gallery', 'https://thepolygon.ca/event/kids-first/'),
+  ('Christmas tree chipping (our story, from city pages and the Recycling Council of B.C.)', 'https://nurturedbyaanchal.com/news/christmas-tree-recycling-2027-metro-vancouver-chipping-pickup-dates/'),
+  ('Recycling Council of B.C.: tree chipping events', 'https://rcbc.ca/tree-chipping-events/'),
+  ('TransLink: holiday service', 'https://www.translink.ca/holidayservice'),
+ ]})
