@@ -1,7 +1,23 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "note": "One row per recall covered in our stories. Add a row the day a recall story is published. link = our story, with #anchor when the story covers several recalls (anchor = the h2 heading, lower case, words joined by -).",
  "rows": [
+  {
+   "date": "2026-12-30",
+   "product": "10 inch Hamster Plush Toy (grey, cream, pink)",
+   "brand": "Miniso",
+   "reason": "Hard plastic eyes can come off: choking hazard",
+   "category": "Toys",
+   "link": "/news/miniso-hamster-plush-toy-recall-canada-choking/"
+  },
+  {
+   "date": "2026-12-30",
+   "product": "Brake Fluid DOT-4 and Brake & Parts Cleaner",
+   "brand": "AutoShack",
+   "reason": "Missing hazard labels; cleaner lacks child-resistant packaging",
+   "category": "Household chemicals",
+   "link": "/news/miniso-hamster-plush-toy-recall-canada-choking/#also-recalled-autoshack-brake-cleaner-without-a-child-resist"
+  },
   {
    "date": "2026-12-29",
    "product": "Dairy Milk Oreo treat-size bars, also in Favourites boxes (14 to 120 count)",
