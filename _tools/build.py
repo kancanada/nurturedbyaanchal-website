@@ -22,7 +22,7 @@ PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jp
 # When set, the AdSense script goes on news and school ranking pages, and ads.txt is written.
 ADSENSE = "ca-pub-9184005560609133"
 
-# Dec 22, 2026 (Anuj): the finder tools sit under one "Find" dropdown in the header. The footer groups are FOOT below.
+# The finder tools: the "B.C. directories" list in the top menu (names there come from MENU below), the "Find" column in the footer and the row on the home page.
 # To add a tool, add one line here: (name, address, one-line description, icon). Icons: school, calendar, home, doctor.
 FIND = [
     ("School rankings", "/schools/", "Every B.C. school, rated in plain words", "school"),
@@ -30,7 +30,19 @@ FIND = [
     ("Daycares", "/childcare/", "Licensed daycares and $10 a day spots, on a map", "home"),
     ("Doctors and clinics", "/doctors/", "Walk-in clinics, and how to get a family doctor", "doctor"),   # Claude, Dec 22, 2026
 ]
-NAV = [("News", "/"), ("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About", "/about/"), ("Work with me", "/work-with-me/")]   # "Find" comes first; Brands and Contact in the footer
+# The top menu, Anuj's own structure (Jan 1, 2027): News, Entertainment, Things to do, For moms, B.C. directories.
+# (name, address) is a plain link; (name, [(name, address), ...]) opens a list. Every address must be a real page with something on it.
+# "Work with me", Brands and Contact are in the footer and on /about/. Which item lights up on a page: _menu_here().
+NAV = [
+    ("News", [("All news", "/"), ("Recalls", "/news/recalls/"), ("Money and benefits", "/news/money-and-benefits/"),
+              ("Schools and child care", "/news/schools-and-child-care/"), ("Health and safety", "/news/health-and-safety/"),
+              ("Work and leave", "/news/work-and-leave/")]),
+    ("Entertainment", "/news/entertainment/"),
+    ("Things to do", "/news/things-to-do/"),
+    ("For moms", [("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About me", "/about/")]),
+    ("B.C. directories", [("Schools", "/schools/"), ("Kindergarten", "/schools/kindergarten-registration/"),
+                          ("Daycares", "/childcare/"), ("Walk-in clinics", "/doctors/", "On a map, and how to get a family doctor")]),   # these show the icon and line from FIND, or their own line
+]
 
 try:
     from content import RECIPES, POSTS, SHOP
@@ -159,41 +171,78 @@ _FIND_ICONS = {
     "doctor": '<path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/>',
 }
 
-# Opens the "Find" dropdown by tap or click, closes it with Escape, a tap outside or tabbing away.
-# Phones (menu open): the list starts open and "Find" folds it. Without JavaScript, hover and keyboard focus still open it.
-_NAV_JS = """<script>(function(){var d=document.documentElement;d.classList.add('js');var w=document.querySelector('.nav-drop');if(!w)return;var b=w.querySelector('.nav-drop-btn'),mq=window.matchMedia('(max-width:900px)');function set(o){b.setAttribute('aria-expanded',o?'true':'false')}function fit(){set(mq.matches)}fit();if(mq.addEventListener)mq.addEventListener('change',fit);b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});w.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mq.matches&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});w.addEventListener('focusout',function(e){if(!mq.matches&&!w.contains(e.relatedTarget))set(false)});document.addEventListener('click',function(e){if(!mq.matches&&!w.contains(e.target))set(false)})})();</script>"""
+# The lists in the top menu. Computers: point, click or press Enter; one list open at a time; Escape, a click outside or tabbing away closes it.
+# Phones (menu open): tap a name to open or fold its list; the list for the section you're in starts open. Without JavaScript, keyboard focus opens them.
+_NAV_JS = """<script>(function(){var d=document.documentElement;d.classList.add('js');var W=[].slice.call(document.querySelectorAll('.nav-drop'));if(!W.length)return;var mq=window.matchMedia('(max-width:900px)');
+function btn(w){return w.querySelector('.nav-drop-btn')}function set(w,o){btn(w).setAttribute('aria-expanded',o?'true':'false')}function open(w){return btn(w).getAttribute('aria-expanded')==='true'}
+function shut(x){W.forEach(function(w){if(w!==x)set(w,false)})}
+function fit(){W.forEach(function(w){set(w,mq.matches&&w.classList.contains('is-here'))})}fit();if(mq.addEventListener)mq.addEventListener('change',fit);
+W.forEach(function(w){var hov=false;
+btn(w).addEventListener('click',function(){if(mq.matches)return set(w,!open(w));if(hov){hov=false;return set(w,true)}var o=!open(w);shut(w);set(w,o)});
+w.addEventListener('pointerenter',function(e){if(mq.matches||e.pointerType!=='mouse')return;shut(w);hov=!open(w);set(w,true)});
+w.addEventListener('pointerleave',function(e){if(mq.matches||e.pointerType!=='mouse')return;hov=false;set(w,false)});
+w.addEventListener('focusout',function(e){if(!mq.matches&&e.relatedTarget&&!w.contains(e.relatedTarget))set(w,false)})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(mq.matches){var t=document.querySelector('.nav-toggle');if(document.body.classList.contains('nav-open')){t.click();t.focus()}return}
+W.forEach(function(w){if(open(w)){var f=w.contains(document.activeElement);set(w,false);if(f)btn(w).focus()}})});
+document.addEventListener('click',function(e){if(!mq.matches&&!W.some(function(w){return w.contains(e.target)}))shut()})})();</script>"""
 
 
-def _find_current(path):
-    best = ""
-    for _, h, _, _ in FIND:
-        if path == h or (h != "/" and path.startswith(h)):
-            best = h if len(h) > len(best) else best
+def _menu_here(path):
+    """(menu name, address of the item to light up or None) for a page's real address; (None, None) for pages outside the menu."""
+    path = "/" + path.strip("/") + "/" if path.strip("/") else "/"
+    if path.startswith("/news/"):
+        slug = path.split("/")[2]
+        by_topic = {"Entertainment": "/news/entertainment/", "Things to do": "/news/things-to-do/", "Recalls": "/news/recalls/",
+                    "Money and benefits": "/news/money-and-benefits/", "Schools and child care": "/news/schools-and-child-care/",
+                    "Health and safety": "/news/health-and-safety/", "Work and leave": "/news/work-and-leave/"}
+        story = next((n for n in globals().get("NEWS_ITEMS", []) if n["slug"] == slug), None)
+        h = by_topic.get(news_topic(story)) if story else "/news/things-to-do/" if slug.startswith("this-weekend") else f"/news/{slug}/"
+        for name, to in NAV:
+            if to == h or (isinstance(to, list) and h in [x[1] for x in to]):
+                return name, h
+        return "News", "/" if slug == "page" else None
+    best = (None, None)
+    for name, to in NAV:
+        for h in ([x[1] for x in to] if isinstance(to, list) else [to]):
+            if path == h or (h != "/" and path.startswith(h) and len(h) > len(best[1] or "")):
+                best = (name, h)
     return best
 
 
+def _menu(path):
+    here, item = _menu_here(path)
+    path = "/" + path.strip("/") + "/" if path.strip("/") else "/"
+    cur = lambda h: "" if h != item else ' aria-current="page"' if h == path else ' aria-current="true"'
+    tools = {h: (d, i) for _, h, d, i in FIND}
+    out = []
+    for name, to in NAV:
+        if not isinstance(to, list):
+            out.append(f'<a class="nav-top" href="{to}"{cur(to)}>{name}</a>')
+            continue
+        key = "nav-" + re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
+        rows = []
+        for t, h, *own in to:
+            if h in tools:
+                d, i = tools[h]
+                rows.append(f'<a href="{h}"{cur(h)}><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">{_FIND_ICONS.get(i, "")}</svg>'
+                            f'<span><strong>{t}</strong><small>{own[0] if own else d}</small></span></a>')
+            else:
+                rows.append(f'<a href="{h}"{cur(h)}>{t}</a>')
+        wide = " nav-wide" if any(x[1] in tools for x in to) else ""
+        out.append(f'<div class="nav-drop{wide}{" is-here" if name == here else ""}">\n'
+                   f'        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="{key}">{name}<span class="nav-caret" aria-hidden="true"></span></button>\n'
+                   f'        <div class="nav-drop-menu" id="{key}">\n        ' + "\n        ".join(rows) + "\n        </div>\n      </div>")
+    return "\n      ".join(out)
+
+
 def header(path):
-    def cur(h):
-        on = path == "/" or path.startswith("/news/") if h == "/" else path.startswith(h)   # News is the home page; its stories live under /news/
-        return ' aria-current="page"' if on else ""
-    here = _find_current(path)
-    cur_attr = ' aria-current="page"'
-    items = "\n        ".join(
-        f'<a href="{h}"{cur_attr if h == here else ""}><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">{_FIND_ICONS.get(i, "")}</svg>'
-        f'<span><strong>{t}</strong><small>{d}</small></span></a>' for t, h, d, i in FIND)
-    links = "\n      ".join(f'<a href="{h}"{cur(h)}>{t}</a>' for t, h in NAV)
+    """The page top. write() puts the menu in, lit up for the page's real address."""
     return f"""<header class="site-header">
   <div class="wrap">
     <a class="mark" href="/">Nurtured by Aanchal</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);document.body.classList.toggle('nav-open',!o)"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <div class="nav-drop{' is-here' if here else ''}">
-        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-find">Find<span class="nav-caret" aria-hidden="true"></span></button>
-        <div class="nav-drop-menu" id="nav-find">
-        {items}
-        </div>
-      </div>
-      {links}
+      <!--menu-->
       <a class="btn" href="{IG}" target="_blank" rel="noopener">Follow me</a>
     </nav>
   </div>
@@ -223,10 +272,10 @@ FOOT = [
     [("Things to do", [("This weekend", "/news/this-weekend-vancouver-kids/"), ("Outdoors", "/news/outdoor-activities-for-kids-vancouver/"),
                        ("All things to do", "/news/things-to-do/")]),
      ("Entertainment", [("Celebrity parents", "/news/entertainment/")])],
-    [("For moms", [("Recipes", "/recipes/"), ("Dinner plan", "/recipes/meal-plan/"), ("Blog", "/blog/"),
+    [("For moms", [("Recipes", "/recipes/"), ("Blog", "/blog/"),
                    ("Newsletter", "/newsletter/"), ("Brands I love", "/brands/"), ("About me", "/about/")])],
     [("B.C. directories", [("Schools", "/schools/"), ("Kindergarten", "/schools/kindergarten-registration/"), ("Daycares", "/childcare/"),
-                           ("$10 a day daycares", "/childcare/10-a-day-centres/"), ("Walk-in clinics", "/doctors/"),
+                           ("Walk-in clinics", "/doctors/"),
                            ("Emergency rooms", "/doctors/emergency-departments/")])],
 ]
 FOOT_LEGAL = [("Terms of use", "/terms/"), ("Privacy policy", "/privacy/"), ("Disclosure", "/disclosure/"), ("How we report", "/news/how-we-report/")]
@@ -237,7 +286,7 @@ _SOCIAL = [
     ("Threads", THREADS, "M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"),
 ]
 # The North Shore mountains as seen from Vancouver, the two Lions near the middle.
-_RIDGE = """<svg class="foot-ridge" viewBox="0 0 1440 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path class="far" d="M0 96V60L64 52 120 56 196 40 250 46 322 33 378 40 446 28 500 33 548 24 566 9 576 6 590 19 606 23 622 11 634 8 652 25 712 36 770 31 836 20 884 26 950 17 1008 27 1076 24 1142 37 1216 31 1290 44 1362 40 1440 52V96Z"/><path class="near" d="M0 96V76L84 68 168 74 262 59 340 66 428 56 520 65 604 58 690 67 772 52 850 43 918 53 1000 47 1088 61 1180 54 1268 68 1350 62 1440 72V97Z"/></svg>"""
+_RIDGE = """<svg class="foot-ridge" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path class="far" d="M0 134L0 88 60 76 104 82 168 58 214 68 262 50 318 64 372 44 420 56 470 40 508 47 536 36 556 21 572 12 584 18 597 31 611 34 625 23 637 17 651 28 672 41 716 54 770 38 806 47 862 20 900 38 930 30 978 50 1030 36 1068 46 1130 24 1172 40 1210 34 1268 58 1320 48 1376 68 1440 60 1440 134Z"/><path class="near" d="M0 134L0 106 70 92 128 102 210 80 276 96 352 76 430 94 500 82 574 100 656 86 720 94 800 66 850 76 896 58 950 78 1010 70 1084 90 1160 74 1230 92 1310 80 1372 98 1440 88 1440 134Z"/></svg>"""
 
 
 def footer(scripts=""):
@@ -283,25 +332,8 @@ def _focal(body):
         return tag
     return _re.sub(r"<img [^>]*>", fix, body)
 
-def _find_mark(path, body):
-    """Marks the Find item for the page's real address (some pages pass only their section to header())."""
-    i = body.find('<div class="nav-drop-menu" id="nav-find">')
-    if i < 0:
-        return body
-    j = body.find("</div>", i)
-    block = body[i:j].replace(' aria-current="page"', "")
-    here = _find_current("/" + path.strip("/") + "/" if path.strip("/") else "/")
-    if here:
-        block = block.replace(f'<a href="{here}">', f'<a href="{here}" aria-current="page">', 1)
-    head = body[:i]
-    k = head.rfind('<div class="nav-drop')
-    head = head[:k] + head[k:].replace('<div class="nav-drop is-here">', '<div class="nav-drop">').replace(
-        '<div class="nav-drop">', '<div class="nav-drop is-here">' if here else '<div class="nav-drop">', 1)
-    return head + block + body[j:]
-
-
 def write(path, body):
-    body = _find_mark(path, _focal(body)).replace('href="/news/"', 'href="/"')   # a writer's link to the old news address goes straight to the home page
+    body = _focal(body).replace("<!--menu-->", _menu(path), 1).replace('href="/news/"', 'href="/"')   # a writer's link to the old news address goes straight to the home page
     out = path.strip("/")
     if out:
         os.makedirs(out, exist_ok=True)
@@ -357,7 +389,7 @@ write("/about/", head("About Aanchal Bathija", "Aanchal Bathija is a working mom
 # ================= 404 (GitHub Pages serves /404.html for any address that doesn't exist; Dec 20, 2026) =================
 with open("404.html", "w") as _f:
     _f.write(_focal(head("Page not found", "This page doesn't exist on Nurtured by Aanchal. Try the school rankings, news, recipes or the home page.", "/404.html", '<meta name="robots" content="noindex">\n')
-      + header("/404/") + page_title("This page isn't here", "The link may be old, or the address may have a typo.")
+      + header("/404/").replace("<!--menu-->", _menu("/404/")) + page_title("This page isn't here", "The link may be old, or the address may have a typo.")
       + '''<section><div class="wrap prose">
     <p>Here's where most people are headed:</p>
     <ul class="nf-links">

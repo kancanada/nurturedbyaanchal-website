@@ -10,10 +10,10 @@ with sync_playwright() as p:
         for w in (360, 390, 768, 1280, 1440):
             c = b.new_context(viewport={'width': w, 'height': 900}, device_scale_factor=2)
             pg = c.new_page()
-            for path, tag in (('/', 'home'), ('/schools/', 'schools'), ('/childcare/', 'childcare'), ('/contact/', 'contact')):
+            for path, tag in (('/', 'home'), ('/schools/', 'schools')):
                 if name == 'before' and tag != 'home': continue
-                pg.goto(f'http://localhost:{port}{path}', wait_until='load'); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(900)
-                pg.reload(wait_until='load'); pg.wait_for_timeout(700)
+                pg.goto(f'http://localhost:{port}{path}', wait_until='load'); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
+                pg.reload(wait_until='load'); pg.wait_for_timeout(300)
                 out[f'{name} {tag} {w}'] = pg.evaluate(M)
                 if tag == 'home' or w in (390, 1280):
                     box = pg.evaluate("()=>{const r=document.querySelector('.site-footer').getBoundingClientRect();return {x:0,y:Math.max(0,r.top+scrollY-(innerWidth<700?40:70)),width:innerWidth,height:r.height+(innerWidth<700?40:70)}}")

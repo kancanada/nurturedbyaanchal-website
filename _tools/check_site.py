@@ -100,7 +100,7 @@ for fn, keys in (("recalls.json", ["date", "product", "brand", "reason", "catego
 
 # ---------- 2. pages and features that must stay ----------
 MUST = {
-    "/": ["Do you have any of these at home?", "Dates to know", 'class="nx-find"', 'href="/schools/"', 'href="/childcare/"', 'href="/doctors/"'], "/schools/": ['id="srA"', 'id="shHits"', 'id="srMap"', 'id="all-cities"', 'school-words.js', 'schools.css'], "/schools/top-elementary-schools-bc/": ["Top 10 public elementary schools", "Questions parents ask"],
+    "/": ["Do you have any of these at home?", "Dates to know", 'class="nx-find"', '>News<span', '>For moms<span', '>B.C. directories<span', 'href="/news/entertainment/"', 'href="/news/things-to-do/"', 'href="/work-with-me/"', 'href="/schools/"', 'href="/childcare/"', 'href="/doctors/"'], "/schools/": ['id="srA"', 'id="shHits"', 'id="srMap"', 'id="all-cities"', 'school-words.js', 'schools.css'], "/schools/top-elementary-schools-bc/": ["Top 10 public elementary schools", "Questions parents ask"],
     "/schools/bc-elementary-school-rankings-full-list/": ["Alderson Elementary", "full list"], "/schools/compare/": ['id="cmpQ"'], "/schools/how-ratings-work/": [], "/schools/guides/kindergarten-registration-bc/": [],
     "/schools/vancouver/": [], "/news/": ['http-equiv="refresh" content="0; url=/"'], "/news/recalls/": ['id="tracker"'],
     "/news/key-dates/": [], "/news/entertainment/": [], "/news/this-weekend-vancouver-kids/": [], "/news/canada-child-benefit-payment-dates/": [],
