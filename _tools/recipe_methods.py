@@ -1233,3 +1233,38 @@ METHODS.update({'punjabi-kadhi-pakora-recipe-mild-toddlers': {'method': [('Whisk
               'Add {2 dried red chillies} and fry for 20 seconds, until they darken slightly.',
               'Turn off the heat and stir in {¼ tsp Kashmiri chilli powder}.',
               "Pour the hot ghee straight over the grown-ups' kadhi, scatter over {2 tbsp chopped coriander} and serve with rice."])]}})
+
+METHODS.update({'pav-bhaji-recipe-mild-toddlers-instant-pot-stovetop': {'method': [('Cook the vegetables',
+                                                                     ['Put {2 medium potatoes}, cubed, {1 cup cauliflower florets}, {1 medium carrot}, chopped, and {½ '
+                                                                      'cup green peas} in the Instant Pot with {1½ cups water}.',
+                                                                      'Close the lid, set the valve to sealing and cook on high pressure for 5 minutes.',
+                                                                      'Wait 5 minutes, then release the rest of the pressure and open the lid.',
+                                                                      'On the stovetop instead: simmer everything in a covered pot for 15 to 20 minutes, adding a splash '
+                                                                      'of water if it dries out, until a fork slides through the potato.',
+                                                                      'Mash the vegetables in their water with a potato masher, until mostly smooth with a few small '
+                                                                      'soft bits.']),
+                                                                    ('Cook the masala',
+                                                                     ['Melt {3 tbsp butter} in a large, heavy pan on medium heat.',
+                                                                      'Add {1 medium onion}, finely chopped, and cook for 6 to 8 minutes, until soft and lightly golden.',
+                                                                      'Stir in {1 tbsp ginger garlic paste} and cook for 1 minute, until the raw smell is gone.',
+                                                                      'Add {½ cup finely chopped green bell pepper} and cook for 3 minutes, until it softens.',
+                                                                      'Add {2 medium fresh tomatoes}, finely chopped, and cook for 6 to 7 minutes, until they break down '
+                                                                      'and turn mushy.',
+                                                                      'Stir in {¼ tsp turmeric} and {1 tbsp pav bhaji masala} and cook for 1 minute, until it smells '
+                                                                      'fragrant.']),
+                                                                    ('Bring it together',
+                                                                     ['Tip in the mashed vegetables and stir until the colour is even.',
+                                                                      'Add {½ cup hot water} and {¾ tsp salt} and bring it to a gentle bubble.',
+                                                                      'Turn the heat to low, half cover the pan and simmer for 8 to 10 minutes, mashing and stirring '
+                                                                      'every 2 minutes, until thick and glossy.',
+                                                                      "Tip: for a lower-salt bowl, add the salt at the end, after your toddler's portion is out."]),
+                                                                    ('Finish and serve the kids',
+                                                                     ['Rub {1 tsp kasuri methi} between your palms and stir it in.',
+                                                                      'Turn off the heat and stir in {1 tbsp lemon juice} and {2 tbsp chopped coriander}.',
+                                                                      "Spoon out the kids' portion and let it cool until just warm."]),
+                                                                    ('Spice the rest and toast the buns',
+                                                                     ["Stir {½ tsp Kashmiri chilli powder} and {1 green chilli}, finely chopped, into the grown-ups' "
+                                                                      'bhaji and simmer for 2 minutes.',
+                                                                      'Melt {2 tbsp butter} in a wide pan on medium-low heat.',
+                                                                      'Split {8 soft dinner rolls} and lay them cut side down for 1 to 2 minutes, until golden.',
+                                                                      'Serve the bhaji hot with the buns, and extra lemon and chopped onion for the grown-ups.'])]}})

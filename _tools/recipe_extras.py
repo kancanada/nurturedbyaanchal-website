@@ -1178,3 +1178,29 @@ EXTRAS.update({'punjabi-kadhi-pakora-recipe-mild-toddlers': {'name': 'kadhi pako
             "Yes. Leave them out and serve plain kadhi with rice. Or bake them: Dassana's Veg Recipes adds 1 to 2 tablespoons of fat to the batter, for which you can use melted ghee, and bakes them at 180°C until crisp and golden."),
            ('Can I make it ahead or freeze it?',
             "Make it ahead, but don't freeze it, because yogurt sauces can change texture once thawed. Keep the kadhi and pakoras in separate containers in the fridge and use them within 1 to 2 days. Reheat the kadhi gently, stirring, and add the pakoras as it warms.")]}})
+
+EXTRAS.update({'pav-bhaji-recipe-mild-toddlers-instant-pot-stovetop': {'name': 'pav bhaji',
+                                                         'about': 'Pav bhaji is a street food from Mumbai: mixed vegetables mashed and simmered with tomato, butter and '
+                                                                  'a spice mix called pav bhaji masala, served with buttered, toasted buns.',
+                                                         'subs': [],
+                                                         'tips': ['Chop the onion, pepper and tomato very small, so they melt into the bhaji.',
+                                                                  'Mash by hand. A blender turns the potato gluey and takes away the texture.',
+                                                                  'Cook the tomatoes until mushy before the masala goes in. Raw tomato makes the bhaji sharp.',
+                                                                  'Use fresh masala. An old, open packet gives a flat bhaji.',
+                                                                  'Go easy on the carrot. Too much makes the bhaji sweet.'],
+                                                         'faqs': [('Can toddlers eat pav bhaji?',
+                                                                   'Yes, if they already eat these vegetables, dairy and wheat. Choose a mild masala, take their portion '
+                                                                   'out before the chilli goes in, keep their salt low, tear the bun into small pieces and sit with them '
+                                                                   'while they eat.'),
+                                                                  ('What can I use instead of pav bhaji masala?',
+                                                                   "Dassana's Veg Recipes suggests 2 teaspoons of garam masala with 1 teaspoon of amchur (dried mango "
+                                                                   'powder). Garam masala can taste strong to a small child, so start with half.'),
+                                                                  ('Which buns should I buy?',
+                                                                   'Any soft white roll works. Ministry of Curry uses potato buns. Soft dinner rolls from the grocery '
+                                                                   'store are fine too.'),
+                                                                  ('Why is my bhaji watery?',
+                                                                   'It needs more time. Keep simmering on low, half covered and stirring often, until a spoon leaves a '
+                                                                   'trail across the pan.'),
+                                                                  ('Can I make it ahead or freeze it?',
+                                                                   'Yes. Keep it in the fridge for up to 2 days, or freeze the bhaji, without the buns. Swasthi’s Recipes '
+                                                                   'says 4 to 6 weeks is fine. Reheat it with a splash of hot water and a fresh squeeze of lemon.')]}})

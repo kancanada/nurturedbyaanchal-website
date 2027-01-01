@@ -4299,3 +4299,67 @@ RECIPES += [{'slug': 'punjabi-kadhi-pakora-recipe-mild-toddlers',
             'For toddlers: there is no chilli in the kadhi or the pakoras, because all of it goes in the tadka at the end. Soak their pakoras until soft right through, tear them into small pieces, and mash them into the rice with plenty of sauce. <a href="https://www.healthlinkbc.ca/healthlinkbc-files/meal-and-snack-ideas-your-1-3-year-old-child" rel="noopener">HealthLinkBC</a> suggests preparing food for children ages 1 to 3 with little or no added salt, so you can scoop out their portion before the salt goes in. This dish contains dairy, and besan is made from chickpeas.',
             'Want the pakoras crisp, on their own? Use our <a href="/recipes/vegetable-pakora-recipe-crispy/">vegetable pakora recipe</a>. For another mild bowl to eat with rice, try <a href="/recipes/masoor-dal-recipe-red-lentil-dal-toddlers/">masoor dal</a>.',
             'This is our own version, built from the methods above. It is a researched recipe, not a family one.']}]
+
+RECIPES += [{'slug': 'pav-bhaji-recipe-mild-toddlers-instant-pot-stovetop',
+ 'title': 'Pav bhaji: a mild, buttery vegetable mash with toasted buns for toddlers',
+ 'seo_title': 'Pav bhaji recipe: mild for toddlers, Instant Pot or stovetop',
+ 'cat': 'Weeknight dinners',
+ 'summary': "Mumbai's buttery vegetable mash with toasted buns. Potato, cauliflower, carrot and peas in one pot, and the kids' bowls come out before the chilli goes in.",
+ 'prep': 20,
+ 'cook': 40,
+ 'servings': 4,
+ 'date': '2027-01-01',
+ 'published': '2027-01-01T11:26:00-07:00',
+ 'colour': '#C4512D',
+ 'source': 'researched',
+ 'cuisine': 'Indian',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Bhaji_pav.jpg?width=1600',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bhaji_pav.jpg" rel="noopener">BHAAGIi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" '
+           'rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'ingredients': ['2 medium potatoes (300 g), peeled and cubed',
+                 '1 cup small cauliflower florets (100 g)',
+                 '1 medium carrot, peeled and chopped',
+                 '½ cup green peas, fresh or frozen',
+                 '1½ cups water',
+                 '3 tbsp butter, for the bhaji',
+                 '1 medium onion, finely chopped',
+                 '1 tbsp ginger garlic paste',
+                 '½ cup finely chopped green bell pepper (about half a pepper)',
+                 '2 medium fresh tomatoes, finely chopped',
+                 '¼ tsp turmeric',
+                 '1 tbsp pav bhaji masala, a mild one',
+                 '¾ tsp salt',
+                 '1 tsp kasuri methi, crushed',
+                 '½ cup hot water, to loosen',
+                 '1 tbsp lemon juice',
+                 '2 tbsp chopped coriander',
+                 '8 soft dinner rolls or pav buns',
+                 '2 tbsp butter, for the buns',
+                 '½ tsp Kashmiri chilli powder, for the grown-ups',
+                 '1 green chilli, finely chopped, for the grown-ups'],
+ 'steps': ['Cook the potato, cauliflower, carrot and peas until very soft, then mash them.',
+           'Cook the onion in butter until golden, then add the ginger garlic paste and bell pepper.',
+           'Add the fresh tomatoes, turmeric, masala and salt and cook until thick and jammy.',
+           'Stir in the mash and hot water and simmer for 10 minutes, mashing as it cooks.',
+           "Finish with kasuri methi, lemon and coriander, and serve the kids' bowls.",
+           'Stir the chilli into the rest and toast the buns in butter.'],
+ 'story': ['Pav bhaji is Mumbai street food made for sharing: a soft, buttery mash of vegetables (bhaji) scooped up with toasted buns (pav). It is a good one for a '
+           'cold, wet weeknight. Potato, cauliflower, carrot and peas all go into the same pot, and nobody can pick them out.',
+           'What we learned from the top versions: we read five popular recipes. <a href="https://www.indianhealthyrecipes.com/pav-bhaji-recipe-how-to-make-pav-bhaji-step-by-step-pictures/" '
+           'rel="noopener">Swasthi’s Recipes</a> pressure cooks the vegetables for 5 minutes and sets aside her kids\' portion before adding more spice. <a '
+           'href="https://www.vegrecipesofindia.com/pav-bhaji-recipe-mumbai-pav-bhaji-a-fastfood-recipe-from-mumbai/" rel="noopener">Dassana’s Veg Recipes</a> cooks the '
+           'tomatoes until they are completely soft, then simmers the bhaji on low for 8 to 10 minutes. <a '
+           'href="https://hebbarskitchen.com/easy-mumbai-style-pav-bhaji-recipe/" rel="noopener">Hebbar’s Kitchen</a> mashes by hand, not in a blender, so some texture '
+           'stays. <a href="https://www.cookwithmanali.com/pav-bhaji/" rel="noopener">Cook with Manali</a> finishes with butter, coriander and lemon. <a '
+           'href="https://ministryofcurry.com/pav-bhaji/" rel="noopener">Ministry of Curry</a> uses soft potato buns and keeps the lid on while it simmers, because '
+           'bhaji splatters.',
+           'Where cooks get stuck: the bhaji tastes flat, or it turns out watery. Flat usually means old masala, so open a fresh packet and finish with lemon. If it is '
+           'watery, keep simmering with the lid half on until a spoon leaves a trail. If it is too thick, add hot water a splash at a time.',
+           'For toddlers: pav bhaji masala is a spice mix and some brands contain chilli, so read the packet and choose a mild one. The chilli powder and green chilli '
+           'go in only after the kids\' bowls are out. If you keep salt low for your toddler, take out their mash before the salt goes in. '
+           'Tear the bun into small pieces. This dish contains dairy, and most buns contain wheat.',
+           'Leftover bhaji makes a good filling for a <a href="/recipes/aloo-paratha-recipe-toddlers-lunchbox/">lunchbox paratha</a>. For another mild one-pot dinner, '
+           'try <a href="/recipes/chana-masala-recipe-mild-toddlers-instant-pot-stovetop/">chana masala</a>.',
+           'This is our own version, built from the methods above. It is a researched recipe, not a family one.'],
+ 'pressure': True,
+ 'freezer': True}]
