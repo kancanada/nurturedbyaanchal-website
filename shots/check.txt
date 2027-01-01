@@ -1,0 +1,2 @@
+Site check: 1823 pages, 38 blog posts, 89 news stories, 55 recipes.
+PASS
