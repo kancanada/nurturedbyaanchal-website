@@ -60,3 +60,4 @@ Newsroom 2027-01-01-trends
 Newsroom 2027-01-01-entertainment
 Newsroom 2027-01-01-homes
 Newsroom 2027-01-01-salman
+Newsroom 2027-01-01-homes-buyers
