@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "note": "3 to 5 lines, each starting with a verb (Check, Book, Note, Apply). Refresh every Sunday. href = a story or page on this site. The story shown biggest at the top of /news/ is always the newest story (Dec 22, 2026).",
  "lines": [
+  {
+   "text": "Check your garage for LiquiTube tire sealant: all four bottle sizes are recalled because the packaging isn't child-resistant.",
+   "href": "/news/liquitube-tire-sealant-recall-canada-child-resistant-packaging/"
+  },
   {
    "text": "Check any Miniso hamster plush from this fall: the grey, cream and pink 10-inch toys are recalled because the eyes can come off.",
    "href": "/news/miniso-hamster-plush-toy-recall-canada-choking/"
   },
   {
-   "text": "Note the early New Year's Eve countdowns for kids today: noon parties at 10 Vancouver libraries, Burnaby and MONOVA, and Grouse fireworks at 7 p.m.",
-   "href": "/news/new-years-eve-2026-kids-metro-vancouver-noon-countdowns/"
-  },
-  {
-   "text": "See the last nights of VanDusen and Burnaby's Festive Village (both end Jan. 3): our weekend guide has 10 picks for Jan. 1 to 3.",
+   "text": "See the last nights of VanDusen and Burnaby's Festive Village (both end Jan. 3): our weekend guide has 11 picks for Jan. 1 to 3.",
    "href": "/news/things-to-do-in-vancouver-this-weekend-january-1-3-2027/"
   },
   {

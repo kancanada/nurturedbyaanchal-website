@@ -5301,3 +5301,54 @@ NEWS.append({'slug': 'bc-letter-grades-coming-back-grades-4-to-9-when',
               'https://ca.news.yahoo.com/b-c-conservative-education-plan-130053244.html'),
              ('Global News, November 30, 2026: There are gaps in B.C.’s new education mandate, teaching professionals say',
               'https://globalnews.ca/news/12172534/bc-education-mandate-gaps-teaching-professionals-say/')]})
+
+NEWS.append({'slug': 'liquitube-tire-sealant-recall-canada-child-resistant-packaging',
+ 'title': 'Recall: LiquiTube tire sealant in Canada, no child-resistant packaging',
+ 'summary': 'Health Canada recalled LiquiTube Premium HD Tire Sealant in four bottle sizes on December 31: the packaging is not child-resistant. 26,087 were sold in Canada since 2013.',
+ 'date': '2027-01-01',
+ 'date_label': 'January 1, 2027',
+ 'published': '2027-01-01T06:05:00-07:00',
+ 'read': '2 min read',
+ 'topic': 'Recalls',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Tubeless_puncture_-_02.jpg?width=1600',
+ 'image_alt': 'White liquid tire sealant leaking from a puncture in a bicycle tire parked in a garage',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Tubeless_puncture_-_02.jpg" rel="noopener">Tristan Schmurr</a>, <a '
+           'href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons (tire sealant in a bike tire, not the recalled product)',
+ 'blocks': [
+ ('p', 'If you keep a bottle of LiquiTube tire sealant in the garage or shed, move it out of reach today. On December 31, <a '
+       'href="https://recalls-rappels.canada.ca/en/alert-recall/liquitube-premium-hd-tire-sealant-recalled-due-lack-child-resistant-packaging" rel="noopener">Health Canada recalled '
+       'LiquiTube Premium HD Tire Sealant</a> because its packaging does not meet Canada\'s child-resistant packaging rules.'),
+ ('p', 'Health Canada says the lack of child-resistant packaging could lead to a child getting into the product by accident, which could cause serious illness or injury, including death. '
+       'It found the problem through its own sampling and testing program. As of December 24, the company had no reports of incidents or injuries in Canada.'),
+ ('p', 'This one has been on shelves for a long time: 26,087 bottles were sold in Canada between January 2013 and December 2026, the company told Health Canada. The notice does not list sales by province.'),
+ ('h', 'Which LiquiTube bottles are recalled'),
+ ('p', 'All four sizes of the heavy-duty liquid tire sealant are included. Check the UPC on the label.'),
+ ('table', ['Size', 'UPC', 'Part number'], [
+   ['237 mL', '6 23722 95522 1', '95522'],
+   ['473 mL', '6 23722 95533 7', '95533'],
+   ['946 mL', '6 23722 95544 3', '95544'],
+   ['3.78 L', '6 23722 95555 9', '95555'],
+ ], 'Source: Health Canada recall RA-83202, December 31, 2026. Distributed by NLS Products (Bobcaygeon, Ont.); made by Best Designs in the United States.'),
+ ('p', 'The <a href="https://recalls-rappels.canada.ca/en/alert-recall/liquitube-premium-hd-tire-sealant-recalled-due-lack-child-resistant-packaging" rel="noopener">Health Canada notice</a> '
+       'has photos of each bottle. The photo at the top of this story shows sealant in a bike tire, not the recalled product.'),
+ ('h', 'What to do if you have one'),
+ ('p', "• <strong>Stop using it</strong> and put it somewhere children can't reach.<br>"
+       "• <strong>Opened bottles:</strong> get rid of them as household hazardous waste, following your city's rules, Health Canada says.<br>"
+       "• <strong>Unopened bottles:</strong> contact the store where you bought it for a refund.<br>"
+       "• <strong>Questions:</strong> NLS Products is at 705-738-2321, 9 a.m. to 4:30 p.m. Eastern, Monday to Friday, or mail@nlsproducts.ca.<br>"
+       "• <strong>Don't give it away or resell it.</strong> Recalled products can't be sold or even given away in Canada.<br>"
+       "• <strong>If a child swallows or touches a chemical</strong>, call the <a href=\"https://dpic.org/\" rel=\"noopener\">B.C. Drug and Poison Information Centre</a> at 1-800-567-8911, or 911 in an emergency."),
+ ('p', 'This is the third garage chemical recalled for packaging problems that we have covered since December 21, after <a href="/news/sprayway-de-icer-recall-canada-child-resistant-packaging/">Sprayway De-Icer</a> '
+       'and <a href="/news/miniso-hamster-plush-toy-recall-canada-choking/#also-recalled-autoshack-brake-cleaner-without-a-child-resist">AutoShack brake cleaner</a>. Our <a href="/news/recalls/">recall tracker</a> lists them all.'),
+ ('think', 'Tire sealant is one of those bottles that sits in the garage for years and gets forgotten. If your toddler likes to follow you out to the car, this is a good week to put every bottle out there up on a high shelf.'),
+ ('faq', [
+   ('Why was LiquiTube tire sealant recalled in Canada?', 'Health Canada testing found that LiquiTube Premium HD Tire Sealant does not meet the child-resistant packaging requirements of the Consumer Chemicals and Containers Regulations, 2001.'),
+   ('Which LiquiTube sizes are recalled?', 'All four: 237 mL (UPC 6 23722 95522 1), 473 mL (6 23722 95533 7), 946 mL (6 23722 95544 3) and 3.78 L (6 23722 95555 9).'),
+   ('Can I get a refund?', 'Health Canada says to contact the retailer for a refund on unopened bottles. Opened bottles should be disposed of as household hazardous waste.'),
+   ('Was it sold in B.C.?', 'Health Canada says 26,087 units were sold in Canada from January 2013 to December 2026 and does not list them by province.'),
+ ]),
+ ('ask', 'What is on your garage shelf?', "Tell me the product you worry about most around your kids, and I'll check whether there is a recall."),
+], 'sources': [
+ ('Health Canada, December 31, 2026: LiquiTube Premium HD Tire Sealant recalled due to lack of child-resistant packaging', 'https://recalls-rappels.canada.ca/en/alert-recall/liquitube-premium-hd-tire-sealant-recalled-due-lack-child-resistant-packaging'),
+ ('B.C. Drug and Poison Information Centre', 'https://dpic.org/'),
+]})

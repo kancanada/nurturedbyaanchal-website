@@ -1,7 +1,15 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "note": "One row per recall covered in our stories. Add a row the day a recall story is published. link = our story, with #anchor when the story covers several recalls (anchor = the h2 heading, lower case, words joined by -).",
  "rows": [
+  {
+   "date": "2026-12-31",
+   "product": "Premium HD Tire Sealant (237 mL, 473 mL, 946 mL, 3.78 L)",
+   "brand": "LiquiTube",
+   "reason": "No child-resistant packaging",
+   "category": "Household chemicals",
+   "link": "/news/liquitube-tire-sealant-recall-canada-child-resistant-packaging/"
+  },
   {
    "date": "2026-12-30",
    "product": "10 inch Hamster Plush Toy (grey, cream, pink)",
