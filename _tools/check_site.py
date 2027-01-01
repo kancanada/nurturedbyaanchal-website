@@ -105,7 +105,7 @@ MUST = {
     "/schools/vancouver/": [], "/news/": ['http-equiv="refresh" content="0; url=/"'], "/news/recalls/": ['id="tracker"'],
     "/news/key-dates/": [], "/news/entertainment/": [], "/news/this-weekend-vancouver-kids/": [], "/news/canada-child-benefit-payment-dates/": [],
     "/blog/": ["Start here", 'id="bQ"'], "/recipes/": ['class="r-filters"', 'id="rQ"'], "/recipes/meal-plan/": [],
-    "/about/": ['id="story"', 'id="reels"', 'id="brands"', 'id="site"', 'id="contact"'], "/contact/": [], "/privacy/": [], "/disclosure/": [], "/work-with-me/": [], "/brands/": [],
+    "/about/": ['id="story"', 'id="reels"', 'id="brands"', 'id="site"', 'id="contact"'], "/contact/": [], "/terms/": ['id="liability"', 'id="takedown"'], "/privacy/": ['id="rights"'], "/disclosure/": [], "/news/how-we-report/": ['id="corrections"'], "/work-with-me/": [], "/brands/": [],
 }
 MUST.update({f"/blog/topic/{t}/": [] for t, _ in BX.TOPICS})
 MUST.update({f"/recipes/{s}/": [] for s, *_ in RX.COLLECTIONS})

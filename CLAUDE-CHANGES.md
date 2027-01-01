@@ -22,6 +22,23 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (2:30 PM): Terms of use, and the small print made true
+
+Anuj: "Whatever is needed to protect us, and link it at the bottom."
+
+- **New page `/terms/`:** information not advice, check listings before relying on them, what people may reuse, no bulk copying, takedown steps,
+  no guarantees, limits on liability, B.C. law. In the sitemap. No lawyer has reviewed it; never write that one has.
+- **`/privacy/` rewritten** from what the code really loads: Tag Manager and Analytics on every page, AdSense code on home, news and school pages,
+  the B.C. address lookup, map tiles, fonts, outside photos, YouTube, Instagram, weather, what stays in the browser, children, storage outside
+  Canada, how to see or delete your information, and who to complain to. **If a page starts loading something new, update this page too.**
+- **`/disclosure/` corrected:** it said both "I only share products I've actually used" and that some picks were never tested.
+- **`/news/how-we-report/` corrected:** it called every story a summary of other outlets. It now covers our own reporting, photos, corrections
+  (`#corrections`) and what to do if a story is about you.
+- **The line at the end of every news story** no longer says "a summary in my own words". It points to the sources above it and to corrections.
+- **Footer, The small print:** Terms of use, Privacy policy, Disclosure, How we report and corrections. Nothing else in the footer, menu or design changed.
+- "Last updated" is now a typed date, so it no longer changes on every build. Move it when the words change.
+- **Files:** `legal_pages.py` (new), `build.py`, `news_extra.py`, `check_site.py` (pages must exist), `SITE-RULES.md`, and every page rebuilt for the footer.
+
 ## 2027-01-01 (2 PM): The home page opens on the top story
 
 Anuj, on the Schools, Kindergarten, Daycares, Doctors row: "why do we need this on top". He said yes to moving it below Latest.

@@ -31,7 +31,7 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 
 ## Files nobody changes without Anuj asking
 
-- `_tools/build.py`, `_tools/*_extra.py`, `_tools/news_specials.py`, `_tools/news_hub.py`, `_tools/about_page.py`, `_tools/deals.py`, `_tools/recipe_cards.py`, `_tools/make_guide.py`, `_tools/xmas_guide.py`, `_tools/guide_template.py`
+- `_tools/build.py`, `_tools/*_extra.py`, `_tools/news_specials.py`, `_tools/news_hub.py`, `_tools/about_page.py`, `_tools/legal_pages.py` (terms, privacy, disclosure), `_tools/deals.py`, `_tools/recipe_cards.py`, `_tools/make_guide.py`, `_tools/xmas_guide.py`, `_tools/guide_template.py`
 - Everything for schools: `_tools/school*.py`, `_tools/schools_*.py`, `_tools/school_*.json`, `data/`
 - Everything for the childcare finder: `_tools/childcare*.py`, `assets/childcare.*`, `data/childcare*.json`, `.github/workflows/childcare-refresh.yml`. The data refreshes itself every Monday from B.C.'s open data; nobody edits listings by hand.
 - Everything for the doctors and walk-in clinic finder: `_tools/doctors*.py`, `assets/doctors.*`, `data/doctors*.json`, `.github/workflows/doctors-refresh.yml`. The data refreshes itself every Monday from HealthLink BC's open data. Never add "accepting new patients", wait times, ratings or reviews (no official source we may reuse publishes them).
@@ -113,7 +113,7 @@ Also checked:
 
 `python3 _tools/check_site.py` runs on every push to GitHub (workflow "Site check"). It checks:
 - the required fields and buckets above
-- that key pages and their main features are still there (schools address box, name search and map, top 10 lists, compare tool, recall tracker, This week, blog Start here and search, recipe filters, meal plan, the topic and collection pages, about, contact, privacy, disclosure)
+- that key pages and their main features are still there (schools address box, name search and map, top 10 lists, compare tool, recall tracker, This week, blog Start here and search, recipe filters, meal plan, the topic and collection pages, about, contact, terms, privacy, disclosure, how we report)
 - every post, recipe and news story has a built page and is in `sitemap.xml`
 - every page has one H1, a title and a description, its internal links work and its structured data reads
 

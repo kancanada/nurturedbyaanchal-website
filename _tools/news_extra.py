@@ -338,17 +338,30 @@ def ccb_page(B):
 
 # ---------- how we report ----------
 def how_we_report(B):
+    mail = f'<a href="mailto:{B["EMAIL"]}?subject=Correction">{B["EMAIL"]}</a>'
     body = (f'<section><div class="wrap nhub prose">{crumb_html()}<h1>How we report the news</h1>'
             '<p class="nlead">News on this site is written for B.C. parents: what happened, what it means for families, and what to do about it.</p>'
-            '<h2>Where our news comes from</h2><p>Each story is a summary in Aanchal\'s own words of official notices and named news outlets. '
-            'Every story lists its sources at the end, with a link to each one, so you can read the original. Recall stories link to the Health Canada or Canadian Food Inspection Agency notice.</p>'
-            '<h2>What our news isn\'t</h2><p>Nothing in our news is legal, financial or medical advice. Check the original sources and official notices for full details.</p>'
-            '<h2>Updates and corrections</h2><p>When a story changes after it is published, it shows "Updated" with the date. '
-            'If you spot a mistake, please <a href="/contact/">tell us</a> and we\'ll fix it.</p>'
-            '<h2>Ads, affiliate links and sponsors</h2><p>News pages show ads from Google AdSense. Product picks use Amazon.ca affiliate links, which are disclosed on each page. '
-            'Read the full <a href="/disclosure/">disclosure</a>.</p></div></section>')
+            '<h2>Where our news comes from</h2>'
+            '<ul class="bul"><li><strong>News stories</strong> bring together official notices, public documents and reporting by named news outlets, and say what it means for families here.</li>'
+            '<li><strong>Our own reporting</strong> starts from public records, open data or the official pages of the places involved. We read, count or compare them ourselves. The story says what we looked at, and when.</li>'
+            '<li><strong>Guides</strong> gather dates, prices and hours from organizers\' and public bodies\' own pages.</li></ul>'
+            '<p>Every story lists its sources at the end, with a link to each one, so you can read the original. Recall stories link to the official notice. '
+            'Some of our own reports rest on public records alone. When we haven\'t asked the people involved for comment, we aim to say so.</p>'
+            '<p>Nurtured by Aanchal is responsible for every story on this site.</p>'
+            '<h2>Photos</h2><p>Many of our news photos come from Wikimedia Commons, Unsplash, public agencies or event organizers. The credit beside a photo says whose it is. '
+            'Some show a similar place or thing, not the exact one in the story. If a photo is yours and shouldn\'t be here, <a href="/terms/#takedown">ask us to take it down</a>.</p>'
+            '<h2>Famous parents and their kids</h2><p>In stories about famous parents, we go by what they have said in public. We don\'t use paparazzi photos of children.</p>'
+            f'<h2 id="corrections">Corrections</h2><p>Seen a mistake? Email {mail} with the link to the page, what\'s wrong and, if you have one, a source that shows the right fact. '
+            'We\'ll check it and fix what\'s wrong as soon as we can.</p>'
+            '<p>When a fact in a published story changes, we mark the story "Updated" with the date. If we got something important wrong, we say on the page what it was. Small fixes, such as a typo, may not be marked.</p>'
+            '<h2>If a story is about you</h2><p>If you think a story about you, your child or your organization is wrong or unfair, or shows something private, write to the same address. '
+            'We\'ll look at it again. We may correct it, add your side or take something out.</p>'
+            '<h2>What our news isn\'t</h2><p>Nothing in our news is legal, financial or medical advice. Check the original sources and official notices before you act. Our <a href="/terms/">terms of use</a> say more.</p>'
+            '<h2>Ads, affiliate links and sponsors</h2><p>News pages load Google\'s ad code. When ads show, Google chooses them. Product picks have affiliate links, which are disclosed on each page. '
+            'Read the full <a href="/disclosure/">disclosure</a>.</p>'
+            '<p class="note">Also in the small print: <a href="/terms/">Terms of use</a> · <a href="/privacy/">Privacy policy</a> · <a href="/disclosure/">Disclosure</a></p></div></section>')
     ld = crumb_ld(B["SITE"], [("Home", "/"), ("How we report", "/news/how-we-report/")])
-    return "/news/how-we-report/", "How we report the news", "Where the news on Nurtured by Aanchal comes from, how updates and corrections work, and how ads and affiliate links are handled.", ld, body
+    return "/news/how-we-report/", "How we report the news", "Where the news on Nurtured by Aanchal comes from, how to ask for a correction, and how photos, ads and affiliate links are handled.", ld, body
 
 
 # ---------- story touch-ups made at build time (so news.py itself stays as Ray and the Content Bot keep it) ----------

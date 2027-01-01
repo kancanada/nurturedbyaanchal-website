@@ -249,8 +249,10 @@ def footer(scripts=""):
     </div>
     <div>
       <h4>The small print</h4>
-      <p><a href="/disclosure/">Disclosure</a></p>
+      <p><a href="/terms/">Terms of use</a></p>
       <p><a href="/privacy/">Privacy policy</a></p>
+      <p><a href="/disclosure/">Disclosure</a></p>
+      <p><a href="/news/how-we-report/">How we report and corrections</a></p>
       <p>Vancouver, BC</p>
       <p>© {date.today().year} Aanchal Bathija</p>
     </div>
@@ -592,37 +594,13 @@ write("/contact/", head("Contact", "Get in touch with Aanchal: brand collaborati
   </div></section>
 """ + footer())
 
-# ================= DISCLOSURE =================
-write("/disclosure/", head("Disclosure", "How Nurtured by Aanchal handles affiliate links and paid partnerships.", "/disclosure/")
-      + header("/disclosure/") + page_title("Disclosure", "How I handle affiliate links, gifted products and paid partnerships.")
-      + """<section><div class="wrap prose">
-    <h2>Affiliate links</h2>
-    <p>Some links on this site are affiliate links. If you click one and buy something, I may earn a small commission. It doesn't change the price you pay. Pages with affiliate links say so near the top.</p>
-    <h2>Amazon Associate</h2>
-    <p>As an Amazon Associate I earn from qualifying purchases. My product picks pages are based on research, product listings and customer reviews. I haven't personally tested every product on them, and they say so at the top. Prices and availability change, so always check the current details on Amazon.</p>
-    <h2>Paid partnerships and gifted products</h2>
-    <p>When a brand pays me or sends me a product, I say so clearly in that post or video. I only share products I've actually used, and my opinions are my own.</p>
-    <h2>Not advice</h2>
-    <p>I share what works for me and my family. Nothing on this site is medical, fitness or nutrition advice. Talk to your own doctor before changing your diet, exercise or treatment.</p>
-  </div></section>
-""" + footer())
-
-# ================= PRIVACY =================
-write("/privacy/", head("Privacy policy", "What Nurtured by Aanchal collects when you email, subscribe or browse the site, how it's used, and how to ask us to delete it.", "/privacy/")
-      + header("/privacy/") + page_title("Privacy policy", "What this site collects, and what I do with it.")
-      + f"""<section><div class="wrap prose">
-    <p>Last updated: {date.today().strftime('%B %-d, %Y')}</p>
-    <h2>What I collect</h2>
-    <p>This site uses Google Analytics to count visits and see which pages people read, how long they stay and where they come from. Google Analytics sets cookies and collects anonymous usage data such as pages viewed, approximate location and device type; it doesn't tell us who you are. You can opt out with Google's <a href=\"https://tools.google.com/dlpage/gaoptout\">browser add-on</a>. Embedded videos from YouTube and Instagram may also set their own cookies under their own privacy policies.</p>
-    <p>News articles and school ranking pages show ads from Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other sites. You can turn off personalised ads in <a href=\"https://www.google.com/settings/ads\">Google's Ads Settings</a>, and learn more at <a href=\"https://policies.google.com/technologies/ads\">how Google uses data from sites that use its services</a>.</p>
-    <p>To get my Sunday newsletter, you email me and ask to join. I keep your email address only to send you the newsletter. To stop getting it, reply \"Unsubscribe\" to any issue and I'll take you off the list. I'll never sell or share your address.</p>
-    <p>If you email me, I keep your message so I can reply.</p>
-    <h2>Address search and maps</h2>
-    <p>When you type an address in our school, daycare or doctor search, it goes to the B.C. government's address lookup to find a match. We don't save it. If you tap \"near me\", your location stays in your browser. Our maps load from OpenFreeMap, with OpenStreetMap as a backup.</p>
-    <h2>Questions or removal</h2>
-    <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> and I'll tell you what I hold about you or delete it.</p>
-  </div></section>
-""" + footer())
+# ================= TERMS, PRIVACY, DISCLOSURE (words and dates live in legal_pages.py) =================
+import legal_pages as _LG
+for _p, _t, _d, _s, _f in (
+        ("/terms/", "Terms of use", "The rules for using nurturedbyaanchal.com: information, not advice, what you may reuse, how to ask for a takedown, and the limits on our responsibility.", "The rules for using this site, in plain words.", _LG.terms),
+        ("/privacy/", "Privacy policy", "What Nurtured by Aanchal collects when you email, subscribe or browse the site, who else sees it, and how to have it corrected or deleted.", "What this site collects, who else sees it, and how to have it deleted.", _LG.privacy),
+        ("/disclosure/", "Disclosure", "How Nurtured by Aanchal handles affiliate links, gifts, hosted visits, paid partnerships and ads.", "How I handle affiliate links, gifts, hosted visits, paid partnerships and ads.", _LG.disclosure)):
+    write(_p, head(_t, _d, _p) + header(_p) + page_title(_t, _s) + _f(EMAIL) + footer())
 
 # ================= BLOG POST PAGES =================
 FOLLOW_BOX = (f'<div class="ask"><h3>Want more like this?</h3><p>I share the real side of being a working mom every week on Instagram.</p>'
@@ -866,7 +844,7 @@ for n in NEWS_ITEMS:
     <figure class="post-img"{' style="margin:0 0 24px"' if n.get("image_size") else ""}><img src="{n["image"]}" alt="{html.escape(n["image_alt"])}"{f' width="{n["image_size"][0]}" height="{n["image_size"][1]}" style="width:100%;height:auto"' if n.get("image_size") else ""}><figcaption class="credit">{n["credit"]}</figcaption></figure>
     {render_blocks(n["blocks"])}
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
-    <p><small>This is a summary in my own words of reporting by the outlets above. Check the original sources and official notices for full details. Nothing here is legal, financial or medical advice. <a href="/news/how-we-report/">How we report</a>.</small></p>
+    <p><small>The sources for this story are listed above. Check them, and any official notice, before you act on it. Nothing here is legal, financial or medical advice. <a href="/news/how-we-report/">How we report</a> · <a href="/news/how-we-report/#corrections">Ask for a correction</a>.</small></p>
   </div></section>
 """ + _NX.related_html(n, globals()) + NEWS_SIGNUP + footer())
 
@@ -1226,7 +1204,7 @@ import doctors as _DR
 DOCTOR_PATHS = _DR.build_all(write, head, header, footer)
 
 # ================= SITEMAP =================
-paths = ["/", "/brands/", "/about/", "/recipes/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
+paths = ["/", "/brands/", "/about/", "/recipes/", "/blog/", "/work-with-me/", "/contact/", "/terms/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
 paths += CHILDCARE_PATHS + DOCTOR_PATHS
