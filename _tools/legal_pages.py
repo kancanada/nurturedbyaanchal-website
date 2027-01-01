@@ -25,7 +25,7 @@ def _ul(*items):
 
 
 def _wrap(updated, body, here):
-    return f'<section><div class="wrap prose">\n    <p>Last updated: {updated}</p>\n{body}\n    {also(here)}\n  </div></section>\n'
+    return f'<style>.prose h2[id]{{scroll-margin-top:96px}}</style><section><div class="wrap prose">\n    <p>Last updated: {updated}</p>\n{body}\n    {also(here)}\n  </div></section>\n'
 
 
 def terms(email):

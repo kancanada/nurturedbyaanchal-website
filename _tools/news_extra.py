@@ -351,7 +351,7 @@ def how_we_report(B):
             '<h2>Photos</h2><p>Many of our news photos come from Wikimedia Commons, Unsplash, public agencies or event organizers. The credit beside a photo says whose it is. '
             'Some show a similar place or thing, not the exact one in the story. If a photo is yours and shouldn\'t be here, <a href="/terms/#takedown">ask us to take it down</a>.</p>'
             '<h2>Famous parents and their kids</h2><p>In stories about famous parents, we go by what they have said in public. We don\'t use paparazzi photos of children.</p>'
-            f'<h2 id="corrections">Corrections</h2><p>Seen a mistake? Email {mail} with the link to the page, what\'s wrong and, if you have one, a source that shows the right fact. '
+            f'<h2 id="corrections" style="scroll-margin-top:96px">Corrections</h2><p>Seen a mistake? Email {mail} with the link to the page, what\'s wrong and, if you have one, a source that shows the right fact. '
             'We\'ll check it and fix what\'s wrong as soon as we can.</p>'
             '<p>When a fact in a published story changes, we mark the story "Updated" with the date. If we got something important wrong, we say on the page what it was. Small fixes, such as a typo, may not be marked.</p>'
             '<h2>If a story is about you</h2><p>If you think a story about you, your child or your organization is wrong or unfair, or shows something private, write to the same address. '
