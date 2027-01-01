@@ -161,8 +161,8 @@ def privacy(email):
     <p>Like most websites, our pages load some parts from other companies. Each one sees your IP address and basic details about your browser when that happens, and has its own privacy policy.</p>
     {_ul("<strong>GitHub</strong> hosts the site, and logs visitors' IP addresses for security.",
          "<strong>Cloudflare</strong> delivers our pages to you, and counts page views and loading speed for us. This count uses no cookies and runs whatever you choose in the cookie bar.",
-         "<strong>Google Fonts</strong> supplies the lettering, and <strong>Cloudflare</strong> and <strong>jsDelivr</strong> supply the map software.",
-         "<strong>Photos</strong> can load from Wikimedia Commons, Unsplash, Health Canada, Amazon, or the website of the organizer or organization in the picture.",
+         "<strong>Cloudflare</strong> and <strong>jsDelivr</strong> supply the map software.",
+         "<strong>Photos</strong> can load from Wikimedia Commons, Unsplash, Health Canada, or the website of the organizer or organization in the picture.",
          "<strong>YouTube and Instagram</strong> supply the posts and videos on some pages, and can set their own cookies. They load only if you accept cookies or open one yourself.",
          "<strong>Environment and Climate Change Canada</strong> supplies the weather on the home page for the city that's selected.")}
 
@@ -193,7 +193,7 @@ def disclosure(email):
     <p>Some links and discount codes on this site are affiliate ones. If you use one and buy something, I may earn a small commission. It doesn't change the price you pay. Pages with affiliate links say so on the page itself, near the links or at the top.</p>
 
     <h2>Product picks</h2>
-    <p>My product picks pages are based on research, product listings and customer reviews. I haven't personally tested every product on them, and they say so at the top. Prices and stock change, so check the current details in the shop. Their links go to Amazon, and I don't earn a commission from them.</p>
+    <p>My product picks pages are based on research, product listings and customer reviews. I haven't personally tested every product on them, and they say so at the top. Prices and stock change, so check the current details in the shop. Their links go to the makers' own websites, and I don't earn a commission from them.</p>
 
     <h2>Paid partnerships, gifts and hosted visits</h2>
     <p>When a brand pays me, gives me a product or hosts my visit, my rule is to say so clearly in that post or video, where you'll see it. On <a href="/brands/">Brands I love</a>, each paid partnership and affiliate brand has its own label. My opinions are my own.</p>

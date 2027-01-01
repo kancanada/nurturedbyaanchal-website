@@ -160,9 +160,9 @@ def head(title, desc, path, extra=""):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=optional" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={CSSV}">
 {f'<meta name="google-adsense-account" content="{ADSENSE}">' + chr(10) if _ads(path) else ""}{extra}</head>
 <body>
@@ -774,7 +774,7 @@ import news_extra as _NX   # news hub, topic pages, recall tracker, weekend page
 def news_crumb(topic=None):
     return _NX.crumb_html(topic)
 NEWS_ITEMS = sorted(_NEWS_RAW, key=lambda n: n.get("published") or n["date"], reverse=True)  # newest first
-picks_cards = ''.join(f'<a class="b-card" href="/news/{pg["slug"]}/"><img src="{pg["products"][0]["image"]}" alt="{html.escape(pg["products"][0]["image_alt"])}" loading="lazy" style="object-fit:contain;background:#fff"><h3><span class="tag-picks">Picks</span> {html.escape(pg["title"])}</h3><p>{html.escape(pg["date_label"])} · {html.escape(pg["summary"])}</p></a>' for pg in PICKS)
+picks_cards = ''.join(f'<a class="b-card" href="/news/{pg["slug"]}/"><img src="{pg["image"].replace("?width=1200", "?width=640")}" alt="{html.escape(pg["image_alt"])}" loading="lazy"><h3><span class="tag-picks">Picks</span> {html.escape(pg["title"])}</h3><p>{html.escape(pg["date_label"])} · {html.escape(pg["summary"])}</p></a>' for pg in PICKS)
 picks_block = f'<h2 class="d-group" id="picks">Product picks</h2><p class="note">{html.escape(PICKS_DISCLOSURE)}</p><div class="b-grid">{picks_cards}</div>' if PICKS else ''
 def card_img(u):
     """Smaller image for list cards (Wikimedia and Unsplash resize on request)."""
@@ -896,23 +896,28 @@ for n in NEWS_ITEMS:
 
 _NX.build(globals())          # home page (news) + /news/page/N/, topic pages, recall tracker, weekend page, key dates, CCB dates, how we report
 # ================= PRODUCT PICKS PAGES =================
+def pick_photo(ph, lead=False):
+    """A photo on a picks page. Never a shop's product photo: only pictures the site may use, with a credit."""
+    if not ph: return ""
+    w, h = ph["image_size"]
+    return (f'<figure class="post-img"><img src="{html.escape(ph["image"])}" alt="{html.escape(ph["image_alt"])}" width="{w}" height="{h}" style="width:100%;height:auto"'
+            + ('' if lead else ' loading="lazy"') + f'><figcaption class="credit">{ph["credit"]}</figcaption></figure>\n')
 for pg in PICKS:
     url = f'{SITE}/news/{pg["slug"]}/'
     item_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": pg["title"], "itemListElement": [
         {"@type": "ListItem", "position": i, "name": pr["name"], "url": f'{url}#pick-{i}'} for i, pr in enumerate(pg["products"], 1)]}
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": pg["title"], "description": pg["summary"],
-              "datePublished": iso(pg), "dateModified": iso(pg, "updated"), "image": [pg["products"][0]["image"]],
+              "datePublished": iso(pg), "dateModified": iso(pg, "updated"), "image": [pg["image"]],
               "author": AUTHOR, "publisher": PUBLISHER, "inLanguage": "en-CA", "mainEntityOfPage": url}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pg["faqs"]]}
     extra = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (art_ld, item_ld, faq_ld))
-    extra += f'<meta property="og:image" content="{pg["products"][0]["image"]}">\n' + article_meta(pg, "Product picks")
-    table = "".join(f'<tr><th><a href="{pr["link"]}" rel="sponsored noopener" target="_blank">{html.escape(pr["short"])}</a></th><td>{html.escape(pr["best_for"])}</td></tr>' for pr in pg["products"])
+    extra += f'<meta property="og:image" content="{pg["image"]}">\n' + article_meta(pg, "Product picks")
+    table = "".join(f'<tr><th><a href="#pick-{i}">{html.escape(pr["short"])}</a></th><td>{html.escape(pr["best_for"])}</td></tr>' for i, pr in enumerate(pg["products"], 1))
     secs = ""
     for i, pr in enumerate(pg["products"], 1):
         secs += f"""<div class="pick" id="pick-{i}">
     <h2>{i}. {html.escape(pr["name"])}</h2>
-    <figure class="pick-img"><a href="{pr["link"]}" rel="sponsored noopener" target="_blank"><img src="{pr["image"]}" alt="{html.escape(pr["image_alt"])}" loading="lazy"></a><figcaption class="credit">Product photo: Amazon.ca</figcaption></figure>
     <p><strong>Best for:</strong> {html.escape(pr["best_for"])}</p>
     <p><strong>What it is.</strong> {html.escape(pr["what"])}</p>
     <p><strong>Who it suits.</strong> {html.escape(pr["who"])}</p>
@@ -920,11 +925,12 @@ for pg in PICKS:
     <p><strong>Common complaints.</strong> {html.escape(pr["complaints"])}</p>
     <p><strong>Tip.</strong> {html.escape(pr["tip"])}</p>
     <div class="ask think"><h3>My take</h3><p>{html.escape(pr["take"])}</p></div>
-    <p><a class="btn" href="{pr["link"]}" rel="sponsored noopener" target="_blank">Check it on Amazon</a> <small>Check the current price on Amazon.</small></p>
+    <p><a class="btn" href="{pr["link"]}" rel="noopener" target="_blank">{html.escape(pr["link_label"])}</a></p>
+    <p><small>{html.escape(pr["link_note"])}</small></p>
   </div>
-"""
+""" + pick_photo(pg.get("photos", {}).get(f"pick-{i}"))
     intro = "".join(f"<p>{x}</p>" for x in pg["intro"])
-    choose = "".join(f"<p>{x}</p>" for x in pg["choose"])
+    choose = "".join(f"<p>{x}</p>" + (pick_photo(pg.get("photos", {}).get("choose")) if k == 0 else "") for k, x in enumerate(pg["choose"]))
     faqs = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in pg["faqs"])
     rel = "".join(f'<li><a href="{u}">{html.escape(l)}</a></li>' for l, u in pg["related"])
     srcs = "".join(f'<li><a href="{html.escape(u)}" rel="noopener">{html.escape(l)}</a></li>' for l, u in pg.get("sources", []))
@@ -933,7 +939,7 @@ for pg in PICKS:
           + f"""<section><div class="wrap prose post picks-page">
     <p class="meta-line"><span class="tag-picks">Picks</span> By <a href="/about/" rel="author">Aanchal Bathija</a> · Last updated <time datetime="{iso(pg, 'updated')}">{html.escape(pg["updated_label"])}</time> · {pg.get("read", "6 min read")}</p>
     <p class="note">{html.escape(PICKS_DISCLOSURE)}</p>
-    {intro}
+    {pick_photo(pg, lead=True)}{intro}
     <h2>Quick picks</h2>
     <table class="subs"><thead><tr><th>Product</th><td><strong>Best for</strong></td></tr></thead><tbody>{table}</tbody></table>
     {secs}
@@ -943,7 +949,7 @@ for pg in PICKS:
     <h2>More from Nurtured by Aanchal</h2><ul>{rel}</ul>
     <h2>Sources</h2><ul class="sources">{srcs}</ul>
     <aside class="from-a"><img src="/images/aanchal-hero.jpg" alt="Aanchal Bathija"><div><strong>About me</strong><p>I'm Aanchal, a working mom in Vancouver with a full-time job in home insurance and a 2-year-old son. <a href="/about/">Read my story</a>.</p></div></aside>
-    <p><small>Product details come from the Amazon.ca listings and customer reviews as of the date above and can change. Prices are not shown; check the current price on Amazon.</small></p>
+    <p><small>Product details and buyers' comments come from shop listings and customer reviews read on {html.escape(pg["date_label"])}, and can change. The links go to the makers' own websites, and I don't earn anything from them.</small></p>
   </div></section>
 """ + NEWS_SIGNUP + footer())
 

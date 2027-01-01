@@ -1,10 +1,13 @@
 # Product picks published under /news/ with the "Picks" tag, and listed on /deals/.
 # Research-based picks, not personal reviews: never "I tried / we use" unless the creator profile says so.
 # The site is NOT an Amazon Associate any more (Anuj, Jan 1, 2027). Never write that it is, or that it earns from Amazon.
-# The links and images below are left over from that program; what to do with them is waiting on Anuj. Add no new ones.
+# Links go to the makers' own pages and no Amazon links or Amazon photos are used (Anuj's yes, Jan 1, 2027). Add none.
+# Photos must be ones the site clearly may use (Commons, Unsplash), never AI, and the caption says when they aren't one of the picks.
 # No prices, stars or review quotes. Every page opens with the line below.
 # Fields: slug, query (Trends phrase), title, summary, date, date_label, updated_label, read, intro [html paras],
-#   products [{name, short, best_for, link, image, image_alt, what, who, likes, complaints, tip, take}],
+#   image, image_alt, image_size, credit (the lead photo, also the card and share picture),
+#   photos {"pick-2" or "choose": {image, image_alt, image_size, credit}} (shown after that pick, or after the first "How to choose" point),
+#   products [{name, short, best_for, link, link_label, link_note, what, who, likes, complaints, tip, take}],
 #   choose [html paras], faqs [(q, a)], related [(label, url)], signal (why these were picked, for the report)
 DISCLOSURE = ("I haven't personally tested every product here; "
               "these picks are based on research and customer reviews.")
@@ -16,20 +19,38 @@ PICKS = [
         "signal": "Google Trends Canada, past 7 days: 'toddler winter boots' far ahead of snow suit, mittens and rain suit; Amazon.ca boys' and girls' boots best sellers",
         "title": "Best toddler winter boots in Canada: 4 picks",
         "summary": "The best toddler winter boots in Canada for slush, snow and daycare mornings: 4 research-based picks, what parents like, common complaints and how to choose.",
-        "date": "2026-11-28", "date_label": "November 28, 2026", "updated_label": "November 28, 2026", "read": "7 min read",
+        "date": "2026-11-28", "date_label": "November 28, 2026", "updated": "2027-01-01", "updated_label": "January 1, 2027", "read": "7 min read",
         "intro": [
             "If you're searching for the best toddler winter boots in Canada right now, you're not alone. In Canada this week, people searched for toddler winter boots far more than snow suits, mittens or rain suits, and I get why. Toddler feet grow fast, last year's pair never fits, and the first cold, wet morning always seems to arrive before the new boots do.",
             "With a 2-year-old and a full-time job, the two things that matter most to me in a winter boot are warm, dry feet and boots a small child can get on without a fight at the door. So I went through the most popular toddler boots on Amazon.ca, read the listings and a big mix of good and bad parent reviews, and picked four that cover different needs and budgets.",
             "This list is for parents of toddlers and little kids heading into a Canadian winter, whether that means Vancouver slush or real snow.",
         ],
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/SAKURAKO_-_New_snow_boots._(6564693845).jpg?width=1200",
+        "image_alt": "A pair of red kids' snow boots with plaid fabric and a white fleece lining",
+        "image_size": (1200, 800),
+        "credit": 'A three-year-old\'s snow boots. They\'re an older pair and not one of the four picks. Photo: <a href="https://commons.wikimedia.org/wiki/File:SAKURAKO_-_New_snow_boots._(6564693845).jpg" rel="noopener">MIKI Yoshihito</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>',
+        "photos": {
+            "pick-2": {
+                "image": "https://images.unsplash.com/photo-1670487321474-5c36e8cceb9c?w=1200&h=800&fit=crop&crop=focalpoint&fp-x=0.4&fp-y=0.68&q=70&auto=format",
+                "image_alt": "A child in a dark coat and winter boots walking through fresh snow in a forest",
+                "image_size": (1200, 800),
+                "credit": 'Cold, dry snow is where a water-resistant boot does its best work. These aren\'t one of the four picks. Photo: <a href="https://unsplash.com/photos/a-child-walking-in-the-snow-swJg-XNkH04" rel="noopener">Anita Austvika</a> / Unsplash',
+            },
+            "choose": {
+                "image": "https://images.unsplash.com/photo-1518319431989-3ed1fdb08c7b?w=1200&h=800&fit=crop&q=70&auto=format",
+                "image_alt": "A toddler in striped rubber boots standing in a muddy puddle",
+                "image_size": (1200, 800),
+                "credit": 'Rubber keeps puddles out. These are rain boots, not one of the four picks. Photo: <a href="https://unsplash.com/photos/person-stepping-on-body-of-water-ot2Cwp_l7cg" rel="noopener">June Admiraal</a> / Unsplash',
+            },
+        },
         "products": [
             {
                 "name": "Kamik Snobuster 1 snow boots",
                 "short": "Kamik Snobuster 1",
                 "best_for": "Wet slush and deep snow",
-                "link": "https://link.amazon/B05FaE4ty",
-                "image": "https://m.media-amazon.com/images/I/71OAa+EiuKL._AC_SL1500_.jpg",
-                "image_alt": "Black Kamik Snobuster 1 kids snow boot with a rubber shell and drawstring snow collar",
+                "link": "https://www.kamik.com/collections/kids-toddlers-winter-boots",
+                "link_label": "See Kamik's kids' winter boots",
+                "link_note": "The Snobuster 1 wasn't on Kamik's Canadian site on January 1, 2027, so this opens its other winter boots for kids and toddlers.",
                 "what": "A classic Canadian rubber-shell snow boot from Kamik. The lower boot is a moulded, waterproof shell, and inside is a removable 6 mm thermal liner. A drawstring snow collar at the top keeps snow out, and the listing rates it for very cold temperatures, down to -32°C.",
                 "who": "Kids who walk through slush, puddles and snowbanks, and families who get real snow days. It comes in toddler and kid sizes, so check the size chart against your child's foot.",
                 "likes": "Parents keep coming back to how dry these stay in wet, slushy weather, which matters for a west coast winter. Many say they're warm, easy to slip on and the kind of boot they buy again in the next size every year.",
@@ -41,9 +62,9 @@ PICKS = [
                 "name": "Jan & Jul Toasty-Dry Puffy snow boots",
                 "short": "Jan & Jul Toasty-Dry Puffy",
                 "best_for": "Kids who want to put boots on themselves",
-                "link": "https://link.amazon/B0fJRgA9t",
-                "image": "https://m.media-amazon.com/images/I/61qHybsV5+L._AC_SL1500_.jpg",
-                "image_alt": "Pink Jan & Jul Toasty-Dry Puffy toddler snow boot with a wide velcro strap",
+                "link": "https://janandjul.com/product-category/footwear/kids-boots/toddler-winter-boots/kids-puffy-winter-boots/",
+                "link_label": "See them at Jan & Jul",
+                "link_note": "Opens the puffy winter boots on Jan & Jul's own site. Check there for sizes and prices.",
                 "what": "A light, puffy toddler boot with a soft sherpa fleece lining, a wide velcro strap and a rubber mudguard around the bottom. Jan & Jul is a Vancouver brand. The fabric is water-resistant rather than fully waterproof, and the listing gives a cold rating of -20°C.",
                 "who": "Toddlers and little kids on cold, mostly dry days: walks, the park, daycare drop-off. A good fit for kids who insist on doing it themselves.",
                 "likes": "The most common praise is that toddlers can get these on and off on their own. Parents also say they're warm, light enough for new walkers and roomy for chubby feet.",
@@ -55,9 +76,9 @@ PICKS = [
                 "name": "The North Face Toddler Alpenglow II insulated snow boots",
                 "short": "The North Face Alpenglow II",
                 "best_for": "Waterproof everyday boot",
-                "link": "https://link.amazon/B01XK2rrB",
-                "image": "https://m.media-amazon.com/images/I/715G9WCpEOL._AC_SL1500_.jpg",
-                "image_alt": "Black and grey The North Face Alpenglow II toddler snow boot with a velcro strap",
+                "link": "https://www.thenorthface.com/en-ca/p/sale-829803/toddler-alpenglow-ii-boots-NF0A3FYO",
+                "link_label": "See them at The North Face",
+                "link_note": "Opens this boot on The North Face's Canadian site. Check there for sizes and prices.",
                 "what": "A toddler snow boot with a waterproof, seam-sealed build, a tough rubber-like shell at the bottom, 200 g of synthetic insulation and a single velcro strap. It's sized just for toddlers.",
                 "who": "Toddlers who need one boot for wet days and snow days, and parents who want waterproof without a heavy, clunky boot.",
                 "likes": "Parents describe them as warm, waterproof and light, and many say toddlers can get them on and off by themselves. Several mention their kids never came home with wet or cold feet.",
@@ -69,9 +90,9 @@ PICKS = [
                 "name": "HOBIBEAR toddler snow boots",
                 "short": "HOBIBEAR toddler snow boots",
                 "best_for": "Budget first boots",
-                "link": "https://link.amazon/B06t5SwnF",
-                "image": "https://m.media-amazon.com/images/I/71eyjWIrsEL._AC_SL1500_.jpg",
-                "image_alt": "Pair of pink glitter HOBIBEAR toddler snow boots with faux fur lining",
+                "link": "https://hobibear.com/collections/kids-winter-shoes",
+                "link_label": "See HOBIBEAR's kids' winter boots",
+                "link_note": "HOBIBEAR's styles change, so this opens all its kids' winter boots. It ships to Canada, and its shipping page says 7 to 15 working days.",
                 "what": "A lightweight, easy-on toddler boot with a water-resistant fabric upper, a soft faux fur lining, a velcro strap at the top and a rubber-style sole. It comes in lots of fun colours and prints.",
                 "who": "Younger toddlers getting their first winter boots, occasional snow days, and families who want an affordable pair they don't mind being outgrown.",
                 "likes": "Parents say these are very easy to get on small feet, light enough that toddlers don't fight wearing them, and cute. Many are repeat buyers.",

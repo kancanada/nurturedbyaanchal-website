@@ -160,6 +160,14 @@ for root, dirs, files in os.walk(ROOT):
         if f.endswith(".html") and re.search(r"Amazon Associate|Amazon(\.ca)? affiliate", open(os.path.join(root, f), encoding="utf-8").read()):
             bad(f"{os.path.relpath(os.path.join(root, f), ROOT)}: says the site is an Amazon Associate. It isn't any more")
 
+# Jan 1, 2027: the font is hosted here, and no page links to or loads from the old Amazon program.
+for root, dirs, files in os.walk(ROOT):
+    dirs[:] = [d for d in dirs if not d.startswith((".", "_"))]
+    for f in files:
+        if f.endswith(".html"):
+            m = re.search(r"fonts\.(googleapis|gstatic)\.com|media-amazon\.com|https://(link\.amazon|amzn\.to)/", open(os.path.join(root, f), encoding="utf-8").read())
+            if m: bad(f"{os.path.relpath(os.path.join(root, f), ROOT)}: uses {m.group(0)}. The font lives in assets/fonts/, and Amazon links and photos are no longer used")
+
 # every item has its own page
 for p in POSTS:
     if page(f"/blog/{p['slug']}/") is None: bad(f"blog post {p['slug']}: page not built (run build.py)")

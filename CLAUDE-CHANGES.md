@@ -22,6 +22,17 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (3:50 PM): Winter boots page off Amazon, and Poppins hosted here
+
+Anuj said yes to both.
+
+- **Winter boots page** (`_tools/picks.py`, picks part of `_tools/build.py`): the 12 Amazon links and 4 Amazon photos are gone. Buttons go to the makers' own pages, with no affiliate tag and no "sponsored" label. Three free photos (one Commons, two Unsplash) are in their place, and each caption says it isn't one of the picks. A picks page now needs `image`, `image_alt`, `image_size` and `credit`, and each product needs `link_label` and `link_note`. New `photos` field for pictures further down.
+- **Font** (`assets/fonts/`, top of `assets/site.css`, `head()` in `_tools/build.py`): Poppins 400, 500, 600 and 400 italic load from our own site, and the first three are preloaded, so first visits get them. Google Fonts is gone from every page. Same design. Licence: `assets/fonts/OFL.txt`.
+- **Privacy and disclosure** (`_tools/legal_pages.py`): Google Fonts and Amazon came out of the lists, and picks links are described as going to the makers.
+- **Check** (`_tools/check_site.py`): fails if a page loads Google Fonts, or uses an Amazon short link or Amazon photo.
+
+Don't touch: don't add a fonts.googleapis.com link or an Amazon link or photo.
+
 ## 2027-01-01 (3:30 PM): New footer on every page
 
 Anuj: "footer design looks sloppy", then "Put it live" after seeing the pictures.
