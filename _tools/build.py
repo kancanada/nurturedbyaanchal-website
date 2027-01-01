@@ -900,7 +900,7 @@ def pick_photo(ph, lead=False):
     """A photo on a picks page. Never a shop's product photo: only pictures the site may use, with a credit."""
     if not ph: return ""
     w, h = ph["image_size"]
-    return (f'<figure class="post-img"><img src="{html.escape(ph["image"])}" alt="{html.escape(ph["image_alt"])}" width="{w}" height="{h}" style="width:100%;height:auto"'
+    return (f'<figure class="post-img" style="margin:0 0 24px"><img src="{html.escape(ph["image"])}" alt="{html.escape(ph["image_alt"])}" width="{w}" height="{h}" style="width:100%;height:auto"'
             + ('' if lead else ' loading="lazy"') + f'><figcaption class="credit">{ph["credit"]}</figcaption></figure>\n')
 for pg in PICKS:
     url = f'{SITE}/news/{pg["slug"]}/'
