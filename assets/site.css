@@ -1108,3 +1108,23 @@ body{overflow-wrap:break-word}
 .ab-site ul{margin:0;padding-left:1.2em}.ab-site li{margin-bottom:10px}.ab-site p{margin:0 0 18px}
 #reels,#blog,#recipes,#brands,#site,#contact,#story{scroll-margin-top:72px}
 @media (max-width:900px){.ab-now{padding:0 0 64px}.ab-now-grid,.ab-site-grid{grid-template-columns:1fr;gap:36px}.ab-site{padding:64px 0}}
+/* Cookie bar (assets/consent.js). Fixed to the bottom, so it never pushes the page around. Both buttons always look the same. */
+.ckbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:12px 32px;align-items:center;justify-content:center;background:#fff;color:var(--ink);border-top:2px solid var(--olive);box-shadow:0 -6px 24px rgba(20,20,20,.12);padding:14px max(22px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+.ckbar:focus{outline:0}
+.ck-txt{max-width:720px}.ckbar p{margin:0;font-size:.92rem;line-height:1.5}.ckbar .ck-now{margin-top:4px;font-weight:600}
+.ck-btns{display:flex;gap:12px;flex:none}
+.ck-btn{font:inherit;font-weight:600;font-size:.95rem;min-width:132px;min-height:46px;padding:10px 20px;border:0;border-radius:999px;background:var(--olive);color:#fff;cursor:pointer}
+.ck-btn:hover{background:var(--olive-dark)}
+.ck-btn:focus-visible,.ckbar a:focus-visible,.foot-btn:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.site-footer .foot-btn:focus-visible{outline-color:#fff}
+.ck-open body{padding-bottom:var(--ck-h,0)}html.ck-open{scroll-padding-bottom:var(--ck-h,0)}
+.ck-open .sr-cmp{bottom:calc(var(--ck-h,0px) + 12px)}.ck-open .has-view .sh-mapbtn{bottom:calc(var(--ck-h,0px) + 18px)}
+.ck-open body.nav-open .ckbar{display:none}
+.foot-btn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left}
+.foot-btn[hidden]{display:none}
+.ig-hold a{display:block}.prose .ig-wrap{margin:0 0 24px}
+.ck-hold{padding:0 20px 20px;text-align:center}.ck-hold p{margin:10px 0 0;font-size:.85rem;line-height:1.45}
+.yt.ck-wait{display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff}.yt.ck-wait .ck-hold{padding:16px}
+.yt-link{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;padding:16px;text-align:center}
+@media (max-width:760px){.ckbar{flex-direction:column;align-items:stretch;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.ckbar p{font-size:.86rem;line-height:1.42}.ck-btn{flex:1;min-width:0;min-height:44px}}
+@media print{.ckbar{display:none}}

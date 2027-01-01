@@ -43,6 +43,10 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 
 The Publisher refuses any held-work patch that touches these. Schools pages are made from data by `school_news.py` and the Sunday workflow, not by hand.
 
+## Cookies and trackers (Anuj, Jan 1, 2027)
+
+Nothing that tracks people loads until they press Accept on the cookie bar. `assets/consent.js` is the only file that may load Google Tag Manager, Google Analytics, AdSense, Instagram or YouTube. Never paste a tracker, pixel, ad or embed code into a page, a story or a template. For a Reel or a video in a blog post use the `ig` and `yt` blocks, which already ask first. Keep the "Cookie choices" button in the footer. If what loads changes, update `/privacy/` in the same push and raise `VERSION` in `consent.js` so people are asked again. The site is not an Amazon Associate: never write that it is.
+
 ## School rating words
 
 The schools finder describes schools in words (well above, above, about, below, well below the B.C. average, or too few to compare), not the number out of 10. The cut-offs and wording live in one place: `BANDS` in `_tools/school_rules.py`. The finder (`assets/school-words.js`), the cards and "How ratings work" all read them from there. Change them only when Anuj asks, and only there. The number out of 10 and the rank stay on each school page.
@@ -116,6 +120,7 @@ Also checked:
 - that key pages and their main features are still there (schools address box, name search and map, top 10 lists, compare tool, recall tracker, This week, blog Start here and search, recipe filters, meal plan, the topic and collection pages, about, contact, terms, privacy, disclosure, how we report)
 - every post, recipe and news story has a built page and is in `sitemap.xml`
 - every page has one H1, a title and a description, its internal links work and its structured data reads
+- no page loads a tracker, ad code or social embed by itself, every page has the cookie bar and the Cookie choices button, and no page says the site is an Amazon Associate
 
 If it fails, GitHub opens an issue titled "Site check failed", which emails the repo owner. Fix it before anything else.
 

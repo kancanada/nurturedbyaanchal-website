@@ -22,6 +22,22 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (3:30 PM): Cookie bar, tracking off until Accept, and the line about AI tools
+
+Anuj: "do we cookie concent?", then "Add both" (the bar, and a line on How we report saying AI tools help prepare our stories).
+
+- **New `assets/consent.js`,** on every page through `head()` in `build.py`. It shows a small bar at the bottom ("No thanks" and "Accept", same look).
+  Google Tag Manager, Google Analytics and AdSense load only after Accept. No answer counts as no. The answer is kept for 12 months.
+- **Changing it:** "Cookie choices" in the footer, and a button on `/privacy/#cookies`. Switching to No thanks turns Analytics off at once, deletes
+  Google's cookies for this site and reloads the page. Cookies left from before today are deleted too, for anyone who hasn't accepted.
+- **Instagram and YouTube:** they load by themselves only after Accept. Until then a post shows its link and a "Show it here" button, and a video a "Play the video" button.
+- **AdSense:** the ad code is out of the page source. Google can still tell the site is ours from `ads.txt` and a `google-adsense-account` tag, which load nothing.
+  (Google lists both as ways to connect a site: support.google.com/adsense/answer/12169212.)
+- **Expect lower numbers in Google Analytics from today:** people who say no or ignore the bar aren't counted. Search Console isn't affected.
+- **`/privacy/`, `/disclosure/`, How we report** match this. How we report now says AI tools help research and write the stories.
+- **`check_site.py`** fails if any page loads a tracker, ad code or embed by itself, or loses the bar or the footer button. `SITE-RULES.md` has the rule.
+- Files: `assets/consent.js`, `assets/site.css`, `_tools/build.py`, `_tools/blog_extra.py`, `_tools/legal_pages.py`, `_tools/news_extra.py`, `_tools/check_site.py`.
+
 ## 2027-01-01 (3:15 PM): New top menu, Anuj's own five groups
 
 Anuj gave the structure: "News, Entertainment, Things to do, For Moms: Recipes, Blog, About me, BC directories: School, daycare, walk in clinics",

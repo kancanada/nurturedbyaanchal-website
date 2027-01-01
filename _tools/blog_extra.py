@@ -96,7 +96,7 @@ def add_transcripts(p, body):
         if not text.strip():
             continue
         paras = "".join(f"<p>{esc(x)}</p>" for x in text.split("\n\n") if x.strip())
-        m = re.search(r'(<iframe src="https://www\.youtube-nocookie\.com/embed/' + re.escape(vid) + r'".*?</p>)', body, re.S)
+        m = re.search(r'(<div class="yt" data-yt="' + re.escape(vid) + r'".*?</p>)', body, re.S)
         if m:
             body = body.replace(m.group(1), m.group(1) + f'<details class="transcript"><summary>Read the transcript</summary>{paras}</details>', 1)
     return body

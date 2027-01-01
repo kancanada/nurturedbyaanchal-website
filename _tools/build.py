@@ -110,6 +110,7 @@ def photo(key, alt):
 
 
 CSSV = hashlib.md5(open("assets/site.css","rb").read()).hexdigest()[:8]
+CONV = hashlib.md5(open("assets/consent.js","rb").read()).hexdigest()[:8]   # cookie bar: the only file that loads Google, Instagram or YouTube
 TRKV = hashlib.md5(open("assets/track.js","rb").read()).hexdigest()[:8]
 
 def clean_desc(d, n=155):
@@ -128,6 +129,11 @@ def clean_desc(d, n=155):
     return cut.rsplit(" ", 1)[0].rstrip(",;:") + "."
 
 
+def _ads(path):
+    """Pages that carry ad code once a reader accepts cookies. Until then they only name the AdSense account (a meta tag that loads nothing)."""
+    return bool(ADSENSE) and (path == "/" or path.startswith(("/news/", "/schools/")))
+
+
 def head(title, desc, path, extra=""):
     full = title if path == "/" else (f"{title} | Nurtured by Aanchal" if len(title) <= 42 else title)
     desc = clean_desc(desc)
@@ -142,8 +148,7 @@ def head(title, desc, path, extra=""):
 <link rel="canonical" href="{SITE}{path}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="p:domain_verify" content="e6897d2d2533594468cfc3d873342736">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WCXZNB4X"></script>
-<script>window.dataLayer = window.dataLayer || []; function gtag(){{dataLayer.push(arguments);}} gtag('js', new Date());</script>
+<script defer src="/assets/consent.js?v={CONV}"{f' data-ads="{ADSENSE}"' if _ads(path) else ""}></script>
 <script defer src="/assets/track.js?v={TRKV}"></script>
 <meta property="og:title" content="{html.escape(full)}">
 <meta property="og:description" content="{html.escape(desc)}">
@@ -159,7 +164,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={CSSV}">
-{(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>\n' if ADSENSE and (path == "/" or path.startswith(("/news/", "/schools/"))) else "")}{extra}</head>
+{f'<meta name="google-adsense-account" content="{ADSENSE}">' + chr(10) if _ads(path) else ""}{extra}</head>
 <body>
 """
 
@@ -301,6 +306,7 @@ def footer(scripts=""):
       <p><a href="/privacy/">Privacy policy</a></p>
       <p><a href="/disclosure/">Disclosure</a></p>
       <p><a href="/news/how-we-report/">How we report and corrections</a></p>
+      <p><button type="button" class="foot-btn" data-cookie-choices hidden>Cookie choices</button></p>
       <p>Vancouver, BC</p>
       <p>© {date.today().year} Aanchal Bathija</p>
     </div>
@@ -334,7 +340,7 @@ def page_title(h1, p):
     return f"""<div class="page-title"><div class="wrap"><h1>{h1}</h1><p>{p}</p></div></div>\n"""
 
 
-IG_SCRIPT = '<script async src="https://www.instagram.com/embed.js"></script>\n'
+# Instagram's script is never in a page: assets/consent.js loads it after Accept, or when a reader opens one post.
 MOTION_JS = '''<script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -605,7 +611,7 @@ write("/work-with-me/", head("Work with me", "UGC videos, Reels and posts for br
     <h2 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:24px">Brands I've worked with</h2>
     {PARTNER_CARDS}
   </div></section>
-""" + footer(IG_SCRIPT))
+""" + footer())
 
 # ================= CONTACT =================
 write("/contact/", head("Contact", "Get in touch with Aanchal: brand collaborations, reader stories, recipes or just to say hi.", "/contact/")
@@ -660,7 +666,7 @@ def render_blocks(blocks):
         elif kind == "quote":
             out.append(f'<blockquote class="pull">{html.escape(val)}</blockquote>')
         elif kind == "yt":
-            out.append(f'<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{val}" title="{html.escape(b[2])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="credit">{b[2]}</p>')
+            out.append(f'<div class="yt" data-yt="{val}" data-title="{html.escape(re.sub(r"<[^>]+>", "", b[2]))}"><a class="yt-link" href="https://www.youtube.com/watch?v={val}" rel="noopener">Watch this video on YouTube</a></div><p class="credit">{b[2]}</p>')
         elif kind == "img":
             out.append(f'<figure class="post-img"{chr(32) + 'style="margin:0 0 20px"' if len(b) > 3 else ""}><img src="{val}" alt="{html.escape(b[2] or img_alt(val))}"{f' width="{b[3][0]}" height="{b[3][1]}" style="width:100%;height:auto"' if len(b) > 3 else ""} loading="lazy"></figure>')
         elif kind == "ig":
@@ -709,7 +715,7 @@ for p in POSTS:
     {_BX.offer_line(_BX.topic_of(p))}
     {AUTHOR_BOX}
   </div></section>
-""" + _BX.keep_reading(p, POSTS_BY_DATE, b_row) + DEALS_CTA + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
+""" + _BX.keep_reading(p, POSTS_BY_DATE, b_row) + DEALS_CTA + NEWS + footer())
 
 # ================= DRAFT POSTS (preview only, waiting for Aanchal's approval) =================
 for p in DRAFT_POSTS:
@@ -722,7 +728,7 @@ for p in DRAFT_POSTS:
     <p class="meta-line">By Aanchal Bathija · {p.get("read","5 min read")}</p>
     {render_blocks(p["blocks"])}
   </div></section>
-""" + NEWS + footer(IG_SCRIPT if any(b[0] == "ig" for b in p["blocks"]) else ""))
+""" + NEWS + footer())
 
 # ================= NEWS =================
 from news import NEWS as _NEWS_RAW
@@ -802,7 +808,7 @@ def guide_html(n):
     secs = "".join(f'<section class="g-sec" id="sec-{k}"><h2>{t}</h2><div class="g-grid">' + "".join(card(e) for e in G.EVENTS if e["sec"] == k) + '</div></section>' for k, t in G.SECTIONS)
     tips = "".join(f"<li>{html.escape(t)}</li>" for t in G.TIPS)
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in G.FAQ)
-    return IG_SCRIPT + f"""<div class="guide">
+    return f"""<div class="guide">
   <header class="g-hero"><img src="{n['image']}" alt="{html.escape(n['image_alt'])}"><div class="g-hero-txt">
     {news_crumb()}<p class="g-kicker">{L['kicker']}</p><h1>{html.escape(n['title'])}</h1>
     <p class="g-by">By <a href="/about/">Aanchal Bathija</a> &middot; Updated {n['date_label']} &middot; {n.get('read','')}</p></div>
@@ -1193,7 +1199,7 @@ for r in RECIPES:
     </div>
     <h2>More recipes you'll like</h2>
   </div><div class="wrap"><div class="r-grid">{related}</div></div></section>
-""" + DEALS_CTA + NEWS + footer(IG_SCRIPT + SERVE_JS + UNIT_JS + _RX.WAKE_JS))
+""" + DEALS_CTA + NEWS + footer(SERVE_JS + UNIT_JS + _RX.WAKE_JS))
 
 # ================= NEWSLETTER (weekly web issues, added 2026-11-29) =================
 from newsletter import ISSUES
