@@ -1,0 +1,31 @@
+# Temporary: pictures of the draft footer. Lives only on the footer-preview branch, never on main.
+name: Draft footer screenshots
+on:
+  push:
+    branches: [footer-preview]
+    paths: ['_tools/build.py', 'assets/site.css', '.github/workflows/zz-footer-shots.yml']
+permissions:
+  contents: write
+concurrency:
+  group: footer-shots
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: 8602a91ad8eab57d68b202e8e608346bf68fc64e, path: before}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow playwright
+      - run: |
+          mkdir -p /tmp/after /tmp/before shots && mv before /tmp/b0 && rm -rf /tmp/before && mv /tmp/b0 /tmp/before
+          python3 _tools/build.py | tail -1
+          python3 _tools/check_site.py | tail -5 | tee shots/check.txt || true
+          (python3 -m http.server 8801 >/dev/null 2>&1 &) ; (cd /tmp/before && python3 -m http.server 8802 >/dev/null 2>&1 &)
+          sleep 2
+          python3 _tools/zz_footer_shots.py
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shots; git commit -qm "Draft footer pictures"; git push

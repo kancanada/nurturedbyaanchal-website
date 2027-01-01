@@ -6,8 +6,8 @@
   var dl = window.dataLayer = window.dataLayer || [];
 
   function area(el) {
+    if (el.closest('footer')) return 'footer';   // first: the footer has a nav of its own
     if (el.closest('header, nav')) return 'header';
-    if (el.closest('footer')) return 'footer';
     var s = el.closest('section[id], div[id], aside[id], form[id]');
     return s ? s.id : 'main';
   }

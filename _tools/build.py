@@ -22,7 +22,7 @@ PHOTOS = {"hero": "images/aanchal-hero.jpg", "about": "images/aanchal-kitchen.jp
 # When set, the AdSense script goes on news and school ranking pages, and ads.txt is written.
 ADSENSE = "ca-pub-9184005560609133"
 
-# Dec 22, 2026 (Anuj): the finder tools sit under one "Find" dropdown in the header and a "Find" column in the footer.
+# Dec 22, 2026 (Anuj): the finder tools sit under one "Find" dropdown in the header. The footer groups are FOOT below.
 # To add a tool, add one line here: (name, address, one-line description, icon). Icons: school, calendar, home, doctor.
 FIND = [
     ("School rankings", "/schools/", "Every B.C. school, rated in plain words", "school"),
@@ -215,45 +215,56 @@ NEWS = f"""<section class="news" id="newsletter">
 """
 
 
+# Footer (Claude, Jan 1, 2027, Anuj: "footer design looks sloppy"). Four even columns, short labels that fit on one line.
+# Each column is a list of (heading, [(label, address), ...]); two headings in one column stack.
+FOOT = [
+    [("News", [("Latest", "/"), ("Recalls", "/news/recalls/"), ("Money", "/news/money-and-benefits/"),
+               ("Schools", "/news/schools-and-child-care/"), ("Health and safety", "/news/health-and-safety/"), ("Work and leave", "/news/work-and-leave/")])],
+    [("Things to do", [("This weekend", "/news/this-weekend-vancouver-kids/"), ("Outdoors", "/news/outdoor-activities-for-kids-vancouver/"),
+                       ("All things to do", "/news/things-to-do/")]),
+     ("Entertainment", [("Celebrity parents", "/news/entertainment/")])],
+    [("For moms", [("Recipes", "/recipes/"), ("Dinner plan", "/recipes/meal-plan/"), ("Blog", "/blog/"),
+                   ("Newsletter", "/newsletter/"), ("Brands I love", "/brands/"), ("About me", "/about/")])],
+    [("B.C. directories", [("Schools", "/schools/"), ("Kindergarten", "/schools/kindergarten-registration/"), ("Daycares", "/childcare/"),
+                           ("$10 a day daycares", "/childcare/10-a-day-centres/"), ("Walk-in clinics", "/doctors/"),
+                           ("Emergency rooms", "/doctors/emergency-departments/")])],
+]
+FOOT_LEGAL = [("Terms of use", "/terms/"), ("Privacy policy", "/privacy/"), ("Disclosure", "/disclosure/"), ("How we report", "/news/how-we-report/")]
+# Logo shapes: Simple Icons (CC0).
+_SOCIAL = [
+    ("Instagram", IG, "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"),
+    ("YouTube", YT, "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"),
+    ("Threads", THREADS, "M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"),
+]
+# The North Shore mountains as seen from Vancouver, the two Lions near the middle.
+_RIDGE = """<svg class="foot-ridge" viewBox="0 0 1440 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path class="far" d="M0 96V60L64 52 120 56 196 40 250 46 322 33 378 40 446 28 500 33 548 24 566 9 576 6 590 19 606 23 622 11 634 8 652 25 712 36 770 31 836 20 884 26 950 17 1008 27 1076 24 1142 37 1216 31 1290 44 1362 40 1440 52V96Z"/><path class="near" d="M0 96V76L84 68 168 74 262 59 340 66 428 56 520 65 604 58 690 67 772 52 850 43 918 53 1000 47 1088 61 1180 54 1268 68 1350 62 1440 72V97Z"/></svg>"""
+
+
 def footer(scripts=""):
-    _find_foot = "\n      ".join(f'<p><a href="{h}">{t}</a></p>' for t, h, _, _ in FIND)
+    def group(h, links):
+        return f'<h2>{h}</h2>\n        <ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links) + "</ul>"
+    cols = "\n      ".join("<div>" + "\n        ".join(group(h, l) for h, l in col) + "</div>" for col in FOOT)
+    social = "\n        ".join(f'<a href="{u}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{d}"/></svg><span class="foot-vh">{n}</span></a>' for n, u, d in _SOCIAL)
+    legal = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in FOOT_LEGAL)
     return f"""</main>
 <footer class="site-footer">
-  <div class="wrap">
-    <div>
-      <h2>Nurtured by Aanchal</h2>
-      <div class="socials">
-        <a href="{IG}" rel="noopener">Instagram</a>
-        <a href="{YT}" rel="noopener">YouTube</a>
-        <a href="{THREADS}" rel="noopener">Threads</a>
+  {_RIDGE}
+  <div class="wrap foot-in">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="foot-mark" href="/">Nurtured by Aanchal</a><p>News and everyday help for B.C. parents</p></div>
+      <div class="foot-reach"><a href="/work-with-me/">Work with me</a><a href="/contact/">Contact</a></div>
+      <div class="foot-social">
+        {social}
       </div>
     </div>
-    <div>
-      <h4>Find</h4>
-      {_find_foot}
-    </div>
-    <div>
-      <h4>Read</h4>
-      <p><a href="/">News for B.C. parents</a></p>
-      <p><a href="/recipes/">Recipes</a></p>
-      <p><a href="/blog/">Blog</a></p>
-      <p><a href="/newsletter/">Newsletter</a></p>
-    </div>
-    <div>
-      <h4>About</h4>
-      <p><a href="/about/">About Aanchal</a></p>
-      <p><a href="/brands/">Brands I love</a></p>
-      <p><a href="/work-with-me/">Work with me</a></p>
-      <p><a href="/contact/">Contact</a></p>
-    </div>
-    <div>
-      <h4>The small print</h4>
-      <p><a href="/terms/">Terms of use</a></p>
-      <p><a href="/privacy/">Privacy policy</a></p>
-      <p><a href="/disclosure/">Disclosure</a></p>
-      <p><a href="/news/how-we-report/">How we report and corrections</a></p>
-      <p>Vancouver, BC</p>
-      <p>© {date.today().year} Aanchal Bathija</p>
+    <nav class="foot-cols" aria-label="Footer">
+      {cols}
+    </nav>
+  </div>
+  <div class="foot-legal">
+    <div class="wrap">
+      <p>© {date.today().year} Aanchal Bathija, Vancouver, B.C.</p>
+      <ul>{legal}<li><button type="button" class="foot-cookies">Cookie choices</button></li></ul>
     </div>
   </div>
 </footer>
