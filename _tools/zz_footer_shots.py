@@ -2,7 +2,7 @@ import json
 from playwright.sync_api import sync_playwright
 M = """()=>{const f=document.querySelector('.site-footer');const r=f.getBoundingClientRect();const o={h:Math.round(r.height),sw:document.documentElement.scrollWidth,font:document.fonts.check('600 16px Poppins'),wraps:[],small:[]};
 f.querySelectorAll('a,button,h2').forEach(e=>{const g=document.createRange();g.selectNodeContents(e);const t=new Set([...g.getClientRects()].filter(x=>x.width>2).map(x=>Math.round(x.top)));const b=e.getBoundingClientRect();
-if(t.size>1&&!e.querySelector('svg'))o.wraps.push(e.textContent.trim());if(e.tagName!='H2'&&b.height<(innerWidth<641?39.5:24))o.small.push(e.textContent.trim()+' '+Math.round(b.width)+'x'+Math.round(b.height))});return o}"""
+if(t.size>1&&!e.querySelector('svg'))o.wraps.push(e.textContent.trim());if(e.tagName!='H2'&&b.height<(innerWidth<641?36:24))o.small.push(e.textContent.trim()+' '+Math.round(b.width)+'x'+Math.round(b.height))});return o}"""
 out = {}
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')

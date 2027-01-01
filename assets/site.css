@@ -1139,6 +1139,7 @@ body{overflow-wrap:break-word}
   .foot-top{padding-bottom:18px;gap:10px 22px}
   .foot-social{gap:0}
   .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:18px;row-gap:20px}
-  .foot-cols li a{min-height:40px}
+  .foot-cols li a{min-height:37px}
   .foot-legal ul{column-gap:22px}
 }
+@media (max-width:380px){.foot-top{column-gap:16px}.foot-reach{gap:16px}.foot-social a{width:40px}.foot-social{margin-right:-9px}}

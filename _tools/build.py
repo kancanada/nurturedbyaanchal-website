@@ -267,7 +267,7 @@ NEWS = f"""<section class="news" id="newsletter">
 # Footer (Claude, Jan 1, 2027, Anuj: "footer design looks sloppy"). Four even columns, short labels that fit on one line.
 # Each column is a list of (heading, [(label, address), ...]); two headings in one column stack.
 FOOT = [
-    [("News", [("Latest", "/"), ("Recalls", "/news/recalls/"), ("Money", "/news/money-and-benefits/"),
+    [("News", [("All news", "/"), ("Recalls", "/news/recalls/"), ("Money", "/news/money-and-benefits/"),
                ("Schools", "/news/schools-and-child-care/"), ("Health and safety", "/news/health-and-safety/"), ("Work and leave", "/news/work-and-leave/")])],
     [("Things to do", [("This weekend", "/news/this-weekend-vancouver-kids/"), ("Outdoors", "/news/outdoor-activities-for-kids-vancouver/"),
                        ("All things to do", "/news/things-to-do/")]),
