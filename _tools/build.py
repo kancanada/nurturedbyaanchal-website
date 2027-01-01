@@ -337,7 +337,16 @@ def _focal(body):
         return tag
     return _re.sub(r"<img [^>]*>", fix, body)
 
+# Italic and accented letters (school names such as W̱SÁNEĆ) have their own small font files, asked for early only on pages that use them.
+_ITALIC = re.compile(r'<(?:em|i|cite|address)(?: [^>]*)?>(?!\s*<)|class="(?:[^"]* )?(?:creds|who|meta|asof|r-note|c-loc|tl-grid|bl-why|author-note)[ "]|font-style: ?italic')
+_EXT = re.compile("[\u0100-\u0130\u0132-\u0151\u0154-\u02ba\u1e00-\u1eff]")
+def _more_fonts(body):
+    main = body.split("<body>", 1)[-1]
+    names = (["400-italic"] if _ITALIC.search(main) else []) + (["400-ext", "600-ext"] if _EXT.search(re.sub(r"<script.*?</script>", "", main, flags=re.S)) else [])
+    tags = "".join(f'<link rel="preload" href="/assets/fonts/poppins-{n}.woff2" as="font" type="font/woff2" crossorigin>\n' for n in names)
+    return body.replace('<link rel="stylesheet" href="/assets/site.css', tags + '<link rel="stylesheet" href="/assets/site.css', 1) if tags else body
 def write(path, body):
+    body = _more_fonts(body)
     body = _focal(body).replace("<!--menu-->", _menu(path), 1).replace('href="/news/"', 'href="/"')   # a writer's link to the old news address goes straight to the home page
     out = path.strip("/")
     if out:

@@ -22,6 +22,11 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (4:05 PM): Italics, accented letters and buttons in Poppins
+
+- Words in italics showed in a plain font on a first visit. `write()` in `_tools/build.py` now preloads the italic file, and the accented-letter files, on the pages that use them. Writers don't need to do anything.
+- Buttons made with `<button class="btn">` (Print recipe, Keep screen on, Show it here) used the browser's Arial. `.btn` in `assets/site.css` now uses the site's font.
+
 ## 2027-01-01 (3:50 PM): Winter boots page off Amazon, and Poppins hosted here
 
 Anuj said yes to both.
