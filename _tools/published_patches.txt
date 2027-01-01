@@ -52,3 +52,4 @@ Content Bot - Held work 2026-12-31-weekend.patch
 Newsroom 2026-12-31-nye
 Newsroom 2026-12-31-pm
 Content Bot - Held work 2027-01-01.patch
+Content Bot - Held work 2027-01-01-meteors.patch

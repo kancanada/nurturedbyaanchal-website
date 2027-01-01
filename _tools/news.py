@@ -5352,3 +5352,54 @@ NEWS.append({'slug': 'liquitube-tire-sealant-recall-canada-child-resistant-packa
  ('Health Canada, December 31, 2026: LiquiTube Premium HD Tire Sealant recalled due to lack of child-resistant packaging', 'https://recalls-rappels.canada.ca/en/alert-recall/liquitube-premium-hd-tire-sealant-recalled-due-lack-child-resistant-packaging'),
  ('B.C. Drug and Poison Information Centre', 'https://dpic.org/'),
 ]})
+
+NEWS.append({'slug': 'quadrantid-meteor-shower-2027-vancouver-bc-peak-time-kids',
+ 'title': 'Quadrantid meteor shower peaks Sunday night in B.C., but rain may hide it',
+ 'summary': 'The Quadrantid meteor shower is predicted to peak between 8:30 and 10:45 p.m. on Sunday, January 3, B.C. time, with almost no moonlight. Vancouver\'s forecast calls for rain and showers.',
+ 'date': '2027-01-01',
+ 'date_label': 'January 1, 2027',
+ 'published': '2027-01-01T06:20:00-07:00',
+ 'read': '3 min read',
+ 'topic': 'Things to do',
+ 'fact': ('8:30 p.m.', 'Sunday, B.C. time: the earliest predicted peak of the Quadrantid meteor shower'),
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Porteau_Timelapse_Stack_Q7231555.jpg?width=1600',
+ 'image_alt': 'Circular star trails over the dark mountains and water of Howe Sound at night',
+ 'credit': 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Porteau_Timelapse_Stack_Q7231555.jpg" rel="noopener">Jbsiu</a>, <a '
+           'href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons (star trails over Howe Sound at Porteau Cove, not meteors)',
+ 'blocks': [
+ ('p', 'The first big meteor shower of 2027, the Quadrantids, is predicted to peak between 3:30 and 5:45 a.m. Universal Time on Monday, January 4, according to the '
+       '<a href="https://www.amsmeteors.org/2026/12/viewing-the-2027-quadrantid-meteor-shower/" rel="noopener">American Meteor Society</a>. In B.C., that is <strong>8:30 to 10:45 p.m. on Sunday, January 3</strong>, '
+       'an evening hour when older kids can still be awake.'),
+ ('p', 'The catch is the weather. Environment Canada\'s <a href="https://weather.gc.ca/en/location/index.html?coords=49.245,-123.115" rel="noopener">Vancouver forecast</a>, issued at 5 a.m. on January 1, '
+       'calls for rain on Sunday and showers Sunday night. Tonight, Friday, looks like the better sky of the weekend: partly cloudy, with a 60 per cent chance of showers.'),
+ ('h', 'Why this year is better than usual'),
+ ('p', 'The Quadrantids can be as strong as any shower of the year, but the best part lasts only about six hours, the American Meteor Society says. '
+       'It says rates "could exceed 100 per hour" from dark rural sites when there is no moon. This year the moon is only a thin crescent, about 15 per cent lit, and it will not rise until the last hour before dawn. '
+       'So Sunday evening will be dark, if the clouds break.'),
+ ('p', 'Last year\'s shower happened under a full moon, which washed most of it out, <a href="https://www.timeanddate.com/news/astronomy/quadrantid-meteor-shower-2027" rel="noopener">Time and Date</a> notes.'),
+ ('h', 'Where to look from Metro Vancouver'),
+ ('p', 'The meteors seem to come from a point in the northern sky near the Big Dipper. Early in the night that point sits very low in the northwest, and it climbs into the northeast after midnight, the American Meteor Society says. '
+       'Because it is low during B.C.\'s peak hours, you will see fewer meteors than the headline numbers. Meteors can still streak across any part of the sky, so a wide view of the north matters more than a telescope, which you don\'t need.'),
+ ('p', 'Outside the peak, the shower runs at a much lower level from late December to about January 12, the <a href="https://www.nhm.ac.uk/discover/meteor-shower-lyrids-perseids-geminids-leonids-orionids.html" rel="noopener">Natural History Museum</a> says. '
+       'A clear Friday or Saturday night can still show a few, but far fewer than at the peak.'),
+ ('h', 'Watching with kids: a short plan'),
+ ('p', '• <strong>Pick your night by the forecast.</strong> Check the <a href="https://weather.gc.ca/en/location/index.html?coords=49.245,-123.115" rel="noopener">Environment Canada forecast</a> on Sunday afternoon. If Sunday is rained out, try the next clear evening.<br>'
+       '• <strong>Go where streetlights can\'t reach you</strong>, with an open view to the north. A dark backyard can work better than a lit park.<br>'
+       '• <strong>Give it time.</strong> The American Meteor Society suggests watching for at least an hour, because meteors come in bursts and lulls. Eyes need time to adjust to the dark, so put phones away.<br>'
+       '• <strong>Dress for a cold, damp night.</strong> Environment Canada\'s forecast low for Sunday night is 4°C. A blanket or reclining chair makes looking up easier for little necks.<br>'
+       '• <strong>Keep expectations small for toddlers.</strong> Seeing even one meteor is a win at 8:30 p.m. on a school night, the night before most Metro Vancouver kids go <a href="/news/back-to-school-january-2027-pro-d-days-spring-break-by-district/">back to school</a>.'),
+ ('think', 'I love a free, no-screens plan that fits before bedtime. The forecast isn\'t kind, but if the clouds open up on Sunday evening, it is worth ten minutes in the backyard with a blanket and hot chocolate.'),
+ ('faq', [
+   ('When is the Quadrantid meteor shower in 2027 in B.C.?', 'The peak is predicted between 3:30 and 5:45 a.m. UT on January 4, 2027, which is 8:30 to 10:45 p.m. on Sunday, January 3, in B.C., according to the American Meteor Society.'),
+   ('Will the moon affect the Quadrantids in 2027?', 'Very little. The American Meteor Society says the moon will be a 15 per cent waning crescent that does not rise until the last hour before dawn.'),
+   ('Which direction should I look?', 'North. The radiant is very low in the northwest early in the night and rises into the northeast after midnight. Meteors can appear anywhere in the sky.'),
+   ('Will it be clear in Vancouver?', 'Environment Canada\'s forecast issued January 1 calls for rain on Sunday and showers Sunday night, so the peak may be clouded out. Check the forecast again on Sunday.'),
+   ('Do I need a telescope or binoculars?', 'No. Meteors move too fast and cover too much sky. Your eyes are the best tool, with a dark spot and a wide view.'),
+ ]),
+ ('ask', 'Did you spot one?', 'If the clouds clear and you see a meteor with your kids, tell me where you watched from, and I\'ll share the best spots next time.'),
+], 'sources': [
+ ('American Meteor Society, December 2026: Viewing the 2027 Quadrantid Meteor Shower', 'https://www.amsmeteors.org/2026/12/viewing-the-2027-quadrantid-meteor-shower/'),
+ ('Environment Canada: Vancouver 7-day forecast (issued 5 a.m., January 1, 2027)', 'https://weather.gc.ca/en/location/index.html?coords=49.245,-123.115'),
+ ('Time and Date: Quadrantid meteor shower 2027', 'https://www.timeanddate.com/news/astronomy/quadrantid-meteor-shower-2027'),
+ ('Natural History Museum: Quadrantid meteor shower 2027', 'https://www.nhm.ac.uk/discover/meteor-shower-lyrids-perseids-geminids-leonids-orionids.html'),
+]})
