@@ -552,6 +552,9 @@ def redirect(old, new, title):
 <body><p>This page has moved to <a href="{new}">{title}</a>.</p></body></html>''')
 redirect("/shop/", "/brands/", "Brands I love")
 redirect("/blog/i-stopped-trying-to-do-it-all-starting-with-the-cleaning/", "/blog/", "Blog")
+# Two stories Anuj had taken down on Jan 1, 2027. Keep these, so old links land on the section page. Don't republish either story.
+redirect("/news/bc-assessment-2027-home-value-property-tax-what-to-do/", "/news/money-and-benefits/", "Money and benefits")
+redirect("/news/salman-khan-iulia-vantur-new-year-photo-what-he-says-about-kids/", "/news/entertainment/", "Entertainment")
 
 # ================= BRANDS I LOVE (was Deals) =================
 DEALS_CTA = ('<section class="deals-cta"><div class="wrap"><p><strong>Brands I love:</strong> '

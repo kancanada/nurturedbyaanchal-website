@@ -820,3 +820,6 @@ evergreen posts, and approval of any `seo_title` before it is set.
 - New optional story fields: `fact`, `deck`, `thumb`. New date fields: `title`, `sub`. See `_tools/news_checklist.md`.
 - Photos come from our own copies in `images/hub/` (`_tools/hub_thumbs.py`).
 - **Files:** `_tools/news_hub.py`, `news_extra.py`, `news_weather.py`, `hub_thumbs.py`, `news.py`, `key_dates.json`, `check_site.py`, `assets/weather.js`.
+
+## Jan 1, 2027: two stories taken down (asked for by Anuj)
+- The BC Assessment home values story and the Salman Khan New Year story are off the site. Their old addresses send visitors to Money and benefits and to Entertainment (the two `redirect` lines in `_tools/build.py`). Don't republish them.
