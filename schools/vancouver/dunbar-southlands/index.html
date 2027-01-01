@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=75385369">
+<link rel="stylesheet" href="/assets/site.css?v=b0c1c9b5">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9184005560609133" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "School rankings", "item": "https://nurturedbyaanchal.com/schools/"}, {"@type": "ListItem", "position": 2, "name": "Vancouver", "item": "https://nurturedbyaanchal.com/schools/vancouver/"}, {"@type": "ListItem", "position": 3, "name": "Dunbar-Southlands"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Elementary schools in Dunbar-Southlands, Vancouver", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://nurturedbyaanchal.com/schools/kerrisdale-elementary-vancouver/", "name": "Kerrisdale Elementary"}, {"@type": "ListItem", "position": 2, "url": "https://nurturedbyaanchal.com/schools/lord-kitchener-elementary-vancouver/", "name": "Lord Kitchener Elementary"}, {"@type": "ListItem", "position": 3, "url": "https://nurturedbyaanchal.com/schools/southlands-elementary-vancouver/", "name": "Southlands Elementary"}, {"@type": "ListItem", "position": 4, "url": "https://nurturedbyaanchal.com/schools/st-georges-school-vancouver/", "name": "St. George's School"}, {"@type": "ListItem", "position": 5, "url": "https://nurturedbyaanchal.com/schools/immaculate-conception-school-vancouver/", "name": "Immaculate Conception School"}]}</script>
@@ -37,25 +37,52 @@
     <a class="mark" href="/">Nurtured by Aanchal</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);document.body.classList.toggle('nav-open',!o)"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <div class="nav-drop is-here">
-        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-find">Find<span class="nav-caret" aria-hidden="true"></span></button>
-        <div class="nav-drop-menu" id="nav-find">
-        <a href="/schools/" aria-current="page"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/></svg><span><strong>School rankings</strong><small>Every B.C. school, rated in plain words</small></span></a>
-        <a href="/schools/kindergarten-registration/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><strong>Kindergarten registration</strong><small>Dates and how to register, by district</small></span></a>
-        <a href="/childcare/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M12 17.5s-3-1.8-3-3.7a1.5 1.5 0 013-.5 1.5 1.5 0 013 .5c0 1.9-3 3.7-3 3.7z"/></svg><span><strong>Daycares</strong><small>Licensed daycares and $10 a day spots, on a map</small></span></a>
-        <a href="/doctors/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/></svg><span><strong>Doctors and clinics</strong><small>Walk-in clinics, and how to get a family doctor</small></span></a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-news">News<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-drop-menu" id="nav-news">
+        <a href="/">All news</a>
+        <a href="/news/recalls/">Recalls</a>
+        <a href="/news/money-and-benefits/">Money and benefits</a>
+        <a href="/news/schools-and-child-care/">Schools and child care</a>
+        <a href="/news/health-and-safety/">Health and safety</a>
+        <a href="/news/work-and-leave/">Work and leave</a>
         </div>
       </div>
-      <a href="/">News</a>
-      <a href="/recipes/">Recipes</a>
-      <a href="/blog/">Blog</a>
-      <a href="/about/">About</a>
-      <a href="/work-with-me/">Work with me</a>
+      <a class="nav-top" href="/news/entertainment/">Entertainment</a>
+      <a class="nav-top" href="/news/things-to-do/">Things to do</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-for-moms">For moms<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-drop-menu" id="nav-for-moms">
+        <a href="/recipes/">Recipes</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About me</a>
+        </div>
+      </div>
+      <div class="nav-drop nav-wide is-here">
+        <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-b-c-directories">B.C. directories<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-drop-menu" id="nav-b-c-directories">
+        <a href="/schools/" aria-current="true"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/></svg><span><strong>Schools</strong><small>Every B.C. school, rated in plain words</small></span></a>
+        <a href="/schools/kindergarten-registration/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><strong>Kindergarten</strong><small>Dates and how to register, by district</small></span></a>
+        <a href="/childcare/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M12 17.5s-3-1.8-3-3.7a1.5 1.5 0 013-.5 1.5 1.5 0 013 .5c0 1.9-3 3.7-3 3.7z"/></svg><span><strong>Daycares</strong><small>Licensed daycares and $10 a day spots, on a map</small></span></a>
+        <a href="/doctors/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/></svg><span><strong>Walk-in clinics</strong><small>On a map, and how to get a family doctor</small></span></a>
+        </div>
+      </div>
       <a class="btn" href="https://www.instagram.com/nurturedbyaanchal/" target="_blank" rel="noopener">Follow me</a>
     </nav>
   </div>
 </header>
-<script>(function(){var d=document.documentElement;d.classList.add('js');var w=document.querySelector('.nav-drop');if(!w)return;var b=w.querySelector('.nav-drop-btn'),mq=window.matchMedia('(max-width:900px)');function set(o){b.setAttribute('aria-expanded',o?'true':'false')}function fit(){set(mq.matches)}fit();if(mq.addEventListener)mq.addEventListener('change',fit);b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});w.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mq.matches&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});w.addEventListener('focusout',function(e){if(!mq.matches&&!w.contains(e.relatedTarget))set(false)});document.addEventListener('click',function(e){if(!mq.matches&&!w.contains(e.target))set(false)})})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');var W=[].slice.call(document.querySelectorAll('.nav-drop'));if(!W.length)return;var mq=window.matchMedia('(max-width:900px)');
+function btn(w){return w.querySelector('.nav-drop-btn')}function set(w,o){btn(w).setAttribute('aria-expanded',o?'true':'false')}function open(w){return btn(w).getAttribute('aria-expanded')==='true'}
+function shut(x){W.forEach(function(w){if(w!==x)set(w,false)})}
+function fit(){W.forEach(function(w){set(w,mq.matches&&w.classList.contains('is-here'))})}fit();if(mq.addEventListener)mq.addEventListener('change',fit);
+W.forEach(function(w){var hov=false;
+btn(w).addEventListener('click',function(){if(mq.matches)return set(w,!open(w));if(hov){hov=false;return set(w,true)}var o=!open(w);shut(w);set(w,o)});
+w.addEventListener('pointerenter',function(e){if(mq.matches||e.pointerType!=='mouse')return;shut(w);hov=!open(w);set(w,true)});
+w.addEventListener('pointerleave',function(e){if(mq.matches||e.pointerType!=='mouse')return;hov=false;set(w,false)});
+w.addEventListener('focusout',function(e){if(!mq.matches&&e.relatedTarget&&!w.contains(e.relatedTarget))set(w,false)})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(mq.matches){var t=document.querySelector('.nav-toggle');if(document.body.classList.contains('nav-open')){t.click();t.focus()}return}
+W.forEach(function(w){if(open(w)){var f=w.contains(document.activeElement);set(w,false);if(f)btn(w).focus()}})});
+document.addEventListener('click',function(e){if(!mq.matches&&!W.some(function(w){return w.contains(e.target)}))shut()})})();</script>
 <main>
 <section class="sp-sec"><div class="wrap sp">
 <p class="sp-crumbs"><a href="/schools/">School rankings</a> · <a href="/schools/vancouver/">Vancouver</a> · Dunbar-Southlands</p>
@@ -77,7 +104,7 @@
 <p><small>Neighbourhood boundaries: City of Vancouver local areas, contains information licensed under the Open Government Licence – Vancouver. School results: B.C. Ministry of Education and Child Care FSA open data, Open Government Licence – British Columbia.</small></p>
 </div></section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" media="print" onload="this.media='all'">
-<script src="/assets/map-base.js?v=1798838088" defer></script>
+<script src="/assets/map-base.js?v=1798837292" defer></script>
 <script>(function(){var b=document.getElementById('nbMapBtn'),box=document.getElementById('nbMap'),done=false,AREA={"coordinates": [[[-123.17017, 49.24789], [-123.17025, 49.2347], [-123.1787, 49.23472], [-123.17909, 49.2168], [-123.17908, 49.21556], [-123.1791, 49.21556], [-123.17976, 49.21559], [-123.18041, 49.21564], [-123.18106, 49.21571], [-123.1817, 49.21581], [-123.18233, 49.21593], [-123.18295, 49.21608], [-123.18356, 49.21625], [-123.18415, 49.21643], [-123.18472, 49.21664], [-123.18528, 49.21687], [-123.18581, 49.21712], [-123.18633, 49.21739], [-123.18682, 49.21768], [-123.18729, 49.21798], [-123.18773, 49.2183], [-123.18795, 49.21846], [-123.18819, 49.21862], [-123.18844, 49.21876], [-123.1887, 49.2189], [-123.18896, 49.21902], [-123.18925, 49.21914], [-123.18954, 49.21925], [-123.18983, 49.21935], [-123.19015, 49.21943], [-123.19046, 49.21951], [-123.19077, 49.21957], [-123.1911, 49.21962], [-123.19759, 49.22055], [-123.19785, 49.2206], [-123.19811, 49.22065], [-123.19836, 49.22072], [-123.19862, 49.22079], [-123.19885, 49.22087], [-123.19909, 49.22097], [-123.19932, 49.22106], [-123.19953, 49.22117], [-123.19975, 49.22128], [-123.19994, 49.22141], [-123.20551, 49.22499], [-123.20591, 49.2253], [-123.20629, 49.22562], [-123.20664, 49.22594], [-123.20697, 49.22629], [-123.20727, 49.22664], [-123.20754, 49.227], [-123.20889, 49.22895], [-123.20917, 49.22926], [-123.20948, 49.22956], [-123.20982, 49.22985], [-123.21018, 49.23012], [-123.21057, 49.23038], [-123.21098, 49.23063], [-123.21142, 49.23085], [-123.21986, 49.23502], [-123.22195, 49.23658], [-123.21992, 49.23955], [-123.2086, 49.23518], [-123.2056, 49.2372], [-123.19683, 49.23486], [-123.19685, 49.23652], [-123.19857, 49.23652], [-123.19857, 49.23835], [-123.19685, 49.23848], [-123.19678, 49.2462], [-123.19855, 49.24621], [-123.19859, 49.24621], [-123.19863, 49.24621], [-123.19868, 49.24621], [-123.19872, 49.24622], [-123.19876, 49.24622], [-123.1988, 49.24623], [-123.19884, 49.24624], [-123.19888, 49.24625], [-123.19892, 49.24626], [-123.19896, 49.24627], [-123.199, 49.24629], [-123.19904, 49.2463], [-123.19907, 49.24632], [-123.20494, 49.24926], [-123.201, 49.24997], [-123.20079, 49.25001], [-123.20058, 49.25004], [-123.20036, 49.25006], [-123.20014, 49.25007], [-123.19993, 49.25007], [-123.19868, 49.25008], [-123.19868, 49.24992], [-123.19661, 49.24993], [-123.19655, 49.25652], [-123.20288, 49.25661], [-123.20322, 49.25815], [-123.18399, 49.25787], [-123.17807, 49.25777], [-123.1781, 49.25716], [-123.17793, 49.25694], [-123.17616, 49.25561], [-123.17501, 49.25408], [-123.17348, 49.25285], [-123.1719, 49.25154], [-123.1696, 49.24896], [-123.17093, 49.24967], [-123.17219, 49.25005], [-123.17095, 49.24845], [-123.17052, 49.24809], [-123.17017, 49.24789]]], "type": "Polygon"},PTS=[[49.23572, -123.1745, "Kerrisdale Elementary", "9.1", "/schools/kerrisdale-elementary-vancouver/"], [49.25067, -123.18085, "Lord Kitchener Elementary", "9.0", "/schools/lord-kitchener-elementary-vancouver/"], [49.23753, -123.1978, "Southlands Elementary", "5.1", "/schools/southlands-elementary-vancouver/"], [49.24748, -123.19857, "St. George's School", "9.9", "/schools/st-georges-school-vancouver/"], [49.2476, -123.1877, "Immaculate Conception School", "9.9", "/schools/immaculate-conception-school-vancouver/"]];
 b.onclick=function(){box.hidden=!box.hidden;b.textContent=box.hidden?'Show the map':'Hide the map';if(done||box.hidden)return;done=true;
 var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=function(){

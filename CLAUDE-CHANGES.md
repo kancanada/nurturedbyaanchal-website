@@ -22,6 +22,19 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (3:15 PM): New top menu, Anuj's own five groups
+
+Anuj gave the structure: "News, Entertainment, Things to do, For Moms: Recipes, Blog, About me, BC directories: School, daycare, walk in clinics",
+then "did not update the header yet?"
+
+- **On every page:** News (All news, Recalls, Money and benefits, Schools and child care, Health and safety, Work and leave), Entertainment, Things to do,
+  For moms (Recipes, Blog, About me), B.C. directories (Schools, Kindergarten, Daycares, Walk-in clinics) and the Follow me button.
+- **The Find menu is gone;** B.C. directories holds its four tools. **Work with me** is in the footer and on `/about/` only.
+- **Lit-up item:** a story lights up its own topic, a school page lights up Schools, and so on (`_menu_here()` in `build.py`, filled in by `write()`).
+- **Computers:** hover, click or keyboard; one list open at a time; Escape closes. One line from 901 px. **Phones:** tap a name to open its list; yours starts open.
+- To change the menu, edit `NAV` in `build.py` only. Every address must be a real page with something on it.
+- **Files:** `build.py`, `assets/site.css`, `check_site.py`, `SITE-RULES.md`, and every page rebuilt.
+
 ## 2027-01-01 (3:10 PM): No longer an Amazon Associate, and the email lives on the Contact page
 
 Anuj: "As an Amazon Associate I earn from qualifying purchases. - no longer needed. we arnt an associate anymore" and, about the email in the
