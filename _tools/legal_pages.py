@@ -117,7 +117,7 @@ def privacy(email):
     return _wrap(PRIVACY_DATE, f"""
     <h2>The main points</h2>
     {_ul("There are no accounts on this site, and no form here sends us anything by itself. We get your name or email address only if you email us.",
-         "Google counts visits for us, and Google's ad code loads on some pages. Both use cookies.",
+         "Google counts visits for us, and Google's ad code loads on some pages, only if you accept cookies.",
          "We don't sell or rent your personal information.",
          "You can ask us to show you, correct or delete what we have about you.")}
 
@@ -131,13 +131,21 @@ def privacy(email):
          "<strong>How long we keep them:</strong> your newsletter address until you unsubscribe or ask us to delete it. Other messages for as long as we need them to deal with what you wrote about, run the site or meet a legal duty.")}
     <p>Please don't email us health details, ID numbers or other sensitive information. We don't need them.</p>
 
+    <h2 id="cookies">Cookies: your choice</h2>
+    <p>The first time you visit, a bar asks about cookies. Until you press Accept, this site doesn't load Google Tag Manager, Google Analytics, Google's ad code, Instagram posts or YouTube videos. If you press No thanks, or ignore the bar, they stay off and the rest of the site works the same.</p>
+    {_ul("<strong>If you accept:</strong> Google counts your visit and loads its ad code, and Instagram posts and YouTube videos load by themselves on the pages that have them.",
+         "<strong>If you don't:</strong> you can still open a single post or video with its own button. That loads it from Instagram or YouTube, which can then set its own cookies.",
+         "<strong>To change your mind:</strong> use Cookie choices at the bottom of any page, or the button below. If you switch to No thanks, the page reloads without Google, and we delete the cookies Google Analytics and the ad code set for this site. Cookies that Google, Instagram or YouTube set on their own sites stay until you clear them in your browser.",
+         "<strong>How long we remember:</strong> your answer is kept in this browser for 12 months. Then we ask again.")}
+    <p><button type="button" class="btn btn-ghost-dark" data-cookie-choices hidden>Change my cookie choice</button></p>
+
     <h2 id="analytics">Counting visits</h2>
-    <p>Every page uses Google Tag Manager and Google Analytics. They set cookies and tell Google which pages you open, how long you stay and how far you scroll, which links, buttons, videos and downloads you use, which site sent you, your type of device and browser, and roughly where you are. We see this as totals and trends. It doesn't show us your name.</p>
+    <p>If you accept cookies, our pages use Google Tag Manager and Google Analytics. They set cookies and tell Google which pages you open, how long you stay and how far you scroll, which links, buttons, videos and downloads you use, which site sent you, your type of device and browser, and roughly where you are. We see this as totals and trends. It doesn't show us your name.</p>
     <p>Our own click counting never sends what you type into a search box. Google does get the address of each page you open, and that can include a city or a search word. Google's tag also has a feature that can pick up an email address, a phone number or a street address typed into a page and send Google a scrambled copy. We don't use it to find out who you are.</p>
-    <p>You can opt out with Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">browser add-on</a>, or block cookies in your browser. The site still works without them.</p>
+    <p>Google also has a <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">browser add-on</a> that turns Google Analytics off on every site you visit.</p>
 
     <h2 id="ads">Ads</h2>
-    <p>Google's ad code (AdSense) loads on the home page, the news pages and the school pages, whether or not an ad shows. Other companies, including Google, use cookies to show ads based on your past visits to this site and other sites. You can turn off personalized ads in <a href="https://www.google.com/settings/ads" rel="noopener">Google's Ads Settings</a>, or for many ad companies at <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Google explains <a href="https://policies.google.com/technologies/ads" rel="noopener">how it uses data for ads</a>.</p>
+    <p>If you accept cookies, Google's ad code (AdSense) loads on the home page, the news pages and the school pages, whether or not an ad shows. Other companies, including Google, use cookies to show ads based on your past visits to this site and other sites. You can turn off personalized ads in <a href="https://www.google.com/settings/ads" rel="noopener">Google's Ads Settings</a>, or for many ad companies at <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Google explains <a href="https://policies.google.com/technologies/ads" rel="noopener">how it uses data for ads</a>.</p>
     <p>If you follow a product link to a shop, the shop or its affiliate program may use a cookie to see that you came from here.</p>
 
     <h2 id="location">Address search, "near me" and maps</h2>
@@ -147,14 +155,14 @@ def privacy(email):
          "<strong>A Directions link</strong> opens Google Maps, under Google's own privacy policy.")}
 
     <h2 id="browser">What stays in your browser</h2>
-    <p>The site remembers a few choices in your own browser: your weather city, the last city you picked in the school search, and the schools you're comparing. Clearing this site's data in your browser removes them.</p>
+    <p>The site remembers a few choices in your own browser: your weather city, the last city you picked in the school search, the schools you're comparing and your cookie choice. Clearing this site's data in your browser removes them.</p>
 
     <h2 id="others">Other companies that pages load from</h2>
     <p>Like most websites, our pages load some parts from other companies. Each one sees your IP address and basic details about your browser when that happens, and has its own privacy policy.</p>
     {_ul("<strong>GitHub</strong> hosts the site, and logs visitors' IP addresses for security.",
          "<strong>Google Fonts</strong> supplies the lettering, and <strong>Cloudflare</strong> and <strong>jsDelivr</strong> supply the map software.",
          "<strong>Photos</strong> can load from Wikimedia Commons, Unsplash, Health Canada, Amazon, or the website of the organizer or organization in the picture.",
-         "<strong>YouTube and Instagram</strong> posts and videos shown on a page can set their own cookies.",
+         "<strong>YouTube and Instagram</strong> supply the posts and videos on some pages, and can set their own cookies. They load only if you accept cookies or open one yourself.",
          "<strong>Environment and Climate Change Canada</strong> supplies the weather on the home page for the city that's selected.")}
 
     <h2 id="share">Who else sees your information</h2>
@@ -197,7 +205,7 @@ def disclosure(email):
     <p>The school, daycare and clinic pages are made from public data. Nobody pays to be listed there or to get a better school rating.</p>
 
     <h2>Ads</h2>
-    <p>The home page, news pages and school pages load Google's ad code. When ads show, Google chooses them, not me. An ad isn't a recommendation. The <a href="/privacy/#ads">privacy policy</a> explains the cookies and how to turn off personalized ads.</p>
+    <p>If you accept cookies, the home page, news pages and school pages load Google's ad code. When ads show, Google chooses them, not me. An ad isn't a recommendation. The <a href="/privacy/#ads">privacy policy</a> explains the cookies and how to turn off personalized ads.</p>
 
     <h2>Not advice</h2>
     <p>I share what works for me and my family. Nothing on this site is medical, fitness or nutrition advice. Talk to your own doctor before changing your diet, exercise or treatment. The <a href="/terms/#advice">terms of use</a> say more.</p>""", "/disclosure/")

@@ -138,6 +138,21 @@ for f in ("CLAUDE-CHANGES.md", "SITE-RULES.md", "CNAME", "404.html", "robots.txt
     if not os.path.isfile(os.path.join(ROOT, f)):
         bad(f"file {f} is missing")
 
+# Cookies (Anuj, Jan 1, 2027: "Add both"): no page may load a tracker, ad code or a social embed by itself. Only assets/consent.js
+# may, after the reader presses Accept or opens one post. Every page needs that file and the "Cookie choices" button in the footer.
+_TRACKER = re.compile(r"""<(?:script|iframe|img|link)\b[^>]*?\b(?:src|href)=["'](?:https?:)?//[^"'/]*(?:googletagmanager|google-analytics|googlesyndication|doubleclick|googleadservices|instagram|youtube|youtube-nocookie|facebook|tiktok|clarity|hotjar|cloudflareinsights|pinimg|pinterest|twitter|x|vimeo)\.(?:com|net|ms)[/"']""", re.I)
+for root, dirs, files in os.walk(ROOT):
+    dirs[:] = [d for d in dirs if not d.startswith((".", "_")) and d != "drafts"]
+    for f in files:
+        if not f.endswith(".html"):
+            continue
+        t = open(os.path.join(root, f), encoding="utf-8").read(); rel = os.path.relpath(os.path.join(root, f), ROOT)
+        m = _TRACKER.search(t)
+        if m:
+            bad(f"{rel}: loads {m.group(0)[:140]} before the reader has agreed. Move it into assets/consent.js")
+        if 'class="site-footer"' in t and ('src="/assets/consent.js' not in t or "data-cookie-choices" not in t):
+            bad(f"{rel}: lost the cookie bar (assets/consent.js in head()) or the Cookie choices button (footer())")
+
 # The site is not an Amazon Associate any more (Anuj, Jan 1, 2027: "no longer needed. we arnt an associate anymore").
 for root, dirs, files in os.walk(ROOT):
     dirs[:] = [d for d in dirs if not d.startswith((".", "_"))]

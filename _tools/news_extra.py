@@ -347,7 +347,7 @@ def how_we_report(B):
             '<li><strong>Guides</strong> gather dates, prices and hours from organizers\' and public bodies\' own pages.</li></ul>'
             '<p>Every story lists its sources at the end, with a link to each one, so you can read the original. Recall stories link to the official notice. '
             'Some of our own reports rest on public records alone. When we haven\'t asked the people involved for comment, we aim to say so.</p>'
-            '<p>Nurtured by Aanchal is responsible for every story on this site.</p>'
+            '<p>AI tools help us research and write our news stories. Every story lists its sources so you can check it yourself, and Nurtured by Aanchal is responsible for everything we publish.</p>'
             '<h2>Photos</h2><p>Many of our news photos come from Wikimedia Commons, Unsplash, public agencies or event organizers. The credit beside a photo says whose it is. '
             'Some show a similar place or thing, not the exact one in the story. If a photo is yours and shouldn\'t be here, <a href="/terms/#takedown">ask us to take it down</a>.</p>'
             '<h2>Famous parents and their kids</h2><p>In stories about famous parents, we go by what they have said in public. We don\'t use paparazzi photos of children.</p>'
@@ -357,7 +357,7 @@ def how_we_report(B):
             '<h2>If a story is about you</h2><p>If you think a story about you, your child or your organization is wrong or unfair, or shows something private, write to the same address. '
             'We\'ll look at it again. We may correct it, add your side or take something out.</p>'
             '<h2>What our news isn\'t</h2><p>Nothing in our news is legal, financial or medical advice. Check the original sources and official notices before you act. Our <a href="/terms/">terms of use</a> say more.</p>'
-            '<h2>Ads, affiliate links and sponsors</h2><p>News pages load Google\'s ad code. When ads show, Google chooses them. Some brand links and codes elsewhere on this site earn a commission, and those are labelled. '
+            '<h2>Ads, affiliate links and sponsors</h2><p>News pages load Google\'s ad code only if you accept cookies. When ads show, Google chooses them. Some brand links and codes elsewhere on this site earn a commission, and those are labelled. '
             'Read the full <a href="/disclosure/">disclosure</a>.</p>'
             '<p class="note">Also in the small print: <a href="/terms/">Terms of use</a> · <a href="/privacy/">Privacy policy</a> · <a href="/disclosure/">Disclosure</a></p></div></section>')
     ld = crumb_ld(B["SITE"], [("Home", "/"), ("How we report", "/news/how-we-report/")])
