@@ -718,7 +718,7 @@ for p in DRAFT_POSTS:
 
 # ================= NEWS =================
 from news import NEWS as _NEWS_RAW
-NEWS_TOPICS = ["Recalls", "Money and benefits", "Schools and child care", "Things to do", "Health and safety", "Work and leave"]
+NEWS_TOPICS = ["Recalls", "Money and benefits", "Schools and child care", "Things to do", "Entertainment", "Health and safety", "Work and leave"]
 _TOPIC_SLUGS = {
     "Money and benefits": ("bank-of-canada", "icbc-", "canada-child-benefit", "education-savings-grant", "hunger-report"),
     "Schools and child care": ("kindergarten", "sex-ed", "school-rankings", "child-care", "west-heights"),

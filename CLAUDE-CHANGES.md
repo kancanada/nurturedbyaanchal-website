@@ -22,6 +22,17 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (afternoon): Entertainment is the seventh news topic
+
+Anuj: "Do addition of 3 stories in the entertainment section" and "This is the entertainment section journalist". There was no such section.
+
+- **New page `/news/entertainment/`**, made like the other topic pages, with its own button (pink dot) after Things to do wherever the topic buttons show.
+  Seven buttons no longer fit one line on a computer, so on topic pages they wrap there, as on the home page. Phones still swipe.
+- **Four stories moved to it:** Kareena Kapoor Khan, Shah Rukh Khan, Kevin Hart (all were Things to do) and Shaq and Akshay Kumar (was Money and benefits).
+  Only `topic` changed: same addresses, dates and words. They no longer fill the Things to do row on the home page.
+- **Top story:** the today-or-yesterday rule is unchanged. An Entertainment story with a `fact` doesn't lead by itself, like an outing; `"top_story": True` still can.
+- **Files:** `build.py`, `check_site.py` (allowed topic, page must exist), `news_extra.py`, `news_hub.py` (its colour is in `ENT_CSS`, not site.css), `news.py`, `SITE-RULES.md`, `news_checklist.md`.
+
 ## 2027-01-01: The news page is the home page, and the old home page is Aanchal's page
 
 Anuj, Dec 30: "news page can become our home page, and the home page right now as it is can become about me or about Aanchal". Jan 1: "Did we push

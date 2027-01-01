@@ -52,8 +52,9 @@ The schools finder describes schools in words (well above, above, about, below, 
 **Blog posts** (`POSTS` in `content.py`): set `"topic"` to one of these seven names, exactly as written:
 `Working mom life`, `Marriage and partnership`, `Desi family life`, `Postpartum and early motherhood`, `Women, choice and self-worth`, `Fitness for moms`, `Family life in Vancouver`.
 
-**News stories** (`NEWS` in `news.py`): set `"topic"` to one of these six:
-`Recalls`, `Money and benefits`, `Schools and child care`, `Things to do`, `Health and safety`, `Work and leave`.
+**News stories** (`NEWS` in `news.py`): set `"topic"` to one of these seven:
+`Recalls`, `Money and benefits`, `Schools and child care`, `Things to do`, `Entertainment`, `Health and safety`, `Work and leave`.
+Every celebrity parent story is `Entertainment`, whatever its subject (money, screens, classes). Outings and events stay `Things to do`.
 A recall story also gets a row in `recalls.json` (under `"rows"`: `date`, `product`, `brand`, `reason`, `category`, `link` to the story).
 A dated deadline (benefit payment, school registration) also gets a row in `key_dates.json` (under `"dates"`: `date`, `label`, `source`, `source_url`).
 

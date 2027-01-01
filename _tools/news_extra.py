@@ -16,13 +16,14 @@ from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOPIC_SLUG = {"Recalls": "recalls", "Money and benefits": "money-and-benefits", "Schools and child care": "schools-and-child-care",
-              "Things to do": "things-to-do", "Health and safety": "health-and-safety", "Work and leave": "work-and-leave"}
+              "Things to do": "things-to-do", "Entertainment": "entertainment", "Health and safety": "health-and-safety", "Work and leave": "work-and-leave"}
 # One plain line per topic. Aanchal can replace any of these with her own two lines (TOPIC_INTRO_AANCHAL wins when set).
 TOPIC_INTRO = {
     "Recalls": "Product recalls and safety warnings in Canada that matter for families with babies and young kids, newest first.",
     "Money and benefits": "Benefit payment dates, grants, rates and costs that affect B.C. family budgets.",
     "Schools and child care": "School, kindergarten and child care news for B.C. parents, including our school rankings.",
     "Things to do": "Family outings, events and free activities around Metro Vancouver, with dates, prices and links.",
+    "Entertainment": "Famous parents on raising their kids, in their own words, and what B.C. families can use from it.",
     "Health and safety": "Health, safety and emergency news for B.C. families, with what to do about it.",
     "Work and leave": "Parental leave, EI and work news for parents in Canada.",
 }
@@ -102,7 +103,7 @@ def pager(base, page, pages):
 
 
 def chips(cur=None):
-    return ('<nav class="nchips" aria-label="News topics">' + "".join(
+    return (_NH.ENT_CSS + '<nav class="nchips" aria-label="News topics">' + "".join(
         f'<a href="/news/{s}/"{" aria-current=page" if t == cur else ""}><i class="nh-dot nh-d-{_NH.TOPIC_KEY[t]}" aria-hidden="true"></i>{esc(t)}</a>' for t, s in TOPIC_SLUG.items()) + "</nav>")
 
 

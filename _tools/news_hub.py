@@ -15,7 +15,10 @@ esc = lambda t: html.escape(t or "")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TOPIC_KEY = {"Recalls": "rec", "Money and benefits": "mon", "Schools and child care": "sch",
-             "Things to do": "out", "Health and safety": "hea", "Work and leave": "wor"}
+             "Things to do": "out", "Entertainment": "ent", "Health and safety": "hea", "Work and leave": "wor"}
+# Entertainment's colour (Jan 1, 2027). It travels with the topic buttons, which every page that shows a topic colour has,
+# because a change to site.css would give all 1,800 pages a new stylesheet address. Seven buttons don't fit one line on a computer, so there they wrap.
+ENT_CSS = "<style>.nh-d-ent{background:#C0507A}.nh-bg-ent{background:#8F3A5A}@media (min-width:860px){.nhub .nchips{flex-wrap:wrap;overflow:visible}}</style>"
 SHORT = {"Money and benefits": "Money", "Schools and child care": "Schools", "Health and safety": "Health"}
 
 C = "https://commons.wikimedia.org/wiki/Special:FilePath/"
@@ -153,12 +156,12 @@ def ends_attr(iso_):
 def pick_lead(B, items, today, over):
     """The top story: from today, else from yesterday (Vancouver), else none. Nothing can be pinned.
     Anuj, Dec 30, 2026: "Dont show stale content on top. Msn or yahoo will never do that".
-    Within the day: the story marked "top_story": True, else the newest one with a "fact" that isn't an outing, else the newest."""
+    Within the day: the story marked "top_story": True, else the newest one with a "fact" that isn't an outing or a celebrity story, else the newest."""
     for day in (today, today - timedelta(days=1)):
         fresh = [n for n in items if B["iso"](n)[:10] == str(day) and not over(n)]
         if fresh:
             return (next((n for n in fresh if n.get("top_story")), None)
-                    or next((n for n in fresh if n.get("fact") and B["news_topic"](n) != "Things to do"), None) or fresh[0])
+                    or next((n for n in fresh if n.get("fact") and B["news_topic"](n) not in ("Things to do", "Entertainment")), None) or fresh[0])
     return None
 
 

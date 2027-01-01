@@ -24,7 +24,7 @@ from news import NEWS
 import blog_extra as BX
 import recipe_extra as RX
 
-NEWS_TOPICS = ["Recalls", "Money and benefits", "Schools and child care", "Things to do", "Health and safety", "Work and leave"]
+NEWS_TOPICS = ["Recalls", "Money and benefits", "Schools and child care", "Things to do", "Entertainment", "Health and safety", "Work and leave"]
 RECIPE_CATS = ["Weeknight dinners", "Toddler meals", "Lunchbox", "Breakfast", "Weekend"]
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?[-+]\d{2}:\d{2}$")
@@ -103,7 +103,7 @@ MUST = {
     "/": ["Do you have any of these at home?", "Dates to know", 'class="nx-find"', 'href="/schools/"', 'href="/childcare/"', 'href="/doctors/"'], "/schools/": ['id="srA"', 'id="shHits"', 'id="srMap"', 'id="all-cities"', 'school-words.js', 'schools.css'], "/schools/top-elementary-schools-bc/": ["Top 10 public elementary schools", "Questions parents ask"],
     "/schools/bc-elementary-school-rankings-full-list/": ["Alderson Elementary", "full list"], "/schools/compare/": ['id="cmpQ"'], "/schools/how-ratings-work/": [], "/schools/guides/kindergarten-registration-bc/": [],
     "/schools/vancouver/": [], "/news/": ['http-equiv="refresh" content="0; url=/"'], "/news/recalls/": ['id="tracker"'],
-    "/news/key-dates/": [], "/news/this-weekend-vancouver-kids/": [], "/news/canada-child-benefit-payment-dates/": [],
+    "/news/key-dates/": [], "/news/entertainment/": [], "/news/this-weekend-vancouver-kids/": [], "/news/canada-child-benefit-payment-dates/": [],
     "/blog/": ["Start here", 'id="bQ"'], "/recipes/": ['class="r-filters"', 'id="rQ"'], "/recipes/meal-plan/": [],
     "/about/": ['id="story"', 'id="reels"', 'id="brands"', 'id="site"', 'id="contact"'], "/contact/": [], "/privacy/": [], "/disclosure/": [], "/work-with-me/": [], "/brands/": [],
 }
