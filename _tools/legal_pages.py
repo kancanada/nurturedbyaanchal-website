@@ -132,7 +132,7 @@ def privacy(email):
     <p>Please don't email us health details, ID numbers or other sensitive information. We don't need them.</p>
 
     <h2 id="cookies">Cookies: your choice</h2>
-    <p>The first time you visit, a bar asks about cookies. Until you press Accept, this site doesn't load Google Tag Manager, Google Analytics, Google's ad code, Instagram posts or YouTube videos. If you press No thanks, or ignore the bar, they stay off and the rest of the site works the same.</p>
+    <p>The first time you visit, a bar asks about cookies. Until you press Accept, this site doesn't load Google Tag Manager, Google Analytics, Google's ad code, Instagram posts or YouTube videos. If you press No thanks, or ignore the bar, they stay off and the rest of the site works the same. The one count that always runs uses no cookies, and comes from <a href="#others">Cloudflare</a>, which delivers our pages.</p>
     {_ul("<strong>If you accept:</strong> Google counts your visit and loads its ad code, and Instagram posts and YouTube videos load by themselves on the pages that have them.",
          "<strong>If you don't:</strong> you can still open a single post or video with its own button. That loads it from Instagram or YouTube, which can then set its own cookies.",
          "<strong>To change your mind:</strong> use Cookie choices at the bottom of any page, or the button below. If you switch to No thanks, the page reloads without Google, and we delete the cookies Google Analytics and the ad code set for this site. Cookies that Google, Instagram or YouTube set on their own sites stay until you clear them in your browser.",
@@ -160,6 +160,7 @@ def privacy(email):
     <h2 id="others">Other companies that pages load from</h2>
     <p>Like most websites, our pages load some parts from other companies. Each one sees your IP address and basic details about your browser when that happens, and has its own privacy policy.</p>
     {_ul("<strong>GitHub</strong> hosts the site, and logs visitors' IP addresses for security.",
+         "<strong>Cloudflare</strong> delivers our pages to you, and counts page views and loading speed for us. This count uses no cookies and runs whatever you choose in the cookie bar.",
          "<strong>Google Fonts</strong> supplies the lettering, and <strong>Cloudflare</strong> and <strong>jsDelivr</strong> supply the map software.",
          "<strong>Photos</strong> can load from Wikimedia Commons, Unsplash, Health Canada, Amazon, or the website of the organizer or organization in the picture.",
          "<strong>YouTube and Instagram</strong> supply the posts and videos on some pages, and can set their own cookies. They load only if you accept cookies or open one yourself.",

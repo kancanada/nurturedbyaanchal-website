@@ -45,6 +45,8 @@ Anuj: "do we cookie concent?", then "Add both" (the bar, and a line on How we re
 - **Instagram and YouTube:** they load by themselves only after Accept. Until then a post shows its link and a "Show it here" button, and a video a "Play the video" button.
 - **AdSense:** the ad code is out of the page source. Google can still tell the site is ours from `ads.txt` and a `google-adsense-account` tag, which load nothing.
   (Google lists both as ways to connect a site: support.google.com/adsense/answer/12169212.)
+- **Cloudflare:** it sits in front of the site and adds its own cookie-free page count (`static.cloudflareinsights.com`) to every page, outside this repo.
+  `/privacy/` says so. It can only be switched off in the Cloudflare account.
 - **Expect lower numbers in Google Analytics from today:** people who say no or ignore the bar aren't counted. Search Console isn't affected.
 - **`/privacy/`, `/disclosure/`, How we report** match this. How we report now says AI tools help research and write the stories.
 - **`check_site.py`** fails if any page loads a tracker, ad code or embed by itself, or loses the bar or the footer button. `SITE-RULES.md` has the rule.
