@@ -5323,12 +5323,11 @@ NEWS.append({'slug': 'liquitube-tire-sealant-recall-canada-child-resistant-packa
  ('p', 'This one has been on shelves for a long time: 26,087 bottles were sold in Canada between January 2013 and December 2026, the company told Health Canada. The notice does not list sales by province.'),
  ('h', 'Which LiquiTube bottles are recalled'),
  ('p', 'All four sizes of the heavy-duty liquid tire sealant are included. Check the UPC on the label.'),
- ('table', ['Size', 'UPC', 'Part number'], [
-   ['237 mL', '6 23722 95522 1', '95522'],
-   ['473 mL', '6 23722 95533 7', '95533'],
-   ['946 mL', '6 23722 95544 3', '95544'],
-   ['3.78 L', '6 23722 95555 9', '95555'],
- ], 'Source: Health Canada recall RA-83202, December 31, 2026. Distributed by NLS Products (Bobcaygeon, Ont.); made by Best Designs in the United States.'),
+ ('p', '• <strong>237 mL:</strong> UPC 6 23722 95522 1, part number 95522<br>'
+       '• <strong>473 mL:</strong> UPC 6 23722 95533 7, part number 95533<br>'
+       '• <strong>946 mL:</strong> UPC 6 23722 95544 3, part number 95544<br>'
+       '• <strong>3.78 L:</strong> UPC 6 23722 95555 9, part number 95555'),
+ ('p', 'The numbers come from Health Canada recall RA-83202. The sealant is distributed by NLS Products of Bobcaygeon, Ont., and made by Best Designs in the United States.'),
  ('p', 'The <a href="https://recalls-rappels.canada.ca/en/alert-recall/liquitube-premium-hd-tire-sealant-recalled-due-lack-child-resistant-packaging" rel="noopener">Health Canada notice</a> '
        'has photos of each bottle. The photo at the top of this story shows sealant in a bike tire, not the recalled product.'),
  ('h', 'What to do if you have one'),
@@ -5340,7 +5339,6 @@ NEWS.append({'slug': 'liquitube-tire-sealant-recall-canada-child-resistant-packa
        "• <strong>If a child swallows or touches a chemical</strong>, call the <a href=\"https://dpic.org/\" rel=\"noopener\">B.C. Drug and Poison Information Centre</a> at 1-800-567-8911, or 911 in an emergency."),
  ('p', 'This is the third garage chemical recalled for packaging problems that we have covered since December 21, after <a href="/news/sprayway-de-icer-recall-canada-child-resistant-packaging/">Sprayway De-Icer</a> '
        'and <a href="/news/miniso-hamster-plush-toy-recall-canada-choking/#also-recalled-autoshack-brake-cleaner-without-a-child-resist">AutoShack brake cleaner</a>. Our <a href="/news/recalls/">recall tracker</a> lists them all.'),
- ('think', 'Tire sealant is one of those bottles that sits in the garage for years and gets forgotten. If your toddler likes to follow you out to the car, this is a good week to put every bottle out there up on a high shelf.'),
  ('faq', [
    ('Why was LiquiTube tire sealant recalled in Canada?', 'Health Canada testing found that LiquiTube Premium HD Tire Sealant does not meet the child-resistant packaging requirements of the Consumer Chemicals and Containers Regulations, 2001.'),
    ('Which LiquiTube sizes are recalled?', 'All four: 237 mL (UPC 6 23722 95522 1), 473 mL (6 23722 95533 7), 946 mL (6 23722 95544 3) and 3.78 L (6 23722 95555 9).'),
@@ -5388,7 +5386,6 @@ NEWS.append({'slug': 'quadrantid-meteor-shower-2027-vancouver-bc-peak-time-kids'
        '• <strong>Give it time.</strong> The American Meteor Society suggests watching for at least an hour, because meteors come in bursts and lulls. Eyes need time to adjust to the dark, so put phones away.<br>'
        '• <strong>Dress for a cold, damp night.</strong> Environment Canada\'s forecast low for Sunday night is 4°C. A blanket or reclining chair makes looking up easier for little necks.<br>'
        '• <strong>Keep expectations small for toddlers.</strong> Seeing even one meteor is a win at 8:30 p.m. on a school night, the night before most Metro Vancouver kids go <a href="/news/back-to-school-january-2027-pro-d-days-spring-break-by-district/">back to school</a>.'),
- ('think', 'I love a free, no-screens plan that fits before bedtime. The forecast isn\'t kind, but if the clouds open up on Sunday evening, it is worth ten minutes in the backyard with a blanket and hot chocolate.'),
  ('faq', [
    ('When is the Quadrantid meteor shower in 2027 in B.C.?', 'The peak is predicted between 3:30 and 5:45 a.m. UT on January 4, 2027, which is 8:30 to 10:45 p.m. on Sunday, January 3, in B.C., according to the American Meteor Society.'),
    ('Will the moon affect the Quadrantids in 2027?', 'Very little. The American Meteor Society says the moon will be a 15 per cent waning crescent that does not rise until the last hour before dawn.'),
