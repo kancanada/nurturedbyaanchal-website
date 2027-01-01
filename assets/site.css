@@ -251,7 +251,7 @@ section{padding:110px 0}
 .c-opt h3{font-size:1.3rem;font-weight:600;margin-bottom:6px}
 .c-opt p{margin:0 0 10px}
 .c-opt span{font-weight:600;color:var(--slate)}
-.c-direct{margin-top:28px}
+.c-direct{margin:0 0 24px}.c-direct a{font-weight:600;overflow-wrap:anywhere}
 .c-loc{margin-top:14px;font-style:italic}
 /* Latest on home + blog cards */
 .latest-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}
@@ -484,7 +484,6 @@ ul.sources li{margin:6px 0}
 .pick-img{margin:12px 0 18px;background:#fff;border-radius:18px;text-align:center}
 .pick-img img{max-height:340px;width:auto;max-width:100%;object-fit:contain;margin:0 auto}
 .picks-page .ask.think{margin:20px 0 16px;padding:22px}
-.foot-aff{font-size:.85rem;opacity:.8;margin-top:18px}
 
 .deals-cta{padding:28px 0;border-top:1px solid rgba(102,102,64,.15)}
 .deals-cta .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}

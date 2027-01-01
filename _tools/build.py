@@ -245,7 +245,6 @@ def footer(scripts=""):
       <p><a href="/brands/">Brands I love</a></p>
       <p><a href="/work-with-me/">Work with me</a></p>
       <p><a href="/contact/">Contact</a></p>
-      <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
     <div>
       <h4>The small print</h4>
@@ -257,7 +256,6 @@ def footer(scripts=""):
       <p>© {date.today().year} Aanchal Bathija</p>
     </div>
   </div>
-  <div class="wrap"><p class="foot-aff">As an Amazon Associate I earn from qualifying purchases.</p></div>
 </footer>
 {scripts}</body>
 </html>
@@ -582,12 +580,12 @@ write("/contact/", head("Contact", "Get in touch with Aanchal: brand collaborati
       + header("/contact/") + page_title("Let's talk", "Brands, fellow moms, or just saying hi. I read every message.")
       + f"""<section><div class="wrap contact-grid">
     <div>
+      <p class="c-direct"><strong>Email me:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br>I usually reply within 2–3 working days.</p>
       <div class="c-options">
         <a class="c-opt" href="mailto:{EMAIL}?subject=Brand%20collaboration&body=Hi%20Aanchal%2C%0A%0ABrand%3A%20%0AProduct%3A%20%0AWhat%20we%20have%20in%20mind%3A%20%0ATimeline%2Fbudget%3A%20%0A%0AThanks!"><h3>Brand collaborations</h3><p>UGC videos, Reels, recipe or blog posts, newsletter mentions. Tell me about your product and timeline.</p><span>Email about a collab</span></a>
         <a class="c-opt" href="mailto:{EMAIL}?subject=My%20story%20for%20the%20blog"><h3>Share your story</h3><p>Replying to one of my blog posts? Send your take. With your permission, I may feature it (anonymously if you like).</p><span>Send your story</span></a>
         <a class="c-opt" href="mailto:{EMAIL}?subject=Recipe%20question"><h3>Recipes &amp; questions</h3><p>Tried a recipe, have a question, or want me to make something? I'd love to hear.</p><span>Ask me anything</span></a>
       </div>
-      <p class="c-direct">Or email directly: <a href="mailto:{EMAIL}">{EMAIL}</a><br>I usually reply within 2–3 working days.</p>
       <div class="socials" style="margin-top:20px"><a href="{IG}" rel="noopener" style="border-color:var(--ink)">Instagram</a><a href="{YT}" rel="noopener" style="border-color:var(--ink)">YouTube</a><a href="{THREADS}" rel="noopener" style="border-color:var(--ink)">Threads</a></div>
     </div>
     <div>{photo("hero", "Aanchal Bathija")}<p class="c-loc">Based in Vancouver, BC. Working with brands across Canada and the US.</p></div>
@@ -1250,7 +1248,7 @@ llms = f"""# Nurtured by Aanchal
 
 > Nurtured by Aanchal is the website of Aanchal Bathija, a working mom in Vancouver, BC, Canada, raising a toddler while working full time in home insurance. She writes about motherhood, family life, fitness, South Asian home cooking, and news that matters to parents in B.C. and across Canada.
 
-News stories sum up official announcements and recalls in plain words, with every original source linked. Product picks are research-based (not personal testing) and use Amazon.ca affiliate links, disclosed on each page. Recipes are quick South Asian weeknight and toddler-friendly dishes; recipes built from research rather than her own kitchen are labelled as researched.
+News stories sum up official announcements and recalls in plain words, with every original source linked. Product picks are research-based (not personal testing). Recipes are quick South Asian weeknight and toddler-friendly dishes; recipes built from research rather than her own kitchen are labelled as researched.
 
 ## Key pages
 - [About Aanchal]({SITE}/about/): who she is, her story, her Reels and the brands she has worked with

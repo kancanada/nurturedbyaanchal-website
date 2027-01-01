@@ -357,7 +357,7 @@ def how_we_report(B):
             '<h2>If a story is about you</h2><p>If you think a story about you, your child or your organization is wrong or unfair, or shows something private, write to the same address. '
             'We\'ll look at it again. We may correct it, add your side or take something out.</p>'
             '<h2>What our news isn\'t</h2><p>Nothing in our news is legal, financial or medical advice. Check the original sources and official notices before you act. Our <a href="/terms/">terms of use</a> say more.</p>'
-            '<h2>Ads, affiliate links and sponsors</h2><p>News pages load Google\'s ad code. When ads show, Google chooses them. Product picks have affiliate links, which are disclosed on each page. '
+            '<h2>Ads, affiliate links and sponsors</h2><p>News pages load Google\'s ad code. When ads show, Google chooses them. Some brand links and codes elsewhere on this site earn a commission, and those are labelled. '
             'Read the full <a href="/disclosure/">disclosure</a>.</p>'
             '<p class="note">Also in the small print: <a href="/terms/">Terms of use</a> · <a href="/privacy/">Privacy policy</a> · <a href="/disclosure/">Disclosure</a></p></div></section>')
     ld = crumb_ld(B["SITE"], [("Home", "/"), ("How we report", "/news/how-we-report/")])

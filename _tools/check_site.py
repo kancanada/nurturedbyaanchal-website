@@ -138,6 +138,13 @@ for f in ("CLAUDE-CHANGES.md", "SITE-RULES.md", "CNAME", "404.html", "robots.txt
     if not os.path.isfile(os.path.join(ROOT, f)):
         bad(f"file {f} is missing")
 
+# The site is not an Amazon Associate any more (Anuj, Jan 1, 2027: "no longer needed. we arnt an associate anymore").
+for root, dirs, files in os.walk(ROOT):
+    dirs[:] = [d for d in dirs if not d.startswith((".", "_"))]
+    for f in files:
+        if f.endswith(".html") and re.search(r"Amazon Associate|Amazon(\.ca)? affiliate", open(os.path.join(root, f), encoding="utf-8").read()):
+            bad(f"{os.path.relpath(os.path.join(root, f), ROOT)}: says the site is an Amazon Associate. It isn't any more")
+
 # every item has its own page
 for p in POSTS:
     if page(f"/blog/{p['slug']}/") is None: bad(f"blog post {p['slug']}: page not built (run build.py)")

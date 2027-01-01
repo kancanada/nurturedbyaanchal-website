@@ -1,11 +1,12 @@
-# Product picks (Amazon.ca affiliate) published under /news/ with the "Picks" tag, and listed on /deals/.
+# Product picks published under /news/ with the "Picks" tag, and listed on /deals/.
 # Research-based picks, not personal reviews: never "I tried / we use" unless the creator profile says so.
-# Links are Amazon Associates SiteStripe short links (amazon.ca). Images are the product's own Amazon image.
-# No prices, stars or review quotes. Every page opens with the disclosure line.
+# The site is NOT an Amazon Associate any more (Anuj, Jan 1, 2027). Never write that it is, or that it earns from Amazon.
+# The links and images below are left over from that program; what to do with them is waiting on Anuj. Add no new ones.
+# No prices, stars or review quotes. Every page opens with the line below.
 # Fields: slug, query (Trends phrase), title, summary, date, date_label, updated_label, read, intro [html paras],
 #   products [{name, short, best_for, link, image, image_alt, what, who, likes, complaints, tip, take}],
 #   choose [html paras], faqs [(q, a)], related [(label, url)], signal (why these were picked, for the report)
-DISCLOSURE = ("As an Amazon Associate I earn from qualifying purchases. I haven't personally tested every product here; "
+DISCLOSURE = ("I haven't personally tested every product here; "
               "these picks are based on research and customer reviews.")
 
 PICKS = [

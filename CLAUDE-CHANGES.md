@@ -22,6 +22,18 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (3:10 PM): No longer an Amazon Associate, and the email lives on the Contact page
+
+Anuj: "As an Amazon Associate I earn from qualifying purchases. - no longer needed. we arnt an associate anymore" and, about the email in the
+footer: "why is the email outside - should be inside contact".
+
+- **Amazon:** the Associate line is gone from every footer, and every other claim with it: the boots picks page, the "Has Amazon affiliate links"
+  note on the home page, `/disclosure/`, How we report and `llms.txt`. `check_site.py` now fails if a page says it again.
+- **Not changed yet, waiting on Anuj:** the 12 links and 4 Amazon-hosted photos on `/news/best-toddler-winter-boots-canada/`. Add no new ones.
+- **Still true and kept:** the Epicure code and the Loulou Lollipop link on `/brands/` are affiliate ones, and say so.
+- **Email:** taken out of the footer's About column. `/contact/` now opens with it. The legal pages keep it, because people need it there.
+- Files: `_tools/build.py`, `_tools/legal_pages.py`, `_tools/news_extra.py`, `_tools/news_hub.py`, `_tools/picks.py`, `_tools/check_site.py`, `assets/site.css`.
+
 ## 2027-01-01 (2:30 PM): Terms of use, and the small print made true
 
 Anuj: "Whatever is needed to protect us, and link it at the bottom."

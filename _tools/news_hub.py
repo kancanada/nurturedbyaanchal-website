@@ -296,7 +296,7 @@ def page_one(B, NX, items):
 
     picks = (B.get("PICKS") or [])[:2]
     pk = (f'<p class="nx-picks"><b>Product picks:</b> ' + ", ".join(f'<a href="/news/{p["slug"]}/">{esc(p["title"])}</a>' for p in picks)
-          + ". Has Amazon affiliate links.</p>") if picks else ""
+          + "</p>") if picks else ""
     cr = list(dict.fromkeys(c for c in (credit_text(n) for n in used) if c))
     creds = f'<p class="nx-cred">Pictures: {esc("; ".join(cr))}. Resized.</p>' if cr else ""
     mail = (f'mailto:{B["EMAIL"]}?subject=Subscribe%20to%20the%20Sunday%20brief&amp;body=Hi%20Aanchal%2C%20please%20add%20me%20to%20the%20Sunday%20brief.')

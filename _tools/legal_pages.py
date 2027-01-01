@@ -184,7 +184,7 @@ def disclosure(email):
     <p>Some links and discount codes on this site are affiliate ones. If you use one and buy something, I may earn a small commission. It doesn't change the price you pay. Pages with affiliate links say so on the page itself, near the links or at the top.</p>
 
     <h2>Product picks</h2>
-    <p>Some product links go to Amazon, and I may earn a commission from qualifying purchases. My product picks pages are based on research, product listings and customer reviews. I haven't personally tested every product on them, and they say so at the top. Prices and stock change, so check the current details in the shop.</p>
+    <p>My product picks pages are based on research, product listings and customer reviews. I haven't personally tested every product on them, and they say so at the top. Prices and stock change, so check the current details in the shop. Their links go to Amazon, and I don't earn a commission from them.</p>
 
     <h2>Paid partnerships, gifts and hosted visits</h2>
     <p>When a brand pays me, gives me a product or hosts my visit, my rule is to say so clearly in that post or video, where you'll see it. On <a href="/brands/">Brands I love</a>, each paid partnership and affiliate brand has its own label. My opinions are my own.</p>
