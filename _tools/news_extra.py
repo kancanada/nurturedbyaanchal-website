@@ -187,7 +187,7 @@ def hub_pages(B):
             chunk = shown
             upd = max(((n.get("updated") or n.get("published") or n.get("date") or "")[:10] for n in items), default=None)
             body = (_NH.HUB_CSS + f'<div class="wrap nhub nx"><div class="nx-title"><h1>News for B.C. parents</h1>'
-                    f'<div class="nx-line">{f"Updated {_NH.short_date(upd)}. " if upd else ""}{_WX.strip()}</div></div>{_NH.find_row(B)}{first}</div>' + _NH.SCRIPT)
+                    f'<div class="nx-line">{f"Updated {_NH.short_date(upd)}. " if upd else ""}{_WX.strip()}</div></div>{first}</div>' + _NH.SCRIPT)
             title, path, tail = "News for B.C. parents | Nurtured by Aanchal", "/", ""
             desc = "Recalls to check, dates to know and things to do with kids in B.C., plus finders for schools, daycares and doctors. Every source linked."
         else:

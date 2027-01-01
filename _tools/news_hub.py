@@ -176,7 +176,8 @@ if((Date.parse(now)-Date.parse(day(new Date(t))))/864e5>1||(e&&now>e))r.classLis
 
 
 def find_row(B):
-    """The four finder tools, between the title line and the top story. Most people who come from Google come for these (Jan 1, 2027)."""
+    """The four finder tools, below Latest: right under it on a phone, under the Latest and Things to do columns on a computer.
+    The page opens on the top story (Anuj, Jan 1, 2027: "why do we need this on top")."""
     short = {"/schools/": "Schools", "/schools/kindergarten-registration/": "Kindergarten", "/childcare/": "Daycares", "/doctors/": "Doctors"}
     return ('<nav class="nx-find" aria-label="Find near home">' + "".join(
         f'<a href="{h}"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">{B["_FIND_ICONS"].get(i, "")}</svg><span><b>{esc(short.get(h, t))}</b><small>{esc(d)}</small></span></a>'
@@ -303,7 +304,7 @@ def page_one(B, NX, items):
              f'<div><a href="{mail}">Get the Sunday brief</a><p>This opens an email to me. Press send and you\'re on the list.</p></div></section>')
     me = ('<section class="nx-me" aria-label="Who makes this site"><img src="/images/aanchal-hero-600.webp" alt="Aanchal Bathija" loading="lazy" width="88" height="88">'
           '<p>I\'m Aanchal: a working mom in Vancouver, raising a toddler.<br><a href="/about/">Read my story</a> <a href="/work-with-me/">Work with me</a></p></section>')
-    return (f'<div class="nx-flow{"" if lead else " nx-old"}"><div class="nx-top">{lead_html}{dates}</div>{recalls}<div class="nx-two">{latest}{things}</div></div>{pk}{me}{brief}{creds}'), shown
+    return (f'<div class="nx-flow{"" if lead else " nx-old"}"><div class="nx-top">{lead_html}{dates}</div>{recalls}<div class="nx-two">{latest}{things}</div>{find_row(B)}</div>{pk}{me}{brief}{creds}'), shown
 
 
 HUB_CSS = """<style>
@@ -317,7 +318,7 @@ HUB_CSS = """<style>
 .nx-line .wx{display:inline}.nx-line .wx[hidden]{display:none}.nx-line .wx.wx-busy{opacity:.55}
 .nx-line a{color:var(--muted)}.nx-line .wx-alert{display:inline;padding:0;margin:0;background:none;color:var(--nxr);font-weight:600}
 .nx-line select{font:inherit;font-weight:500;color:var(--ink);border:0;border-bottom:1.5px solid var(--slate);background:transparent;padding:2px 0;cursor:pointer;max-width:7.6em}
-.nx-find{display:flex;justify-content:space-between;gap:6px;margin:0 0 20px}
+.nx-find{display:flex;justify-content:space-between;gap:6px}
 .nx-find a{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;padding:4px 0;text-decoration:none;color:var(--ink);text-align:center}
 .nx-find .nav-ico{flex:0 0 46px;width:46px;height:46px;padding:10px;border-radius:14px}
 .nx-find b{display:block;font-weight:600;font-size:.84rem;line-height:1.25;letter-spacing:-.01em}.nx-find small{display:none}
@@ -363,8 +364,8 @@ HUB_CSS = """<style>
 .nx-brief a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:var(--lime);color:var(--ink);font-weight:600;text-decoration:none}.nx-brief a+p{font-size:.86rem}
 .nx-cred{font-size:.78rem;line-height:1.5;color:#5A5A5A;margin:20px 0 0}
 @media (max-width:859px){.nx-flow{display:flex;flex-direction:column;gap:32px}.nx-top,.nx-two{display:contents}.nx section.nx-rec{margin:0}
-.nx-lead,.nx-late{order:-1}.nx-old .nx-late{order:0}.nx-late{display:flex;flex-direction:column}.nx-late .nchips{order:1;margin:20px 0 0}.nx-older{order:2}}
-@media (min-width:860px){.nx-find{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0 0 28px}
+.nx-lead,.nx-late,.nx-find{order:-1}.nx-old .nx-late,.nx-old .nx-find{order:0}.nx-old .nx-out{order:1}.nx-late{display:flex;flex-direction:column}.nx-late .nchips{order:1;margin:20px 0 0}.nx-older{order:2}}
+@media (min-width:860px){.nx-find{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:44px 0 0}
 .nx-find a{flex-direction:row;text-align:left;gap:14px}.nx-find b{font-size:1rem}.nx-find small{display:block;font-size:.8rem;line-height:1.35;color:var(--muted);margin-top:1px}
 .nx-top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.nx-two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 .nx-old .nx-top{grid-template-columns:minmax(0,1fr)}.nx-old .nx-dates ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px}}

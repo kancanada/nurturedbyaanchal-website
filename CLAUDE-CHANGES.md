@@ -22,6 +22,16 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (2 PM): The home page opens on the top story
+
+Anuj, on the Schools, Kindergarten, Daycares, Doctors row: "why do we need this on top". He said yes to moving it below Latest.
+
+- **The finder row moved** from above the top story to below Latest: right under "Older stories" on a phone, under the Latest and Things to do columns on a computer.
+  Same four links, same look. The small title line (date, city, weather) now sits straight above the top story.
+- On a quiet day, when the top story has dropped out, the row stays below Latest on phones too.
+- The menu is unchanged; Anuj is choosing it separately.
+- **Files:** `news_hub.py` (`page_one`, `find_row`, `HUB_CSS`), `news_extra.py`, and the rebuilt home page.
+
 ## 2027-01-01 (afternoon): Entertainment is the seventh news topic
 
 Anuj: "Do addition of 3 stories in the entertainment section" and "This is the entertainment section journalist". There was no such section.
