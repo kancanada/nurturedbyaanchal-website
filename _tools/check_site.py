@@ -100,12 +100,12 @@ for fn, keys in (("recalls.json", ["date", "product", "brand", "reason", "catego
 
 # ---------- 2. pages and features that must stay ----------
 MUST = {
-    "/": [], "/schools/": ['id="srA"', 'id="shHits"', 'id="srMap"', 'id="all-cities"', 'school-words.js', 'schools.css'], "/schools/top-elementary-schools-bc/": ["Top 10 public elementary schools", "Questions parents ask"],
+    "/": ["Do you have any of these at home?", "Dates to know", 'class="nx-find"', 'href="/schools/"', 'href="/childcare/"', 'href="/doctors/"'], "/schools/": ['id="srA"', 'id="shHits"', 'id="srMap"', 'id="all-cities"', 'school-words.js', 'schools.css'], "/schools/top-elementary-schools-bc/": ["Top 10 public elementary schools", "Questions parents ask"],
     "/schools/bc-elementary-school-rankings-full-list/": ["Alderson Elementary", "full list"], "/schools/compare/": ['id="cmpQ"'], "/schools/how-ratings-work/": [], "/schools/guides/kindergarten-registration-bc/": [],
-    "/schools/vancouver/": [], "/news/": ["Do you have any of these at home?", "Dates to know"], "/news/recalls/": ['id="tracker"'],
+    "/schools/vancouver/": [], "/news/": ['http-equiv="refresh" content="0; url=/"'], "/news/recalls/": ['id="tracker"'],
     "/news/key-dates/": [], "/news/this-weekend-vancouver-kids/": [], "/news/canada-child-benefit-payment-dates/": [],
     "/blog/": ["Start here", 'id="bQ"'], "/recipes/": ['class="r-filters"', 'id="rQ"'], "/recipes/meal-plan/": [],
-    "/about/": [], "/contact/": [], "/privacy/": [], "/disclosure/": [], "/work-with-me/": [], "/brands/": [],
+    "/about/": ['id="story"', 'id="reels"', 'id="brands"', 'id="site"', 'id="contact"'], "/contact/": [], "/privacy/": [], "/disclosure/": [], "/work-with-me/": [], "/brands/": [],
 }
 MUST.update({f"/blog/topic/{t}/": [] for t, _ in BX.TOPICS})
 MUST.update({f"/recipes/{s}/": [] for s, *_ in RX.COLLECTIONS})
@@ -117,21 +117,21 @@ for path, marks in MUST.items():
     for m in marks:
         if m not in t:
             bad(f"page {path}: lost '{m}'")
-# The top story on /news/ must have gone out today or yesterday, Vancouver time (Anuj, Dec 30, 2026: "Dont show stale content on top").
+# The top story on the home page (the news page; /news/ sends people to it) must have gone out today or yesterday, Vancouver time (Anuj, Dec 30, 2026: "Dont show stale content on top").
 # No story at the top is fine: after a quiet spell the build leaves it out and Dates to know comes first. See pick_lead() in news_hub.py.
 from datetime import datetime, timedelta, timezone
 _today = datetime.now(timezone(timedelta(hours=-7))).date()
-_hub = page("/news/") or ""
+_hub = page("/") or ""
 _lead = re.search(r'<a class="nx-lead[^>]*href="([^"]*)".*?</a>', _hub, re.S)
 if _lead:
     _t = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})', _lead.group(0))
     if not _t or _t.group(1) not in (str(_today), str(_today - timedelta(days=1))):
-        bad(f"/news/ leads with an old story: {_lead.group(1)} ({_t.group(1) if _t else 'no date'}). It must be from today or yesterday. Run build.py again; never change a story's date to fix this")
+        bad(f"the home page leads with an old story: {_lead.group(1)} ({_t.group(1) if _t else 'no date'}). It must be from today or yesterday. Run build.py again; never change a story's date to fix this")
     if "data-lead-guard" not in _hub:
-        bad("/news/ lost the script that takes an old top story down between builds (LEAD_GUARD in news_hub.py)")
+        bad("the home page lost the script that takes an old top story down between builds (LEAD_GUARD in news_hub.py)")
 for n in NEWS:
     if "lead_on" in n:
-        bad(f"news story {n['slug']}: 'lead_on' is retired. Nothing can be pinned to the top of /news/")
+        bad(f"news story {n['slug']}: 'lead_on' is retired. Nothing can be pinned to the top of the news")
     if n.get("published") and str(n["published"])[:10] != str(n.get("date")):
         bad(f"news story {n['slug']}: 'published' and 'date' are different days. Keep the day it first went out")
 for f in ("CLAUDE-CHANGES.md", "SITE-RULES.md", "CNAME", "404.html", "robots.txt", "ads.txt", "data/blog-search.json", "data/bc-schools-fsa.json"):
@@ -156,7 +156,7 @@ for n in NEWS:
         redirected.add(f"/news/{n['slug']}/")
 want = ([f"/blog/{p['slug']}/" for p in POSTS] + [f"/recipes/{r['slug']}/" for r in RECIPES]
         + [f"/news/{n['slug']}/" for n in NEWS if f"/news/{n['slug']}/" not in redirected]
-        + [p for p in MUST if p != "/" and p not in ("/privacy/", "/disclosure/")])
+        + [p for p in MUST if p != "/" and p not in ("/privacy/", "/disclosure/", "/news/")])
 for u in want:
     if 'name="robots" content="noindex' in (page(u) or ""):
         continue

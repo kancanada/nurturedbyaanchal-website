@@ -1,3 +1,5 @@
+"""Aanchal's own page, /about/ (Claude, Jan 1, 2027, at Anuj's request). Until then this was the home page; /about/ held a shorter story,
+and the two are merged here: nothing is told twice and no new facts about her were added. The home page is now the news page (news_hub.py)."""
 import html
 
 REELS = [
@@ -19,15 +21,7 @@ def reel_wall(IG):
     return cards
 
 
-def _holiday_li():
-    """Holiday week only: the transit schedule in Start here. Gone on the first build after Jan 1, 2027."""
-    from datetime import datetime, timedelta, timezone
-    if str(datetime.now(timezone(timedelta(hours=-7))).date()) > "2027-01-01":
-        return ""
-    return '<li><a href="/news/translink-holiday-service-christmas-new-years-eve-2026/"><strong>TransLink holiday schedule</strong><span>Last trains each day and free New Year\'s Eve rides</span></a></li>'
-
-
-def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
+def about_html(IG, YT, THREADS, EMAIL, AVEE, RECIPES, POSTS):
     rec = "".join(
         f'<a class="r-card" href="/recipes/{r["slug"]}/"><img src="{r["image"]}" alt="{html.escape(r["title"])}" loading="lazy"><span class="r-meta">{r["prep"] + r["cook"]} min · {html.escape(r.get("cat",""))}</span><h3>{html.escape(r["title"])}</h3></a>'
         for r in RECIPES[:4])
@@ -52,26 +46,9 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   <a class="scroll-cue" href="#story" aria-label="Scroll to my story">Scroll</a>
 </section>
 
-<nav class="start-here" aria-label="Start here">
-  <div class="wrap"><p class="start-h">Start here</p>
-    <ul>
-      <li><a href="/schools/"><strong>B.C. school rankings</strong><span>Your catchment school and good schools near you</span></a></li>
-      <li><a href="/childcare/"><strong>Child care finder</strong><span>Daycares and $10 a Day centres near you</span></a></li>
-      <li><a href="/news/recalls/"><strong>Recalls</strong><span>Baby, kids' and food recalls in Canada</span></a></li>
-      <li><a href="/news/key-dates/"><strong>Key dates</strong><span>Benefit payments and registration deadlines</span></a></li>
-      <li><a href="/recipes/"><strong>Recipes</strong><span>Quick Indian dinners and toddler meals</span></a></li>
-      {_holiday_li()}
-    </ul>
-  </div>
-</nav>
-
-<section class="sr-band">
-  <div class="wrap sr-band-in">
-    <div><p class="sr-band-k">For B.C. parents</p><h2>Find a good school near home</h2>
-    <p>Type your address to see your catchment school in Vancouver and Surrey, good public schools near you, and how to get in. Every B.C. elementary school is included.</p></div>
-    <p class="sr-band-cta"><a class="btn" href="/schools/">Find my schools</a><a href="/schools/vancouver/">Vancouver schools</a><a href="/childcare/">Find child care</a></p>
-  </div>
-</section>
+<nav class="ab-jump" aria-label="On this page"><div class="wrap">
+  <a href="#story">My story</a><a href="#reels">Reels</a><a href="#blog">Blog</a><a href="#recipes">Recipes</a><a href="#brands">For brands</a><a href="#site">This site</a><a href="#contact">Contact</a>
+</div></nav>
 
 <section class="chapters" id="story">
   <div class="wrap">
@@ -94,7 +71,22 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   </div>
 </section>
 
-<section class="reels-sec">
+<section class="ab-now">
+  <div class="wrap ab-now-grid">
+    <div>
+      <p>After my son was born, I started training again around my workday, and I started sharing it on Instagram as Nurtured by Aanchal.</p>
+      <p>Today I talk about postpartum and mom fitness, women's health, marriage and relationships, South Asian family life, travelling as a family and staying motivated when the to-do list never ends.</p>
+      <p>I'm not an expert or a doctor. I share what works for me and my family, and I'm honest about what doesn't.</p>
+    </div>
+    <div class="ab-pics">
+      <img src="/images/album/maternity-teal.jpg" alt="Aanchal in a flowing teal gown at her maternity shoot in Mexico" loading="lazy">
+      <img src="/images/album/wedding-veil.jpg" alt="Aanchal and Anuj on their wedding day" loading="lazy">
+      <img src="/images/album/cozy-sweater.jpg" alt="Aanchal in a cozy sweater" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="reels-sec" id="reels">
   <div class="wrap">
     <div class="reels-head reveal">
       <h2>The conversations women keep sharing</h2>
@@ -105,7 +97,7 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   <div class="wrap"><p class="reels-foot"><a class="btn btn-light" href="{IG}" rel="noopener">Watch on Instagram</a></p></div>
 </section>
 
-<section class="latest">
+<section class="latest" id="blog">
   <div class="wrap">
     <div class="latest-head reveal"><h2>The longer version</h2><a href="/blog/">All posts</a></div>
     <p class="sec-lede">A Reel is 60 seconds. On the blog I say the rest, and I ask for your side of the story.</p>
@@ -113,7 +105,7 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   </div>
 </section>
 
-<section class="kitchen">
+<section class="kitchen" id="recipes">
   <div class="wrap">
     <div class="kitchen-grid">
       <div class="reveal"><img class="k-photo" src="/images/album/eat-pizza.jpg" alt="Aanchal smiling over pizza night" loading="lazy"></div>
@@ -123,7 +115,7 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   </div>
 </section>
 
-<section class="brands">
+<section class="brands" id="brands">
   <div class="wrap brands-grid">
     <div class="reveal">
       <h2>For brands</h2>
@@ -148,4 +140,24 @@ def home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS):
   </div>
 </section>
 
-{NEWS}"""
+
+<section class="ab-site" id="site">
+  <div class="wrap ab-site-grid">
+    <div>
+      <h2>How this site is made</h2>
+      <ul>
+        <li><strong>News:</strong> each story sums up an official announcement or recall in plain words, with the original sources linked at the end.</li>
+        <li><strong>School rankings:</strong> made from the B.C. Ministry of Education's public FSA test results. <a href="/schools/how-ratings-work/">How the ratings work</a>.</li>
+        <li><strong>Product picks:</strong> based on research, product listings and reviews, not personal testing unless a page says so. <a href="/disclosure/">Disclosure</a>.</li>
+        <li><strong>Mistakes:</strong> if you spot one, email <a href="mailto:{EMAIL}">{EMAIL}</a> and it gets fixed.</li>
+      </ul>
+    </div>
+    <div id="contact">
+      <h2>Contact me</h2>
+      <p>Brands, fellow moms, or just saying hi. I read every message.</p>
+      <p><a class="btn" href="/contact/">Get in touch</a></p>
+      <p><a href="{IG}" rel="noopener">Instagram @nurturedbyaanchal</a><br><a href="{YT}" rel="noopener">YouTube @NurturedByAanchal</a><br><a href="{THREADS}" rel="noopener">Threads</a></p>
+    </div>
+  </div>
+</section>
+"""

@@ -22,6 +22,21 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01: The news page is the home page, and the old home page is Aanchal's page
+
+Anuj, Dec 30: "news page can become our home page, and the home page right now as it is can become about me or about Aanchal". Jan 1: "Did we push
+the news page as home page yet?"
+
+- **Home page (`/`):** the news page he approved on Dec 29, unchanged from the top story down. Three additions: "News for B.C. parents" is now one
+  small line (still the page's H1), a row of the four finders sits between it and the top story, and a short line about Aanchal with links to her
+  page and Work with me sits above the Sunday brief. The top-story rule (today or yesterday only) and its site check now run on `/`.
+- **`/news/`** sends people to `/` at once (refresh plus canonical link, the closest to a permanent move that GitHub Pages allows). Keep that file.
+  Stories, topic pages and `/news/page/N/` keep their addresses. Menu, footer, 404, breadcrumbs, sitemap and llms.txt point to `/`.
+  `write()` in `build.py` turns any link to `/news/` in a story into a link to `/`.
+- **`/about/`** is the old home page (`home_story.py`, now `about_page.py`) joined with the old About page: nothing told twice, no new facts.
+  The Start here strip and the school band left it, because the finders are on the home page. ProfilePage markup; the WebSite markup stays on `/`.
+- **Files:** `build.py`, `news_extra.py`, `news_hub.py`, `about_page.py`, `check_site.py`, `qa.py` (skips "moved" pages), `assets/site.css`.
+
 ## 2026-12-30: No old story at the top of the news page
 
 Anuj: "It cannot be stale news on top... if you want it on top, do another follow up story. Dont show stale content on top. Msn or yahoo

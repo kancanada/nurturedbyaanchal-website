@@ -102,7 +102,7 @@ def main(only):
     srv.handle_error = lambda *a: None
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     os.makedirs("/tmp/qa", exist_ok=True)
-    targets = only or pages()
+    targets = [p for p in (only or pages()) if 'http-equiv="refresh"' not in open(os.path.join(ROOT, p.lstrip("/"), "index.html"), encoding="utf-8").read()]  # skip "this page moved" files such as /news/
     problems, warnings = {}, {}
     def warn(page, msg):
         warnings.setdefault(page, []).append(msg)

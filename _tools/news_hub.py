@@ -1,7 +1,7 @@
-"""Picture-led /news/ hub (Claude, Dec 21, 2026, at Anuj's request). See CLAUDE-CHANGES.md.
+"""The news page, which is the site's home page since Jan 2027 (it was /news/). Claude, Dec 21, 2026, at Anuj's request. See CLAUDE-CHANGES.md.
 
-news_extra.hub_pages() calls page_one() for /news/ and grid() for the older pages, /news/page/N/.
-/news/ was redesigned on Dec 29, 2026 (approved by Anuj): see page_one() below for what fills each part.
+news_extra.hub_pages() calls page_one() for the home page and grid() for the older pages, /news/page/N/.
+It was redesigned on Dec 29, 2026 (approved by Anuj): see page_one() below for what fills each part.
 Times show as "3h ago", "Yesterday", "4 days ago", then "Dec 9", worked out in the reader's browser
 from each story's publish time, so they stay right between builds. Without JavaScript the date shows.
 
@@ -162,7 +162,7 @@ def pick_lead(B, items, today, over):
     return None
 
 
-# /news/ is a plain file, so on a quiet day nobody rebuilds it. This runs in the reader's browser, before the page is drawn:
+# The home page is a plain file, so on a quiet day nobody rebuilds it. This runs in the reader's browser, before the page is drawn:
 # once the top story is older than yesterday (or its own end date has passed), it moves down into Latest and Dates to know goes on top.
 LEAD_GUARD = """<script data-lead-guard>
 (function(){var s=document.currentScript,r=s.closest('.nx-flow'),a=r.querySelector('.nx-lead'),t=a.querySelector('time').getAttribute('datetime');
@@ -172,8 +172,16 @@ if((Date.parse(now)-Date.parse(day(new Date(t))))/864e5>1||(e&&now>e))r.classLis
 </script>"""
 
 
+def find_row(B):
+    """The four finder tools, between the title line and the top story. Most people who come from Google come for these (Jan 1, 2027)."""
+    short = {"/schools/": "Schools", "/schools/kindergarten-registration/": "Kindergarten", "/childcare/": "Daycares", "/doctors/": "Doctors"}
+    return ('<nav class="nx-find" aria-label="Find near home">' + "".join(
+        f'<a href="{h}"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true">{B["_FIND_ICONS"].get(i, "")}</svg><span><b>{esc(short.get(h, t))}</b><small>{esc(d)}</small></span></a>'
+        for t, h, d, i in B["FIND"]) + "</nav>")
+
+
 def page_one(B, NX, items):
-    """The /news/ page (Dec 29, 2026 redesign). Every story shows once. Returns (html, stories shown).
+    """The news part of the home page (Dec 29, 2026 redesign). Every story shows once. Returns (html, stories shown).
 
     lead     pick_lead(): a story from today or yesterday, or no lead at all. Optional story fields: "fact": (big number, line under it) and "deck".
     dates    key_dates.json rows that have a "title" (and "sub"); soonest five
@@ -290,20 +298,29 @@ def page_one(B, NX, items):
     mail = (f'mailto:{B["EMAIL"]}?subject=Subscribe%20to%20the%20Sunday%20brief&amp;body=Hi%20Aanchal%2C%20please%20add%20me%20to%20the%20Sunday%20brief.')
     brief = (f'<section class="nx-brief" id="newsletter"><div><h2>The Sunday brief</h2><p>Recalls, dates and weekend plans. One email a week.</p></div>'
              f'<div><a href="{mail}">Get the Sunday brief</a><p>This opens an email to me. Press send and you\'re on the list.</p></div></section>')
-    return (f'<div class="nx-flow{"" if lead else " nx-old"}"><div class="nx-top">{lead_html}{dates}</div>{recalls}<div class="nx-two">{latest}{things}</div></div>{pk}{brief}{creds}'), shown
+    me = ('<section class="nx-me" aria-label="Who makes this site"><img src="/images/aanchal-hero-600.webp" alt="Aanchal Bathija" loading="lazy" width="88" height="88">'
+          '<p>I\'m Aanchal: a working mom in Vancouver, raising a toddler.<br><a href="/about/">Read my story</a> <a href="/work-with-me/">Work with me</a></p></section>')
+    return (f'<div class="nx-flow{"" if lead else " nx-old"}"><div class="nx-top">{lead_html}{dates}</div>{recalls}<div class="nx-two">{latest}{things}</div></div>{pk}{me}{brief}{creds}'), shown
 
 
 HUB_CSS = """<style>
 .nx{--nxr:#8A2B1D;--pine:#1F4D3A;--line:#E3E5DC}
-.nx h1{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-.04em;font-weight:700;margin:0}
+.nx h1{font-size:1rem;line-height:1.6;letter-spacing:-.01em;font-weight:600;margin:0}
 .nx h2{font-size:1.38rem;line-height:1.15;letter-spacing:-.03em;font-weight:700;margin:0}
 .nx section{padding:0;margin:0}.nx ul{list-style:none;margin:0;padding:0}.nx li{margin:0}
 .nx a:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
-.nx-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin:0 0 16px}
+.nx-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px;margin:0 0 12px}
 .nx-line{font-size:.92rem;line-height:1.6;color:var(--muted);min-height:1.6em}
 .nx-line .wx{display:inline}.nx-line .wx[hidden]{display:none}.nx-line .wx.wx-busy{opacity:.55}
 .nx-line a{color:var(--muted)}.nx-line .wx-alert{display:inline;padding:0;margin:0;background:none;color:var(--nxr);font-weight:600}
 .nx-line select{font:inherit;font-weight:500;color:var(--ink);border:0;border-bottom:1.5px solid var(--slate);background:transparent;padding:2px 0;cursor:pointer;max-width:7.6em}
+.nx-find{display:flex;justify-content:space-between;gap:6px;margin:0 0 20px}
+.nx-find a{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;padding:4px 0;text-decoration:none;color:var(--ink);text-align:center}
+.nx-find .nav-ico{flex:0 0 46px;width:46px;height:46px;padding:10px;border-radius:14px}
+.nx-find b{display:block;font-weight:600;font-size:.84rem;line-height:1.25;letter-spacing:-.01em}.nx-find small{display:none}
+.nx-find a:hover b{text-decoration:underline}
+.nx-me{display:flex;align-items:center;gap:18px;margin-top:36px!important}.nx-me img{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.nx-me p{margin:0;line-height:1.5}.nx-me a{display:inline-flex;align-items:center;min-height:44px;margin-right:8px;font-weight:600;font-size:.88rem;color:var(--pine)}
 .nx-top,.nx-two{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 40px}
 .nx-lead{box-sizing:border-box;background:var(--lime);border-radius:24px;padding:clamp(22px,3vw,40px);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
 .nx-lead>span,.nx-lead .nx-fact,.nx-lead .nx-factline,.nx-lh,.nx-deck{display:block}
@@ -344,7 +361,9 @@ HUB_CSS = """<style>
 .nx-cred{font-size:.78rem;line-height:1.5;color:#5A5A5A;margin:20px 0 0}
 @media (max-width:859px){.nx-flow{display:flex;flex-direction:column;gap:32px}.nx-top,.nx-two{display:contents}.nx section.nx-rec{margin:0}
 .nx-lead,.nx-late{order:-1}.nx-old .nx-late{order:0}.nx-late{display:flex;flex-direction:column}.nx-late .nchips{order:1;margin:20px 0 0}.nx-older{order:2}}
-@media (min-width:860px){.nx-top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.nx-two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+@media (min-width:860px){.nx-find{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0 0 28px}
+.nx-find a{flex-direction:row;text-align:left;gap:14px}.nx-find b{font-size:1rem}.nx-find small{display:block;font-size:.8rem;line-height:1.35;color:var(--muted);margin-top:1px}
+.nx-top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.nx-two{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 .nx-old .nx-top{grid-template-columns:minmax(0,1fr)}.nx-old .nx-dates ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px}}
 </style>"""
 

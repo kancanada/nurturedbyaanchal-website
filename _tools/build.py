@@ -30,7 +30,7 @@ FIND = [
     ("Daycares", "/childcare/", "Licensed daycares and $10 a day spots, on a map", "home"),
     ("Doctors and clinics", "/doctors/", "Walk-in clinics, and how to get a family doctor", "doctor"),   # Claude, Dec 22, 2026
 ]
-NAV = [("News", "/news/"), ("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About", "/about/"), ("Work with me", "/work-with-me/")]   # "Find" comes first; Brands and Contact in the footer
+NAV = [("News", "/"), ("Recipes", "/recipes/"), ("Blog", "/blog/"), ("About", "/about/"), ("Work with me", "/work-with-me/")]   # "Find" comes first; Brands and Contact in the footer
 
 try:
     from content import RECIPES, POSTS, SHOP
@@ -147,7 +147,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v={CSSV}">
-{(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>\n' if ADSENSE and path.startswith(("/news/", "/schools/")) else "")}{extra}</head>
+{(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>\n' if ADSENSE and (path == "/" or path.startswith(("/news/", "/schools/"))) else "")}{extra}</head>
 <body>
 """
 
@@ -174,7 +174,8 @@ def _find_current(path):
 
 def header(path):
     def cur(h):
-        return ' aria-current="page"' if (path == h or (h != "/" and path.startswith(h))) else ""
+        on = path == "/" or path.startswith("/news/") if h == "/" else path.startswith(h)   # News is the home page; its stories live under /news/
+        return ' aria-current="page"' if on else ""
     here = _find_current(path)
     cur_attr = ' aria-current="page"'
     items = "\n        ".join(
@@ -233,7 +234,7 @@ def footer(scripts=""):
     </div>
     <div>
       <h4>Read</h4>
-      <p><a href="/news/">News for B.C. parents</a></p>
+      <p><a href="/">News for B.C. parents</a></p>
       <p><a href="/recipes/">Recipes</a></p>
       <p><a href="/blog/">Blog</a></p>
       <p><a href="/newsletter/">Newsletter</a></p>
@@ -289,7 +290,7 @@ def _find_mark(path, body):
 
 
 def write(path, body):
-    body = _find_mark(path, _focal(body))
+    body = _find_mark(path, _focal(body)).replace('href="/news/"', 'href="/"')   # a writer's link to the old news address goes straight to the home page
     out = path.strip("/")
     if out:
         os.makedirs(out, exist_ok=True)
@@ -328,50 +329,19 @@ def link_list(items, base):
 
 
 # ================= HOME =================
-from home_story import home_html
-PERSON_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
-    {"@type": "WebSite", "name": "Nurtured by Aanchal", "url": SITE + "/"},
-    {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/", "image": SITE + "/images/aanchal-hero.jpg",
-     "jobTitle": "Content creator", "description": "Working mom in Vancouver sharing motherhood, family life, fitness and South Asian recipes.",
-     "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"},
-     "sameAs": [IG, YT, THREADS]}]}) + '</script>\n'
+# The home page is the news page (Anuj, Dec 30, 2026 and Jan 1, 2027). news_extra.build() writes "/" below, after the story pages.
+# /news/ itself sends people to "/" (see NEWS_MOVED); every story, topic page and older page keeps its /news/... address.
+SITE_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Nurtured by Aanchal", "url": SITE + "/",
+    "publisher": PUBLISHER}) + '</script>\n'
 
-home = head("Nurtured by Aanchal | Working mom, real conversations",
-            "Aanchal Bathija is a working mom in Vancouver with 12M+ Reel views, talking motherhood, marriage, feminism and real routines.",
-            "/", PERSON_LD) + header("/") + home_html(IG, AVEE, RECIPES, POSTS, photo, NEWS) + footer(MOTION_JS)
-write("/", home)
-
-# ================= ABOUT =================
-ABOUT_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/about/", "mainEntity": {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/", "image": SITE + "/images/aanchal-kitchen.jpg", "description": "Working mom in Vancouver talking motherhood, marriage, feminism, fitness and South Asian family life.", "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"}, "sameAs": [IG, YT, THREADS]}}) + "</script>\n"
-write("/about/", head("About Aanchal", "Aanchal Bathija is a working mom in Vancouver talking motherhood, marriage, feminism, fitness and South Asian family life, and the person behind this site.", "/about/", ABOUT_LD)
-      + header("/about/") + page_title("My story", "A working mom in Vancouver, trying to look after everyone, including herself.")
-      + f"""<section><div class="wrap about-grid">
-    {photo("about", "Aanchal with her son")}
-    <div class="prose">
-      <p style="font-size:1.35rem;line-height:1.5">Becoming a mom changed everything, including how much of me was left at the end of the day.</p>
-      <p>I'm Aanchal. I work full time in home insurance, and my husband Anuj and I are raising our two-year-old son in Vancouver, in a home full of South Asian food, family and opinions.</p>
-      <p>After my son was born, I wanted my health and my time back. I started training again around my workday, and I started sharing it on Instagram as Nurtured by Aanchal.</p>
-      <p>Today I talk about postpartum and mom fitness, women's health, marriage and relationships, South Asian family life, travelling as a family and staying motivated when the to-do list never ends.</p>
-      <p>I'm not an expert or a doctor. I share what works for me and my family, and I'm honest about what doesn't.</p>
-      <div class="mini-gal">
-        <img src="/images/album/maternity-teal.jpg" alt="Aanchal in a flowing teal gown at her maternity shoot in Mexico" loading="lazy">
-        <img src="/images/album/wedding-veil.jpg" alt="Aanchal and Anuj on their wedding day" loading="lazy">
-        <img src="/images/album/lunch.jpg" alt="Aanchal and her son at lunch" loading="lazy">
-        <img src="/images/album/cozy-sweater.jpg" alt="Aanchal in a cozy sweater" loading="lazy">
-      </div>
-      <h2>How this site is made</h2>
-      <ul>
-        <li><strong>News:</strong> each story sums up an official announcement or recall in plain words, with the original sources linked at the end.</li>
-        <li><strong>School rankings:</strong> made from the B.C. Ministry of Education's public FSA test results. <a href="/schools/how-ratings-work/">How the ratings work</a>.</li>
-        <li><strong>Product picks:</strong> based on research, product listings and reviews, not personal testing unless a page says so. <a href="/disclosure/">Disclosure</a>.</li>
-        <li><strong>Mistakes:</strong> if you spot one, email <a href="mailto:{EMAIL}">{EMAIL}</a> and it gets fixed.</li>
-      </ul>
-      <p>On this site: <a href="/schools/">school rankings</a> · <a href="/childcare/">child care finder</a> · <a href="/doctors/">doctors and walk-in clinics</a> · <a href="/news/">news for B.C. parents</a> · <a href="/recipes/">recipes</a> · <a href="/blog/">blog</a></p>
-      <h2>Find me</h2>
-      <p><a href="{IG}" rel="noopener">Instagram @nurturedbyaanchal</a><br><a href="{YT}" rel="noopener">YouTube @NurturedByAanchal</a><br><a href="{THREADS}" rel="noopener">Threads</a></p>
-    </div>
-  </div></section>
-""" + NEWS + footer())
+# ================= ABOUT (Aanchal's own page; it was the home page until Jan 2027) =================
+from about_page import about_html
+ABOUT_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/about/", "mainEntity":
+    {"@type": "Person", "name": "Aanchal Bathija", "url": SITE + "/about/", "image": SITE + "/images/aanchal-hero.jpg", "jobTitle": "Content creator",
+     "description": "Working mom in Vancouver talking motherhood, marriage, feminism, fitness and South Asian family life.",
+     "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"}, "sameAs": [IG, YT, THREADS]}}) + "</script>\n"
+write("/about/", head("About Aanchal Bathija", "Aanchal Bathija is a working mom in Vancouver with 12M+ Reel views, talking motherhood, marriage, feminism and real routines.", "/about/", ABOUT_LD)
+      + header("/about/") + about_html(IG, YT, THREADS, EMAIL, AVEE, RECIPES, POSTS) + NEWS + footer(MOTION_JS))
 
 # ================= 404 (GitHub Pages serves /404.html for any address that doesn't exist; Dec 20, 2026) =================
 with open("404.html", "w") as _f:
@@ -383,10 +353,10 @@ with open("404.html", "w") as _f:
       <li><a href="/schools/">B.C. school rankings</a>: find your catchment school and good schools near you</li>
       <li><a href="/childcare/">B.C. child care finder</a>: licensed daycares, home daycares and $10 a Day centres on a map</li>
       <li><a href="/doctors/">Doctors and walk-in clinics</a>: walk-in clinics on a map, and how to get a family doctor</li>
-      <li><a href="/news/">News for B.C. parents</a>: recalls, benefits and key dates</li>
+      <li><a href="/">Home page</a>: today's news for B.C. parents, recalls and key dates</li>
       <li><a href="/recipes/">Recipes</a>: quick Indian dinners and toddler meals</li>
       <li><a href="/blog/">Blog</a></li>
-      <li><a href="/">Home page</a></li>
+      <li><a href="/about/">About Aanchal</a>: her story, her Reels and working with brands</li>
     </ul>
     <p>Looking for something you saw before? Email <a href="mailto:''' + EMAIL + '''">''' + EMAIL + '''</a> and I'll point you to it.</p>
   </div></section>
@@ -786,12 +756,7 @@ def card_img(u):
     """Smaller image for list cards (Wikimedia and Unsplash resize on request)."""
     return u.replace("?width=1200", "?width=640").replace("w=1200", "w=640")
 news_body = ('<div class="b-grid">' + ''.join(f'<a class="b-card" href="/news/{n["slug"]}/"><img src="{card_img(n["image"])}" alt="{html.escape(n["image_alt"])}" {"fetchpriority=" + chr(34) + "high" + chr(34) if i == 0 else "loading=" + chr(34) + "lazy" + chr(34)}><span class="topic-label">{html.escape(news_topic(n))}</span><h3>{html.escape(n["title"])}</h3><p>{html.escape(n["date_label"])} · {html.escape(n["summary"])}</p></a>' for i, n in enumerate(NEWS_ITEMS)) + '</div>') if NEWS_ITEMS else '<div class="soon"><h3>First stories coming soon</h3></div>'
-_news_hub_ld = "".join('<script type="application/ld+json">' + json.dumps(x) + '</script>\n' for x in (
-    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "News", "item": SITE + "/news/"}]},
-    {"@context": "https://schema.org", "@type": "CollectionPage", "name": "News for B.C. parents", "url": SITE + "/news/",
-     "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{SITE}/news/{n["slug"]}/'} for i, n in enumerate(NEWS_ITEMS[:30], 1)]}}))
-# /news/ hub is written by news_extra.build() below, after the story pages.
+# The news page (the home page) is written by news_extra.build() below, after the story pages.
 
 # ================= GUIDE LAYOUT (card-based holiday guide) =================
 GUIDE_LABELS = {  # defaults = the Christmas guide's wording; a guide module overrides any of these in LABELS
@@ -856,7 +821,7 @@ for n in NEWS_ITEMS:
           "articleSection": news_topic(n), "isAccessibleForFree": True,
           "citation": [u for _, u in n["sources"]],
           "mainEntityOfPage": f'{SITE}/news/{n["slug"]}/'}
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{absurl(n["image"])}">\n' + (f'<meta property="og:image:width" content="{n["image_size"][0]}">\n<meta property="og:image:height" content="{n["image_size"][1]}">\n' if n.get("image_size") else "") + article_meta(n, "News") + _NX.crumb_ld(SITE, [("Home", "/"), ("News", "/news/")] + ([(news_topic(n), f"/news/{_NX.TOPIC_SLUG[news_topic(n)]}/")] if news_topic(n) in _NX.TOPIC_SLUG else []) + [(n["title"], f'/news/{n["slug"]}/')])
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<meta property="og:image" content="{absurl(n["image"])}">\n' + (f'<meta property="og:image:width" content="{n["image_size"][0]}">\n<meta property="og:image:height" content="{n["image_size"][1]}">\n' if n.get("image_size") else "") + article_meta(n, "News") + _NX.crumb_ld(SITE, [("Home", "/")] + ([(news_topic(n), f"/news/{_NX.TOPIC_SLUG[news_topic(n)]}/")] if news_topic(n) in _NX.TOPIC_SLUG else []) + [(n["title"], f'/news/{n["slug"]}/')])
     _faq = [q for b in n["blocks"] if b[0] == "faq" for q in b[1]]
     if _faq:
         extra += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -905,7 +870,7 @@ for n in NEWS_ITEMS:
   </div></section>
 """ + _NX.related_html(n, globals()) + NEWS_SIGNUP + footer())
 
-_NX.build(globals())          # /news/ hub + pages, topic pages, recall tracker, weekend page, key dates, CCB dates, how we report
+_NX.build(globals())          # home page (news) + /news/page/N/, topic pages, recall tracker, weekend page, key dates, CCB dates, how we report
 # ================= PRODUCT PICKS PAGES =================
 for pg in PICKS:
     url = f'{SITE}/news/{pg["slug"]}/'
@@ -1261,7 +1226,7 @@ import doctors as _DR
 DOCTOR_PATHS = _DR.build_all(write, head, header, footer)
 
 # ================= SITEMAP =================
-paths = ["/", "/brands/", "/about/", "/recipes/", "/news/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
+paths = ["/", "/brands/", "/about/", "/recipes/", "/blog/", "/work-with-me/", "/contact/", "/disclosure/", "/privacy/"]
 paths += ["/newsletter/"] + [f"/newsletter/{i['date']}/" for i in ISSUES]
 paths += globals().get("SCHOOL_PATHS", [])
 paths += CHILDCARE_PATHS + DOCTOR_PATHS
@@ -1310,13 +1275,13 @@ llms = f"""# Nurtured by Aanchal
 News stories sum up official announcements and recalls in plain words, with every original source linked. Product picks are research-based (not personal testing) and use Amazon.ca affiliate links, disclosed on each page. Recipes are quick South Asian weeknight and toddler-friendly dishes; recipes built from research rather than her own kitchen are labelled as researched.
 
 ## Key pages
-- [About Aanchal]({SITE}/about/): who she is, her story and background
+- [About Aanchal]({SITE}/about/): who she is, her story, her Reels and the brands she has worked with
 - [Work with me]({SITE}/work-with-me/): brand partnerships: UGC videos, Reels, posts and newsletter mentions
 - [Recipes]({SITE}/recipes/): all recipes
 - [B.C. school rankings]({SITE}/schools/): search 1,238 B.C. elementary schools by name or address, with ratings and a map
 - [Full B.C. school ranking]({SITE}/schools/bc-elementary-school-rankings-full-list/): every school in one list
 - [Top schools in B.C.]({SITE}/schools/top-elementary-schools-bc/): top 10 public and independent schools
-- [News]({SITE}/news/): news for moms in Canada
+- [Home page: news for B.C. parents]({SITE}/): today's stories, recalls, key dates and things to do with kids
 - [Brands I love]({SITE}/brands/): brands her family uses and brands she has worked with
 - [Contact]({SITE}/contact/): {EMAIL}
 

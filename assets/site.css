@@ -1092,3 +1092,19 @@ html:not(.js) .nav-drop:focus-within .nav-drop-menu{display:block}
 @media (min-width:821px) and (max-width:1100px){.site-footer .wrap:first-child{grid-template-columns:repeat(4,minmax(0,1fr))}.site-footer .wrap:first-child>div:first-child{grid-column:1/-1}}
 /* Long words and web addresses wrap instead of running off phones (Claude, Dec 22, 2026) */
 body{overflow-wrap:break-word}
+/* Aanchal's page, /about/ (Claude, Jan 1, 2027): it was the home page; these are the parts added when the old About page joined it */
+.ab-jump{padding:18px 0;border-bottom:1px solid #E3E5DC}
+.ab-jump .wrap{display:flex;flex-wrap:wrap;gap:0 20px}
+.ab-jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:.95rem;text-decoration:underline;text-decoration-color:var(--mist);text-underline-offset:5px}
+.ab-jump a:hover{text-decoration-color:currentColor}
+.ab-now{padding:0 0 100px}
+.ab-now-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ab-now p{margin:0 0 18px;max-width:58ch}.ab-now p:last-child{margin:0}
+.ab-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ab-pics img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:18px}
+.ab-site{padding:90px 0}
+.ab-site-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px 80px}
+.ab-site h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
+.ab-site ul{margin:0;padding-left:1.2em}.ab-site li{margin-bottom:10px}.ab-site p{margin:0 0 18px}
+#reels,#blog,#recipes,#brands,#site,#contact,#story{scroll-margin-top:72px}
+@media (max-width:900px){.ab-now{padding:0 0 64px}.ab-now-grid,.ab-site-grid{grid-template-columns:1fr;gap:36px}.ab-site{padding:64px 0}}

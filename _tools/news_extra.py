@@ -91,7 +91,7 @@ def c_card(n, B, sub=""):
 def pager(base, page, pages):
     if pages <= 1:
         return ""
-    url = lambda p: base if p == 1 else f"{base}page/{p}/"
+    url = lambda p: ("/" if base == "/news/" else base) if p == 1 else f"{base}page/{p}/"   # page 1 of all news is the home page
     parts = []
     if page > 1:
         parts.append(f'<a rel="prev" href="{url(page - 1)}">Newer stories</a>')
@@ -107,7 +107,7 @@ def chips(cur=None):
 
 
 def crumb_html(topic=None):
-    return ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/news/">News</a>'
+    return ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>'
             + (f' › <a href="/news/{TOPIC_SLUG[topic]}/">{esc(topic)}</a>' if topic in TOPIC_SLUG else "") + "</nav>"
             + (f'<p class="topic-label">{esc(topic)}</p>' if topic else ""))
 
@@ -131,7 +131,7 @@ def ended_html(n):
     e = n.get("ends")
     if not e or TODAY <= date.fromisoformat(e):
         return ""
-    link = n.get("ended_link") or "/news/"
+    link = n.get("ended_link") or "/"
     return f'<p class="ended">This ended on {nice_date(e)}. <a href="{esc(link)}">See what\'s on now</a>.</p>'
 
 
@@ -175,7 +175,7 @@ def _this_module():
 
 
 def hub_pages(B):
-    """/news/ (news_hub.page_one), then every live story it doesn't show on /news/page/2/ and on."""
+    """The home page (news_hub.page_one; it was /news/ until Jan 2027), then every live story it doesn't show on /news/page/2/ and on."""
     items = live_items(B)
     first, shown = _NH.page_one(B, _this_module(), items)
     slugs = {n["slug"] for n in shown}
@@ -186,15 +186,16 @@ def hub_pages(B):
             chunk = shown
             upd = max(((n.get("updated") or n.get("published") or n.get("date") or "")[:10] for n in items), default=None)
             body = (_NH.HUB_CSS + f'<div class="wrap nhub nx"><div class="nx-title"><h1>News for B.C. parents</h1>'
-                    f'<div class="nx-line">{f"Updated {_NH.short_date(upd)}. " if upd else ""}{_WX.strip()}</div></div>{first}</div>' + _NH.SCRIPT)
-            title, desc, path, tail = "News for B.C. parents", "Recalls to check, dates to know and things to do with kids in B.C., in plain words with every source linked.", "/news/", ""
+                    f'<div class="nx-line">{f"Updated {_NH.short_date(upd)}. " if upd else ""}{_WX.strip()}</div></div>{_NH.find_row(B)}{first}</div>' + _NH.SCRIPT)
+            title, path, tail = "News for B.C. parents | Nurtured by Aanchal", "/", ""
+            desc = "Recalls to check, dates to know and things to do with kids in B.C., plus finders for schools, daycares and doctors. Every source linked."
         else:
             chunk = rest[(page - 2) * PER_PAGE: (page - 1) * PER_PAGE]
             g, _ = _NH.grid(B, chunk)
             body = (f'<div class="wrap nhub nh">{crumb_html()}<h1>News for B.C. parents: page {page}</h1>{chips()}'
                     f'<section class="nh-sec"><div class="nh-head"><h2 id="latest">Older stories</h2></div>{g}{pager("/news/", page, pages)}</section></div>' + _NH.SCRIPT)
             title, desc, path, tail = f"News for B.C. parents, page {page}", f"Older news stories for B.C. parents, page {page} of {pages}.", f"/news/page/{page}/", B["NEWS_SIGNUP"]
-        ld = crumb_ld(B["SITE"], [("Home", "/"), ("News", "/news/")]) + '<script type="application/ld+json">' + json.dumps(
+        ld = (B["SITE_LD"] if page == 1 else crumb_ld(B["SITE"], [("Home", "/"), (f"Older stories, page {page}", path)])) + '<script type="application/ld+json">' + json.dumps(
             {"@context": "https://schema.org", "@type": "CollectionPage", "name": "News for B.C. parents", "url": B["SITE"] + path,
              "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{B["SITE"]}/news/{n["slug"]}/'} for i, n in enumerate(chunk, 1)]}}) + "</script>\n"
         yield path, title, desc, ld, f"<section>{body}</section>" + tail
@@ -219,7 +220,7 @@ def topic_pages(B):
             tracker = recall_tracker_html() if (t == "Recalls" and page == 1) else ""
             body = (f'<section><div class="wrap nhub">{crumb_html()}<h1>{esc(t)}{"" if page == 1 else f": page {page}"}</h1><p class="nlead">{esc(intro)}</p>{chips(t)}'
                     f'{tracker}{"<h2>Stories</h2>" if tracker else ""}{big}<ul class="nlist">{"".join(c_card(n, B) for n in chunk)}</ul>{pager(base, page, pages)}</div></section>' + B["NEWS_SIGNUP"])
-            ld = crumb_ld(B["SITE"], [("Home", "/"), ("News", "/news/"), (t, base)]) + '<script type="application/ld+json">' + json.dumps(
+            ld = crumb_ld(B["SITE"], [("Home", "/"), (t, base)]) + '<script type="application/ld+json">' + json.dumps(
                 {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{t}: news for B.C. parents", "url": B["SITE"] + path,
                  "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f'{B["SITE"]}/news/{n["slug"]}/'}
                                                                          for i, n in enumerate(([lead] if lead else []) + chunk, 1)]}}) + "</script>\n"
@@ -275,7 +276,7 @@ def weekend_page(B):
     srcs = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(l)}</a></li>' for l, u in wk["sources"])
     body = note + body + f'<section><div class="wrap prose"><h2>Sources</h2><ul class="sources">{srcs}</ul></div></section>' + B["NEWS_SIGNUP"]
     upd = wk.get("published") or wk["date"]
-    ld = crumb_ld(B["SITE"], [("Home", "/"), ("News", "/news/"), ("Things to do", "/news/things-to-do/"), ("This weekend", f"/news/{WEEKEND_SLUG}/")])
+    ld = crumb_ld(B["SITE"], [("Home", "/"), ("Things to do", "/news/things-to-do/"), ("This weekend", f"/news/{WEEKEND_SLUG}/")])
     ld += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": n["title"],
         "datePublished": "2026-12-20T06:00:00-07:00", "dateModified": upd if "T" in upd else upd + "T06:00:00-07:00",
         "image": [wk["image"]], "author": B["AUTHOR"], "publisher": B["PUBLISHER"], "mainEntityOfPage": f'{B["SITE"]}/news/{WEEKEND_SLUG}/'}) + "</script>\n"
@@ -302,7 +303,7 @@ def key_dates_page(B):
             f'<p class="nlead">Benefit payments, registration deadlines and seasonal dates that B.C. families act on, month by month. Each date links to its source. Past dates drop off by themselves.</p>'
             f'{secs}<p>Kindergarten dates for more districts are in our <a href="/schools/guides/kindergarten-registration-bc/">kindergarten registration guide</a>, and every school is on <a href="/schools/">our school rankings</a>.</p></div></section>'
             + B["NEWS_SIGNUP"])
-    ld = crumb_ld(B["SITE"], [("Home", "/"), ("News", "/news/"), ("Key dates", "/news/key-dates/")])
+    ld = crumb_ld(B["SITE"], [("Home", "/"), ("Key dates", "/news/key-dates/")])
     return "/news/key-dates/", "Key dates for B.C. parents", "Canada Child Benefit days, kindergarten registration deadlines and other dates B.C. parents act on, month by month, each with its source.", ld, body
 
 
@@ -327,7 +328,7 @@ def ccb_page(B):
             f'<p>More: <a href="/news/canada-child-benefit-payment-dates-2027-bc/">our story on the 2027 dates and the grocery benefit</a> · <a href="/news/key-dates/">all key dates for B.C. parents</a></p>'
             f'<h2>Sources</h2><ul class="sources"><li><a href="{CRA_CAL}" rel="noopener">Government of Canada: Benefits payment dates calendar</a></li><li><a href="{BCFB}" rel="noopener">Province of B.C.: B.C. Family Benefit</a></li></ul></div></section>'
             + B["NEWS_SIGNUP"])
-    ld = crumb_ld(B["SITE"], [("Home", "/"), ("News", "/news/"), ("Money and benefits", "/news/money-and-benefits/"), ("CCB payment dates", "/news/canada-child-benefit-payment-dates/")])
+    ld = crumb_ld(B["SITE"], [("Home", "/"), ("Money and benefits", "/news/money-and-benefits/"), ("CCB payment dates", "/news/canada-child-benefit-payment-dates/")])
     ld += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": "Canada Child Benefit payment dates",
         "datePublished": "2026-12-20T06:00:00-07:00", "dateModified": "2026-12-20T06:00:00-07:00", "author": B["AUTHOR"], "publisher": B["PUBLISHER"],
         "mainEntityOfPage": B["SITE"] + "/news/canada-child-benefit-payment-dates/"}) + "</script>\n"
@@ -345,7 +346,7 @@ def how_we_report(B):
             'If you spot a mistake, please <a href="/contact/">tell us</a> and we\'ll fix it.</p>'
             '<h2>Ads, affiliate links and sponsors</h2><p>News pages show ads from Google AdSense. Product picks use Amazon.ca affiliate links, which are disclosed on each page. '
             'Read the full <a href="/disclosure/">disclosure</a>.</p></div></section>')
-    ld = crumb_ld(B["SITE"], [("Home", "/"), ("News", "/news/"), ("How we report", "/news/how-we-report/")])
+    ld = crumb_ld(B["SITE"], [("Home", "/"), ("How we report", "/news/how-we-report/")])
     return "/news/how-we-report/", "How we report the news", "Where the news on Nurtured by Aanchal comes from, how updates and corrections work, and how ads and affiliate links are handled.", ld, body
 
 
@@ -371,9 +372,16 @@ def build(B):
             pages.append(r)
     for path, title, desc, ld, body in pages:
         write(path, head(title, desc, path, ld) + header("/news/") + body + footer())
-        if path != "/news/":
+        if path != "/":
             PATHS.append(path)
-        MOD[path] = B["iso"](live_items(B)[0], "updated") if (path.startswith("/news/page/") or path == "/news/" or any(path.startswith(f"/news/{s}/") for s in TOPIC_SLUG.values())) else "2026-12-20T06:00:00-07:00"
+        MOD[path] = B["iso"](live_items(B)[0], "updated") if (path.startswith("/news/page/") or path == "/" or any(path.startswith(f"/news/{s}/") for s in TOPIC_SLUG.values())) else "2026-12-20T06:00:00-07:00"
+    # /news/ is now the home page. An instant refresh plus the canonical link is the closest thing to a permanent move on GitHub Pages;
+    # no "noindex" here, so search engines pass the old address on to "/" instead of just dropping it. Keep this file for good.
+    os.makedirs("news", exist_ok=True)
+    with open("news/index.html", "w") as f:
+        f.write(f'''<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>News for B.C. parents</title>
+<link rel="canonical" href="{B["SITE"]}/"><meta http-equiv="refresh" content="0; url=/"><script>location.replace("/"+location.search+location.hash)</script></head>
+<body><p>The news is now on our <a href="/">home page</a>.</p></body></html>''')
     for n in B["NEWS_ITEMS"]:
         if is_redirected(n):
             REDIRECTED.add(n["slug"])

@@ -31,7 +31,7 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 
 ## Files nobody changes without Anuj asking
 
-- `_tools/build.py`, `_tools/*_extra.py`, `_tools/news_specials.py`, `_tools/home_story.py`, `_tools/deals.py`, `_tools/recipe_cards.py`, `_tools/make_guide.py`, `_tools/xmas_guide.py`, `_tools/guide_template.py`
+- `_tools/build.py`, `_tools/*_extra.py`, `_tools/news_specials.py`, `_tools/news_hub.py`, `_tools/about_page.py`, `_tools/deals.py`, `_tools/recipe_cards.py`, `_tools/make_guide.py`, `_tools/xmas_guide.py`, `_tools/guide_template.py`
 - Everything for schools: `_tools/school*.py`, `_tools/schools_*.py`, `_tools/school_*.json`, `data/`
 - Everything for the childcare finder: `_tools/childcare*.py`, `assets/childcare.*`, `data/childcare*.json`, `.github/workflows/childcare-refresh.yml`. The data refreshes itself every Monday from B.C.'s open data; nobody edits listings by hand.
 - Everything for the doctors and walk-in clinic finder: `_tools/doctors*.py`, `assets/doctors.*`, `data/doctors*.json`, `.github/workflows/doctors-refresh.yml`. The data refreshes itself every Monday from HealthLink BC's open data. Never add "accepting new patients", wait times, ratings or reviews (no official source we may reuse publishes them).
@@ -57,11 +57,14 @@ The schools finder describes schools in words (well above, above, about, below, 
 A recall story also gets a row in `recalls.json` (under `"rows"`: `date`, `product`, `brand`, `reason`, `category`, `link` to the story).
 A dated deadline (benefit payment, school registration) also gets a row in `key_dates.json` (under `"dates"`: `date`, `label`, `source`, `source_url`).
 
-**The top of /news/**: the top story must have gone out today or yesterday, Vancouver time (Anuj, Dec 30, 2026: "Dont show stale content on top").
+**The home page is the news page** (Anuj, Jan 2027). `/news/` only sends people on to `/`; link to `/`, not `/news/`. Every story, topic page and older page
+keeps its `/news/...` address. Aanchal's own page is `/about/`, made by `_tools/about_page.py` (a design file).
+
+**The top of the home page**: the top story must have gone out today or yesterday, Vancouver time (Anuj, Dec 30, 2026: "Dont show stale content on top").
 Nothing can be pinned there. To bring an older subject back to the top, write a new follow-up story. Never change an old story's `date` or `published`.
 Mark the day's strongest story `"top_story": True` if it isn't the newest one with a `fact`.
 
-**This week** on the news page: `news_this_week.json`. Set `"updated"` to today and keep 3 to 5 `"lines"` (`text`, `href` to a page on the site).
+**This week** on the home page: `news_this_week.json`. Set `"updated"` to today and keep 3 to 5 `"lines"` (`text`, `href` to a page on the site).
 
 **Recipes** (`RECIPES` in `content.py`): set `"cat"` to one of these five:
 `Weeknight dinners`, `Toddler meals`, `Lunchbox`, `Breakfast`, `Weekend`.
