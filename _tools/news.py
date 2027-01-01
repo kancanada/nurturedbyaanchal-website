@@ -5941,7 +5941,7 @@ NEWS.append({
  'read': '3 min read',
  'published': '2027-01-01T15:38:00-07:00',
  'topic': 'Entertainment',
- 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/-IIFA2017_-_NYC_(35081873284).jpg?width=1600',
+ 'image': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/-IIFA2017_-_NYC_%2835081873284%29.jpg/1280px--IIFA2017_-_NYC_%2835081873284%29.jpg',
  'image_alt': 'Salman Khan, in a dark jacket and black shirt, looks to one side at a press event',
  'credit': 'Salman Khan at a film awards press conference in New York in July 2017. Photo: <a href="https://commons.wikimedia.org/wiki/File:-IIFA2017_-_NYC_(35081873284).jpg" rel="noopener">Laura Lee Dooley</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, via Wikimedia Commons',
  'answer': "<strong>No wedding has been announced.</strong> Salman Khan posted the hug on January 1 with no caption and no name. The woman is widely reported to be Iulia Vantur, a Romanian singer and actor he's been linked to for more than a decade. Neither has confirmed they're a couple.",
