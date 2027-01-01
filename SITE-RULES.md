@@ -38,7 +38,7 @@ Don't hand-edit `sitemap.xml`, `news-sitemap.xml`, `llms.txt`, any `.html` page 
 - `_tools/drafts.py` (drafts wait for Aanchal's approval; the Content Bot never edits, publishes or lists them)
 - `_tools/check_site.py`, `_tools/apply_held.py`, `_tools/qa.py`, `_tools/pins*.py`, `_tools/social_images.py`
 - `assets/` (CSS, JavaScript, fonts), `.github/`, `CNAME`, `robots.txt`, `ads.txt`, the IndexNow key file `a3d41164369bc0008949968f8b3f1e9d.txt`, `BingSiteAuth.xml` (Bing verification) and `_tools/indexnow.py`, `404.html` (made by `build.py`), this file
-- The main menu (`NAV` in `build.py`, Anuj's own five groups since Jan 1, 2027: News, Entertainment, Things to do, For moms, B.C. directories) and the footer
+- The main menu (`NAV` in `build.py`, Anuj's own five groups since Jan 1, 2027: News, Entertainment, Things to do, For moms, B.C. directories) and the footer (`FOOT` in `build.py`)
 - `_tools/work_with_me.py`: filled only through the website-designer channel, with Aanchal's own real figures, photo or media kit (never estimates). Each part stays hidden on the site until it is filled.
 
 The Publisher refuses any held-work patch that touches these. Schools pages are made from data by `school_news.py` and the Sunday workflow, not by hand.

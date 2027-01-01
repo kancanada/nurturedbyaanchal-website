@@ -22,6 +22,18 @@ Newest entries go at the top.
 
 ---
 
+## 2027-01-01 (3:30 PM): New footer on every page
+
+Anuj: "footer design looks sloppy", then "Put it live" after seeing the pictures.
+
+- **Columns:** News, Things to do + Entertainment, For moms, B.C. directories, in the same words as the top menu. Each label fits on one line.
+- **Top row:** the name, Work with me, Contact, and Instagram, YouTube and Threads as icons (each with a name for screen readers).
+- **Bottom strip:** copyright and the legal links, with "Cookie choices" (`data-cookie-choices`, `assets/consent.js` opens the bar).
+- **Top edge:** a small drawing of the North Shore mountains, made in code, no image file.
+- Links underline on hover or keyboard focus only. To change the links, edit `FOOT` and `FOOT_LEGAL` in `build.py` only. Keep labels short.
+- `assets/track.js`: footer clicks are still counted as "footer" although the links now sit in a `<nav>`.
+- **Files:** `_tools/build.py`, `assets/site.css`, `assets/track.js`, `SITE-RULES.md`, and every page rebuilt.
+
 ## 2027-01-01 (3:30 PM): Cookie bar, tracking off until Accept, and the line about AI tools
 
 Anuj: "do we cookie concent?", then "Add both" (the bar, and a line on How we report saying AI tools help prepare our stories).
