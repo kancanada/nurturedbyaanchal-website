@@ -57,3 +57,4 @@ Newsroom 2027-01-01-fixes
 Newsroom 2027-01-01-pm
 Newsroom 2027-01-01-cash
 Newsroom 2027-01-01-trends
+Newsroom 2027-01-01-entertainment
