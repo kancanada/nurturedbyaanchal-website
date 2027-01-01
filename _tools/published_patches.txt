@@ -56,3 +56,4 @@ Content Bot - Held work 2027-01-01-meteors.patch
 Newsroom 2027-01-01-fixes
 Newsroom 2027-01-01-pm
 Newsroom 2027-01-01-cash
+Newsroom 2027-01-01-trends
