@@ -5862,3 +5862,133 @@ NEWS.append({
   ('IIHS and Consumer Reports: safe used vehicles for teens, May 2026', 'https://www.iihs.org/ratings/safe-vehicles-for-teens'),
  ],
 })
+
+NEWS.append({
+ 'slug': 'metro-vancouver-bus-changes-january-4-2027-after-school-trips-by-city',
+ 'title': "TransLink bus changes Monday: check your child's route to school",
+ 'deck': "Several routes get more buses after school, two get a new school-day trip, and a few buses show a new name.",
+ 'summary': "TransLink changes buses Monday, Jan. 4, as school restarts: new school-day trips in Coquitlam and Port Coquitlam, more buses on 18 routes. By city.",
+ 'date': '2027-01-02',
+ 'date_label': 'January 2, 2027',
+ 'read': '3 min read',
+ 'published': '2027-01-02T05:27:00-07:00',
+ 'topic': 'Schools and child care',
+ 'ends': '2027-01-15',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/TransLink_CMBC_2018_XN40_S18101.jpg?width=1600',
+ 'image_alt': 'A blue and grey TransLink bus on a city street',
+ 'credit': 'A TransLink bus leaving Langley Centre in May 2018. Photo: <a href="https://commons.wikimedia.org/wiki/File:TransLink_CMBC_2018_XN40_S18101.jpg" rel="noopener">Exp691</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via Wikimedia Commons',
+ 'answer': "<strong>Some buses that kids take to school change on Monday, January 4, 2027.</strong> The 171 and 172 in Coquitlam and Port Coquitlam each get a new trip on school days only. In Burnaby, the 134 school trips show a new name on the front. In all, TransLink is adding service on 18 routes.",
+ 'fact': ('18', 'Metro Vancouver bus routes get more service from Monday'),
+ 'blocks': [
+  ('p', "Does your child take the bus to school? Check the route before Monday morning. TransLink's winter changes start on <strong>January 4, 2027</strong>, the same day <a href=\"/news/back-to-school-january-2027-pro-d-days-spring-break-by-district/\">most Metro Vancouver schools reopen</a>."),
+  ('p', "Most of it is good news: more buses and shorter waits after school. But a few buses show a new name on the front, and one route runs less often. Everything here comes from <a href=\"https://www.translink.ca/schedules-and-maps/service-changes\" rel=\"noopener\">TransLink's list of changes</a>. Times are for weekdays."),
+  ('h', 'The 4 routes with school-day trips'),
+  ('p', "TransLink names these trips as school-day ones:"),
+  ('p', "• <strong>171, Fremont to Coquitlam Central:</strong> a new trip at 3:12 p.m., on school days only.<br>"
+        "• <strong>172, Coquitlam Central to Riverside:</strong> a new trip at 2:42 p.m., on school days only.<br>"
+        "• <strong>134 in Burnaby, morning:</strong> the trip now starts earlier on the route, at Lake City Way Station at 8:01 a.m. It still stops at Broadway and Lawrence Drive at 8:03 a.m., <a href=\"https://www.translink.ca/schedules-and-maps/route/134/direction/1/schedule?startDate=2027-01-04&startTime=07:30&endTime=08:45\" rel=\"noopener\">Monday's schedule</a> shows.<br>"
+        "• <strong>134 in Burnaby, afternoon:</strong> the 3:13 p.m. trip from Burnaby North Secondary keeps its time.<br>"
+        "• <strong>701 to Maple Ridge:</strong> the trip that leaves Coquitlam Central at 7:02 a.m. keeps its time."),
+  ('h', 'Look for the new name on the front'),
+  ('p', "Tell your child, so they don't let the right bus go by:"),
+  ('p', "• <strong>134, morning:</strong> “134 Brentwood Station via Duthie Ave”, not “134 Special”.<br>"
+        "• <strong>134, afternoon:</strong> “134 Lake City Station via Duthie Ave”, not “134 Special”.<br>"
+        "• <strong>701, 7:02 a.m.:</strong> “701 To 240 St &amp; S. Robertson”. After Samuel Robertson Technical Secondary, it changes to “701 Maple Ridge E.”"),
+  ('h', 'More buses around the school bell, by city'),
+  ('p', "• <strong>Coquitlam and Port Coquitlam, 171:</strong> every 15 to 17 minutes towards Coquitlam Central from 3:30 to 4 p.m. It was 32.<br>"
+        "• <strong>Coquitlam and Port Coquitlam, 172:</strong> every 15 to 17 minutes towards Riverside from 3 to 3:30 p.m. It was 32.<br>"
+        "• <strong>Coquitlam, 191 to Princeton:</strong> every 20 minutes from 3 to 5 p.m. It was 30.<br>"
+        "• <strong>Port Moody and Coquitlam, 180:</strong> every 15 minutes towards Lougheed from 2:30 to 3 p.m. It was 30.<br>"
+        "• <strong>Maple Ridge, 745 Cottonwood:</strong> every 30 minutes towards Haney Place from 2 to 3 p.m. It was 60.<br>"
+        "• <strong>Maple Ridge, 746 Albion:</strong> every 30 minutes towards Albion from 1:30 to 2:30 p.m. It was 60.<br>"
+        "• <strong>Langley, 562:</strong> every 10 minutes between Langley Centre and Trinity Western University, 7 to 9 a.m. and 2 to 5 p.m. It was 20.<br>"
+        "• <strong>North Vancouver, 228:</strong> one more trip towards Lynn Valley, at 8:44 a.m.<br>"
+        "• <strong>New Westminster, 102:</strong> two more trips, at 3:42 p.m. towards Victoria Hill and 3:56 p.m. towards New Westminster Station.<br>"
+        "• <strong>Vancouver, 8 Fraser:</strong> every 12 minutes from 7:30 a.m. to 7:30 p.m. It was 15.<br>"
+        "• <strong>Vancouver, 3 Main:</strong> every 12 minutes from 6 a.m. to 1:30 p.m. and 5:30 to 7:30 p.m. It was 15, and the after-school hours aren't on the list."),
+  ('p', "The 20, 31, 99, 104, 322, 531 and 640 also get more service, mostly early, late or on weekends. TransLink's list has the times."),
+  ('h', 'Two changes that could catch you out'),
+  ('p', "• <strong>109, Lougheed to New Westminster:</strong> fewer buses. Every 35 minutes instead of 30, from 5 a.m. to 2:30 p.m.<br>"
+        "• <strong>509 in Walnut Grove, Langley:</strong> two stops, 57267 and 57268, were cancelled on December 7. The bus no longer uses 86A Crescent."),
+  ('h', 'What kids pay'),
+  ('p', "Children 12 and under <a href=\"https://www.translink.ca/transit-fares/pricing-and-fare-zones\" rel=\"noopener\">ride free</a>. Teens 13 to 18 pay the lower concession fare, $2.30 for a bus trip, and need photo ID that shows their age. If a teen taps a bank card or phone, they're charged the adult fare of $3.50, so a concession Compass Card saves $1.20 a ride."),
+  ('h', 'Before Monday'),
+  ('p', "TransLink's list doesn't say which stop each new time is for. Put your own stop and Monday's date in the trip planner, or call TransLink at 604-953-3333. Ask about your own stop, not just the route."),
+  ('p', "Is the bus ride part of how you'd choose a school? Our <a href=\"/schools/\">school finder</a> lists them by city."),
+  ('faq', [
+   ('When do TransLink buses change in January 2027?', 'Monday, January 4, 2027. Some stop changes, like the 509 in Langley, began on December 7.'),
+   ('Which buses have trips on school days only?', "TransLink's new ones are the 171 at 3:12 p.m. towards Coquitlam Central and the 172 at 2:42 p.m. towards Riverside. It also lists school-day trips on the 134 and 701."),
+   ('Do kids ride free on TransLink?', 'Yes, at 12 and under. From 13 to 18 they pay the concession fare and need photo ID that shows their age.'),
+   ('Are any buses running less often?', 'The 109 between Lougheed and New Westminster is, on weekdays until 2:30 p.m. and on Saturdays from noon to 4 p.m.'),
+  ]),
+  ('h', 'How we reported this'),
+  ('p', "We read TransLink's route-by-route list, its fare page and Monday's schedule for the 134 on January 2, 2027, and counted the 18 routes against that list. We picked the changes nearest to school hours. We did not ask TransLink for comment. Times can change, so check the day before."),
+  ('ask', 'Does your child ride the bus to school?', "Tell us the route, and whether Monday's change helps or makes a mess of your morning."),
+ ],
+ 'sources': [
+  ('TransLink: transit service changes, winter 2027', 'https://www.translink.ca/schedules-and-maps/service-changes'),
+  ('TransLink: route 134 schedule for January 4, 2027', 'https://www.translink.ca/schedules-and-maps/route/134/direction/1/schedule?startDate=2027-01-04&startTime=07:30&endTime=08:45'),
+  ('TransLink: pricing and fare zones', 'https://www.translink.ca/transit-fares/pricing-and-fare-zones'),
+ ],
+})
+
+NEWS.append({
+ 'slug': 'ridge-meadows-hospital-maternity-diversions-2027-maple-ridge-call-first',
+ 'title': "Having a baby in Maple Ridge? Call the hospital before you go in",
+ 'deck': "On some days Ridge Meadows Hospital has no obstetrician and sends patients elsewhere. Fraser Health told CTV News it affected close to 90 days in 2026.",
+ 'summary': "Ridge Meadows Hospital in Maple Ridge may send you elsewhere to give birth on some days in early 2027. Why, who to call first and when it should end.",
+ 'date': '2027-01-02',
+ 'date_label': 'January 2, 2027',
+ 'read': '4 min read',
+ 'published': '2027-01-02T05:26:00-07:00',
+ 'topic': 'Health and safety',
+ 'image': 'https://commons.wikimedia.org/wiki/Special:FilePath/Autumn_baby_to_be_(Unsplash).jpg?width=1600',
+ 'image_alt': 'A pregnant woman in a red dress rests both hands on her belly outdoors',
+ 'credit': 'A pregnant woman in 2016. She is not connected to this story. Photo: <a href="https://commons.wikimedia.org/wiki/File:Autumn_baby_to_be_(Unsplash).jpg" rel="noopener">Arteida MjESHTRI</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener license">CC0</a>, via Wikimedia Commons',
+ 'answer': "<strong>In labour or have a pregnancy concern? Call Ridge Meadows Hospital at 604-463-4111 and ask for the Maternity Unit before you go in.</strong> On some days there's no obstetrician, so staff send patients to another hospital. Fraser Health hasn't posted the next dates. If it's urgent, call 9-1-1.",
+ 'fact': ('Close to 90 days', 'affected by maternity diversions in 2026, Fraser Health told CTV News'),
+ 'blocks': [
+  ('p', "If you're due soon in Maple Ridge or Pitt Meadows, there's one call to make before you leave for the hospital. On some days in early 2027, Ridge Meadows Hospital may send you somewhere else to have your baby."),
+  ('p', "It happened a lot last year. Close to 90 days were affected by what Fraser Health calls “maternity diversions”, the health authority <a href=\"https://www.ctvnews.ca/vancouver/article/ridge-meadows-hospital-saw-close-to-90-days-of-maternity-diversions-in-2026-another-is-underway/\" rel=\"noopener\">told CTV News in December</a>. That's about one day in four."),
+  ('p', "The latest one CTV reported began on December 19 and was due to end at 8 a.m. on December 27."),
+  ('h', "Why can't they take everyone?"),
+  ('p', "There aren't always enough obstetrician-gynecologists, the doctors who look after patients in labour or with urgent pregnancy concerns. Fraser Health blames “unexpected departures” in 2025, which left some shifts with no one. That's on <a href=\"https://www.fraserhealth.ca/your-community/maple-ridge/Temporary-Maternity-Diversions-at-Ridge-Meadows-Hospital\" rel=\"noopener\">its page for patients</a>, last updated on December 30."),
+  ('p', "“As a last resort, when physicians are unavailable to fill the gaps,” it says, the hospital diverts. Sometimes that's at short notice, because a doctor is sick."),
+  ('p', "“We are truly sorry for any added stress this may bring,” the page says."),
+  ('h', 'What to do when labour starts'),
+  ('p', "This is what Fraser Health tells patients:"),
+  ('p', "• <strong>You have a doctor or midwife:</strong> they'll tell you where to go for planned tests or an induction. If you're in labour or have a pregnancy concern, call the Maternity Unit before you go in. Staff will tell you which hospital to go to.<br>"
+        "• <strong>You don't have one:</strong> if you're in labour or have a pregnancy concern, call <a href=\"https://www.fraserhealth.ca/Service-Directory/Locations/Maple-Ridge---Pitt-Meadows/ridge-meadows-hospital\" rel=\"noopener\">the hospital</a> at <a href=\"tel:+16044634111\">604-463-4111</a> and ask for the Maternity Unit. Staff will tell you which hospital to go to.<br>"
+        "• <strong>It's urgent:</strong> call 9-1-1."),
+  ('p', "That number is the hospital's main line. The <a href=\"https://www.fraserhealth.ca/Service-Directory/Service-at-Location/1/C/maternity-unit---ridge-meadows-hospital\" rel=\"noopener\">Maternity Unit's own listing</a> also gives a direct one, <a href=\"tel:+16044631818\">604-463-1818</a>. That listing still says to come straight to the unit, but the page updated December 30 says to call first."),
+  ('p', "Checkups before and after the birth carry on with family doctors and midwives."),
+  ('h', 'Where would you go instead?'),
+  ('p', "Fraser Health's page doesn't name a hospital. Staff tell you when you call. Here are four others in the region that deliver babies, with their births from April 2024 to March 2025, from <a href=\"https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Maps-Tables/Birth%20Volume%20FY2425.pdf\" rel=\"noopener\">Perinatal Services BC</a>:"),
+  ('p', "• <strong>Langley Memorial:</strong> 1,733.<br>• <strong>Royal Columbian, New Westminster:</strong> 3,372.<br>• <strong>Surrey Memorial:</strong> 5,854.<br>• <strong>Abbotsford Regional:</strong> 2,968."),
+  ('p', "Ridge Meadows had 812 that year, a little over two a day. We found no count of how many of them, or of last year's, had to go elsewhere."),
+  ('h', 'When will it end?'),
+  ('p', "Maybe by the middle of this year. Dr. Jason Burrows of Fraser Health <a href=\"https://www.ctvnews.ca/vancouver/article/ridge-meadows-hospital-saw-close-to-90-days-of-maternity-diversions-in-2026-another-is-underway/\" rel=\"noopener\">told CTV</a> to expect “ongoing short diversions early into 2027”. Fraser Health is looking to bring in two more obstetricians, Burrows said."),
+  ('p', "“By mid 2027, at least one of the new physicians will be starting and that should be enough to stop the diversion periods,” he said."),
+  ('p', "There's no firm end date. Fraser Health's page says it is committed to maternity services at Ridge Meadows “now and into the future”."),
+  ('h', 'Questions to ask at your next appointment'),
+  ('p', "• If Ridge Meadows can't take me, which hospital is most likely?<br>• Would my own doctor or midwife still be at the birth?<br>• Do I need to register there now, or send my records?<br>• How early should I call, and when should I call 9-1-1 instead?"),
+  ('p', "Then look up the drive, and sort out who'd watch your other kids for longer."),
+  ('p', "Still looking for a clinic? Our <a href=\"/doctors/\">doctor and clinic finder</a> lists them by city."),
+  ('faq', [
+   ('Is the maternity ward at Ridge Meadows Hospital closed?', "No. Fraser Health describes short diversions, not a closure. On days when no obstetrician is available, patients are sent to other hospitals. Call 604-463-4111 and ask for the Maternity Unit before you go in."),
+   ('When is the next maternity diversion at Ridge Meadows?', "Fraser Health's page listed no upcoming dates on January 2, 2027. It says timing can change at short notice."),
+   ('Will I be turned away if I just show up in labour?', "Fraser Health's page doesn't say what happens if you arrive without calling. It asks you to call first, and to call 9-1-1 if it's urgent."),
+   ('Can I still see my doctor or midwife in Maple Ridge?', 'Yes. Care before and after the birth continues.'),
+  ]),
+  ('h', 'How we reported this'),
+  ('p', "We read Fraser Health's page, the hospital's and Maternity Unit's listings, the provincial birth counts and CTV's December 21 report on January 2, 2027. The 90 days, the mid-2027 estimate and Dr. Burrows's words are from CTV, which got them from Fraser Health. One day in four is our math: 90 days out of 365. We did not ask Fraser Health for comment. This is not medical advice. Your doctor, midwife or the Maternity Unit can tell you what's right for you."),
+  ('ask', 'Were you sent to another hospital?', "If you were due at Ridge Meadows and had your baby somewhere else, tell us how it went. We won't use your name without asking."),
+ ],
+ 'sources': [
+  ('Fraser Health: temporary maternity diversions at Ridge Meadows Hospital, updated December 30, 2026', 'https://www.fraserhealth.ca/your-community/maple-ridge/Temporary-Maternity-Diversions-at-Ridge-Meadows-Hospital'),
+  ('Fraser Health: Ridge Meadows Hospital', 'https://www.fraserhealth.ca/Service-Directory/Locations/Maple-Ridge---Pitt-Meadows/ridge-meadows-hospital'),
+  ('Fraser Health: Maternity Unit, Ridge Meadows Hospital', 'https://www.fraserhealth.ca/Service-Directory/Service-at-Location/1/C/maternity-unit---ridge-meadows-hospital'),
+  ('CTV News: close to 90 days of maternity diversions in 2026, December 21, 2026', 'https://www.ctvnews.ca/vancouver/article/ridge-meadows-hospital-saw-close-to-90-days-of-maternity-diversions-in-2026-another-is-underway/'),
+  ('Perinatal Services BC: birth volume by hospital, 2024/25', 'https://www.perinatalservicesbc.ca/Documents/Data-Surveillance/Maps-Tables/Birth%20Volume%20FY2425.pdf'),
+ ],
+})
